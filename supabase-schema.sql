@@ -75,6 +75,21 @@ CREATE TABLE IF NOT EXISTS public.x_leads (
     created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
 );
 
+-- 4B. TABEL CUSTOMER_ACCOUNTS (Akun Login Pelanggan Lintas Perangkat)
+CREATE TABLE IF NOT EXISTS public.customer_accounts (
+    id TEXT PRIMARY KEY,
+    username TEXT NOT NULL UNIQUE,
+    display_name TEXT NOT NULL,
+    phone TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    avatar TEXT DEFAULT '🌸',
+    wa_verified BOOLEAN NOT NULL DEFAULT false,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
+);
+
+CREATE INDEX IF NOT EXISTS idx_customer_accounts_username ON public.customer_accounts (username);
+CREATE INDEX IF NOT EXISTS idx_customer_accounts_phone ON public.customer_accounts (phone);
+
 -- 5. STORAGE BUCKET: payment-proofs (Penyimpanan Foto Struk Transfer)
 INSERT INTO storage.buckets (id, name, public)
 VALUES ('payment-proofs', 'payment-proofs', true)
@@ -100,9 +115,11 @@ ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.vouchers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.customers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.x_leads ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.customer_accounts ENABLE ROW LEVEL SECURITY;
 
 -- Policy agar web customer & admin bisa read/write
 CREATE POLICY "Allow public read-write orders" ON public.orders FOR ALL USING (true) WITH CHECK (true);
 CREATE POLICY "Allow public read-write vouchers" ON public.vouchers FOR ALL USING (true) WITH CHECK (true);
 CREATE POLICY "Allow public read-write customers" ON public.customers FOR ALL USING (true) WITH CHECK (true);
 CREATE POLICY "Allow public read-write x_leads" ON public.x_leads FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Allow public read-write customer_accounts" ON public.customer_accounts FOR ALL USING (true) WITH CHECK (true);

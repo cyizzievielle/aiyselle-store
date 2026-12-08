@@ -1,0 +1,261 @@
+import { NextRequest, NextResponse } from 'next/server';
+import crypto from 'crypto';
+import {
+  isSupabaseConfigured,
+  findSupabaseCustomerAccount,
+  insertSupabaseCustomerAccount,
+} from '@/lib/supabase';
+
+interface StoredAccount {
+  id: string;
+  username: string;
+  displayName: string;
+  phone: string;
+  passwordHash: string;
+  avatar: string;
+  waVerified: boolean;
+  createdAt: string;
+}
+
+const globalForAccounts = globalThis as unknown as {
+  __aiyselleCustomerAccounts?: Map<string, StoredAccount>;
+};
+
+const accountStore =
+  globalForAccounts.__aiyselleCustomerAccounts ||
+  (globalForAccounts.__aiyselleCustomerAccounts = new Map<string, StoredAccount>());
+
+function normalizePhone(raw: string): string {
+  let clean = raw.replace(/\D/g, '');
+  if (clean.startsWith('62')) clean = '0' + clean.substring(2);
+  if (clean.length > 0 && !clean.startsWith('0')) clean = '0' + clean;
+  return clean;
+}
+
+function normalizeUsername(raw: string): string {
+  return raw.trim().toLowerCase().replace(/^@/, '');
+}
+
+function hashPassword(password: string): string {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+  return `${salt}:${derived}`;
+}
+
+function verifyPassword(password: string, storedHash: string): boolean {
+  const [salt, key] = storedHash.split(':');
+  if (!salt || !key) return false;
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+  return crypto.timingSafeEqual(Buffer.from(key, 'hex'), Buffer.from(derived, 'hex'));
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json().catch(() => ({}));
+    const { action } = body;
+
+    // ==========================================
+    // REGISTER NEW CUSTOMER ACCOUNT
+    // ==========================================
+    if (action === 'register') {
+      const username = normalizeUsername(String(body.username || ''));
+      const displayName = String(body.displayName || '').trim();
+      const phone = normalizePhone(String(body.phone || ''));
+      const password = String(body.password || '');
+      const avatar = String(body.avatar || '🌸');
+      const waVerified = Boolean(body.waVerified);
+
+      if (!/^[a-z0-9_.]{3,24}$/.test(username)) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: 'Username harus 3–24 karakter (huruf kecil, angka, titik, atau garis bawah tanpa spasi).',
+          },
+          { status: 400 }
+        );
+      }
+
+      if (!displayName || displayName.length < 2) {
+        return NextResponse.json(
+          { success: false, message: 'Display name minimal 2 karakter.' },
+          { status: 400 }
+        );
+      }
+
+      if (phone.length < 9) {
+        return NextResponse.json(
+          { success: false, message: 'Nomor WhatsApp tidak valid.' },
+          { status: 400 }
+        );
+      }
+
+      if (password.length < 4) {
+        return NextResponse.json(
+          { success: false, message: 'Password minimal 4 karakter.' },
+          { status: 400 }
+        );
+      }
+
+      if (!waVerified) {
+        return NextResponse.json(
+          { success: false, message: 'Nomor WhatsApp wajib diverifikasi OTP terlebih dahulu.' },
+          { status: 400 }
+        );
+      }
+
+      // Check duplicates in memory store
+      for (const acc of accountStore.values()) {
+        if (acc.username === username) {
+          return NextResponse.json(
+            { success: false, message: `Username "@${username}" sudah dipakai. Pilih username lain ya!` },
+            { status: 409 }
+          );
+        }
+        if (acc.phone === phone) {
+          return NextResponse.json(
+            { success: false, message: 'Nomor WhatsApp ini sudah terdaftar. Silakan langsung masuk di tab Login.' },
+            { status: 409 }
+          );
+        }
+      }
+
+      // Check duplicates in Supabase if configured
+      if (isSupabaseConfigured()) {
+        const byUser = await findSupabaseCustomerAccount(username);
+        if (byUser) {
+          return NextResponse.json(
+            { success: false, message: `Username "@${username}" sudah terdaftar.` },
+            { status: 409 }
+          );
+        }
+        const byPhone = await findSupabaseCustomerAccount(phone);
+        if (byPhone) {
+          return NextResponse.json(
+            { success: false, message: 'Nomor WhatsApp ini sudah terdaftar. Silakan langsung masuk di tab Login.' },
+            { status: 409 }
+          );
+        }
+      }
+
+      const id = `ACC-${Date.now().toString(36).toUpperCase()}`;
+      const passwordHash = hashPassword(password);
+      const newAcc: StoredAccount = {
+        id,
+        username,
+        displayName,
+        phone,
+        passwordHash,
+        avatar,
+        waVerified: true,
+        createdAt: new Date().toISOString(),
+      };
+
+      accountStore.set(username, newAcc);
+
+      if (isSupabaseConfigured()) {
+        await insertSupabaseCustomerAccount({
+          id: newAcc.id,
+          username: newAcc.username,
+          display_name: newAcc.displayName,
+          phone: newAcc.phone,
+          password_hash: newAcc.passwordHash,
+          avatar: newAcc.avatar,
+          wa_verified: true,
+        });
+      }
+
+      return NextResponse.json({
+        success: true,
+        message: `Akun @${username} berhasil dibuat & terverifikasi!`,
+        account: {
+          id: newAcc.id,
+          username: newAcc.username,
+          displayName: newAcc.displayName,
+          phone: newAcc.phone,
+          avatar: newAcc.avatar,
+          waVerified: newAcc.waVerified,
+        },
+      });
+    }
+
+    // ==========================================
+    // LOGIN WITH USERNAME OR PHONE + PASSWORD
+    // ==========================================
+    if (action === 'login') {
+      const rawIdentifier = String(body.identifier || '').trim();
+      const password = String(body.password || '');
+
+      if (!rawIdentifier || !password) {
+        return NextResponse.json(
+          { success: false, message: 'Masukkan username/nomor WA dan password.' },
+          { status: 400 }
+        );
+      }
+
+      const asUsername = normalizeUsername(rawIdentifier);
+      const asPhone = normalizePhone(rawIdentifier);
+
+      let matched: StoredAccount | null = accountStore.get(asUsername) || null;
+      if (!matched) {
+        for (const acc of accountStore.values()) {
+          if (acc.phone === asPhone) {
+            matched = acc;
+            break;
+          }
+        }
+      }
+
+      // Check Supabase if not found in memory
+      if (!matched && isSupabaseConfigured()) {
+        const sbRow =
+          (await findSupabaseCustomerAccount(asUsername)) ||
+          (await findSupabaseCustomerAccount(asPhone));
+        if (sbRow) {
+          matched = {
+            id: sbRow.id,
+            username: sbRow.username,
+            displayName: sbRow.display_name,
+            phone: sbRow.phone,
+            passwordHash: sbRow.password_hash,
+            avatar: sbRow.avatar || '🌸',
+            waVerified: sbRow.wa_verified,
+            createdAt: sbRow.created_at,
+          };
+          accountStore.set(matched.username, matched);
+        }
+      }
+
+      if (!matched) {
+        return NextResponse.json(
+          { success: false, message: 'Akun tidak ditemukan. Periksa username/nomor WA atau daftar akun baru.' },
+          { status: 404 }
+        );
+      }
+
+      if (!verifyPassword(password, matched.passwordHash)) {
+        return NextResponse.json(
+          { success: false, message: 'Password salah! Silakan coba lagi.' },
+          { status: 401 }
+        );
+      }
+
+      return NextResponse.json({
+        success: true,
+        message: `Selamat datang kembali, ${matched.displayName}!`,
+        account: {
+          id: matched.id,
+          username: matched.username,
+          displayName: matched.displayName,
+          phone: matched.phone,
+          avatar: matched.avatar,
+          waVerified: matched.waVerified,
+        },
+      });
+    }
+
+    return NextResponse.json({ success: false, message: 'Aksi tidak valid.' }, { status: 400 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Terjadi kesalahan server';
+    return NextResponse.json({ success: false, message }, { status: 500 });
+  }
+}

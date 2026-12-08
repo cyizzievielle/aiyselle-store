@@ -68,6 +68,16 @@ export interface Customer {
   notes?: string;
 }
 
+export interface CustomerAccount {
+  id: string;
+  username: string;
+  displayName: string;
+  phone: string;
+  avatar: string;
+  waVerified: boolean;
+  createdAt: string;
+}
+
 export interface Warranty {
   id: string;
   orderId: string;
@@ -177,6 +187,7 @@ export interface AppStoreState {
   
   // Customer Auth & Profile
   isLoggedIn: boolean;
+  customerUsername: string;
   customerPhone: string;
   customerName: string;
   customerAvatar: string;
@@ -238,7 +249,7 @@ export interface AppStoreState {
   sendWaVerificationCode: (phone: string, name?: string) => Promise<any>;
   verifyWaCode: (phone: string, code: string) => Promise<{ success: boolean; message: string }>;
   verifyOtp: (code: string) => boolean;
-  loginCustomer: (phone: string, name?: string, avatar?: string) => void;
+  loginCustomer: (phone: string, name?: string, avatar?: string, extra?: { username?: string; waVerified?: boolean }) => void;
   logout: () => void;
   
   openAppDetail: (product: Product) => void;

@@ -35,6 +35,7 @@ const getInitialCustomerSession = () => {
   if (typeof window === 'undefined')
     return {
       isLoggedIn: false,
+      customerUsername: '',
       customerPhone: '',
       customerName: '',
       customerAvatar: '🌸',
@@ -47,6 +48,7 @@ const getInitialCustomerSession = () => {
       if (parsed && parsed.phone) {
         return {
           isLoggedIn: true,
+          customerUsername: parsed.username || '',
           customerPhone: parsed.phone,
           customerName: parsed.name || 'Sobat Aiyselle',
           customerAvatar: parsed.avatar || '🌸',
@@ -59,6 +61,7 @@ const getInitialCustomerSession = () => {
   }
   return {
     isLoggedIn: false,
+    customerUsername: '',
     customerPhone: '',
     customerName: '',
     customerAvatar: '🌸',
@@ -127,6 +130,7 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
 
   // Customer Auth & Profile
   isLoggedIn: initCustomer.isLoggedIn,
+  customerUsername: initCustomer.customerUsername || '',
   customerPhone: initCustomer.customerPhone,
   customerName: initCustomer.customerName || 'Customer',
   customerAvatar: initCustomer.customerAvatar || '🌸',
@@ -231,6 +235,7 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
           localStorage.setItem(
             'aiyselle_customer',
             JSON.stringify({
+              username: state.customerUsername || '',
               phone: cleanPhone,
               name: nextName,
               avatar: nextAvatar,
@@ -316,7 +321,12 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
     }
   },
 
-  loginCustomer: (phone: string, name?: string, avatar?: string) => {
+  loginCustomer: (
+    phone: string,
+    name?: string,
+    avatar?: string,
+    extra?: { username?: string; waVerified?: boolean }
+  ) => {
     let clean = phone.replace(/\D/g, '');
     if (clean.startsWith('62')) clean = '0' + clean.substring(2);
     if (!clean.startsWith('0') && clean.length > 0) clean = '0' + clean;
@@ -331,13 +341,15 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
 
     const finalName = (name && name.trim()) || existingCust?.name || matchedOrder?.customerName || 'Sobat Aiyselle';
     const finalAvatar = avatar || existingCust?.avatar || '🌸';
-    const isVerified = existingCust?.waVerified ?? false;
+    const isVerified = extra?.waVerified ?? existingCust?.waVerified ?? false;
+    const finalUsername = extra?.username || '';
 
     if (typeof window !== 'undefined') {
       try {
         localStorage.setItem(
           'aiyselle_customer',
           JSON.stringify({
+            username: finalUsername,
             phone: clean,
             name: finalName,
             avatar: finalAvatar,
@@ -351,6 +363,7 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
 
     set({
       isLoggedIn: true,
+      customerUsername: finalUsername,
       customerPhone: clean,
       customerName: finalName,
       customerAvatar: finalAvatar,
@@ -376,6 +389,7 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
     }
     set({
       isLoggedIn: false,
+      customerUsername: '',
       customerPhone: '',
       customerName: '',
       customerAvatar: '🌸',

@@ -48,6 +48,7 @@ export default function ProfileModal() {
   const {
     profileModalOpen,
     closeProfileModal,
+    customerUsername,
     customerName,
     customerPhone,
     customerAvatar,
@@ -296,7 +297,7 @@ export default function ProfileModal() {
                 )}
               </div>
               <p className="text-[11px] text-slate-500 font-medium truncate">
-                Kelola foto, nama panggilan &amp; nomor WhatsApp kamu
+                {customerUsername ? `@${customerUsername} • ` : ''}Kelola foto, nama panggilan &amp; nomor WhatsApp kamu
               </p>
             </div>
           </div>

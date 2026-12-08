@@ -197,3 +197,44 @@ export function subscribeToOrders(onUpdate: (payload: unknown) => void) {
     supabase.removeChannel(channel);
   };
 }
+
+export interface SupabaseCustomerAccountRow {
+  id: string;
+  username: string;
+  display_name: string;
+  phone: string;
+  password_hash: string;
+  avatar?: string;
+  wa_verified: boolean;
+  created_at: string;
+}
+
+export async function findSupabaseCustomerAccount(
+  identifier: string
+): Promise<SupabaseCustomerAccountRow | null> {
+  if (!supabase) return null;
+  const clean = identifier.trim().toLowerCase();
+  const { data, error } = await supabase
+    .from('customer_accounts')
+    .select('*')
+    .or(`username.eq.${clean},phone.eq.${clean}`)
+    .limit(1)
+    .maybeSingle();
+  if (error || !data) return null;
+  return data as SupabaseCustomerAccountRow;
+}
+
+export async function insertSupabaseCustomerAccount(account: {
+  id: string;
+  username: string;
+  display_name: string;
+  phone: string;
+  password_hash: string;
+  avatar?: string;
+  wa_verified: boolean;
+}): Promise<{ ok: boolean; error?: string }> {
+  if (!supabase) return { ok: false, error: 'Supabase not configured' };
+  const { error } = await supabase.from('customer_accounts').insert([account]);
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
