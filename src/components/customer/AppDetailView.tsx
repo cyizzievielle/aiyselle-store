@@ -98,7 +98,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
 
     // Standard guarantees
     list.push(`Garansi Replace 100% Selama ${duration}`);
-    list.push('Pengiriman Otomatis 5–10 Menit');
+    list.push('Proses Cepat Admin 5–10 Menit');
 
     return list;
   };
@@ -360,10 +360,10 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                 </div>
                 <div>
                   <strong className="block text-[#1E3A2F] font-extrabold text-xs mb-0.5">
-                    Pengiriman Otomatis &amp; Kilat
+                    Proses Cepat 5–10 Menit
                   </strong>
                   <span className="text-emerald-900 leading-relaxed text-[11px]">
-                    Kredensial akun (email &amp; password) otomatis langsung terbit di layar dan dikirim ke nomor WhatsApp kamu setelah pembayaran QRIS diverifikasi.
+                    Setelah pembayaran QRIS / DANA dicek &amp; diverifikasi oleh admin (estimasi 5–10 menit), kredensial akun (email &amp; password) akan dikirim ke halaman Riwayat Order &amp; WhatsApp kamu.
                   </span>
                 </div>
               </div>
