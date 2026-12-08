@@ -159,3 +159,73 @@ export function Tilt3D({ children, className = '', maxTilt = 5, onClick }: Tilt3
     </div>
   );
 }
+
+/**
+ * Smooth animated count-up number when scrolled into view.
+ */
+export function CountUp({
+  target,
+  durationMs = 1100,
+  suffix = '',
+  decimals = 0,
+}: {
+  target: number;
+  durationMs?: number;
+  suffix?: string;
+  decimals?: number;
+}) {
+  const [val, setVal] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let started = false;
+    let rafId = 0;
+
+    const run = () => {
+      if (started) return;
+      started = true;
+      const start = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - start) / durationMs);
+        const eased = 1 - Math.pow(1 - t, 3);
+        setVal(target * eased);
+        if (t < 1) {
+          rafId = window.requestAnimationFrame(step);
+        } else {
+          setVal(target);
+        }
+      };
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          run();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [target, durationMs]);
+
+  const formatted =
+    decimals > 0
+      ? val.toFixed(decimals)
+      : Math.round(val).toLocaleString('id-ID');
+
+  return (
+    <span ref={ref}>
+      {formatted}
+      {suffix}
+    </span>
+  );
+}

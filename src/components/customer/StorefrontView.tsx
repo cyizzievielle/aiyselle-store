@@ -8,7 +8,7 @@ import InfoNoticeModal from './InfoNoticeModal';
 import QuizModal from './QuizModal';
 import PricelistModal from './PricelistModal';
 import AppLogo from '@/components/ui/AppLogo';
-import { ScrollProgressBar, ScrollReveal, Tilt3D } from '@/components/ui/MotionEffects';
+import { ScrollProgressBar, ScrollReveal, Tilt3D, CountUp } from '@/components/ui/MotionEffects';
 import {
   Search,
   Sparkles,
@@ -234,13 +234,13 @@ export default function StorefrontView() {
             hingga AI coding tercanggih. Proses kilat 5–10 menit dengan garansi ganti baru 100%!
           </p>
 
-          {/* Live Social Proof Micro-Strip */}
+          {/* Live Social Proof Micro-Strip with Animated CountUp */}
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[10.5px] sm:text-xs font-extrabold text-slate-700">
             <span className="px-2.5 py-1 rounded-full bg-white/85 border border-pink-200 shadow-xs">
-              ⚡ 1.240+ Order Selesai
+              ⚡ <CountUp target={1240} suffix="+" /> Order Selesai
             </span>
             <span className="px-2.5 py-1 rounded-full bg-white/85 border border-amber-200 shadow-xs">
-              ⭐ 4.9/5 Rating Custie
+              ⭐ <CountUp target={4.9} decimals={1} suffix="/5" /> Rating Custie
             </span>
             <span className="px-2.5 py-1 rounded-full bg-white/85 border border-emerald-200 shadow-xs">
               🛡️ Proses 5–10 Menit
@@ -669,11 +669,13 @@ export default function StorefrontView() {
           )}
         </div>
 
-        {/* Product Cards Grid (2 columns compact on mobile, 4 on desktop) */}
+        {/* Product Cards Grid (2 columns compact on mobile, 4 on desktop, staggered scroll reveal) */}
         {filteredProducts.length > 0 ? (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-            {filteredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {filteredProducts.map((product, idx) => (
+              <ScrollReveal key={product.id} delayMs={(idx % 4) * 55} className="h-full">
+                <ProductCard product={product} />
+              </ScrollReveal>
             ))}
           </div>
         ) : (
