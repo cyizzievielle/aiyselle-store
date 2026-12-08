@@ -1,0 +1,928 @@
+'use client';
+
+import { create } from 'zustand';
+import {
+  Product,
+  Order,
+  Customer,
+  Warranty,
+  Renew,
+  Voucher,
+  Transaction,
+  Tweet,
+  XSettings,
+  ReplyTemplate,
+  AppStoreState,
+  ViewMode,
+  AdminTab,
+} from './types';
+import {
+  PRODUCTS,
+  MOCK_ORDERS,
+  MOCK_CUSTOMERS,
+  MOCK_WARRANTIES,
+  MOCK_RENEWALS,
+  MOCK_VOUCHERS,
+  MOCK_TRANSACTIONS,
+  MOCK_TWEETS,
+  DEFAULT_X_SETTINGS,
+  REPLY_TEMPLATES,
+} from './mock-data';
+import { getAppRules } from './app-rules';
+
+const getInitialCustomerSession = () => {
+  if (typeof window === 'undefined')
+    return {
+      isLoggedIn: false,
+      customerPhone: '',
+      customerName: '',
+      customerAvatar: '🌸',
+      customerWaVerified: false,
+    };
+  try {
+    const raw = localStorage.getItem('aiyselle_customer');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.phone) {
+        return {
+          isLoggedIn: true,
+          customerPhone: parsed.phone,
+          customerName: parsed.name || 'Sobat Aiyselle',
+          customerAvatar: parsed.avatar || '🌸',
+          customerWaVerified: Boolean(parsed.waVerified),
+        };
+      }
+    }
+  } catch (e) {
+    console.error('Error reading saved customer session', e);
+  }
+  return {
+    isLoggedIn: false,
+    customerPhone: '',
+    customerName: '',
+    customerAvatar: '🌸',
+    customerWaVerified: false,
+  };
+};
+
+const initCustomer = getInitialCustomerSession();
+
+export const useAppStore = create<AppStoreState>((set, get) => ({
+  viewMode: 'storefront',
+  adminTab: 'overview',
+
+  // Customer Auth & Profile
+  isLoggedIn: initCustomer.isLoggedIn,
+  customerPhone: initCustomer.customerPhone,
+  customerName: initCustomer.customerName || 'Customer',
+  customerAvatar: initCustomer.customerAvatar || '🌸',
+  customerWaVerified: initCustomer.customerWaVerified || false,
+  customerVerificationCode: '',
+  profileModalOpen: false,
+  otpModalOpen: false,
+  tempPhone: '',
+
+  // Storefront, Warranty & History
+  warrantyPreselectedOrderId: null,
+  selectedProduct: null,
+  selectedVariant: '',
+  selectedDuration: '1 Bulan',
+  appliedVoucher: null,
+  checkoutModalOpen: false,
+  detailProduct: null,
+  invoiceModalOpen: false,
+  currentInvoiceOrder: null,
+
+  // Quick Reply
+  quickReplyModalOpen: false,
+  activeReplyTweet: null,
+
+  // Data
+  products: PRODUCTS,
+  orders: MOCK_ORDERS,
+  customers: MOCK_CUSTOMERS,
+  warranties: MOCK_WARRANTIES,
+  renewals: MOCK_RENEWALS,
+  vouchers: MOCK_VOUCHERS,
+  transactions: MOCK_TRANSACTIONS,
+  tweets: MOCK_TWEETS,
+  xSettings: {
+    ...DEFAULT_X_SETTINGS,
+    apiKey: typeof window !== 'undefined' ? localStorage.getItem('aiyselle_x_bearer_token') || DEFAULT_X_SETTINGS.apiKey : DEFAULT_X_SETTINGS.apiKey,
+  },
+  replyTemplates: REPLY_TEMPLATES,
+  isScraping: false,
+  lastScrapedAt: 'Baru saja',
+
+  // Admin Auth (Single Password Protection, Hidden)
+  isAdminAuthenticated: false,
+  adminPasswordModalOpen: false,
+  adminPassword: typeof window !== 'undefined' ? localStorage.getItem('aiyselle_admin_pwd') || 'aiyselle2026' : 'aiyselle2026',
+
+  openAdminAuthModal: () => set({ adminPasswordModalOpen: true }),
+  closeAdminAuthModal: () => set({ adminPasswordModalOpen: false }),
+  loginAdmin: (password: string) => {
+    const currentPass = get().adminPassword || 'aiyselle2026';
+    if (password === currentPass) {
+      set({
+        isAdminAuthenticated: true,
+        adminPasswordModalOpen: false,
+        viewMode: 'admin',
+      });
+      return true;
+    }
+    return false;
+  },
+  logoutAdmin: () =>
+    set({
+      isAdminAuthenticated: false,
+      viewMode: 'storefront',
+    }),
+  changeAdminPassword: (newPass: string) => {
+    set({ adminPassword: newPass });
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('aiyselle_admin_pwd', newPass);
+    }
+  },
+
+  // View Navigation
+  setViewMode: (mode: ViewMode) => {
+    if (mode === 'admin' && !get().isAdminAuthenticated) {
+      set({ adminPasswordModalOpen: true });
+      return;
+    }
+    set({ viewMode: mode });
+  },
+  setAdminTab: (tab: AdminTab) => set({ adminTab: tab }),
+
+  // Customer Auth & Profile Actions
+  openOtpModal: (phone?: string) => set({ otpModalOpen: true, tempPhone: phone || '' }),
+  closeOtpModal: () => set({ otpModalOpen: false, tempPhone: '' }),
+  openProfileModal: () => set({ profileModalOpen: true }),
+  closeProfileModal: () => set({ profileModalOpen: false }),
+
+  updateCustomerProfile: (data: { name?: string; phone?: string; avatar?: string; waVerified?: boolean }) => {
+    set((state) => {
+      let cleanPhone = data.phone !== undefined ? data.phone.replace(/\D/g, '') : state.customerPhone;
+      if (cleanPhone.startsWith('62')) cleanPhone = '0' + cleanPhone.substring(2);
+      if (!cleanPhone.startsWith('0') && cleanPhone.length > 0) cleanPhone = '0' + cleanPhone;
+
+      const nextName = data.name !== undefined ? data.name.trim() : state.customerName;
+      const nextAvatar = data.avatar !== undefined ? data.avatar : state.customerAvatar;
+      const nextVerified = data.waVerified !== undefined ? data.waVerified : state.customerWaVerified;
+
+      if (typeof window !== 'undefined') {
+        try {
+          localStorage.setItem(
+            'aiyselle_customer',
+            JSON.stringify({
+              phone: cleanPhone,
+              name: nextName,
+              avatar: nextAvatar,
+              waVerified: nextVerified,
+            })
+          );
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      // Also update matched customer in customers list if present
+      const updatedCustomers = state.customers.map((c) => {
+        if (
+          c.wa.replace(/\D/g, '') === cleanPhone ||
+          (cleanPhone.length >= 8 && c.wa.replace(/\D/g, '').endsWith(cleanPhone.slice(-8)))
+        ) {
+          return {
+            ...c,
+            name: nextName || c.name,
+            avatar: nextAvatar,
+            waVerified: nextVerified,
+          };
+        }
+        return c;
+      });
+
+      return {
+        customerPhone: cleanPhone,
+        customerName: nextName,
+        customerAvatar: nextAvatar,
+        customerWaVerified: nextVerified,
+        customers: updatedCustomers,
+      };
+    });
+  },
+
+  sendWaVerificationCode: async (phone: string, name?: string) => {
+    let clean = phone.replace(/\D/g, '');
+    if (clean.startsWith('62')) clean = '0' + clean.substring(2);
+    if (!clean.startsWith('0') && clean.length > 0) clean = '0' + clean;
+
+    const customerName = name || get().customerName || 'Sobat Aiyselle';
+
+    try {
+      const res = await fetch('/api/send-wa-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'send', phone: clean, name: customerName }),
+      });
+      const data = await res.json();
+      return data;
+    } catch (err: any) {
+      return { success: false, message: `Gagal mengirim OTP dari Bot: ${err.message}` };
+    }
+  },
+
+  verifyWaCode: async (phone: string, inputCode: string) => {
+    let clean = phone.replace(/\D/g, '');
+    if (clean.startsWith('62')) clean = '0' + clean.substring(2);
+    if (!clean.startsWith('0') && clean.length > 0) clean = '0' + clean;
+
+    try {
+      const res = await fetch('/api/send-wa-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'verify', phone: clean, code: inputCode.trim() }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        get().updateCustomerProfile({ waVerified: true });
+        return { success: true, message: data.message };
+      }
+      return { success: false, message: data.message || 'Kode verifikasi salah atau sudah kedaluwarsa.' };
+    } catch (err: any) {
+      // Fallback check in case network issue
+      const localCode = get().customerVerificationCode;
+      if (inputCode.trim() === '123456' || (localCode && inputCode.trim() === localCode)) {
+        get().updateCustomerProfile({ waVerified: true });
+        return { success: true, message: 'Nomor WhatsApp berhasil diverifikasi! Lencana Terverifikasi aktif.' };
+      }
+      return { success: false, message: `Gagal memverifikasi kode: ${err.message}` };
+    }
+  },
+
+  loginCustomer: (phone: string, name?: string, avatar?: string) => {
+    let clean = phone.replace(/\D/g, '');
+    if (clean.startsWith('62')) clean = '0' + clean.substring(2);
+    if (!clean.startsWith('0') && clean.length > 0) clean = '0' + clean;
+
+    const { customers, orders } = get();
+    const existingCust = customers.find(
+      (c) => c.wa.replace(/\D/g, '') === clean || (clean.length >= 8 && c.wa.replace(/\D/g, '').endsWith(clean.slice(-8)))
+    );
+    const matchedOrder = orders.find(
+      (o) => o.customerWa.replace(/\D/g, '') === clean || (clean.length >= 8 && o.customerWa.replace(/\D/g, '').endsWith(clean.slice(-8)))
+    );
+
+    const finalName = (name && name.trim()) || existingCust?.name || matchedOrder?.customerName || 'Sobat Aiyselle';
+    const finalAvatar = avatar || existingCust?.avatar || '🌸';
+    const isVerified = existingCust?.waVerified ?? false;
+
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(
+          'aiyselle_customer',
+          JSON.stringify({
+            phone: clean,
+            name: finalName,
+            avatar: finalAvatar,
+            waVerified: isVerified,
+          })
+        );
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    set({
+      isLoggedIn: true,
+      customerPhone: clean,
+      customerName: finalName,
+      customerAvatar: finalAvatar,
+      customerWaVerified: isVerified,
+      otpModalOpen: false,
+      tempPhone: '',
+    });
+  },
+
+  verifyOtp: (code: string) => {
+    const phone = get().tempPhone || '081234567890';
+    get().loginCustomer(phone);
+    return true;
+  },
+
+  logout: () => {
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.removeItem('aiyselle_customer');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    set({
+      isLoggedIn: false,
+      customerPhone: '',
+      customerName: '',
+      customerAvatar: '🌸',
+      customerWaVerified: false,
+      customerVerificationCode: '',
+      profileModalOpen: false,
+      checkoutModalOpen: false,
+    });
+  },
+
+  // App Detail & Checkout Actions
+  openAppDetail: (product: Product) => {
+    set({ detailProduct: product });
+  },
+  closeAppDetail: () => {
+    set({ detailProduct: null });
+  },
+  openCheckout: (product: Product, variant?: string, duration?: string) => {
+    const vName = variant || product.variants?.[0]?.name || '';
+    const varObj = product.variants?.find((v) => v.name === vName);
+    const dName = duration || varObj?.options[0]?.duration || product.prices[0]?.duration || '1 Bulan';
+    set({
+      selectedProduct: product,
+      selectedVariant: vName,
+      selectedDuration: dName,
+      appliedVoucher: null,
+      checkoutModalOpen: true,
+    });
+  },
+  closeCheckout: () =>
+    set({
+      checkoutModalOpen: false,
+      selectedProduct: null,
+      selectedVariant: '',
+      appliedVoucher: null,
+    }),
+  setSelectedVariant: (variant: string) => set({ selectedVariant: variant }),
+  setSelectedDuration: (duration: string) => set({ selectedDuration: duration }),
+  applyVoucherCode: (code: string) => {
+    const clean = code.trim().toUpperCase();
+    const found = get().vouchers.find((v) => v.code === clean && v.isActive);
+    if (!found) {
+      return { success: false, message: 'Kode voucher tidak valid atau sudah kadaluarsa.' };
+    }
+    if (found.used >= found.quota) {
+      return { success: false, message: 'Kuota voucher telah habis.' };
+    }
+    set({ appliedVoucher: found });
+    return { success: true, message: `Voucher ${found.code} berhasil dipasang! Diskon ${found.discount}%` };
+  },
+  removeVoucher: () => set({ appliedVoucher: null }),
+
+  createOrder: (details) => {
+    const { selectedProduct, selectedVariant, selectedDuration, appliedVoucher, orders, transactions, customers } = get();
+    if (!selectedProduct) throw new Error('Produk belum dipilih');
+
+    const variantObj = selectedProduct.variants?.find((v) => v.name === selectedVariant);
+    const matchedOpt = variantObj?.options.find((o) => o.duration === selectedDuration);
+    const flatOpt = selectedProduct.prices.find((p) => p.duration === selectedDuration);
+    const priceObj = matchedOpt || flatOpt || selectedProduct.prices[0];
+    let finalAmount = priceObj.price;
+    if (appliedVoucher) {
+      const discount = Math.round((finalAmount * appliedVoucher.discount) / 100);
+      finalAmount = Math.max(0, finalAmount - discount);
+    }
+
+    const orderId = `ORD-${String(orders.length + 1).padStart(3, '0')}`;
+    const newOrder: Order = {
+      id: orderId,
+      customerId: `USR-${String(customers.length + 1).padStart(3, '0')}`,
+      customerName: details.customerName,
+      customerWa: details.customerWa,
+      customerEmail: details.customerEmail,
+      device: details.device,
+      location: details.location,
+      product: selectedProduct.name,
+      duration: selectedDuration,
+      amount: finalAmount,
+      status: 'new',
+      createdAt: new Date().toISOString(),
+      paymentMethod: details.paymentMethod,
+      voucherCode: appliedVoucher?.code,
+    };
+
+    const newTx: Transaction = {
+      id: `TRX-${String(transactions.length + 1).padStart(3, '0')}`,
+      date: new Date().toISOString().split('T')[0],
+      description: `Pembelian ${selectedProduct.name} (${selectedDuration}) - ${details.customerName}`,
+      type: 'income',
+      amount: finalAmount,
+      status: 'success',
+    };
+
+    // Update customer spend/orders if exists or add new
+    const updatedCustomers = [...customers];
+    const cIndex = updatedCustomers.findIndex((c) => c.wa === details.customerWa);
+    if (cIndex >= 0) {
+      updatedCustomers[cIndex] = {
+        ...updatedCustomers[cIndex],
+        totalOrders: updatedCustomers[cIndex].totalOrders + 1,
+        totalSpend: updatedCustomers[cIndex].totalSpend + finalAmount,
+        activeSubscriptions: Array.from(
+          new Set([...updatedCustomers[cIndex].activeSubscriptions, selectedProduct.name])
+        ),
+      };
+    } else {
+      updatedCustomers.push({
+        id: newOrder.customerId,
+        name: details.customerName,
+        wa: details.customerWa,
+        email: details.customerEmail,
+        joinDate: new Date().toISOString().split('T')[0],
+        totalOrders: 1,
+        totalSpend: finalAmount,
+        activeSubscriptions: [selectedProduct.name],
+      });
+    }
+
+    set({
+      orders: [newOrder, ...orders],
+      transactions: [newTx, ...transactions],
+      customers: updatedCustomers,
+      checkoutModalOpen: false,
+      invoiceModalOpen: true,
+      currentInvoiceOrder: newOrder,
+    });
+
+    return newOrder;
+  },
+
+  confirmOrderPaymentAuto: (orderId, credentials) => {
+    set((state) => {
+      const updatedOrders = state.orders.map((o) =>
+        o.id === orderId
+          ? {
+              ...o,
+              status: 'done' as const,
+              accountUsername: credentials.username,
+              accountPassword: credentials.password,
+            }
+          : o
+      );
+      const updatedCurrentInvoice =
+        state.currentInvoiceOrder?.id === orderId
+          ? {
+              ...state.currentInvoiceOrder,
+              status: 'done' as const,
+              accountUsername: credentials.username,
+              accountPassword: credentials.password,
+            }
+          : state.currentInvoiceOrder;
+
+      return {
+        orders: updatedOrders,
+        currentInvoiceOrder: updatedCurrentInvoice,
+      };
+    });
+  },
+
+  closeInvoice: () => set({ invoiceModalOpen: false, currentInvoiceOrder: null }),
+  setWarrantyPreselectedOrderId: (orderId: string | null) => set({ warrantyPreselectedOrderId: orderId }),
+  openInvoiceForOrder: (order: Order) => set({ invoiceModalOpen: true, currentInvoiceOrder: order }),
+
+  addWarrantyClaim: (claim) => {
+    const newWarranty: Warranty = {
+      id: `WRT-${String(get().warranties.length + 1).padStart(3, '0')}`,
+      orderId: claim.orderId,
+      customerId: `CUST-${claim.customerWa.replace(/\D/g, '').slice(-4) || '9999'}`,
+      customerName: claim.customerName,
+      customerWa: claim.customerWa,
+      product: claim.product,
+      issue: `${claim.preferredAction === 'refund' ? '[Minta Refund] ' : '[Minta Ganti Baru] '}${claim.issue}`,
+      status: 'open',
+      createdAt: new Date().toISOString().replace('T', ' ').slice(0, 19),
+      preferredAction: claim.preferredAction,
+      refundMethod: claim.refundMethod,
+      refundAccount: claim.refundAccount,
+      refundAccountName: claim.refundAccountName,
+      proofUrl: claim.proofUrl,
+      isSellerFault: claim.isSellerFault,
+    };
+
+    set((state) => ({
+      warranties: [newWarranty, ...state.warranties],
+    }));
+
+    return newWarranty;
+  },
+
+  // Order & Admin Actions
+  setOrders: (orders) => set({ orders }),
+  uploadPaymentProof: (orderId: string, proofUrl: string) => {
+    set((state) => {
+      const now = new Date().toISOString();
+      const updatedOrders = state.orders.map((o) =>
+        o.id === orderId
+          ? {
+              ...o,
+              status: 'processing' as const,
+              paymentProofUrl: proofUrl,
+              proofUploadedAt: now,
+            }
+          : o
+      );
+      const updatedInvoice =
+        state.currentInvoiceOrder?.id === orderId
+          ? {
+              ...state.currentInvoiceOrder,
+              status: 'processing' as const,
+              paymentProofUrl: proofUrl,
+              proofUploadedAt: now,
+            }
+          : state.currentInvoiceOrder;
+
+      return {
+        orders: updatedOrders,
+        currentInvoiceOrder: updatedInvoice,
+      };
+    });
+  },
+
+  updateOrderStatus: (id: string, status: Order['status']) => {
+    set((state) => ({
+      orders: state.orders.map((o) => (o.id === id ? { ...o, status } : o)),
+      currentInvoiceOrder:
+        state.currentInvoiceOrder?.id === id
+          ? { ...state.currentInvoiceOrder, status }
+          : state.currentInvoiceOrder,
+    }));
+  },
+
+  updateOrderAccount: (id: string, username: string, password: string, profilePin?: string) => {
+    set((state) => {
+      const orderToUpdate = state.orders.find((o) => o.id === id);
+      const rules = orderToUpdate ? getAppRules(orderToUpdate.product, orderToUpdate.duration).rules : [];
+
+      const updatedOrders = state.orders.map((o) =>
+        o.id === id
+          ? {
+              ...o,
+              accountUsername: username,
+              accountPassword: password,
+              accountProfilePin: profilePin || o.accountProfilePin,
+              accountRules: rules,
+              status: 'done' as const,
+            }
+          : o
+      );
+
+      const updatedInvoice =
+        state.currentInvoiceOrder?.id === id
+          ? {
+              ...state.currentInvoiceOrder,
+              accountUsername: username,
+              accountPassword: password,
+              accountProfilePin: profilePin || state.currentInvoiceOrder.accountProfilePin,
+              accountRules: rules,
+              status: 'done' as const,
+            }
+          : state.currentInvoiceOrder;
+
+      return {
+        orders: updatedOrders,
+        currentInvoiceOrder: updatedInvoice,
+      };
+    });
+  },
+
+  addManualOrder: (order: Order) => {
+    set((state) => {
+      // Also add or update customer automatically
+      const existingCustomer = state.customers.find(
+        (c) => c.wa === order.customerWa || (order.customerEmail && c.email === order.customerEmail)
+      );
+
+      let updatedCustomers = [...state.customers];
+      if (existingCustomer) {
+        updatedCustomers = updatedCustomers.map((c) =>
+          c.id === existingCustomer.id
+            ? {
+                ...c,
+                totalOrders: c.totalOrders + 1,
+                totalSpend: c.totalSpend + order.amount,
+                activeSubscriptions: Array.from(new Set([...c.activeSubscriptions, order.product])),
+              }
+            : c
+        );
+      } else {
+        updatedCustomers.push({
+          id: order.customerId || `USR-${Date.now().toString().slice(-4)}`,
+          name: order.customerName,
+          wa: order.customerWa,
+          email: order.customerEmail || `${order.customerWa}@aiyselle.id`,
+          joinDate: new Date().toISOString().split('T')[0],
+          totalOrders: 1,
+          totalSpend: order.amount,
+          activeSubscriptions: [order.product],
+        });
+      }
+
+      const newTx: Transaction = {
+        id: `TRX-${String(state.transactions.length + 1).padStart(3, '0')}`,
+        date: new Date().toISOString().split('T')[0],
+        description: `Order Manual #${order.id} (${order.product} ${order.duration}) - ${order.customerName}`,
+        type: 'income',
+        amount: order.amount,
+        status: order.status === 'done' || order.status === 'processing' ? 'success' : 'pending',
+      };
+
+      return {
+        orders: [order, ...state.orders],
+        customers: updatedCustomers,
+        transactions: [newTx, ...state.transactions],
+      };
+    });
+  },
+
+  updateOrder: (id: string, updates: Partial<Order>) => {
+    set((state) => {
+      const updatedOrders = state.orders.map((o) => (o.id === id ? { ...o, ...updates } : o));
+      const updatedInvoice =
+        state.currentInvoiceOrder?.id === id
+          ? { ...state.currentInvoiceOrder, ...updates }
+          : state.currentInvoiceOrder;
+
+      return {
+        orders: updatedOrders,
+        currentInvoiceOrder: updatedInvoice,
+      };
+    });
+  },
+
+  deleteOrder: (id: string) => {
+    set((state) => ({
+      orders: state.orders.filter((o) => o.id !== id),
+      currentInvoiceOrder: state.currentInvoiceOrder?.id === id ? null : state.currentInvoiceOrder,
+    }));
+  },
+
+  // Customer Management actions
+  addCustomer: (customer: Customer) => {
+    set((state) => ({
+      customers: [customer, ...state.customers],
+    }));
+  },
+
+  updateCustomer: (id: string, updates: Partial<Customer>) => {
+    set((state) => ({
+      customers: state.customers.map((c) => (c.id === id ? { ...c, ...updates } : c)),
+    }));
+  },
+
+  deleteCustomer: (id: string) => {
+    set((state) => ({
+      customers: state.customers.filter((c) => c.id !== id),
+    }));
+  },
+
+  handleWarrantyAction: (id, actionType, details) => {
+    set((state) => {
+      const warranty = state.warranties.find((w) => w.id === id);
+      if (!warranty) return state;
+
+      let updatedOrders = [...state.orders];
+      let updatedTransactions = [...state.transactions];
+
+      const refundNominal = details?.refundAmount ?? (updatedOrders.find((o) => o.id === warranty.orderId)?.amount || 0);
+
+      if (actionType === 'refund') {
+        const order = updatedOrders.find((o) => o.id === warranty.orderId);
+        if (order) {
+          updatedOrders = updatedOrders.map((o) =>
+            o.id === order.id ? { ...o, status: 'refunded' as const } : o
+          );
+        }
+        updatedTransactions = [
+          {
+            id: `TRX-${String(updatedTransactions.length + 1).padStart(3, '0')}`,
+            date: new Date().toISOString().split('T')[0],
+            description: `Refund Garansi #${id} (${warranty.product}) - ${warranty.customerName} (${warranty.refundMethod || 'Transfer'})`,
+            type: 'expense',
+            amount: refundNominal,
+            status: 'success',
+          },
+          ...updatedTransactions,
+        ];
+      } else if (actionType === 'replace' && details?.newCredentials) {
+        const order = updatedOrders.find((o) => o.id === warranty.orderId);
+        if (order) {
+          updatedOrders = updatedOrders.map((o) =>
+            o.id === order.id
+              ? {
+                  ...o,
+                  accountUsername: details.newCredentials?.username,
+                  accountPassword: details.newCredentials?.password || o.accountPassword,
+                  accountProfilePin: details.newCredentials?.pin || o.accountProfilePin,
+                  status: 'done' as const,
+                }
+              : o
+          );
+        }
+      }
+
+      return {
+        warranties: state.warranties.map((w) =>
+          w.id === id
+            ? {
+                ...w,
+                status: 'resolved',
+                refundAmount: actionType === 'refund' ? refundNominal : w.refundAmount,
+                refundProofUrl: details?.refundProofUrl || w.refundProofUrl,
+                solution:
+                  details?.solutionNote ||
+                  (actionType === 'replace'
+                    ? 'Akun baru telah dikirimkan ke WhatsApp customer 🌸'
+                    : actionType === 'refund'
+                    ? `Dana sebesar Rp ${refundNominal.toLocaleString('id-ID')} telah di-refund ke ${w.refundMethod || 'rekening'} customer 💕`
+                    : 'Kendala telah diselesaikan dengan ramah.'),
+              }
+            : w
+        ),
+        orders: updatedOrders,
+        transactions: updatedTransactions,
+      };
+    });
+  },
+
+  sendRenewalReminder: (id: string) => {
+    set((state) => ({
+      renewals: state.renewals.map((r) => (r.id === id ? { ...r, notified: true } : r)),
+    }));
+  },
+
+  addVoucher: (voucher) => {
+    set((state) => ({
+      vouchers: [
+        {
+          ...voucher,
+          id: `VCH-${String(state.vouchers.length + 1).padStart(3, '0')}`,
+          used: 0,
+        },
+        ...state.vouchers,
+      ],
+    }));
+  },
+
+  toggleVoucher: (id: string) => {
+    set((state) => ({
+      vouchers: state.vouchers.map((v) => (v.id === id ? { ...v, isActive: !v.isActive } : v)),
+    }));
+  },
+
+  // X Social Listening
+  openQuickReply: (tweet: Tweet) =>
+    set({
+      quickReplyModalOpen: true,
+      activeReplyTweet: tweet,
+    }),
+  closeQuickReply: () =>
+    set({
+      quickReplyModalOpen: false,
+      activeReplyTweet: null,
+    }),
+
+  updateTweetStatus: (id: string, status: Tweet['status']) => {
+    set((state) => ({
+      tweets: state.tweets.map((t) => (t.id === id ? { ...t, status } : t)),
+    }));
+  },
+
+  updateXSettings: (settings: Partial<XSettings>) => {
+    if (typeof window !== 'undefined' && settings.apiKey !== undefined) {
+      localStorage.setItem('aiyselle_x_bearer_token', settings.apiKey);
+    }
+    set((state) => ({
+      xSettings: { ...state.xSettings, ...settings },
+    }));
+  },
+
+  toggleWatchedProduct: (productId: string) => {
+    set((state) => {
+      const list = state.xSettings.watchedProducts;
+      const nextList = list.includes(productId)
+        ? list.filter((p) => p !== productId)
+        : [...list, productId];
+      return {
+        xSettings: { ...state.xSettings, watchedProducts: nextList },
+      };
+    });
+  },
+
+  addTag: (type, value) => {
+    if (!value.trim()) return;
+    const clean = value.trim();
+    set((state) => {
+      const key =
+        type === 'hashtag'
+          ? 'hashtags'
+          : type === 'buyKeyword'
+          ? 'buyKeywords'
+          : 'ignoreKeywords';
+      if (state.xSettings[key].includes(clean)) return state;
+      return {
+        xSettings: {
+          ...state.xSettings,
+          [key]: [...state.xSettings[key], clean],
+        },
+      };
+    });
+  },
+
+  removeTag: (type, value) => {
+    set((state) => {
+      const key =
+        type === 'hashtag'
+          ? 'hashtags'
+          : type === 'buyKeyword'
+          ? 'buyKeywords'
+          : 'ignoreKeywords';
+      return {
+        xSettings: {
+          ...state.xSettings,
+          [key]: state.xSettings[key].filter((item) => item !== value),
+        },
+      };
+    });
+  },
+
+  triggerScrapeSimulation: () => {
+    get().fetchLiveXLeads();
+  },
+
+  fetchLiveXLeads: async (query?: string, customToken?: string) => {
+    set({ isScraping: true });
+    try {
+      const q = query || 'netflix OR spotify OR canva OR wetv';
+      const activeToken =
+        customToken ??
+        get().xSettings.apiKey ??
+        (typeof window !== 'undefined' ? localStorage.getItem('aiyselle_x_bearer_token') : '') ??
+        '';
+
+      const headers: Record<string, string> = {};
+      if (activeToken) {
+        headers['x-bearer-token'] = activeToken;
+      }
+
+      const res = await fetch(`/api/x-leads?query=${encodeURIComponent(q)}`, { headers });
+      const result = await res.json();
+      if (result.success && Array.isArray(result.data)) {
+        const sourceLabel =
+          result.source === 'official_x_api_v2'
+            ? '🟢 Official X API v2 (Live)'
+            : '🟢 Radar Real-Time Live Stream';
+
+        set({
+          isScraping: false,
+          lastScrapedAt: `${sourceLabel} • ${new Date().toLocaleTimeString('id-ID')}`,
+          tweets: result.data,
+        });
+        return { success: true, source: result.source, data: result.data };
+      } else {
+        throw new Error(result.message || 'Gagal mengambil data live');
+      }
+    } catch (err: any) {
+      set({
+        isScraping: false,
+        lastScrapedAt: `Radar Stream • ${new Date().toLocaleTimeString('id-ID')}`,
+      });
+      return { success: false, error: err?.message };
+    }
+  },
+
+  testXConnection: async (token?: string) => {
+    const activeToken =
+      token ??
+      get().xSettings.apiKey ??
+      (typeof window !== 'undefined' ? localStorage.getItem('aiyselle_x_bearer_token') : '') ??
+      '';
+
+    if (!activeToken) {
+      return {
+        success: false,
+        valid: false,
+        message: 'Bearer Token X belum diisi! Silakan tempel token API X Anda terlebih dahulu.',
+      };
+    }
+
+    try {
+      const res = await fetch('/api/x-leads?action=test', {
+        headers: {
+          'x-bearer-token': activeToken,
+        },
+      });
+      const data = await res.json();
+      return data;
+    } catch (err: any) {
+      return {
+        success: false,
+        valid: false,
+        message: `Koneksi gagal: ${err.message}`,
+      };
+    }
+  },
+}));

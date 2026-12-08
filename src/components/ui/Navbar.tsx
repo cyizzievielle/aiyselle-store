@@ -1,0 +1,250 @@
+'use client';
+
+import React from 'react';
+import { useAppStore } from '@/lib/store';
+import {
+  Sparkles,
+  ShoppingBag,
+  ShieldCheck,
+  UserCheck,
+  LogIn,
+  LogOut,
+  FileText,
+  MessageCircle,
+} from 'lucide-react';
+
+interface NavbarProps {
+  onOpenNotice?: () => void;
+}
+
+export default function Navbar({ onOpenNotice }: NavbarProps) {
+  const {
+    viewMode,
+    setViewMode,
+    isLoggedIn,
+    customerName,
+    customerAvatar,
+    customerWaVerified,
+    openProfileModal,
+    openOtpModal,
+    logout,
+    isAdminAuthenticated,
+  } = useAppStore();
+
+  return (
+    <div className="w-full sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-[2.5px] border-[#1E293B] shadow-[0_4px_0px_#1E293B]">
+      {/* Top Announcement Marquee Ticker in Pink & Green Gradient */}
+      <div className="bg-gradient-to-r from-[#FF5E8E] via-[#FB7185] to-[#4E7C59] text-white text-[11px] sm:text-xs font-bold py-1.5 px-4 overflow-hidden border-b-2 border-[#1E293B] flex items-center justify-between">
+        <div className="marquee-container flex-1 overflow-hidden">
+          <div className="marquee-content flex items-center gap-6">
+            <span>✨ Aiyselle (@aiyselle) • Toko Akun Digital Premium &amp; Terpercaya</span>
+            <span>💬 WhatsApp Admin: 085175312601</span>
+            <span>📢 Channel Testi &amp; Proof: t.me/aiyselleproofs</span>
+            <span>💳 Pembayaran: QRIS Aiyselle Store &amp; DANA (081368819354 an. Cisa Lxx Vxx)</span>
+            <span>⚡ Garansi Full Replace 100% Anti-Macet</span>
+            <span>🧸 Proses 5–10 Menit, Akun Dikirim Melalui WhatsApp</span>
+          </div>
+        </div>
+
+        <div className="hidden sm:flex items-center gap-2 shrink-0 ml-3">
+          <a
+            href="https://t.me/aiyselleproofs"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-[11px] font-black bg-white/20 hover:bg-white/30 px-2.5 py-0.5 rounded-full border border-white/40 cursor-pointer transition-all"
+            title="Channel Proof / Testimoni Aiyselle"
+          >
+            <span>📢 Proofs</span>
+          </a>
+
+          <a
+            href="https://x.com/aiyselle"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-[11px] font-black bg-white/20 hover:bg-white/30 px-2.5 py-0.5 rounded-full border border-white/40 cursor-pointer transition-all"
+            title="Akun X @aiyselle"
+          >
+            <span>𝕏 @aiyselle</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={onOpenNotice}
+            className="inline-flex items-center gap-1.5 text-[11px] font-black bg-white/25 hover:bg-white/35 px-3 py-0.5 rounded-full border border-white/40 cursor-pointer transition-all"
+          >
+            <FileText className="w-3 h-3" />
+            <span>S&amp;K</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Main Header Bar */}
+      <header className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-3">
+        {/* Brand Logo & Mascots */}
+        <div
+          onClick={() => setViewMode('storefront')}
+          className="flex items-center gap-3 cursor-pointer group select-none"
+        >
+          <div className="relative">
+            <img
+              src="/images/aiyselle-logo.svg"
+              alt="Aiyselle Store Logo"
+              className="w-11 h-11 object-contain group-hover:scale-105 group-hover:rotate-3 transition-transform"
+            />
+            <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border border-[#1E293B] flex items-center justify-center text-[8px] font-black text-white">
+              ✓
+            </span>
+          </div>
+
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="font-fun font-bold text-xl sm:text-2xl text-[#0F172A] tracking-tight">
+                Aiyselle&apos;s <span className="text-[#FF6B95]">Store</span>
+              </span>
+              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-pink-100 border border-pink-300 text-[#FF6B95] font-black shadow-[1.5px_1.5px_0px_#4E7C59] hidden sm:inline-flex items-center gap-1">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#FF6B95]" />
+                <span>Full Garansi Replace 100% Anti-Macet</span>
+              </span>
+            </div>
+            <p className="text-[10px] sm:text-[11px] font-bold text-slate-500 hidden sm:block -mt-0.5">
+              Premium Digital Accounts &amp; Social Listening Lead Tracker
+            </p>
+          </div>
+        </div>
+
+        {/* Right Navigation Controls */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* Mode Switcher (Customer Nav vs Admin) */}
+          <div className="flex items-center bg-slate-100 p-1 rounded-full border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+            <button
+              type="button"
+              onClick={() => setViewMode('storefront')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer ${
+                viewMode === 'storefront'
+                  ? 'bg-[#FF6B95] text-white shadow-xs'
+                  : 'text-[#0F172A] hover:bg-slate-200'
+              }`}
+            >
+              <ShoppingBag className="w-3.5 h-3.5" />
+              <span>Toko</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setViewMode('warranty')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer ${
+                viewMode === 'warranty'
+                  ? 'bg-[#FF6B95] text-white shadow-xs'
+                  : 'text-[#0F172A] hover:bg-slate-200'
+              }`}
+            >
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Garansi &amp; Refund</span>
+              <span className="sm:hidden">Garansi</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setViewMode('history')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer ${
+                viewMode === 'history'
+                  ? 'bg-[#FF6B95] text-white shadow-xs'
+                  : 'text-[#0F172A] hover:bg-slate-200'
+              }`}
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Riwayat Order</span>
+              <span className="sm:hidden">Riwayat</span>
+            </button>
+
+            {/* Admin tab is only visible when admin is authenticated */}
+            {isAdminAuthenticated && (
+              <button
+                type="button"
+                onClick={() => setViewMode(viewMode === 'admin' ? 'storefront' : 'admin')}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer ${
+                  viewMode === 'admin'
+                    ? 'bg-[#4E7C59] text-white shadow-xs'
+                    : 'bg-emerald-100 text-[#2D6A4F] hover:bg-emerald-200'
+                }`}
+              >
+                <span className="text-xs">⚡</span>
+                <span>Admin</span>
+              </button>
+            )}
+          </div>
+
+          {/* S&K Button (Mobile) */}
+          <button
+            type="button"
+            onClick={onOpenNotice}
+            className="sm:hidden w-9 h-9 rounded-full bg-emerald-100 border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center text-xs font-bold shrink-0"
+            title="S&K & Panduan"
+          >
+            📋
+          </button>
+
+          {/* Customer Auth Button */}
+          {viewMode !== 'admin' && (
+            <div>
+              {isLoggedIn ? (
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={openProfileModal}
+                    title="Klik untuk Edit Profil & Foto"
+                    className="flex items-center gap-2 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border-2 border-[#1E293B] text-xs font-bold shadow-[2px_2px_0px_#1E293B] max-w-[150px] sm:max-w-[200px] cursor-pointer transition-all hover:scale-102"
+                  >
+                    <div className="w-5 h-5 rounded-full bg-white border border-[#1E293B] flex items-center justify-center overflow-hidden shrink-0">
+                      {customerAvatar && (customerAvatar.startsWith('data:image') || customerAvatar.startsWith('http')) ? (
+                        <img
+                          src={customerAvatar}
+                          alt="Avatar"
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <span className="text-xs">{customerAvatar || '🌸'}</span>
+                      )}
+                    </div>
+                    <span className="truncate text-[#0F172A]">{customerName || 'Pelanggan'}</span>
+                    {customerWaVerified ? (
+                      <span
+                        className="w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-black shrink-0 shadow-xs"
+                        title="WhatsApp Terverifikasi"
+                      >
+                        ✓
+                      </span>
+                    ) : (
+                      <span
+                        className="w-2 h-2 rounded-full bg-amber-400 shrink-0 animate-pulse"
+                        title="Belum Verifikasi WhatsApp"
+                      />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={logout}
+                    title="Keluar dari Akun"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-rose-50 border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center text-[#FF6B95] cursor-pointer transition-transform hover:scale-105 shrink-0"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => openOtpModal()}
+                  className="neo-btn bg-white hover:bg-pink-50 text-xs py-1.5 px-3 sm:px-3.5 cursor-pointer flex items-center gap-1.5"
+                >
+                  <LogIn className="w-3.5 h-3.5 text-[#FF6B95]" />
+                  <span>Masuk</span>
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </header>
+    </div>
+  );
+}

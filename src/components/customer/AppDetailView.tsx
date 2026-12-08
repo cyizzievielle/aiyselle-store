@@ -1,0 +1,665 @@
+'use client';
+
+import React, { useState } from 'react';
+import { Product, ProductVariant, ProductPriceItem } from '@/lib/types';
+import { useAppStore } from '@/lib/store';
+import AppLogo from '@/components/ui/AppLogo';
+import {
+  ArrowLeft,
+  ShieldCheck,
+  Zap,
+  Sparkles,
+  Clock,
+  ChevronDown,
+  ChevronUp,
+  MessageCircle,
+  HelpCircle,
+  Flame,
+  CheckCircle2,
+  ArrowRight,
+  Filter,
+  Info,
+  Lock,
+  Smartphone,
+  Check,
+  Copy,
+  Tag,
+  Star,
+  Award,
+} from 'lucide-react';
+
+interface AppDetailViewProps {
+  product: Product;
+  onBack: () => void;
+}
+
+export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
+  const { openCheckout } = useAppStore();
+
+  const [houseRulesOpen, setHouseRulesOpen] = useState(true);
+  const [selectedFilter, setSelectedFilter] = useState<string>('all');
+
+  const variants = product.variants || [];
+  const isNetflix = product.id === 'netflix' || product.name.toLowerCase().includes('netflix');
+
+  // Helper to generate dynamic feature bullets based on category & variant
+  const getPackageFeatures = (variantName: string, duration: string) => {
+    const isPrivate =
+      variantName.toLowerCase().includes('private') &&
+      !variantName.toLowerCase().includes('semi');
+    const isSemi = variantName.toLowerCase().includes('semi');
+    const cat = product.category;
+
+    const list: string[] = [];
+
+    // Profile & device rule (PIN is strictly for Netflix only)
+    if (isNetflix) {
+      if (isPrivate) {
+        list.push('Full 1 Akun Milik Sendiri (Bebas 5 Profil)');
+        list.push('✨ PIN Bebas (Bebas Buat & Pasang PIN Sendiri)');
+      } else if (isSemi) {
+        list.push('1 Profil Khusus (Bebas Login 2 Device)');
+        list.push('✨ PIN Bebas (Bebas Pasang PIN Profil Sendiri)');
+      } else {
+        list.push('1 Profil Slot Khusus');
+        list.push('🔒 PIN Ditentukan Admin (Dilarang Ubah PIN & Profil!)');
+        list.push('1 Device Aktif (Aman & Nyaman)');
+      }
+    } else {
+      if (isPrivate) {
+        list.push('Full 1 Akun Milik Sendiri (Akses Penuh)');
+        list.push('Bisa ganti Password & Pengaturan Akun');
+      } else if (isSemi) {
+        list.push('Akun Siap Pakai Langsung (Bebas Login 2 Device)');
+        list.push('Riwayat & Aktivitas Aman Tanpa Gangguan');
+      } else {
+        list.push('Akun Siap Pakai Langsung (Tinggal Login)');
+        list.push('1 Device Aktif (Aman & Nyaman)');
+      }
+    }
+
+    // App-specific capability
+    if (cat === 'Streaming') {
+      list.push('Kualitas 4K Ultra HD + Audio Spatial');
+      list.push('Unlock Semua Film, Anime & Series Original');
+    } else if (cat === 'Editing') {
+      list.push('Unlock Fitur Pro & Aset Premium Tanpa Batas');
+      list.push('Export Kualitas Tinggi Tanpa Watermark');
+    } else if (cat === 'Musik') {
+      list.push('Bebas Iklan & Audio Jernih 320kbps / Lossless');
+      list.push('Bisa Download Lagu Offline Sepuasnya');
+    } else if (cat === 'AI & Belajar') {
+      list.push('Model AI Tercanggih dengan Respon Cepat');
+      list.push('Akses Penuh Fitur Eksklusif Pro');
+    } else {
+      list.push('Akses Fitur Premium Penuh Tanpa Iklan');
+      list.push('Akun Legal & Stabil');
+    }
+
+    // Standard guarantees
+    list.push(`Garansi Replace 100% Selama ${duration}`);
+    list.push('Pengiriman Otomatis 5–10 Menit');
+
+    return list;
+  };
+
+  // Collect all flat options with their parent variant name
+  const allFlattenedOptions: {
+    variantName: string;
+    duration: string;
+    price: number;
+    isDaily: boolean;
+    isMonthly: boolean;
+  }[] = [];
+
+  if (variants.length > 0) {
+    variants.forEach((v) => {
+      v.options.forEach((opt) => {
+        const isDaily = opt.duration.toLowerCase().includes('hari');
+        const isMonthly =
+          opt.duration.toLowerCase().includes('bulan') ||
+          opt.duration.toLowerCase().includes('tahun') ||
+          opt.duration.toLowerCase().includes('minggu') ||
+          opt.duration.toLowerCase().includes('lifetime');
+        allFlattenedOptions.push({
+          variantName: v.name,
+          duration: opt.duration,
+          price: opt.price,
+          isDaily,
+          isMonthly,
+        });
+      });
+    });
+  } else {
+    product.prices.forEach((p) => {
+      const isDaily = p.duration.toLowerCase().includes('hari');
+      const isMonthly =
+        p.duration.toLowerCase().includes('bulan') ||
+        p.duration.toLowerCase().includes('tahun') ||
+        p.duration.toLowerCase().includes('minggu') ||
+        p.duration.toLowerCase().includes('lifetime');
+      allFlattenedOptions.push({
+        variantName: p.variant || 'Standard',
+        duration: p.duration,
+        price: p.price,
+        isDaily,
+        isMonthly,
+      });
+    });
+  }
+
+  // Filter options based on active tab
+  const filteredOptions = allFlattenedOptions.filter((item) => {
+    if (selectedFilter === 'all') return true;
+    if (selectedFilter === 'daily') return item.isDaily;
+    if (selectedFilter === 'monthly') return item.isMonthly;
+    return item.variantName === selectedFilter;
+  });
+
+  // Group filtered options by Variant
+  const dailyOptions = allFlattenedOptions.filter((item) => item.isDaily);
+  const monthlyOptions = allFlattenedOptions.filter((item) => item.isMonthly);
+
+  const groupedByVariant: Record<string, typeof filteredOptions> = {};
+  filteredOptions.forEach((item) => {
+    if (!groupedByVariant[item.variantName]) {
+      groupedByVariant[item.variantName] = [];
+    }
+    groupedByVariant[item.variantName].push(item);
+  });
+
+  const waConsultUrl = `https://wa.me/6285175312601?text=${encodeURIComponent(
+    `Halo Min-Aiy! Mau tanya-tanya rekomendasi paket untuk aplikasi *${product.name}* dong`
+  )}`;
+
+  return (
+    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-200">
+      {/* 1. TOP BREADCRUMB & BACK BUTTON */}
+      <div className="flex items-center justify-between pb-1">
+        <button
+          type="button"
+          onClick={onBack}
+          className="neo-btn text-xs sm:text-sm py-2 px-4 bg-white hover:bg-rose-50/50 flex items-center gap-2 shadow-[2.5px_2.5px_0px_#4E7C59] cursor-pointer transition-transform hover:-translate-x-0.5"
+        >
+          <ArrowLeft className="w-4 h-4 text-[#FF6B95]" />
+          <span>Kembali ke Rak Akun Digital</span>
+        </button>
+
+        <div className="text-xs font-bold text-slate-500 hidden sm:flex items-center gap-2">
+          <span>Katalog Produk</span>
+          <span className="text-slate-300">/</span>
+          <span className="text-slate-600">{product.category}</span>
+          <span className="text-slate-300">/</span>
+          <span className="px-2.5 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] font-black border border-pink-200">
+            {product.name}
+          </span>
+        </div>
+      </div>
+
+      {/* 2. APP HERO IDENTITY BANNER */}
+      <div className="p-6 sm:p-8 rounded-[28px] bg-gradient-to-br from-pink-50/80 via-[#FCFAF7] to-emerald-50/60 border-[2.5px] border-[#1E293B] shadow-[6px_6px_0px_#1E293B] relative overflow-hidden">
+        {/* Soft decorative background tint */}
+        <div
+          className="absolute -right-12 -top-12 w-72 h-72 rounded-full opacity-15 blur-3xl pointer-events-none"
+          style={{ backgroundColor: product.color || '#FF6B95' }}
+        />
+
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
+          <div className="flex items-start sm:items-center gap-4 sm:gap-5">
+            {/* App Logo Squircle */}
+            <AppLogo
+              product={product}
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl shadow-[3px_3px_0px_#4E7C59]"
+              textClassName="text-3xl sm:text-4xl"
+            />
+
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="font-fun font-bold text-2xl sm:text-3xl lg:text-4xl text-[#0F172A] tracking-tight">
+                  {product.name}
+                </h1>
+                <span className="text-xs font-black px-3 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] border border-pink-300">
+                  {product.category}
+                </span>
+                {product.badge && (
+                  <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 flex items-center gap-1">
+                    <Flame className="w-3 h-3 text-amber-600 fill-amber-500" />
+                    <span>{product.badge}</span>
+                  </span>
+                )}
+              </div>
+
+              <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-2xl leading-relaxed">
+                {product.description}
+              </p>
+
+              {/* Badges Info Bar */}
+              <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-bold text-slate-700">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-pink-50 border border-pink-200 text-[#BE123C] shadow-xs">
+                  <Sparkles className="w-3.5 h-3.5 text-[#FF6B95]" />
+                  <span>{allFlattenedOptions.length} Paket Pilihan</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-300 text-[#2D6A4F] shadow-xs">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#4E7C59]" />
+                  <span>Garansi Replace 100%</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 shadow-xs">
+                  <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
+                  <span>Kirim 5–10 Menit Otomatis</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Quick Starting Price Badge */}
+          <div className="shrink-0 p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] self-stretch lg:self-auto flex lg:flex-col justify-between items-center lg:items-end gap-2">
+            <div>
+              <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">
+                Mulai Dari
+              </span>
+              <span className="font-fun font-bold text-2xl sm:text-3xl text-[#FF6B95] block leading-tight">
+                Rp {(product.startingPrice || 1000).toLocaleString('id-ID')}
+              </span>
+            </div>
+            <div className="flex items-center gap-1 text-[11px] font-black text-[#2D6A4F] bg-emerald-100/70 px-2.5 py-1 rounded-xl border border-emerald-300">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#4E7C59]" />
+              <span>Legal &amp; Terverifikasi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 3. HOUSE RULES & GARANSI ACCORDION */}
+      <div className="rounded-2xl border-2 border-[#1E293B] bg-gradient-to-r from-pink-50/90 via-[#FCFAF7] to-rose-50/70 shadow-[3px_3px_0px_#4E7C59] overflow-hidden transition-all">
+        <button
+          type="button"
+          onClick={() => setHouseRulesOpen(!houseRulesOpen)}
+          className="w-full p-4 sm:p-4.5 flex items-center justify-between text-left hover:bg-pink-100/60 cursor-pointer transition-colors"
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-xl bg-pink-200/80 border border-pink-300 flex items-center justify-center text-[#E11D48] shrink-0 font-bold text-sm">
+              <ShieldCheck className="w-4 h-4 text-[#FF6B95]" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs sm:text-sm font-black text-[#0F172A]">
+                  House Rules &amp; Ketentuan Akun {product.name}
+                </span>
+                <span className="text-[9px] font-black px-2 py-0.2 rounded-full bg-pink-100 text-[#E11D48] border border-pink-300 uppercase">
+                  Wajib Baca
+                </span>
+              </div>
+              <span className="text-[11px] text-[#4E7C59] font-semibold block mt-0.5">
+                Klik untuk {houseRulesOpen ? 'menutup' : 'melihat'} syarat garansi &amp; tata cara pemakaian akun digital
+              </span>
+            </div>
+          </div>
+          <div className="w-7 h-7 rounded-full bg-white border border-[#1E293B] flex items-center justify-center text-slate-700 shrink-0 shadow-xs">
+            {houseRulesOpen ? (
+              <ChevronUp className="w-4 h-4" />
+            ) : (
+              <ChevronDown className="w-4 h-4" />
+            )}
+          </div>
+        </button>
+
+        {houseRulesOpen && (
+          <div className="p-4 sm:p-5 border-t-2 border-pink-200/80 bg-white">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-800 font-medium">
+              {/* Rule 1: Garansi */}
+              <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex items-start gap-3 shadow-xs">
+                <div className="w-8 h-8 rounded-xl bg-emerald-200 border border-emerald-300 text-[#2D6A4F] flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
+                <div>
+                  <strong className="block text-[#1E3A2F] font-extrabold text-xs mb-0.5">
+                    Garansi Replace 100% Penuh
+                  </strong>
+                  <span className="text-emerald-900 leading-relaxed text-[11px]">
+                    Jika akun mengalami kendala login atau limit screen selama masa durasi aktif, kami ganti akun baru secara instan tanpa ribet.
+                  </span>
+                </div>
+              </div>
+
+              {/* Rule 2: Device/Sharing rule (PIN only for Netflix) */}
+              <div className="p-3.5 rounded-2xl bg-pink-50/70 border border-pink-200 flex items-start gap-3 shadow-xs">
+                <div className="w-8 h-8 rounded-xl bg-pink-200 border border-pink-300 text-[#E11D48] flex items-center justify-center shrink-0">
+                  <Smartphone className="w-4 h-4" />
+                </div>
+                <div>
+                  <strong className="block text-[#4C0519] font-extrabold text-xs mb-0.5">
+                    {isNetflix ? 'Aturan Profil & PIN Netflix' : '1 Perangkat Aktif (Sesuai Paket)'}
+                  </strong>
+                  <span className="text-rose-900 leading-relaxed text-[11px]">
+                    {isNetflix
+                      ? '✨ PIN Bebas HANYA untuk paket Semi Private & Private (bebas atur PIN sendiri). Untuk paket Sharing (1P1U/1P2U), PIN sudah ditentukan admin dan DILARANG diubah agar tidak bentrok dengan slot lain.'
+                      : 'Gunakan akun sesuai ketentuan batas perangkat pada paket langganan. Dilarang login melebihi kapasitas perangkat yang diizinkan.'}
+                  </span>
+                </div>
+              </div>
+
+              {/* Rule 3 */}
+              <div className="p-3.5 rounded-2xl bg-rose-50/70 border border-rose-200 flex items-start gap-3 shadow-xs">
+                <div className="w-8 h-8 rounded-xl bg-rose-100 border border-rose-300 text-rose-700 flex items-center justify-center shrink-0">
+                  <Lock className="w-4 h-4" />
+                </div>
+                <div>
+                  <strong className="block text-rose-950 font-extrabold text-xs mb-0.5">
+                    Dilarang Ubah Email &amp; Password
+                  </strong>
+                  <span className="text-rose-800 leading-relaxed text-[11px]">
+                    Dilarang mengubah email, password utama, atau utak-atik profil pengguna lain pada akun sharing agar garansi tetap aktif.
+                  </span>
+                </div>
+              </div>
+
+              {/* Rule 4 */}
+              <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex items-start gap-3 shadow-xs">
+                <div className="w-8 h-8 rounded-xl bg-emerald-200 border border-emerald-300 text-[#2D6A4F] flex items-center justify-center shrink-0">
+                  <Zap className="w-4 h-4" />
+                </div>
+                <div>
+                  <strong className="block text-[#1E3A2F] font-extrabold text-xs mb-0.5">
+                    Pengiriman Otomatis &amp; Kilat
+                  </strong>
+                  <span className="text-emerald-900 leading-relaxed text-[11px]">
+                    Kredensial akun (email &amp; password) otomatis langsung terbit di layar dan dikirim ke nomor WhatsApp kamu setelah pembayaran QRIS diverifikasi.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* 4. SMART GUIDE: SHARING VS PRIVATE (KHUSUS NETFLIX SAJA) */}
+      {isNetflix && (
+        <div className="p-5 sm:p-6 rounded-2xl border-2 border-[#1E293B] bg-gradient-to-br from-pink-50/80 via-[#FCFAF7] to-emerald-50/80 shadow-[4px_4px_0px_#1E293B] space-y-4">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] text-white flex items-center justify-center font-bold text-sm shadow-xs">
+              💡
+            </div>
+            <div>
+              <h3 className="font-fun font-bold text-sm sm:text-base text-[#0F172A] leading-tight">
+                Panduan Memilih Paket: Sharing vs Private
+              </h3>
+              <span className="text-[11px] font-semibold text-slate-600">
+                Biar nggak salah beli, baca perbedaan singkat tipe akun di bawah ini:
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+            {/* Card 1: Sharing */}
+            <div className="p-4 rounded-2xl bg-white border-2 border-pink-300/80 shadow-xs space-y-2.5 flex flex-col justify-between">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between pb-1.5 border-b border-pink-100">
+                  <span className="font-fun font-bold text-sm text-[#FF6B95] flex items-center gap-1.5">
+                    <span>Tipe Sharing (1P1U / 1P2U)</span>
+                  </span>
+                  <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] border border-pink-200">
+                    Hemat Maksimal
+                  </span>
+                </div>
+                <ul className="space-y-1.5 text-slate-600 font-semibold text-[11px]">
+                  <li className="flex items-start gap-1.5">
+                    <Check className="w-3.5 h-3.5 text-[#FF6B95] shrink-0 mt-0.5" />
+                    <span>Dapat 1 profil pribadi dengan PIN khusus kamu sendiri</span>
+                  </li>
+                  <li className="flex items-start gap-1.5">
+                    <Check className="w-3.5 h-3.5 text-[#FF6B95] shrink-0 mt-0.5" />
+                    <span>Riwayat tontonan/desain aman dan tidak tercampur</span>
+                  </li>
+                  <li className="flex items-start gap-1.5">
+                    <Check className="w-3.5 h-3.5 text-[#FF6B95] shrink-0 mt-0.5" />
+                    <span>Akun siap pakai langsung dari kami (tinggal login)</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="p-2 rounded-xl bg-pink-50 border border-pink-200 text-[10.5px] font-bold text-pink-900">
+                🎯 <strong>Cocok untuk:</strong> Pemakaian personal harian/bulanan dengan budget hemat mulai 4rb-an!
+              </div>
+            </div>
+
+            {/* Card 2: Private */}
+            <div className="p-4 rounded-2xl bg-white border-2 border-emerald-300/80 shadow-xs space-y-2.5 flex flex-col justify-between">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between pb-1.5 border-b border-emerald-100">
+                  <span className="font-fun font-bold text-sm text-[#2D6A4F] flex items-center gap-1.5">
+                    <span>Tipe Private (Full Akun 100%)</span>
+                  </span>
+                  <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-[#2D6A4F] border border-emerald-200">
+                    Bebas &amp; Lengkap
+                  </span>
+                </div>
+                <ul className="space-y-1.5 text-slate-600 font-semibold text-[11px]">
+                  <li className="flex items-start gap-1.5">
+                    <Check className="w-3.5 h-3.5 text-[#4E7C59] shrink-0 mt-0.5" />
+                    <span>Full 1 akun milik kamu sendiri tanpa sharing orang lain</span>
+                  </li>
+                  <li className="flex items-start gap-1.5">
+                    <Check className="w-3.5 h-3.5 text-[#4E7C59] shrink-0 mt-0.5" />
+                    <span>Bebas buat hingga 5 profil &amp; bisa ganti password</span>
+                  </li>
+                  <li className="flex items-start gap-1.5">
+                    <Check className="w-3.5 h-3.5 text-[#4E7C59] shrink-0 mt-0.5" />
+                    <span>Bisa login di TV, laptop, HP bersama keluarga atau sahabat</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-[10.5px] font-bold text-[#1E3A2F]">
+                🎯 <strong>Cocok untuk:</strong> Nonton sekeluarga, kerja tim, atau yang mau akun privat tanpa batas!
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2 border-t border-slate-200 text-xs">
+            <div className="flex items-center gap-2 text-slate-700 font-bold">
+              <HelpCircle className="w-4 h-4 text-[#FF6B95]" />
+              <span>Masih ragu mau ambil yang mana? Chat Min-Aiy yuk, dibantu pilihin!</span>
+            </div>
+
+            <a
+              href={waConsultUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="neo-btn text-xs py-2 px-4 bg-[#4E7C59] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B] flex items-center gap-2 shrink-0 cursor-pointer transition-transform hover:scale-102"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Tanya Admin di WhatsApp ➔</span>
+            </a>
+          </div>
+        </div>
+      )}
+
+      {/* 5. INTERACTIVE PACKAGE FILTER TABS */}
+      <div className="space-y-3.5 pt-2">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-lg bg-pink-100 border border-pink-300 flex items-center justify-center text-[#FF6B95]">
+              <Filter className="w-4 h-4" />
+            </div>
+            <div>
+              <h2 className="font-fun font-bold text-lg sm:text-xl text-[#0F172A] leading-tight">
+                Pilih Paket &amp; Durasi {product.name}
+              </h2>
+              <span className="text-[11px] text-slate-500 font-semibold">
+                Tersedia {filteredOptions.length} pilihan paket aktif siap order
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Filter Pills */}
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setSelectedFilter('all')}
+            className={`neo-pill-tag text-xs py-2 px-4 transition-all cursor-pointer ${
+              selectedFilter === 'all'
+                ? 'bg-[#FF6B95] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#4E7C59]'
+                : 'bg-white hover:bg-pink-50 text-slate-700'
+            }`}
+          >
+            <span>Semua Paket ({allFlattenedOptions.length})</span>
+          </button>
+
+          {dailyOptions.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setSelectedFilter('daily')}
+              className={`neo-pill-tag text-xs py-2 px-4 transition-all cursor-pointer ${
+                selectedFilter === 'daily'
+                  ? 'bg-[#4E7C59] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#FF6B95]'
+                  : 'bg-white hover:bg-emerald-50 text-slate-700'
+              }`}
+            >
+              <span>⚡ Paket Harian (Pilihan Cepat)</span>
+            </button>
+          )}
+
+          {monthlyOptions.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setSelectedFilter('monthly')}
+              className={`neo-pill-tag text-xs py-2 px-4 transition-all cursor-pointer ${
+                selectedFilter === 'monthly'
+                  ? 'bg-[#4E7C59] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#FF6B95]'
+                  : 'bg-white hover:bg-emerald-50 text-slate-700'
+              }`}
+            >
+              <span>Paket Bulanan &amp; Tahunan</span>
+            </button>
+          )}
+
+          {/* Individual variant filter pills */}
+          {variants.length > 1 &&
+            variants.map((v) => (
+              <button
+                key={v.name}
+                type="button"
+                onClick={() => setSelectedFilter(v.name)}
+                className={`neo-pill-tag text-xs py-2 px-4 transition-all cursor-pointer ${
+                  selectedFilter === v.name
+                    ? 'bg-[#FF6B95] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#4E7C59]'
+                    : 'bg-white hover:bg-pink-50 text-slate-700'
+                }`}
+              >
+                <span>{v.name}</span>
+              </button>
+            ))}
+        </div>
+      </div>
+
+      {/* 6. PACKAGE CARDS LIST (3-COLUMN RESPONSIVE BENTO GRID WITH RICH DETAILS) */}
+      <div className="space-y-7">
+        {Object.entries(groupedByVariant).map(([variantName, items]) => (
+          <div key={variantName} className="space-y-3.5">
+            {/* Group Header Badge */}
+            <div className="flex items-center justify-between pb-2 border-b-2 border-slate-200">
+              <div className="flex items-center gap-2.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FF6B95]" />
+                <span className="font-fun font-bold text-base sm:text-lg text-[#0F172A] uppercase tracking-wider">
+                  {variantName}
+                </span>
+              </div>
+              <span className="text-[10.5px] font-black px-2.5 py-0.5 rounded-full bg-pink-50 text-[#FF6B95] border border-pink-200">
+                {items.length} Pilihan Durasi
+              </span>
+            </div>
+
+            {/* 3-Column Responsive Card Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {items.map((item, idx) => {
+                const features = getPackageFeatures(item.variantName, item.duration);
+                return (
+                  <div
+                    key={`${item.variantName}-${item.duration}-${idx}`}
+                    className="neo-card p-5 flex flex-col justify-between bg-white hover:border-[#FF6B95] hover:shadow-[6px_6px_0px_#4E7C59] transition-all group"
+                  >
+                    <div className="space-y-3">
+                      {/* Top Duration and Variant row */}
+                      <div className="flex items-center justify-between">
+                        <span className="px-3 py-1 rounded-xl bg-pink-50 border border-pink-200 text-[#FF6B95] font-extrabold text-xs flex items-center gap-1.5 shadow-xs">
+                          <Clock className="w-3.5 h-3.5" />
+                          <span>{item.duration}</span>
+                        </span>
+                        <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-50 text-[#2D6A4F] border border-emerald-200">
+                          {item.variantName}
+                        </span>
+                      </div>
+
+                      {/* Price display */}
+                      <div className="py-1">
+                        <span className="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">
+                          Harga Resmi Aiyselle
+                        </span>
+                        <span className="font-fun font-bold text-2xl sm:text-3xl text-[#FF6B95] block mt-0.5">
+                          Rp {item.price.toLocaleString('id-ID')}
+                        </span>
+                        <span className="text-[10px] text-[#2D6A4F] font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 inline-block mt-1">
+                          Hemat s/d 75% vs Langganan Mandiri
+                        </span>
+                      </div>
+
+                      {/* Meticulous Package Feature Checklist */}
+                      <div className="pt-2 border-t border-slate-100 space-y-1.5">
+                        <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">
+                          Benefit &amp; Ketentuan:
+                        </span>
+                        <ul className="space-y-1 text-slate-600 font-semibold text-[11px]">
+                          {features.slice(0, 4).map((feat, fIdx) => (
+                            <li key={fIdx} className="flex items-start gap-1.5 leading-snug">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#4E7C59] shrink-0 mt-0.5" />
+                              <span className="text-slate-700">{feat}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Card Bottom CTA */}
+                    <div className="pt-3.5 border-t border-slate-100 mt-4 space-y-2">
+                      <div className="flex items-center justify-between text-[10px] font-bold">
+                        <span className="text-[#2D6A4F] flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#4E7C59] animate-pulse" />
+                          <span>Ready Stock</span>
+                        </span>
+                        <span className="text-slate-400 font-medium">Auto-Verify QRIS</span>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => openCheckout(product, item.variantName, item.duration)}
+                        className="neo-btn-primary w-full py-2.5 text-xs sm:text-sm font-fun font-bold shadow-[2.5px_2.5px_0px_#4E7C59] hover:shadow-[3.5px_3.5px_0px_#4E7C59] active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-1.5"
+                      >
+                        <span>⚡ Beli Sekarang</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* 7. BOTTOM PAYMENT NOTICE BANNER */}
+      <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-pink-50/70 via-[#FCFAF7] to-emerald-50/70 border-2 border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] text-center space-y-2">
+        <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-black text-[#0F172A]">
+          <span>💳 Metode Pembayaran Resmi:</span>
+          <span className="px-2.5 py-1 rounded-xl bg-pink-50 text-[#BE123C] border border-pink-300">
+            QRIS Aiyselle Store
+          </span>
+          <span className="px-2.5 py-1 rounded-xl bg-blue-50 text-[#0284C7] border border-blue-300">
+            DANA: 081368819354 (an. Cisa Lxx Vxx)
+          </span>
+        </div>
+        <p className="text-xs text-slate-600 font-medium max-w-xl mx-auto leading-relaxed">
+          Transfer manual via QRIS Aiyselle Store atau DANA, lalu kirim screenshot bukti transfer ke WhatsApp Admin. Data akun akan langsung dikirimkan oleh admin via WhatsApp dalam 5–10 menit ♡
+        </p>
+      </div>
+    </div>
+  );
+}

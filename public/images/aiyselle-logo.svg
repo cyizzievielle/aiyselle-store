@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="aiyselleBg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF6B95"/>
+      <stop offset="55%" stop-color="#FF8FAB"/>
+      <stop offset="100%" stop-color="#4E7C59"/>
+    </linearGradient>
+    <linearGradient id="aiyselleRibbon" x1="36" y1="24" x2="92" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFF0F5"/>
+    </linearGradient>
+    <linearGradient id="sparkleGold" x1="88" y1="16" x2="112" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Neo-Brutalist Hard Shadow -->
+  <rect x="10" y="10" width="112" height="112" rx="30" fill="#1E293B"/>
+
+  <!-- Main Squircle Body -->
+  <rect x="6" y="6" width="112" height="112" rx="30" fill="url(#aiyselleBg)" stroke="#1E293B" stroke-width="5"/>
+
+  <!-- Subtle Inner Highlight -->
+  <rect x="13" y="13" width="98" height="98" rx="24" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5"/>
+
+  <!-- Stylized 'A' Monogram -->
+  <path d="M62 28C65 28 67.6 29.8 68.8 32.6L90.5 85.5C91.8 88.7 89.5 92.2 86 92.2H77.4C74.8 92.2 72.5 90.6 71.6 88.1L67.6 77.2H56.4L52.4 88.1C51.5 90.6 49.2 92.2 46.6 92.2H38C34.5 92.2 32.2 88.7 33.5 85.5L55.2 32.6C56.4 29.8 59 28 62 28ZM62 47.5L55.2 65.8H68.8L62 47.5Z"
+        fill="url(#aiyselleRibbon)" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Cute Matcha Leaf / Ribbon Accent at the Crossbar -->
+  <path d="M47 68C55 62 69 62 77 68C69 74 55 74 47 68Z" fill="#4E7C59" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- 4-Point Sparkle Star -->
+  <path d="M98 16L101.2 24.8L110 28L101.2 31.2L98 40L94.8 31.2L86 28L94.8 24.8L98 16Z"
+        fill="url(#sparkleGold)" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <!-- Small Secondary Sparkle -->
+  <circle cx="27" cy="30" r="4.5" fill="#FEF08A" stroke="#1E293B" stroke-width="2.5"/>
+</svg>

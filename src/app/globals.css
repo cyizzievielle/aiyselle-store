@@ -1,0 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-fun: 'Fredoka', 'Outfit', sans-serif;
+
+  /* Aiyselle's Signature Strawberry & Matcha Palette */
+  --bg-cream: #FAF8F5;
+  --color-border: #1E293B;
+  --color-navy: #0F172A;
+  
+  /* Strawberry Tones */
+  --strawberry-pink: #FF6B95;
+  --strawberry-pink-soft: #FFF1F5;
+  --strawberry-rose: #FB7185;
+  --strawberry-deep: #E11D48;
+
+  /* Matcha Tones */
+  --matcha-green: #4E7C59;
+  --matcha-green-light: #65A30D;
+  --matcha-green-soft: #F0FDF4;
+  --matcha-green-cream: #DCFCE7;
+  --matcha-forest: #2D6A4F;
+
+  /* Tactile Modern Neo-Pop Shadows */
+  --shadow-card: 4px 4px 0px #1E293B;
+  --shadow-card-hover: 6px 6px 0px #1E293B;
+  --shadow-btn: 3px 3px 0px #1E293B;
+  --shadow-btn-hover: 5px 5px 0px #1E293B;
+  --shadow-btn-active: 1px 1px 0px #1E293B;
+  --shadow-pill: 2px 2px 0px #1E293B;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--color-navy);
+  background-color: #FAF8F5;
+  /* Strawberry Milk & Matcha Latte Aura Backdrop */
+  background-image: 
+    radial-gradient(#CBD5E1 1.2px, transparent 1.2px),
+    radial-gradient(circle at 10% 20%, rgba(255, 107, 149, 0.28) 0%, transparent 40%), /* Strawberry */
+    radial-gradient(circle at 90% 30%, rgba(78, 124, 89, 0.25) 0%, transparent 45%), /* Matcha */
+    radial-gradient(circle at 50% 80%, rgba(220, 252, 231, 0.4) 0%, transparent 45%); /* Matcha Cream */
+  background-size: 20px 20px, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+}
+
+.font-fun {
+  font-family: var(--font-fun);
+}
+
+/* Custom Interactive Animations */
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+}
+
+@keyframes pulseSoftGlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+
+@keyframes marqueeSlide {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes sparkleSpin {
+  0% { transform: rotate(0deg) scale(0.9); }
+  50% { transform: rotate(180deg) scale(1.15); }
+  100% { transform: rotate(360deg) scale(0.9); }
+}
+
+.animate-float {
+  animation: floatGentle 3.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatGentle 4s ease-in-out infinite 1.5s;
+}
+
+.animate-glow {
+  animation: pulseSoftGlow 2.5s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkleSpin 4s linear infinite;
+}
+
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+}
+
+.marquee-content {
+  display: inline-flex;
+  animation: marqueeSlide 22s linear infinite;
+}
+
+.marquee-container:hover .marquee-content {
+  animation-play-state: paused;
+}
+
+/* Neo-Brutalist Strawberry & Matcha Card Design */
+.neo-card {
+  background: #FFFFFF;
+  border: 2.5px solid var(--color-border);
+  border-radius: 26px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neo-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.neo-card-flat {
+  background: #FFFFFF;
+  border: 2.5px solid var(--color-border);
+  border-radius: 26px;
+  box-shadow: var(--shadow-card);
+}
+
+/* Interactive Neo Buttons */
+.neo-btn {
+  background: #FFFFFF;
+  color: var(--color-navy);
+  border: 2.5px solid var(--color-border);
+  border-radius: 9999px;
+  padding: 8px 18px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-decoration: none;
+  user-select: none;
+}
+
+.neo-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-btn-hover);
+}
+
+.neo-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-btn-active);
+}
+
+/* Strawberry Primary Button */
+.neo-btn-primary {
+  background: #FF6B95;
+  color: #FFFFFF;
+  border: 2.5px solid var(--color-border);
+  border-radius: 9999px;
+  padding: 10px 22px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.neo-btn-primary:hover {
+  background: #E11D48;
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-btn-hover);
+}
+
+.neo-btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-btn-active);
+}
+
+/* Matcha Green Button */
+.neo-btn-matcha {
+  background: #4E7C59;
+  color: #FFFFFF;
+  border: 2.5px solid var(--color-border);
+  border-radius: 9999px;
+  padding: 10px 22px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.neo-btn-matcha:hover {
+  background: #3D6647;
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-btn-hover);
+}
+
+.neo-btn-matcha:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-btn-active);
+}
+
+.neo-btn-yellow {
+  background: #FBBF24;
+  color: var(--color-navy);
+  border: 2.5px solid var(--color-border);
+  border-radius: 9999px;
+  padding: 10px 20px;
+  font-weight: 900;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.neo-btn-yellow:hover {
+  background: #F59E0B;
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-btn-hover);
+}
+
+.neo-btn-yellow:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-btn-active);
+}
+
+.neo-pill-tag {
+  background: #FFFFFF;
+  color: var(--color-navy);
+  border: 2px solid var(--color-border);
+  border-radius: 9999px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.neo-pill-tag:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 3px 3px 0px #1E293B;
+}
+
+.neo-pill-tag:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #1E293B;
+}
+
+/* Neo Inputs */
+.neo-input {
+  width: 100%;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  padding-left: 18px;
+  padding-right: 18px;
+  border-radius: 18px;
+  border: 2.5px solid var(--color-border);
+  background: #FFFFFF;
+  font-family: var(--font-main);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  outline: none;
+  box-shadow: 3px 3px 0px rgba(30, 41, 59, 0.15);
+  transition: all 0.15s ease;
+}
+
+.neo-input:focus {
+  border-color: #FF6B95;
+  box-shadow: 4px 4px 0px #4E7C59;
+  background: #FFFFFF;
+}
+
+/* Modal Dialog */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-sheet {
+  background: #FFFFFF;
+  border: 3px solid var(--color-border);
+  border-radius: 28px;
+  box-shadow: 8px 8px 0px #1E293B;
+  padding: 24px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 8px;
+  border: 1.5px solid #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4E7C59;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Keyword glow highlight for 𝕏 Lead Tracker */
+.keyword-highlight {
+  background-color: #FEF08A;
+  color: #854D0E;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1.5px solid #EAB308;
+  display: inline-block;
+  box-shadow: 1.5px 1.5px 0px #CA8A04;
+}

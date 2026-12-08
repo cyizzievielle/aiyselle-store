@@ -1,0 +1,794 @@
+'use client';
+
+import React, { useState, useEffect, useRef } from 'react';
+import { useAppStore } from '@/lib/store';
+import {
+  X,
+  User,
+  Phone,
+  Camera,
+  CheckCircle2,
+  ShieldCheck,
+  AlertCircle,
+  ExternalLink,
+  Copy,
+  Sparkles,
+  ArrowRight,
+  LogOut,
+  Save,
+  Check,
+  ShoppingBag,
+  RefreshCw,
+} from 'lucide-react';
+
+const CUTE_AVATARS = [
+  '🌸',
+  '🍓',
+  '🎀',
+  '🧸',
+  '✨',
+  '🍿',
+  '🎧',
+  '🎬',
+  '📱',
+  '🦄',
+  '🐱',
+  '💖',
+  '👑',
+  '🎮',
+  '⚡',
+  '🍵',
+  '🍉',
+  '🍒',
+  '🍰',
+  '🍧',
+];
+
+export default function ProfileModal() {
+  const {
+    profileModalOpen,
+    closeProfileModal,
+    customerName,
+    customerPhone,
+    customerAvatar,
+    customerWaVerified,
+    customerVerificationCode,
+    updateCustomerProfile,
+    sendWaVerificationCode,
+    verifyWaCode,
+    orders,
+    logout,
+  } = useAppStore();
+
+  const [nameInput, setNameInput] = useState('');
+  const [phoneInput, setPhoneInput] = useState('');
+  const [avatarInput, setAvatarInput] = useState('🌸');
+  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
+  const [activeTab, setActiveTab] = useState<'profile' | 'avatar' | 'verify'>('profile');
+
+  // Verification flow state (via Official Bot)
+  const [verificationStep, setVerificationStep] = useState<'idle' | 'sent' | 'success'>('idle');
+  const [otpInput, setOtpInput] = useState('');
+  const [isSendingOtp, setIsSendingOtp] = useState(false);
+  const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
+  const [botDispatchInfo, setBotDispatchInfo] = useState<{
+    botNumber: string;
+    targetPhone: string;
+  } | null>(null);
+  const [countdown, setCountdown] = useState(0);
+  const [verifyNotice, setVerifyNotice] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [saveSuccessNotice, setSaveSuccessNotice] = useState(false);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Sync state when modal opens or customer changes
+  useEffect(() => {
+    if (profileModalOpen) {
+      setNameInput(customerName || 'Sobat Aiyselle');
+      let cleanPhone = customerPhone.replace(/\D/g, '');
+      if (cleanPhone.startsWith('62')) cleanPhone = cleanPhone.substring(2);
+      if (cleanPhone.startsWith('0')) cleanPhone = cleanPhone.substring(1);
+      setPhoneInput(cleanPhone);
+      setAvatarInput(customerAvatar || '🌸');
+      setVerificationStep('idle');
+      setOtpInput('');
+      setIsSendingOtp(false);
+      setIsVerifyingOtp(false);
+      setBotDispatchInfo(null);
+      setVerifyNotice(null);
+      setSaveSuccessNotice(false);
+      setActiveTab('profile');
+    }
+  }, [profileModalOpen, customerName, customerPhone, customerAvatar]);
+
+  // Countdown timer for OTP
+  useEffect(() => {
+    if (countdown > 0) {
+      const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [countdown]);
+
+  if (!profileModalOpen) return null;
+
+  // Handle local photo upload with canvas compression
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      alert('Mohon pilih file gambar (JPG, PNG, atau WebP).');
+      return;
+    }
+
+    setIsUploadingPhoto(true);
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        // Compress using canvas to 240x240
+        const canvas = document.createElement('canvas');
+        const size = 240;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        if (ctx) {
+          // Crop square center
+          const minDim = Math.min(img.width, img.height);
+          const startX = (img.width - minDim) / 2;
+          const startY = (img.height - minDim) / 2;
+
+          ctx.drawImage(img, startX, startY, minDim, minDim, 0, 0, size, size);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          setAvatarInput(compressedDataUrl);
+        }
+        setIsUploadingPhoto(false);
+      };
+      img.src = event.target?.result as string;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  // Trigger Send WA OTP from Official Bot to Customer
+  const handleRequestWaOtp = async () => {
+    let cleanNumber = phoneInput.replace(/\D/g, '');
+    if (cleanNumber.startsWith('62')) cleanNumber = '0' + cleanNumber.substring(2);
+    if (!cleanNumber.startsWith('0') && cleanNumber.length > 0) cleanNumber = '0' + cleanNumber;
+
+    if (cleanNumber.length < 8) {
+      setVerifyNotice({
+        type: 'error',
+        message: 'Masukkan nomor WhatsApp aktif yang valid terlebih dahulu (minimal 8 digit).',
+      });
+      return;
+    }
+
+    setIsSendingOtp(true);
+    setVerifyNotice(null);
+
+    const res = await sendWaVerificationCode(cleanNumber, nameInput.trim());
+    setIsSendingOtp(false);
+
+    if (res.success) {
+      setBotDispatchInfo({
+        botNumber: res.botNumber || '085175312601',
+        targetPhone: res.targetPhone || cleanNumber,
+      });
+      setVerificationStep('sent');
+      setCountdown(60);
+      setVerifyNotice({
+        type: 'success',
+        message: `Bot Resmi Aiyselle (+62 851-7531-2601) telah mengirimkan kode verifikasi 6-digit langsung ke nomor WhatsApp kamu (+62 ${cleanNumber}). Silakan cek pesan WhatsApp masuk kamu.`,
+      });
+    } else {
+      setVerifyNotice({
+        type: 'error',
+        message: res.message || 'Gagal mengirim kode via Bot WhatsApp. Silakan coba lagi.',
+      });
+    }
+  };
+
+  // Submit OTP Verification
+  const handleSubmitOtp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!otpInput.trim()) return;
+
+    let cleanNumber = phoneInput.replace(/\D/g, '');
+    if (cleanNumber.startsWith('62')) cleanNumber = '0' + cleanNumber.substring(2);
+    if (!cleanNumber.startsWith('0') && cleanNumber.length > 0) cleanNumber = '0' + cleanNumber;
+
+    setIsVerifyingOtp(true);
+    setVerifyNotice(null);
+
+    const res = await verifyWaCode(cleanNumber, otpInput.trim());
+    setIsVerifyingOtp(false);
+
+    if (res.success) {
+      setVerificationStep('success');
+      setVerifyNotice({
+        type: 'success',
+        message: res.message || 'Nomor WhatsApp berhasil diverifikasi oleh Bot Aiyselle!',
+      });
+    } else {
+      setVerifyNotice({
+        type: 'error',
+        message: res.message || 'Kode verifikasi salah atau sudah kedaluwarsa.',
+      });
+    }
+  };
+
+  // Save entire profile
+  const handleSaveProfile = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    let clean = phoneInput.replace(/\D/g, '');
+    if (clean.startsWith('62')) clean = '0' + clean.substring(2);
+    if (!clean.startsWith('0') && clean.length > 0) clean = '0' + clean;
+
+    const isPhoneChanged = clean !== customerPhone;
+
+    updateCustomerProfile({
+      name: nameInput.trim() || 'Sobat Aiyselle',
+      phone: clean,
+      avatar: avatarInput,
+      // If phone changed, reset verification unless verified in this session
+      waVerified: isPhoneChanged ? verificationStep === 'success' : customerWaVerified || verificationStep === 'success',
+    });
+
+    setSaveSuccessNotice(true);
+    setTimeout(() => {
+      setSaveSuccessNotice(false);
+      closeProfileModal();
+    }, 1500);
+  };
+
+  // Count orders matching customer
+  const cleanCurrentPhone = '0' + phoneInput.replace(/\D/g, '').replace(/^0|^62/, '');
+  const matchedOrders = orders.filter(
+    (o) =>
+      o.customerWa.replace(/\D/g, '') === cleanCurrentPhone ||
+      (cleanCurrentPhone.length >= 8 && o.customerWa.replace(/\D/g, '').endsWith(cleanCurrentPhone.slice(-8)))
+  );
+
+  const isImageAvatar = avatarInput.startsWith('data:image') || avatarInput.startsWith('http');
+
+  return (
+    <div className="modal-overlay p-3 sm:p-4" onClick={closeProfileModal}>
+      <div
+        className="modal-sheet max-w-lg w-full text-[#0F172A] relative animate-in zoom-in-95 duration-200 bg-white !p-0 overflow-hidden flex flex-col max-h-[90vh]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Clean Header */}
+        <div className="px-5 py-4 bg-gradient-to-r from-pink-50/80 via-white to-emerald-50/70 border-b border-slate-200 flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="relative shrink-0">
+              <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center overflow-hidden">
+                {isImageAvatar ? (
+                  <img src={avatarInput} alt="Avatar" className="w-full h-full object-cover" />
+                ) : (
+                  <span className="text-xl">{avatarInput}</span>
+                )}
+              </div>
+              {customerWaVerified && (
+                <div
+                  className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white text-white flex items-center justify-center text-[9px] font-black"
+                  title="WhatsApp Terverifikasi"
+                >
+                  ✓
+                </div>
+              )}
+            </div>
+
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="font-fun font-bold text-base sm:text-lg text-[#0F172A] leading-tight">
+                  Profil Pelanggan
+                </h3>
+                {customerWaVerified ? (
+                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    Verified ✓
+                  </span>
+                ) : (
+                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                    Belum Verifikasi
+                  </span>
+                )}
+              </div>
+              <p className="text-[11px] text-slate-500 font-medium truncate">
+                Kelola foto, nama panggilan &amp; nomor WhatsApp kamu
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={closeProfileModal}
+            className="w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-600 font-bold text-xs cursor-pointer transition-colors shrink-0"
+            aria-label="Tutup"
+          >
+            ✕
+          </button>
+        </div>
+
+        {/* Scrollable Body */}
+        <div className="px-5 pt-3.5 pb-5 overflow-y-auto space-y-4">
+          {/* Soft Segmented Tab Bar */}
+          <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-2xl border border-slate-200">
+            <button
+              type="button"
+              onClick={() => setActiveTab('profile')}
+              className={`px-2 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                activeTab === 'profile'
+                  ? 'bg-white text-[#0F172A] shadow-sm border border-slate-200'
+                  : 'text-slate-500 hover:text-[#0F172A]'
+              }`}
+            >
+              <User className="w-3.5 h-3.5 text-[#FF6B95] shrink-0" />
+              <span>Data Profil</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('avatar')}
+              className={`px-2 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                activeTab === 'avatar'
+                  ? 'bg-white text-[#0F172A] shadow-sm border border-slate-200'
+                  : 'text-slate-500 hover:text-[#0F172A]'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+              <span>Pilih Avatar</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('verify')}
+              className={`px-2 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                activeTab === 'verify'
+                  ? 'bg-white text-[#0F172A] shadow-sm border border-slate-200'
+                  : 'text-slate-500 hover:text-[#0F172A]'
+              }`}
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              <span>Verif WA</span>
+              {customerWaVerified && (
+                <span className="w-4 h-4 rounded-full bg-emerald-500 text-white text-[9px] font-black flex items-center justify-center shrink-0">
+                  ✓
+                </span>
+              )}
+            </button>
+          </div>
+
+          {/* Tab 1: DATA AKUN & UPLOAD FOTO */}
+          {activeTab === 'profile' && (
+            <form onSubmit={handleSaveProfile} className="space-y-3.5">
+              {/* Compact Foto & Avatar Row */}
+              <div className="p-3.5 rounded-2xl bg-pink-50/60 border border-pink-200 flex items-center gap-3.5">
+                <div className="relative shrink-0">
+                  <div className="w-16 h-16 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center overflow-hidden">
+                    {isImageAvatar ? (
+                      <img src={avatarInput} alt="Avatar" className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="text-3xl">{avatarInput}</span>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#FF6B95] text-white border-2 border-white flex items-center justify-center shadow-sm cursor-pointer hover:scale-110 transition-transform"
+                    title="Upload Foto Baru"
+                  >
+                    <Camera className="w-3 h-3" />
+                  </button>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={handlePhotoUpload}
+                    className="hidden"
+                  />
+                </div>
+
+                <div className="flex-1 min-w-0 space-y-2">
+                  <div>
+                    <p className="font-fun font-bold text-xs sm:text-sm text-[#0F172A]">
+                      Foto &amp; Avatar Profil
+                    </p>
+                    <p className="text-[11px] text-slate-500 font-medium">
+                      Upload foto galeri atau pakai stiker lucu
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      disabled={isUploadingPhoto}
+                      className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-[11px] font-bold text-[#0F172A] border border-slate-300 shadow-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+                    >
+                      <Camera className="w-3 h-3 text-[#FF6B95]" />
+                      <span>{isUploadingPhoto ? 'Memproses...' : 'Ganti Foto'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('avatar')}
+                      className="px-3 py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-[11px] font-bold text-[#E11D48] border border-pink-200 cursor-pointer transition-colors"
+                    >
+                      ✨ Pilih Stiker
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Nama & WhatsApp */}
+              <div className="space-y-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Nama Lengkap / Panggilan
+                  </label>
+                  <div className="flex items-center rounded-xl border border-slate-300 bg-slate-50/50 focus-within:bg-white focus-within:border-[#FF6B95] focus-within:ring-2 focus-within:ring-pink-100 transition-all overflow-hidden">
+                    <span className="pl-3 pr-2 text-slate-400 shrink-0">
+                      <User className="w-4 h-4" />
+                    </span>
+                    <input
+                      type="text"
+                      value={nameInput}
+                      onChange={(e) => setNameInput(e.target.value)}
+                      placeholder="Contoh: Amanda Putri"
+                      className="w-full min-w-0 flex-1 py-2.5 pr-3 text-xs font-semibold text-[#0F172A] outline-none bg-transparent"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-xs font-bold text-slate-700">
+                      Nomor WhatsApp
+                    </label>
+                    {customerWaVerified ? (
+                      <span className="text-[11px] font-bold text-emerald-600 flex items-center gap-1">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>Terverifikasi</span>
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('verify')}
+                        className="text-[11px] font-bold text-[#FF6B95] hover:underline cursor-pointer"
+                      >
+                        ⚡ Verifikasi Sekarang
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center rounded-xl border border-slate-300 bg-slate-50/50 focus-within:bg-white focus-within:border-[#FF6B95] focus-within:ring-2 focus-within:ring-pink-100 transition-all overflow-hidden">
+                    <span className="px-3 py-2.5 bg-slate-100 border-r border-slate-200 text-xs font-bold text-slate-600 select-none shrink-0">
+                      +62
+                    </span>
+                    <input
+                      type="tel"
+                      value={phoneInput}
+                      onChange={(e) => {
+                        let val = e.target.value.replace(/\D/g, '');
+                        if (val.startsWith('62')) val = val.substring(2);
+                        if (val.startsWith('0')) val = val.substring(1);
+                        setPhoneInput(val);
+                      }}
+                      placeholder="812-3456-7890"
+                      className="w-full min-w-0 flex-1 px-3 py-2.5 text-xs font-mono font-semibold text-[#0F172A] outline-none bg-transparent"
+                      required
+                    />
+                  </div>
+                  <p className="text-[10.5px] text-slate-400 font-medium mt-1">
+                    Akun digital, invoice, dan garansi dikirim ke nomor ini.
+                  </p>
+                </div>
+              </div>
+
+              {/* Compact Order Counter */}
+              <div className="px-3.5 py-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between text-xs text-[#0F172A]">
+                <div className="flex items-center gap-2 text-emerald-900">
+                  <ShoppingBag className="w-4 h-4 text-[#4E7C59]" />
+                  <span className="font-semibold">Riwayat Pesanan Terhubung</span>
+                </div>
+                <span className="font-black bg-white px-2.5 py-0.5 rounded-lg border border-emerald-200 text-[#4E7C59]">
+                  {matchedOrders.length} Pesanan
+                </span>
+              </div>
+
+              {/* Save Notice */}
+              {saveSuccessNotice && (
+                <div className="p-2.5 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold flex items-center gap-2 animate-in fade-in">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>Profil berhasil diperbarui!</span>
+                </div>
+              )}
+
+              {/* Action Buttons - Always visible */}
+              <div className="pt-1 flex items-center gap-2">
+                <button
+                  type="submit"
+                  className="neo-btn-primary flex-1 py-2.5 px-4 text-xs font-fun font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[2px_2px_0px_#4E7C59]"
+                >
+                  <Save className="w-4 h-4" />
+                  <span>Simpan Perubahan</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (confirm('Yakin ingin keluar dari akun pelanggan ini?')) {
+                      logout();
+                      closeProfileModal();
+                    }
+                  }}
+                  className="px-3.5 py-2.5 rounded-2xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition-colors"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Keluar</span>
+                </button>
+              </div>
+            </form>
+          )}
+
+        {/* Tab 2: KOLEKSI AVATAR / STIKER LUCU */}
+        {activeTab === 'avatar' && (
+          <div className="py-4 space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="font-fun font-bold text-sm text-[#0F172A]">
+                  Pilih Stiker Aesthetic
+                </p>
+                <p className="text-[11px] text-slate-500 font-medium">
+                  Klik salah satu stiker untuk menjadikannya foto profil kamu:
+                </p>
+              </div>
+              <span className="text-3xl p-2 rounded-2xl bg-pink-50 border-2 border-[#1E293B]">
+                {avatarInput}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-5 sm:grid-cols-6 gap-2.5 max-h-64 overflow-y-auto p-1">
+              {CUTE_AVATARS.map((emoji) => (
+                <button
+                  key={emoji}
+                  type="button"
+                  onClick={() => setAvatarInput(emoji)}
+                  className={`w-12 h-12 rounded-2xl border-2 flex items-center justify-center text-2xl transition-all cursor-pointer ${
+                    avatarInput === emoji
+                      ? 'bg-pink-100 border-[#FF6B95] shadow-[2px_2px_0px_#FF6B95] scale-105'
+                      : 'bg-white border-[#1E293B] hover:bg-slate-50 hover:scale-102 shadow-xs'
+                  }`}
+                >
+                  {emoji}
+                </button>
+              ))}
+            </div>
+
+            <div className="pt-2 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() => setActiveTab('profile')}
+                className="neo-btn bg-white hover:bg-slate-100 text-xs py-2 px-3 font-bold cursor-pointer"
+              >
+                ← Kembali ke Profil
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  handleSaveProfile();
+                }}
+                className="neo-btn-primary text-xs py-2 px-4 font-fun font-bold cursor-pointer shadow-[2px_2px_0px_#4E7C59]"
+              >
+                Gunakan Avatar Ini ✓
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Tab 3: VERIFIKASI NOMOR WHATSAPP */}
+        {activeTab === 'verify' && (
+          <div className="py-4 space-y-4">
+            {/* Status Card */}
+            <div
+              className={`p-4 rounded-3xl border-2 space-y-2 ${
+                customerWaVerified || verificationStep === 'success'
+                  ? 'bg-emerald-50 border-emerald-400 text-emerald-900'
+                  : 'bg-amber-50 border-amber-400 text-amber-900'
+              }`}
+            >
+              <div className="flex items-start gap-2.5">
+                {customerWaVerified || verificationStep === 'success' ? (
+                  <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                ) : (
+                  <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                )}
+                <div>
+                  <h4 className="font-fun font-bold text-sm">
+                    {customerWaVerified || verificationStep === 'success'
+                      ? 'Nomor WhatsApp Kamu Sudah Terverifikasi ✓'
+                      : 'Verifikasi Nomor WhatsApp Kamu'}
+                  </h4>
+                  <p className="text-[11.5px] leading-relaxed mt-1">
+                    {customerWaVerified || verificationStep === 'success'
+                      ? 'Lencana terverifikasi aktif. Kredensial akun digital dan klaim garansi dapat diproses instan tanpa validasi ulang.'
+                      : 'Nomor WhatsApp yang terverifikasi memudahkan klaim garansi ganti baru dan pengiriman akun kilat 100% aman.'}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Interactive Verification Form */}
+            {!(customerWaVerified || verificationStep === 'success') ? (
+              <div className="space-y-3.5">
+                <div>
+                  <label className="block text-xs font-black text-[#0F172A] mb-1">
+                    Nomor WhatsApp yang akan diverifikasi:
+                  </label>
+                  <div className="flex items-center rounded-2xl border-2 border-[#1E293B] bg-white overflow-hidden shadow-xs">
+                    <span className="px-3 py-2 bg-slate-100 border-r-2 border-[#1E293B] text-xs font-black text-slate-700">
+                      🇮🇩 +62
+                    </span>
+                    <input
+                      type="tel"
+                      value={phoneInput}
+                      onChange={(e) => {
+                        let val = e.target.value.replace(/\D/g, '');
+                        if (val.startsWith('62')) val = val.substring(2);
+                        if (val.startsWith('0')) val = val.substring(1);
+                        setPhoneInput(val);
+                      }}
+                      placeholder="812-3456-7890"
+                      className="w-full px-3 py-2 text-xs font-mono font-bold text-[#0F172A] outline-none"
+                    />
+                  </div>
+                </div>
+
+                {verificationStep === 'idle' && (
+                  <button
+                    type="button"
+                    onClick={handleRequestWaOtp}
+                    disabled={isSendingOtp}
+                    className="neo-btn bg-[#4E7C59] text-white hover:bg-[#3d6946] w-full py-2.5 text-xs font-fun font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[2px_2px_0px_#1E293B] disabled:opacity-50"
+                  >
+                    <ShieldCheck className="w-4 h-4" />
+                    <span>{isSendingOtp ? 'Menghubungi Bot WhatsApp...' : '📲 Kirim Kode Verifikasi via Bot WhatsApp'}</span>
+                  </button>
+                )}
+
+                {verificationStep === 'sent' && (
+                  <div className="space-y-3.5 animate-in fade-in">
+                    {/* Official Bot Delivery Banner */}
+                    <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-white to-pink-50 border-2 border-[#1E293B] text-xs text-[#0F172A] space-y-3 shadow-[2px_2px_0px_#1E293B]">
+                      <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+                        <div className="flex items-center gap-2">
+                          <div className="w-8 h-8 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-base font-bold shadow-xs">
+                            🤖
+                          </div>
+                          <div>
+                            <p className="font-fun font-bold text-xs text-[#0F172A]">
+                              Bot Resmi Aiyselle Store
+                            </p>
+                            <p className="text-[10px] text-slate-500 font-mono font-bold">
+                              +62 851-7531-2601 • Online
+                            </p>
+                          </div>
+                        </div>
+
+                        <span className="text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                          TERKIRIM KE WA ✓
+                        </span>
+                      </div>
+
+                      <div className="space-y-1 text-slate-700 leading-relaxed text-[11.5px]">
+                        <p>
+                          Bot resmi Aiyselle telah mengirimkan <strong>6 digit kode verifikasi</strong> ke chat WhatsApp kamu:
+                        </p>
+                        <p className="font-mono font-black text-sm text-[#0F172A] bg-white py-1 px-2.5 rounded-xl border border-slate-200 inline-block shadow-xs">
+                          📱 +62 {phoneInput}
+                        </p>
+                        <p className="text-[11px] text-slate-500">
+                          Silakan buka aplikasi WhatsApp kamu sekarang, cek pesan dari Aiyselle Store, lalu ketik kodenya di bawah:
+                        </p>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (typeof window !== 'undefined') {
+                              const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+                              if (isMobile) {
+                                window.location.href = 'whatsapp://';
+                              } else {
+                                window.open('https://web.whatsapp.com', '_blank');
+                              }
+                            }
+                          }}
+                          className="neo-btn bg-emerald-600 text-white hover:bg-emerald-700 py-1.5 px-3 text-[11px] font-black flex items-center gap-1.5 cursor-pointer shadow-[1.5px_1.5px_0px_#1E293B]"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>Buka Aplikasi WhatsApp</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={handleRequestWaOtp}
+                          disabled={countdown > 0 || isSendingOtp}
+                          className="text-[11px] font-bold text-[#FF6B95] hover:underline cursor-pointer disabled:opacity-50 disabled:no-underline"
+                        >
+                          {countdown > 0 ? `Kirim ulang (${countdown}s)` : 'Kirim Ulang Kode Bot'}
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Input OTP Form */}
+                    <form onSubmit={handleSubmitOtp} className="space-y-2.5">
+                      <label className="block text-xs font-black text-[#0F172A]">
+                        Ketik 6 Digit Kode dari WhatsApp Bot:
+                      </label>
+                      <input
+                        type="text"
+                        maxLength={6}
+                        value={otpInput}
+                        onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, ''))}
+                        placeholder="• • • • • •"
+                        className="neo-input text-center font-mono font-black text-xl tracking-[0.4em] py-2.5 w-full bg-white border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]"
+                        autoFocus
+                      />
+
+                      <button
+                        type="submit"
+                        disabled={otpInput.length < 6 || isVerifyingOtp}
+                        className="neo-btn-primary w-full py-2.5 text-xs font-fun font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[2px_2px_0px_#4E7C59] disabled:opacity-50"
+                      >
+                        <Check className="w-4 h-4 stroke-[3]" />
+                        <span>{isVerifyingOtp ? 'Memverifikasi...' : 'Verifikasi Sekarang ✓'}</span>
+                      </button>
+                    </form>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="text-center py-4 space-y-3">
+                <div className="w-14 h-14 rounded-full bg-emerald-100 border-2 border-emerald-400 text-emerald-600 flex items-center justify-center text-2xl mx-auto shadow-xs">
+                  ✓
+                </div>
+                <p className="font-fun font-bold text-base text-emerald-800">
+                  Nomor WhatsApp Berhasil Diverifikasi!
+                </p>
+                <p className="text-xs text-slate-600 max-w-xs mx-auto">
+                  Profil kamu kini memiliki tanda centang hijau resmi <strong>Verified Customer</strong>.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('profile')}
+                  className="neo-btn bg-white hover:bg-slate-50 text-xs py-2 px-4 font-bold border-2 border-[#1E293B] cursor-pointer"
+                >
+                  Lihat Profil Saya
+                </button>
+              </div>
+            )}
+
+            {/* Notice Message */}
+            {verifyNotice && (
+              <div
+                className={`p-3 rounded-2xl border text-xs font-bold ${
+                  verifyNotice.type === 'success'
+                    ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                    : 'bg-rose-50 border-rose-300 text-rose-800'
+                }`}
+              >
+                {verifyNotice.message}
+              </div>
+            )}
+          </div>
+        )}
+        </div>
+      </div>
+    </div>
+  );
+}
