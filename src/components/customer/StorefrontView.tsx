@@ -173,12 +173,12 @@ export default function StorefrontView() {
         <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-pink-300/35 blur-3xl pointer-events-none -mr-20 -mt-20 animate-blob" />
         <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-emerald-300/35 blur-3xl pointer-events-none -ml-20 -mb-20 animate-blob" />
 
-        {/* Interactive Floating App Shortcut Icons with Scroll Parallax (Desktop/Tablet) */}
+        {/* Interactive Floating App Shortcut Icons with Scroll Parallax & Subtle Rotate (Desktop/Tablet) */}
         {[
-          { id: 'netflix', pos: 'top-6 left-8 animate-float', depth: 0.08 },
-          { id: 'spotify', pos: 'bottom-8 left-12 animate-float-delayed', depth: -0.06 },
-          { id: 'canva', pos: 'top-8 right-10 animate-float-delayed', depth: 0.07 },
-          { id: 'chatgpt', pos: 'bottom-8 right-12 animate-float', depth: -0.07 },
+          { id: 'netflix', pos: 'top-6 left-8 animate-float', depth: 0.08, rot: -0.025 },
+          { id: 'spotify', pos: 'bottom-8 left-12 animate-float-delayed', depth: -0.06, rot: 0.02 },
+          { id: 'canva', pos: 'top-8 right-10 animate-float-delayed', depth: 0.07, rot: 0.025 },
+          { id: 'chatgpt', pos: 'bottom-8 right-12 animate-float', depth: -0.07, rot: -0.02 },
         ].map((item) => {
           const prod = products.find((p) => p.id === item.id);
           if (!prod) return null;
@@ -188,7 +188,11 @@ export default function StorefrontView() {
               type="button"
               onClick={() => openAppDetail(prod)}
               title={`Lihat paket ${prod.name}`}
-              style={{ transform: `translateY(${(scrollY * item.depth).toFixed(1)}px)` }}
+              style={{
+                transform: `translate3d(0, ${(scrollY * item.depth).toFixed(1)}px, 0) rotate(${(
+                  scrollY * item.rot
+                ).toFixed(1)}deg)`,
+              }}
               className={`hidden md:flex absolute ${item.pos} z-10 p-1 rounded-2xl bg-white/90 border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] hover:scale-115 active:scale-95 transition-transform cursor-pointer`}
             >
               <AppLogo product={prod} className="w-10 h-10 rounded-xl shadow-none border-0" />

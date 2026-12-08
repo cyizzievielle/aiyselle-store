@@ -13,6 +13,7 @@ import InfoNoticeModal from '@/components/customer/InfoNoticeModal';
 import ProfileModal from '@/components/customer/ProfileModal';
 import AdminView from '@/components/admin/AdminView';
 import AdminPasswordModal from '@/components/admin/AdminPasswordModal';
+import { CursorEffects } from '@/components/ui/MotionEffects';
 import { Sparkles, Heart, ShieldCheck, Lock } from 'lucide-react';
 
 export default function Home() {
@@ -79,6 +80,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col justify-between selection:bg-rose-300 selection:text-rose-900">
+      <CursorEffects />
       {/* Top Navbar */}
       <Navbar onOpenNotice={() => setGlobalNoticeOpen(true)} />
 

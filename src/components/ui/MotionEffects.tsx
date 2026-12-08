@@ -229,3 +229,105 @@ export function CountUp({
     </span>
   );
 }
+
+/**
+ * Classy 60fps cursor follower ring + subtle ambient Strawberry/Matcha aura (desktop pointer only).
+ */
+export function CursorEffects() {
+  const ringRef = useRef<HTMLDivElement>(null);
+  const auraRef = useRef<HTMLDivElement>(null);
+  const [enabled, setEnabled] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const finePointer = window.matchMedia('(pointer: fine) and (hover: hover)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!finePointer || reduced) return;
+
+    setEnabled(true);
+
+    let targetX = -100;
+    let targetY = -100;
+    let curX = -100;
+    let curY = -100;
+    let auraX = -100;
+    let auraY = -100;
+    let isHoveringInteractive = false;
+    let isPressed = false;
+    let visible = false;
+    let rafId = 0;
+
+    const tick = () => {
+      curX += (targetX - curX) * 0.22;
+      curY += (targetY - curY) * 0.22;
+      auraX += (targetX - auraX) * 0.1;
+      auraY += (targetY - auraY) * 0.1;
+
+      if (ringRef.current) {
+        const scale = isPressed ? 0.8 : isHoveringInteractive ? 1.55 : 1;
+        ringRef.current.style.opacity = visible ? '1' : '0';
+        ringRef.current.style.transform = `translate3d(${curX - 14}px, ${curY - 14}px, 0) scale(${scale})`;
+      }
+      if (auraRef.current) {
+        auraRef.current.style.opacity = visible ? '1' : '0';
+        auraRef.current.style.transform = `translate3d(${auraX - 110}px, ${auraY - 110}px, 0)`;
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const onMove = (e: MouseEvent) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      visible = true;
+      const el = e.target as HTMLElement | null;
+      isHoveringInteractive = Boolean(
+        el?.closest('a, button, [role="button"], .neo-card, input, select, textarea')
+      );
+    };
+
+    const onDown = () => {
+      isPressed = true;
+    };
+    const onUp = () => {
+      isPressed = false;
+    };
+    const onLeave = () => {
+      visible = false;
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    window.addEventListener('mousemove', onMove, { passive: true });
+    window.addEventListener('mousedown', onDown, { passive: true });
+    window.addEventListener('mouseup', onUp, { passive: true });
+    document.addEventListener('mouseleave', onLeave);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mousedown', onDown);
+      window.removeEventListener('mouseup', onUp);
+      document.removeEventListener('mouseleave', onLeave);
+    };
+  }, []);
+
+  if (!enabled) return null;
+
+  return (
+    <>
+      <div
+        ref={auraRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 left-0 z-30 w-[220px] h-[220px] rounded-full opacity-0 transition-opacity duration-300"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(255,107,149,0.14) 0%, rgba(78,124,89,0.08) 45%, transparent 72%)',
+        }}
+      />
+      <div
+        ref={ringRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 left-0 z-[60] w-7 h-7 rounded-full border-2 border-[#FF6B95]/70 bg-[#FF6B95]/10 opacity-0 transition-opacity duration-200 will-change-transform"
+      />
+    </>
+  );
+}
