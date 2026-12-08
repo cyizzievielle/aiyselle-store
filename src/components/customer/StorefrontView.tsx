@@ -147,12 +147,34 @@ export default function StorefrontView() {
   }
 
   return (
-    <div className="space-y-4 sm:space-y-8 pb-16 sm:pb-20">
+    <div className="space-y-4 sm:space-y-8 pb-16 sm:pb-20 animate-fade-up">
       {/* SECTION 1: HERO BANNER (PINK & GREEN PASTEL PALETTE) */}
       <section className="relative overflow-hidden rounded-2xl sm:rounded-[32px] border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#1E293B] sm:shadow-[6px_6px_0px_#1E293B] bg-gradient-to-br from-pink-100/90 via-[#FCFAF7] to-emerald-100/80 px-4 py-5 sm:px-10 sm:py-12">
         {/* Floating Pastel Bubbles & Glow */}
-        <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-pink-300/35 blur-3xl pointer-events-none -mr-20 -mt-20" />
-        <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-emerald-300/35 blur-3xl pointer-events-none -ml-20 -mb-20" />
+        <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-pink-300/35 blur-3xl pointer-events-none -mr-20 -mt-20 animate-blob" />
+        <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-emerald-300/35 blur-3xl pointer-events-none -ml-20 -mb-20 animate-blob" />
+
+        {/* Interactive Floating App Shortcut Icons (Desktop/Tablet) */}
+        {[
+          { id: 'netflix', pos: 'top-6 left-8 animate-float' },
+          { id: 'spotify', pos: 'bottom-8 left-12 animate-float-delayed' },
+          { id: 'canva', pos: 'top-8 right-10 animate-float-delayed' },
+          { id: 'chatgpt', pos: 'bottom-8 right-12 animate-float' },
+        ].map((item) => {
+          const prod = products.find((p) => p.id === item.id);
+          if (!prod) return null;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => openAppDetail(prod)}
+              title={`Lihat paket ${prod.name}`}
+              className={`hidden md:flex absolute ${item.pos} z-10 p-1 rounded-2xl bg-white/90 border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] hover:scale-115 active:scale-95 transition-transform cursor-pointer`}
+            >
+              <AppLogo product={prod} className="w-10 h-10 rounded-xl shadow-none border-0" />
+            </button>
+          );
+        })}
 
         <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center gap-3.5 sm:gap-5">
           {/* Mascot Status Pill - Pink & Green Palette */}
@@ -191,6 +213,19 @@ export default function StorefrontView() {
             Streaming film bioskop, dengerin lagu tanpa iklan, edit foto/video tanpa watermark,
             hingga AI coding tercanggih. Proses kilat 5–10 menit dengan garansi ganti baru 100%!
           </p>
+
+          {/* Live Social Proof Micro-Strip */}
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[10.5px] sm:text-xs font-extrabold text-slate-700">
+            <span className="px-2.5 py-1 rounded-full bg-white/85 border border-pink-200 shadow-xs">
+              ⚡ 1.240+ Order Selesai
+            </span>
+            <span className="px-2.5 py-1 rounded-full bg-white/85 border border-amber-200 shadow-xs">
+              ⭐ 4.9/5 Rating Custie
+            </span>
+            <span className="px-2.5 py-1 rounded-full bg-white/85 border border-emerald-200 shadow-xs">
+              🛡️ Proses 5–10 Menit
+            </span>
+          </div>
 
           {/* Interactive Universal Search Input */}
           <div className="max-w-2xl w-full mx-auto pt-1">

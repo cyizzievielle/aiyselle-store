@@ -83,7 +83,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           {/* App official logo squircle */}
           <AppLogo
             product={product}
-            className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl shadow-[2px_2px_0px_#1E293B] sm:shadow-[2.5px_2.5px_0px_#1E293B] group-hover:rotate-6 group-hover:scale-105 transition-transform"
+            className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl shadow-[2px_2px_0px_#1E293B] sm:shadow-[2.5px_2.5px_0px_#1E293B] group-hover:rotate-6 group-hover:scale-110 transition-all duration-300"
             textClassName="text-lg sm:text-xl"
           />
 
