@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAppStore } from '@/lib/store';
 import {
   Sparkles,
@@ -11,6 +11,8 @@ import {
   LogOut,
   FileText,
   MessageCircle,
+  Moon,
+  Sun,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -30,6 +32,30 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
     logout,
     isAdminAuthenticated,
   } = useAppStore();
+
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('aiyselle_theme');
+      const dark = saved === 'dark';
+      setIsDark(dark);
+      document.documentElement.classList.toggle('dark', dark);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle('dark', next);
+    try {
+      localStorage.setItem('aiyselle_theme', next ? 'dark' : 'light');
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   return (
     <div className="w-full sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-[2.5px] border-[#1E293B] shadow-[0_4px_0px_#1E293B]">
@@ -171,6 +197,21 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
               </button>
             )}
           </div>
+
+          {/* Theme Toggle (Light / Dark) */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            title={isDark ? 'Ganti ke Tema Terang' : 'Ganti ke Tema Gelap (Dark Mode)'}
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 hover:bg-slate-200 border-2 border-[#1E293B] shadow-[1.5px_1.5px_0px_#1E293B] sm:shadow-[2px_2px_0px_#1E293B] flex items-center justify-center text-[#0F172A] cursor-pointer transition-transform hover:scale-105 shrink-0"
+            aria-label="Toggle Dark Mode"
+          >
+            {isDark ? (
+              <Sun className="w-4 h-4 text-amber-400" />
+            ) : (
+              <Moon className="w-4 h-4 text-slate-700" />
+            )}
+          </button>
 
           {/* S&K Button (Mobile) */}
           <button
