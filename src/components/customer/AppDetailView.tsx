@@ -38,6 +38,15 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
 
   const [houseRulesOpen, setHouseRulesOpen] = useState(true);
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
+  const [linkCopied, setLinkCopied] = useState(false);
+
+  const handleCopyProductLink = () => {
+    if (typeof window === 'undefined') return;
+    const shareUrl = `${window.location.origin}/${product.id}`;
+    navigator.clipboard?.writeText(shareUrl).catch(() => {});
+    setLinkCopied(true);
+    setTimeout(() => setLinkCopied(false), 1800);
+  };
 
   const variants = product.variants || [];
   const isNetflix = product.id === 'netflix' || product.name.toLowerCase().includes('netflix');
@@ -175,24 +184,46 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-200">
       {/* 1. TOP BREADCRUMB & BACK BUTTON */}
-      <div className="flex items-center justify-between pb-1">
+      <div className="flex items-center justify-between gap-2 pb-1">
         <button
           type="button"
           onClick={onBack}
-          className="neo-btn text-xs sm:text-sm py-2 px-4 bg-white hover:bg-rose-50/50 flex items-center gap-2 shadow-[2.5px_2.5px_0px_#4E7C59] cursor-pointer transition-transform hover:-translate-x-0.5"
+          className="neo-btn text-xs sm:text-sm py-2 px-3.5 sm:px-4 bg-white hover:bg-rose-50/50 flex items-center gap-1.5 sm:gap-2 shadow-[2.5px_2.5px_0px_#4E7C59] cursor-pointer transition-transform hover:-translate-x-0.5"
         >
           <ArrowLeft className="w-4 h-4 text-[#FF6B95]" />
-          <span>Kembali ke Rak Akun Digital</span>
+          <span className="sm:hidden">Kembali</span>
+          <span className="hidden sm:inline">Kembali ke Rak Akun Digital</span>
         </button>
 
-        <div className="text-xs font-bold text-slate-500 hidden sm:flex items-center gap-2">
-          <span>Katalog Produk</span>
-          <span className="text-slate-300">/</span>
-          <span className="text-slate-600">{product.category}</span>
-          <span className="text-slate-300">/</span>
-          <span className="px-2.5 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] font-black border border-pink-200">
-            {product.name}
-          </span>
+        <div className="flex items-center gap-2">
+          <div className="text-xs font-bold text-slate-500 hidden md:flex items-center gap-2">
+            <span>Katalog Produk</span>
+            <span className="text-slate-300">/</span>
+            <span className="text-slate-600">{product.category}</span>
+            <span className="text-slate-300">/</span>
+            <span className="px-2.5 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] font-black border border-pink-200 font-mono">
+              /{product.id}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleCopyProductLink}
+            className="neo-pill-tag text-[11px] font-black bg-white hover:bg-pink-50 border-slate-300"
+            title={`Salin link /${product.id}`}
+          >
+            {linkCopied ? (
+              <>
+                <Check className="w-3.5 h-3.5 text-emerald-600" />
+                <span className="text-emerald-700">Link Tersalin!</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-3.5 h-3.5 text-[#FF6B95]" />
+                <span>Salin /{product.id}</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
 

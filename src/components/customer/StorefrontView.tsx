@@ -297,73 +297,36 @@ export default function StorefrontView() {
             </div>
           </div>
 
-          {/* Feature Badges Grid: Clean 2x2 on Mobile, Wrap on Desktop */}
-          <div className="w-full max-w-3xl mx-auto space-y-2 pt-1">
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-2">
-              <button
-                type="button"
-                onClick={() => setViewMode('warranty')}
-                className="neo-pill-tag justify-center bg-pink-50 hover:bg-pink-100 border-pink-300 text-pink-900 font-bold text-[11px] sm:text-xs"
-              >
-                <span>🛡️ Pusat Garansi</span>
-              </button>
+          {/* Clean Primary Action Buttons (Simplified, Less Clutter) */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+            <button
+              type="button"
+              onClick={() => {
+                document.getElementById('katalog-produk')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="neo-btn-primary py-2.5 px-5 text-xs sm:text-sm font-fun font-bold flex items-center gap-2 cursor-pointer"
+            >
+              <span>🔥 Jelajahi Katalog</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
 
-              <button
-                type="button"
-                onClick={() => setViewMode('history')}
-                className="neo-pill-tag justify-center bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-900 font-bold text-[11px] sm:text-xs"
-              >
-                <span>📜 Riwayat Order</span>
-              </button>
+            <button
+              type="button"
+              onClick={() => setPricelistModalOpen(true)}
+              className="neo-btn py-2.5 px-4 text-xs sm:text-sm font-fun font-bold flex items-center gap-1.5 cursor-pointer"
+            >
+              <Zap className="w-4 h-4 text-[#4E7C59]" />
+              <span>Menu Pricelist</span>
+            </button>
 
-              <button
-                type="button"
-                onClick={() => setQuizModalOpen(true)}
-                className="neo-pill-tag justify-center bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-900 text-[11px] sm:text-xs"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#FF6B95] shrink-0" />
-                <span>Kuis Paket</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setPricelistModalOpen(true)}
-                className="neo-pill-tag justify-center bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-900 text-[11px] sm:text-xs"
-              >
-                <Zap className="w-3.5 h-3.5 text-[#4E7C59] shrink-0" />
-                <span>Menu Pricelist</span>
-              </button>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              <a
-                href="https://wa.me/6285175312601"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="neo-pill-tag bg-[#4E7C59] hover:bg-[#3D6647] text-white border-[#1E293B] text-[11px] sm:text-xs"
-              >
-                <MessageCircle className="w-3.5 h-3.5 text-white shrink-0" />
-                <span>WA Admin</span>
-              </a>
-
-              <a
-                href="https://t.me/aiyselleproofs"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="neo-pill-tag bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-900 text-[11px] sm:text-xs"
-              >
-                <span>📢 Proofs</span>
-              </a>
-
-              <a
-                href="https://x.com/aiyselle"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="neo-pill-tag bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-800 text-[11px] sm:text-xs"
-              >
-                <span>𝕏 @aiyselle</span>
-              </a>
-            </div>
+            <button
+              type="button"
+              onClick={() => setQuizModalOpen(true)}
+              className="neo-pill-tag py-2 px-3.5 text-xs font-bold bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-900"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#FF6B95]" />
+              <span>Kuis Paket</span>
+            </button>
           </div>
         </div>
       </section>
@@ -595,7 +558,7 @@ export default function StorefrontView() {
       </ScrollReveal>
 
       {/* SECTION 4: CATEGORY TABS & SORT CONTROLS */}
-      <section className="space-y-3">
+      <section id="katalog-produk" className="space-y-3 scroll-mt-24">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Category Tabs */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">

@@ -224,6 +224,13 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
       set({ adminPasswordModalOpen: true });
       return;
     }
+    if (mode !== 'storefront') {
+      if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+        window.history.pushState(null, '', '/');
+      }
+      set({ viewMode: mode, detailProduct: null });
+      return;
+    }
     set({ viewMode: mode });
   },
   setAdminTab: (tab: AdminTab) => set({ adminTab: tab }),
@@ -447,9 +454,18 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
 
   // App Detail & Checkout Actions
   openAppDetail: (product: Product) => {
-    set({ detailProduct: product });
+    if (typeof window !== 'undefined' && window.location.pathname !== `/${product.id}`) {
+      window.history.pushState(null, '', `/${product.id}`);
+    }
+    set({ detailProduct: product, viewMode: 'storefront' });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   },
   closeAppDetail: () => {
+    if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+      window.history.pushState(null, '', '/');
+    }
     set({ detailProduct: null });
   },
   openCheckout: (product: Product, variant?: string, duration?: string) => {
