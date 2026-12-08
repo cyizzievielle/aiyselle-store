@@ -231,11 +231,10 @@ export function CountUp({
 }
 
 /**
- * Classy 60fps cursor follower ring + subtle ambient Strawberry/Matcha aura (desktop pointer only).
+ * Lightweight 60fps Fairy Dust / Sparkle cursor trail on Canvas (no circle ring, desktop pointer only).
  */
 export function CursorEffects() {
-  const ringRef = useRef<HTMLDivElement>(null);
-  const auraRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
@@ -245,89 +244,139 @@ export function CursorEffects() {
     if (!finePointer || reduced) return;
 
     setEnabled(true);
+  }, []);
 
-    let targetX = -100;
-    let targetY = -100;
-    let curX = -100;
-    let curY = -100;
-    let auraX = -100;
-    let auraY = -100;
-    let isHoveringInteractive = false;
-    let isPressed = false;
-    let visible = false;
+  useEffect(() => {
+    if (!enabled) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+
+    interface Sparkle {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      size: number;
+      alpha: number;
+      decay: number;
+      rot: number;
+      vRot: number;
+      color: string;
+    }
+
+    const colors = ['#FF6B95', '#FF8FAB', '#FDE047', '#86EFAC', '#FFFFFF'];
+    const sparkles: Sparkle[] = [];
+    let lastX = -999;
+    let lastY = -999;
     let rafId = 0;
 
-    const tick = () => {
-      curX += (targetX - curX) * 0.22;
-      curY += (targetY - curY) * 0.22;
-      auraX += (targetX - auraX) * 0.1;
-      auraY += (targetY - auraY) * 0.1;
-
-      if (ringRef.current) {
-        const scale = isPressed ? 0.8 : isHoveringInteractive ? 1.55 : 1;
-        ringRef.current.style.opacity = visible ? '1' : '0';
-        ringRef.current.style.transform = `translate3d(${curX - 14}px, ${curY - 14}px, 0) scale(${scale})`;
+    const spawn = (x: number, y: number, count: number) => {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.3 + Math.random() * 1.1;
+        sparkles.push({
+          x: x + (Math.random() - 0.5) * 10,
+          y: y + (Math.random() - 0.5) * 10,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed + 0.35,
+          size: 3.5 + Math.random() * 4.5,
+          alpha: 0.95,
+          decay: 0.02 + Math.random() * 0.018,
+          rot: Math.random() * Math.PI,
+          vRot: (Math.random() - 0.5) * 0.12,
+          color: colors[Math.floor(Math.random() * colors.length)],
+        });
       }
-      if (auraRef.current) {
-        auraRef.current.style.opacity = visible ? '1' : '0';
-        auraRef.current.style.transform = `translate3d(${auraX - 110}px, ${auraY - 110}px, 0)`;
+      if (sparkles.length > 70) {
+        sparkles.splice(0, sparkles.length - 70);
+      }
+    };
+
+    const drawFourPointStar = (x: number, y: number, r: number, rot: number, color: string, alpha: number) => {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 8;
+
+      ctx.beginPath();
+      const inner = r * 0.28;
+      for (let i = 0; i < 8; i++) {
+        const rad = i % 2 === 0 ? r : inner;
+        const a = (i * Math.PI) / 4;
+        if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    };
+
+    const tick = () => {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const s = sparkles[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.018;
+        s.rot += s.vRot;
+        s.alpha -= s.decay;
+        if (s.alpha <= 0) {
+          sparkles.splice(i, 1);
+          continue;
+        }
+        drawFourPointStar(s.x, s.y, s.size * (0.6 + s.alpha * 0.4), s.rot, s.color, s.alpha);
       }
       rafId = window.requestAnimationFrame(tick);
     };
 
     const onMove = (e: MouseEvent) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
-      visible = true;
-      const el = e.target as HTMLElement | null;
-      isHoveringInteractive = Boolean(
-        el?.closest('a, button, [role="button"], .neo-card, input, select, textarea')
-      );
+      const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+      if (dist > 7) {
+        spawn(e.clientX, e.clientY, dist > 25 ? 2 : 1);
+        lastX = e.clientX;
+        lastY = e.clientY;
+      }
     };
 
-    const onDown = () => {
-      isPressed = true;
-    };
-    const onUp = () => {
-      isPressed = false;
-    };
-    const onLeave = () => {
-      visible = false;
+    const onClick = (e: MouseEvent) => {
+      spawn(e.clientX, e.clientY, 6);
     };
 
     rafId = window.requestAnimationFrame(tick);
+    window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('mousemove', onMove, { passive: true });
-    window.addEventListener('mousedown', onDown, { passive: true });
-    window.addEventListener('mouseup', onUp, { passive: true });
-    document.addEventListener('mouseleave', onLeave);
+    window.addEventListener('mousedown', onClick, { passive: true });
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mousedown', onDown);
-      window.removeEventListener('mouseup', onUp);
-      document.removeEventListener('mouseleave', onLeave);
+      window.removeEventListener('mousedown', onClick);
     };
-  }, []);
+  }, [enabled]);
 
   if (!enabled) return null;
 
   return (
-    <>
-      <div
-        ref={auraRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-30 w-[220px] h-[220px] rounded-full opacity-0 transition-opacity duration-300"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(255,107,149,0.14) 0%, rgba(78,124,89,0.08) 45%, transparent 72%)',
-        }}
-      />
-      <div
-        ref={ringRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[60] w-7 h-7 rounded-full border-2 border-[#FF6B95]/70 bg-[#FF6B95]/10 opacity-0 transition-opacity duration-200 will-change-transform"
-      />
-    </>
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-[60]"
+    />
   );
 }
