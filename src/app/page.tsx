@@ -24,12 +24,12 @@ export default function Home() {
   } = useAppStore();
   const [globalNoticeOpen, setGlobalNoticeOpen] = useState(false);
 
-  // Secret shortcut: ?admin=1, #admin, or Ctrl+Shift+A
+  // Secret shortcut: ?cyiz=1, #cyiz, or Ctrl+Shift+A
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
       const checkAndTriggerAdmin = () => {
         const params = new URLSearchParams(window.location.search);
-        if (params.get('admin') === '1' || params.get('admin') === 'true' || window.location.hash === '#admin') {
+        if (params.get('cyiz') === '1' || params.get('cyiz') === 'true' || window.location.hash === '#cyiz') {
           if (isAdminAuthenticated) {
             setViewMode('admin');
           } else {

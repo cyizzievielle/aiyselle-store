@@ -117,12 +117,12 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
   // Admin Auth (Single Password Protection, Hidden)
   isAdminAuthenticated: false,
   adminPasswordModalOpen: false,
-  adminPassword: typeof window !== 'undefined' ? localStorage.getItem('aiyselle_admin_pwd') || 'aiyselle2026' : 'aiyselle2026',
+  adminPassword: typeof window !== 'undefined' ? localStorage.getItem('aiyselle_admin_pwd') || '1234' : '1234',
 
   openAdminAuthModal: () => set({ adminPasswordModalOpen: true }),
   closeAdminAuthModal: () => set({ adminPasswordModalOpen: false }),
   loginAdmin: (password: string) => {
-    const currentPass = get().adminPassword || 'aiyselle2026';
+    const currentPass = get().adminPassword || '1234';
     if (password === currentPass) {
       set({
         isAdminAuthenticated: true,

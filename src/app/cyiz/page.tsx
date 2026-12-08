@@ -3,11 +3,11 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 
-export default function AdminPage() {
+export default function CyizAdminPage() {
   const router = useRouter();
 
   useEffect(() => {
-    router.replace('/?admin=1');
+    router.replace('/?cyiz=1');
   }, [router]);
 
   return (
