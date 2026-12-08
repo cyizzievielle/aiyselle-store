@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Product, ProductVariant, ProductPriceItem } from '@/lib/types';
 import { useAppStore } from '@/lib/store';
+import { getProductPath } from '@/lib/product-url';
 import AppLogo from '@/components/ui/AppLogo';
 import {
   ArrowLeft,
@@ -40,9 +41,11 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
   const [linkCopied, setLinkCopied] = useState(false);
 
+  const productPath = getProductPath(product);
+
   const handleCopyProductLink = () => {
     if (typeof window === 'undefined') return;
-    const shareUrl = `${window.location.origin}/${product.id}`;
+    const shareUrl = `${window.location.origin}${productPath}`;
     navigator.clipboard?.writeText(shareUrl).catch(() => {});
     setLinkCopied(true);
     setTimeout(() => setLinkCopied(false), 1800);
@@ -202,7 +205,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
             <span className="text-slate-600">{product.category}</span>
             <span className="text-slate-300">/</span>
             <span className="px-2.5 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] font-black border border-pink-200 font-mono">
-              /{product.id}
+              {productPath}
             </span>
           </div>
 
@@ -210,7 +213,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
             type="button"
             onClick={handleCopyProductLink}
             className="neo-pill-tag text-[11px] font-black bg-white hover:bg-pink-50 border-slate-300"
-            title={`Salin link /${product.id}`}
+            title={`Salin link ${productPath}`}
           >
             {linkCopied ? (
               <>
@@ -220,7 +223,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
             ) : (
               <>
                 <Copy className="w-3.5 h-3.5 text-[#FF6B95]" />
-                <span>Salin /{product.id}</span>
+                <span>Salin Link</span>
               </>
             )}
           </button>

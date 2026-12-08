@@ -53,12 +53,13 @@ export default function StorefrontShell({ initialProductSlug }: StorefrontShellP
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const onPopState = () => {
-      const seg = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-      if (!seg) {
+      const parts = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase().split('/').filter(Boolean);
+      if (parts.length === 0) {
         closeAppDetail();
         return;
       }
-      const matched = products.find((p) => p.id.toLowerCase() === seg);
+      const lastSeg = parts[parts.length - 1];
+      const matched = products.find((p) => p.id.toLowerCase() === lastSeg);
       if (matched) {
         openAppDetail(matched);
       }

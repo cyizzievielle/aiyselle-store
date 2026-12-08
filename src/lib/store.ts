@@ -30,6 +30,7 @@ import {
   REPLY_TEMPLATES,
 } from './mock-data';
 import { getAppRules } from './app-rules';
+import { getProductPath } from './product-url';
 
 const getInitialCustomerSession = () => {
   if (typeof window === 'undefined')
@@ -454,8 +455,9 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
 
   // App Detail & Checkout Actions
   openAppDetail: (product: Product) => {
-    if (typeof window !== 'undefined' && window.location.pathname !== `/${product.id}`) {
-      window.history.pushState(null, '', `/${product.id}`);
+    const targetPath = getProductPath(product);
+    if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {
+      window.history.pushState(null, '', targetPath);
     }
     set({ detailProduct: product, viewMode: 'storefront' });
     if (typeof window !== 'undefined') {
