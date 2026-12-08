@@ -144,6 +144,16 @@ export interface XSettings {
   watchedProducts: string[];
 }
 
+export interface Testimonial {
+  id: string;
+  orderId: string;
+  customerName: string;
+  product: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
+}
+
 export interface ReplyTemplate {
   id: string;
   name: string;
@@ -206,6 +216,7 @@ export interface AppStoreState {
   orders: Order[];
   customers: Customer[];
   warranties: Warranty[];
+  testimonials: Testimonial[];
   renewals: Renew[];
   vouchers: Voucher[];
   transactions: Transaction[];
@@ -262,6 +273,13 @@ export interface AppStoreState {
     proofUrl?: string;
     isSellerFault?: boolean;
   }) => Warranty;
+  addTestimonial: (review: {
+    orderId: string;
+    customerName: string;
+    product: string;
+    rating: number;
+    comment: string;
+  }) => Testimonial;
   
   // Admin & Order actions
   setOrders: (orders: Order[]) => void;

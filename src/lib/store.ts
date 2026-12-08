@@ -12,6 +12,7 @@ import {
   Tweet,
   XSettings,
   ReplyTemplate,
+  Testimonial,
   AppStoreState,
   ViewMode,
   AdminTab,
@@ -65,6 +66,59 @@ const getInitialCustomerSession = () => {
   };
 };
 
+const DEFAULT_TESTIMONIALS: Testimonial[] = [
+  {
+    id: 'REV-001',
+    orderId: 'ORD-1001',
+    customerName: 'Nadia P.',
+    product: 'Netflix 1P1U',
+    rating: 5,
+    comment: 'Gila cepet banget 3 menit langsung dikirim lewat WA! Adminnya ramah poll, rekomen!',
+    createdAt: '2026-10-25T10:00:00.000Z',
+  },
+  {
+    id: 'REV-002',
+    orderId: 'ORD-1002',
+    customerName: 'Bima R.',
+    product: 'Spotify Famplan',
+    rating: 5,
+    comment: 'Sudah langganan 4 bulan disini aman sentosa no logout. Harganya paling masuk akal!',
+    createdAt: '2026-10-26T14:20:00.000Z',
+  },
+  {
+    id: 'REV-003',
+    orderId: 'ORD-1003',
+    customerName: 'Caca M.',
+    product: 'Canva Pro EDU',
+    rating: 5,
+    comment: 'Buat ngerjain tugas kampus ngebantu banget, akses semua template langsung kebuka!',
+    createdAt: '2026-10-27T09:15:00.000Z',
+  },
+  {
+    id: 'REV-004',
+    orderId: 'ORD-1004',
+    customerName: 'Putra K.',
+    product: 'ChatGPT Plus',
+    rating: 5,
+    comment: 'Sempat kendala login, klaim garansi langsung dapet replace baru ga pake ribet. Top!',
+    createdAt: '2026-10-28T16:40:00.000Z',
+  },
+];
+
+const getInitialTestimonials = (): Testimonial[] => {
+  if (typeof window === 'undefined') return DEFAULT_TESTIMONIALS;
+  try {
+    const raw = localStorage.getItem('aiyselle_testimonials');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {
+    console.error('Error reading testimonials', e);
+  }
+  return DEFAULT_TESTIMONIALS;
+};
+
 const initCustomer = getInitialCustomerSession();
 
 export const useAppStore = create<AppStoreState>((set, get) => ({
@@ -102,6 +156,7 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
   orders: MOCK_ORDERS,
   customers: MOCK_CUSTOMERS,
   warranties: MOCK_WARRANTIES,
+  testimonials: getInitialTestimonials(),
   renewals: MOCK_RENEWALS,
   vouchers: MOCK_VOUCHERS,
   transactions: MOCK_TRANSACTIONS,
@@ -449,6 +504,30 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
     });
 
     return newOrder;
+  },
+
+  addTestimonial: (review) => {
+    const existing = get().testimonials;
+    const newItem: Testimonial = {
+      id: `REV-${Date.now().toString().slice(-5)}`,
+      orderId: review.orderId,
+      customerName: review.customerName.trim() || 'Sobat Aiyselle',
+      product: review.product,
+      rating: Math.min(5, Math.max(1, review.rating)),
+      comment: review.comment.trim(),
+      createdAt: new Date().toISOString(),
+    };
+    const filtered = existing.filter((t) => t.orderId !== review.orderId);
+    const updated = [newItem, ...filtered];
+    set({ testimonials: updated });
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem('aiyselle_testimonials', JSON.stringify(updated));
+      } catch (e) {
+        console.error('Failed saving testimonial', e);
+      }
+    }
+    return newItem;
   },
 
   confirmOrderPaymentAuto: (orderId, credentials) => {

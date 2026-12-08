@@ -44,22 +44,51 @@ const BUDGET_RANGES = [
   { id: 'above-50k', label: '👑 Di atas 50rb', max: Infinity, min: 50000 },
 ];
 
-const REVIEWS = [
-  { name: 'Nadia S.', text: 'Kak prosesnya cuma 3 menit lgsg aktif netflixnya makasih yaa 🥺💖', app: 'Netflix' },
-  { name: 'Rizky P.', text: 'Canva nya beneran 1k dan aman bgt buat nugas kuliah, recommended!', app: 'Canva' },
-  { name: 'Alya M.', text: 'Admin ramah bgt, dibantuin login spotify sampe beres 👍', app: 'Spotify' },
-  { name: 'Dion K.', text: 'ChatGPT plus nya kenceng bgt, garansinya beneran amanah 🌟', app: 'ChatGPT' },
-];
+const maskBuyerName = (rawName: string): string => {
+  const trimmed = rawName.trim();
+  if (!trimmed) return 'Cu***';
+  return trimmed
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => (part.length <= 2 ? `${part[0]}*` : `${part.slice(0, 2)}***`))
+    .join(' ');
+};
 
 export default function StorefrontView() {
   const {
     products,
+    orders,
+    testimonials,
     openCheckout,
     detailProduct,
     openAppDetail,
     closeAppDetail,
     setViewMode,
   } = useAppStore();
+
+  // Top Buyers Leaderboard computed from non-refunded orders
+  const topBuyers = useMemo(() => {
+    const map = new Map<string, { name: string; count: number; totalSpend: number; lastProduct: string }>();
+    orders.forEach((o) => {
+      if (o.status === 'refunded') return;
+      const key = (o.customerWa || o.customerName).replace(/\D/g, '').slice(-9) || o.customerName.toLowerCase();
+      const prev = map.get(key);
+      if (prev) {
+        prev.count += 1;
+        prev.totalSpend += Number(o.amount) || 0;
+      } else {
+        map.set(key, {
+          name: o.customerName,
+          count: 1,
+          totalSpend: Number(o.amount) || 0,
+          lastProduct: o.product,
+        });
+      }
+    });
+    return Array.from(map.values())
+      .sort((a, b) => b.totalSpend - a.totalSpend || b.count - a.count)
+      .slice(0, 5);
+  }, [orders]);
   const [selectedCategory, setSelectedCategory] = useState('Semua');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBudget, setSelectedBudget] = useState('all');
@@ -630,30 +659,109 @@ export default function StorefrontView() {
         </div>
       </section>
 
+      {/* SECTION 6.5: LEADERBOARD PEMBELIAN (TOP BUYERS) */}
+      <section className="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-amber-50/70 via-white to-pink-50/70 border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#1E293B] space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-xl">🏆</span>
+              <h2 className="font-fun font-bold text-lg sm:text-xl text-[#0F172A]">
+                Leaderboard Pembeli Terbaik
+              </h2>
+              <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+                Top Sultans ✨
+              </span>
+            </div>
+            <p className="text-xs text-slate-500 font-medium mt-0.5">
+              Peringkat pelanggan paling aktif di Aiyselle Store (nama disensor sebagian demi privasi).
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          {topBuyers.map((buyer, idx) => {
+            const medals = ['🥇', '🥈', '🥉', '#4', '#5'];
+            const isTop3 = idx < 3;
+            return (
+              <div
+                key={`${buyer.name}-${idx}`}
+                className={`p-3.5 rounded-2xl border-2 border-[#1E293B] flex flex-col justify-between gap-2 ${
+                  idx === 0
+                    ? 'bg-gradient-to-br from-amber-100/80 to-white shadow-[3px_3px_0px_#FF6B95]'
+                    : 'bg-white shadow-[2.5px_2.5px_0px_#4E7C59]'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span
+                    className={`font-fun font-bold ${
+                      isTop3 ? 'text-xl' : 'text-xs px-2 py-0.5 rounded-full bg-slate-100 border border-slate-300 text-slate-700'
+                    }`}
+                  >
+                    {medals[idx]}
+                  </span>
+                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-[#2D6A4F] border border-emerald-200">
+                    {buyer.count}x Order
+                  </span>
+                </div>
+
+                <div>
+                  <p className="font-fun font-bold text-sm text-[#0F172A] truncate">
+                    {maskBuyerName(buyer.name)}
+                  </p>
+                  <p className="text-[11px] font-extrabold text-[#FF6B95]">
+                    Rp {buyer.totalSpend.toLocaleString('id-ID')}
+                  </p>
+                  <p className="text-[10px] text-slate-400 font-medium truncate mt-0.5">
+                    Favorit: {buyer.lastProduct}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {/* SECTION 7: LIVE CUSTIE REVIEWS TICKER */}
       <section className="space-y-3">
-        <div className="flex items-center gap-2">
-          <span className="font-fun font-bold text-lg text-[#0F172A]">
-            💬 Kata Custie Aiyselle&apos;s Store
-          </span>
-          <span className="text-xs text-slate-500 font-bold">• 100% Real Testimoni</span>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="font-fun font-bold text-lg text-[#0F172A]">
+              💬 Kata Custie Aiyselle&apos;s Store
+            </span>
+            <span className="text-xs text-slate-500 font-bold">
+              • {testimonials.length} Real Testimoni
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setViewMode('history')}
+            className="self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-pink-100 hover:bg-pink-200 text-[#E11D48] border border-pink-300 text-xs font-black cursor-pointer transition-colors"
+          >
+            ⭐ Sudah Order? Tulis Testimoni
+          </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {REVIEWS.map((rev) => (
+          {testimonials.slice(0, 8).map((rev) => (
             <div
-              key={rev.name}
-              className="p-3.5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] space-y-1.5"
+              key={rev.id}
+              className="p-3.5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] space-y-1.5 flex flex-col justify-between"
             >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-black text-[#0F172A]">{rev.name}</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-100 text-[#FF6B95]">
-                  {rev.app}
-                </span>
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-black text-[#0F172A] truncate">{rev.customerName}</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] shrink-0">
+                    {rev.product}
+                  </span>
+                </div>
+                <div className="text-[11px] text-amber-500 font-black tracking-wide">
+                  {'★'.repeat(rev.rating)}{'☆'.repeat(5 - rev.rating)}
+                </div>
+                <p className="text-xs text-slate-600 font-medium leading-relaxed">
+                  &ldquo;{rev.comment}&rdquo;
+                </p>
               </div>
-              <p className="text-xs text-slate-600 font-medium leading-relaxed">
-                &ldquo;{rev.text}&rdquo;
-              </p>
             </div>
           ))}
         </div>

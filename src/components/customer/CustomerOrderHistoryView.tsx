@@ -20,6 +20,7 @@ import {
   Image as ImageIcon,
   FileText,
   MessageCircle,
+  Star,
 } from 'lucide-react';
 import { getAppRules } from '@/lib/app-rules';
 
@@ -36,11 +37,16 @@ export default function CustomerOrderHistoryView() {
     openInvoiceForOrder,
     setWarrantyPreselectedOrderId,
     setViewMode,
+    testimonials,
+    addTestimonial,
   } = useAppStore();
 
   const [searchQuery, setSearchQuery] = useState(customerPhone || '');
   const [filterStatus, setFilterStatus] = useState<string>('all');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [reviewingOrderId, setReviewingOrderId] = useState<string | null>(null);
+  const [reviewRating, setReviewRating] = useState<number>(5);
+  const [reviewComment, setReviewComment] = useState<string>('');
 
   // Sync with logged in customer phone
   React.useEffect(() => {
@@ -590,6 +596,126 @@ export default function CustomerOrderHistoryView() {
                       </p>
                     </div>
                   )}
+
+                  {order.status === 'done' && (() => {
+                    const existingReview = testimonials.find((t) => t.orderId === order.id);
+                    const isReviewing = reviewingOrderId === order.id;
+
+                    if (existingReview) {
+                      return (
+                        <div className="p-3 rounded-2xl bg-pink-50/70 border border-pink-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                          <div className="space-y-0.5 min-w-0">
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-[11px] font-black text-[#FF6B95]">
+                                {'★'.repeat(existingReview.rating)}{'☆'.repeat(5 - existingReview.rating)}
+                              </span>
+                              <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                Testimoni Tampil di Beranda ✓
+                              </span>
+                            </div>
+                            <p className="text-[11px] text-slate-700 font-medium italic truncate">
+                              &ldquo;{existingReview.comment}&rdquo;
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    }
+
+                    if (isReviewing) {
+                      return (
+                        <div className="p-3.5 rounded-2xl bg-pink-50/80 border-2 border-[#FF6B95] space-y-2.5 animate-in fade-in">
+                          <div className="flex items-center justify-between">
+                            <span className="font-fun font-bold text-xs text-[#0F172A]">
+                              ⭐ Tulis Testimoni untuk {order.product}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setReviewingOrderId(null);
+                                setReviewComment('');
+                              }}
+                              className="text-[11px] font-bold text-slate-500 hover:text-[#0F172A] cursor-pointer"
+                            >
+                              Batal
+                            </button>
+                          </div>
+
+                          <div className="flex items-center gap-1">
+                            {[1, 2, 3, 4, 5].map((star) => (
+                              <button
+                                key={star}
+                                type="button"
+                                onClick={() => setReviewRating(star)}
+                                className="p-1 cursor-pointer transition-transform hover:scale-110"
+                                aria-label={`Beri ${star} bintang`}
+                              >
+                                <Star
+                                  className={`w-5 h-5 ${
+                                    star <= reviewRating
+                                      ? 'text-amber-400 fill-amber-400'
+                                      : 'text-slate-300'
+                                  }`}
+                                />
+                              </button>
+                            ))}
+                            <span className="text-[11px] font-bold text-slate-600 ml-1.5">
+                              ({reviewRating}/5)
+                            </span>
+                          </div>
+
+                          <textarea
+                            rows={2}
+                            value={reviewComment}
+                            onChange={(e) => setReviewComment(e.target.value)}
+                            placeholder="Ceritakan pengalaman belanjamu (misal: proses cepat 5 menit, admin ramah, akun lancar jaya)..."
+                            className="w-full px-3 py-2 rounded-xl border border-pink-300 bg-white text-xs font-medium text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#FF6B95]"
+                          />
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (!reviewComment.trim()) {
+                                alert('Mohon isi ulasan singkat terlebih dahulu ya kak!');
+                                return;
+                              }
+                              addTestimonial({
+                                orderId: order.id,
+                                customerName: customerName || order.customerName,
+                                product: order.product,
+                                rating: reviewRating,
+                                comment: reviewComment,
+                              });
+                              setReviewingOrderId(null);
+                              setReviewComment('');
+                              setReviewRating(5);
+                            }}
+                            className="neo-btn-primary py-2 px-4 text-xs font-fun font-bold cursor-pointer shadow-[2px_2px_0px_#4E7C59]"
+                          >
+                            ✨ Kirim Testimoni ke Beranda
+                          </button>
+                        </div>
+                      );
+                    }
+
+                    return (
+                      <div className="flex items-center justify-between p-2.5 rounded-2xl bg-pink-50/50 border border-pink-200">
+                        <span className="text-[11px] font-bold text-slate-700">
+                          💖 Puas dengan pesananmu? Yuk kasih rating &amp; testimoni!
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setReviewingOrderId(order.id);
+                            setReviewRating(5);
+                            setReviewComment('');
+                          }}
+                          className="px-3 py-1.5 rounded-xl bg-[#FF6B95] hover:bg-rose-500 text-white text-[11px] font-black cursor-pointer shrink-0 transition-colors"
+                        >
+                          ⭐ Beri Ulasan
+                        </button>
+                      </div>
+                    );
+                  })()}
 
                   {/* BOTTOM ACTION BUTTONS */}
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
