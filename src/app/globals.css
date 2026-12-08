@@ -475,42 +475,48 @@ html.dark .neo-input:focus {
   background-color: #0F172A;
 }
 
-html.dark .bg-white,
-html.dark .bg-white\/95,
-html.dark .bg-white\/90,
-html.dark .bg-white\/85,
-html.dark .bg-white\/80 {
+html.dark [class*="bg-white"] {
   background-color: #131C31 !important;
   color: #F1F5F9;
 }
 
-html.dark .bg-slate-50,
-html.dark .bg-slate-50\/70,
-html.dark .bg-slate-50\/50,
-html.dark .bg-slate-100 {
+html.dark [class*="bg-slate-50"],
+html.dark [class*="bg-slate-100"],
+html.dark [class*="bg-slate-200"] {
   background-color: #1E293B !important;
 }
 
-html.dark .bg-pink-50,
-html.dark .bg-pink-50\/80,
-html.dark .bg-pink-50\/70,
-html.dark .bg-pink-50\/60,
-html.dark .bg-pink-50\/50,
-html.dark .bg-rose-50,
-html.dark .bg-rose-50\/70 {
-  background-color: rgba(255, 107, 149, 0.12) !important;
+html.dark [class*="bg-pink-50"],
+html.dark [class*="bg-pink-100"],
+html.dark [class*="bg-pink-200"],
+html.dark [class*="bg-rose-50"],
+html.dark [class*="bg-rose-100"],
+html.dark [class*="bg-rose-200"] {
+  background-color: rgba(255, 107, 149, 0.16) !important;
 }
 
-html.dark .bg-emerald-50,
-html.dark .bg-emerald-50\/70,
-html.dark .bg-amber-50,
-html.dark .bg-amber-50\/80,
-html.dark .bg-sky-50 {
-  background-color: rgba(78, 124, 89, 0.15) !important;
+html.dark [class*="bg-emerald-50"],
+html.dark [class*="bg-emerald-100"],
+html.dark [class*="bg-emerald-200"],
+html.dark [class*="bg-teal-50"] {
+  background-color: rgba(78, 124, 89, 0.2) !important;
 }
 
-html.dark [class*="from-pink-"],
-html.dark [class*="from-amber-"] {
+html.dark [class*="bg-amber-50"],
+html.dark [class*="bg-amber-100"],
+html.dark [class*="bg-amber-200"] {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+}
+
+html.dark [class*="bg-sky-50"],
+html.dark [class*="bg-sky-100"],
+html.dark [class*="bg-purple-50"],
+html.dark [class*="bg-purple-100"],
+html.dark [class*="bg-indigo-50"] {
+  background-color: rgba(56, 189, 248, 0.14) !important;
+}
+
+html.dark [class*="bg-gradient-to-"]:not([class*="from-[#FF6B95]"]):not([class*="from-[#4E7C59]"]) {
   background-image: linear-gradient(135deg, #161F36 0%, #111827 55%, #132520 100%) !important;
 }
 
@@ -518,7 +524,9 @@ html.dark .text-\[\#0F172A\],
 html.dark .text-slate-900,
 html.dark .text-slate-800,
 html.dark .text-slate-700,
-html.dark .text-gray-900 {
+html.dark .text-gray-900,
+html.dark .text-gray-800,
+html.dark .text-gray-700 {
   color: #F1F5F9 !important;
 }
 
@@ -527,13 +535,56 @@ html.dark .text-slate-500 {
   color: #94A3B8 !important;
 }
 
+html.dark .text-rose-900,
+html.dark .text-rose-800,
+html.dark .text-rose-700,
+html.dark .text-pink-900 {
+  color: #FDA4AF !important;
+}
+
+html.dark .text-emerald-950,
+html.dark .text-emerald-900,
+html.dark .text-emerald-800,
+html.dark .text-emerald-700,
+html.dark .text-\[\#1E3A2F\],
+html.dark .text-\[\#2D6A4F\],
+html.dark .text-teal-900 {
+  color: #86EFAC !important;
+}
+
+html.dark .text-amber-950,
+html.dark .text-amber-900,
+html.dark .text-amber-800,
+html.dark .text-amber-700 {
+  color: #FDE68A !important;
+}
+
+html.dark .text-sky-950,
+html.dark .text-sky-900,
+html.dark .text-purple-900,
+html.dark .text-purple-800 {
+  color: #BAE6FD !important;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  color: #F8FAFC;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748B;
+}
+
 html.dark .border-\[\#1E293B\] {
   border-color: #334155 !important;
 }
 
 html.dark .border-slate-100,
 html.dark .border-slate-200,
-html.dark .border-slate-300 {
+html.dark .border-slate-300,
+html.dark .divide-slate-200 > :not(:last-child) {
   border-color: #293548 !important;
 }
 
