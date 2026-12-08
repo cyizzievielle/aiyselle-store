@@ -15,10 +15,53 @@ import WaBotModal from './WaBotModal';
 import { ShoppingBag, Database, CheckCircle2, Sparkles, X, Lock } from 'lucide-react';
 
 export default function AdminView() {
-  const { adminTab, setViewMode, setOrders, logoutAdmin } = useAppStore();
+  const { adminTab, setViewMode, setOrders, customers, addCustomer, logoutAdmin } = useAppStore();
   const [showDbModal, setShowDbModal] = useState(false);
   const [showWaBotModal, setShowWaBotModal] = useState(false);
   const isDbLive = isSupabaseConfigured();
+
+  // Sync registered customer accounts into Admin Customers list
+  useEffect(() => {
+    fetch('/api/customer-auth')
+      .then((r) => r.json())
+      .then((data) => {
+        if (data?.success && Array.isArray(data.accounts)) {
+          data.accounts.forEach((acc: {
+            id: string;
+            username: string;
+            displayName: string;
+            phone: string;
+            avatar?: string;
+            waVerified?: boolean;
+            createdAt?: string;
+          }) => {
+            const exists = useAppStore
+              .getState()
+              .customers.some(
+                (c) =>
+                  c.wa.replace(/\D/g, '') === acc.phone.replace(/\D/g, '') ||
+                  c.id === acc.id
+              );
+            if (!exists) {
+              addCustomer({
+                id: acc.id,
+                name: acc.displayName,
+                wa: acc.phone,
+                email: '',
+                joinDate: (acc.createdAt || new Date().toISOString()).split('T')[0],
+                totalOrders: 0,
+                totalSpend: 0,
+                activeSubscriptions: [],
+                avatar: acc.avatar || '🌸',
+                waVerified: Boolean(acc.waVerified),
+                notes: `@${acc.username}`,
+              });
+            }
+          });
+        }
+      })
+      .catch(() => {});
+  }, [addCustomer]);
 
   // Sync Supabase Orders & Realtime updates
   useEffect(() => {

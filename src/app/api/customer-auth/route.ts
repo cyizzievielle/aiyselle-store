@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import {
   isSupabaseConfigured,
+  supabase,
   findSupabaseCustomerAccount,
   insertSupabaseCustomerAccount,
 } from '@/lib/supabase';
@@ -162,6 +163,19 @@ export async function POST(req: NextRequest) {
           avatar: newAcc.avatar,
           wa_verified: true,
         });
+        if (supabase) {
+          await supabase.from('customers').upsert(
+            [
+              {
+                id: newAcc.id,
+                name: newAcc.displayName,
+                wa: newAcc.phone,
+                email: `@${newAcc.username}`,
+              },
+            ],
+            { onConflict: 'wa' }
+          );
+        }
       }
 
       return NextResponse.json({
@@ -258,4 +272,43 @@ export async function POST(req: NextRequest) {
     const message = err instanceof Error ? err.message : 'Terjadi kesalahan server';
     return NextResponse.json({ success: false, message }, { status: 500 });
   }
+}
+
+export async function GET() {
+  const list = Array.from(accountStore.values()).map((acc) => ({
+    id: acc.id,
+    username: acc.username,
+    displayName: acc.displayName,
+    phone: acc.phone,
+    avatar: acc.avatar,
+    waVerified: acc.waVerified,
+    createdAt: acc.createdAt,
+  }));
+
+  if (isSupabaseConfigured() && supabase) {
+    try {
+      const { data } = await supabase
+        .from('customer_accounts')
+        .select('id, username, display_name, phone, avatar, wa_verified, created_at')
+        .order('created_at', { ascending: false });
+      if (data && data.length > 0) {
+        return NextResponse.json({
+          success: true,
+          accounts: data.map((r) => ({
+            id: r.id,
+            username: r.username,
+            displayName: r.display_name,
+            phone: r.phone,
+            avatar: r.avatar || '🌸',
+            waVerified: r.wa_verified,
+            createdAt: r.created_at,
+          })),
+        });
+      }
+    } catch {
+      // fallback to memory store
+    }
+  }
+
+  return NextResponse.json({ success: true, accounts: list });
 }

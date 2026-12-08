@@ -122,6 +122,20 @@ const getInitialTestimonials = (): Testimonial[] => {
   return DEFAULT_TESTIMONIALS;
 };
 
+const getInitialCustomers = (): Customer[] => {
+  if (typeof window === 'undefined') return MOCK_CUSTOMERS;
+  try {
+    const raw = localStorage.getItem('aiyselle_customers');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {
+    console.error('Error reading customers', e);
+  }
+  return MOCK_CUSTOMERS;
+};
+
 const initCustomer = getInitialCustomerSession();
 
 export const useAppStore = create<AppStoreState>((set, get) => ({
@@ -158,7 +172,7 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
   // Data
   products: PRODUCTS,
   orders: MOCK_ORDERS,
-  customers: MOCK_CUSTOMERS,
+  customers: getInitialCustomers(),
   warranties: MOCK_WARRANTIES,
   testimonials: getInitialTestimonials(),
   renewals: MOCK_RENEWALS,
@@ -344,6 +358,35 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
     const isVerified = extra?.waVerified ?? existingCust?.waVerified ?? false;
     const finalUsername = extra?.username || '';
 
+    const updatedCustomers = existingCust
+      ? customers.map((c) =>
+          c.id === existingCust.id
+            ? {
+                ...c,
+                name: finalName,
+                avatar: finalAvatar,
+                waVerified: isVerified || c.waVerified,
+                notes: finalUsername ? `@${finalUsername}` : c.notes,
+              }
+            : c
+        )
+      : [
+          {
+            id: `CUST-${Date.now().toString().slice(-5)}`,
+            name: finalName,
+            wa: clean,
+            email: '',
+            joinDate: new Date().toISOString().split('T')[0],
+            totalOrders: 0,
+            totalSpend: 0,
+            activeSubscriptions: [],
+            avatar: finalAvatar,
+            waVerified: isVerified,
+            notes: finalUsername ? `@${finalUsername}` : 'Pelanggan Terdaftar',
+          },
+          ...customers,
+        ];
+
     if (typeof window !== 'undefined') {
       try {
         localStorage.setItem(
@@ -356,6 +399,7 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
             waVerified: isVerified,
           })
         );
+        localStorage.setItem('aiyselle_customers', JSON.stringify(updatedCustomers));
       } catch (e) {
         console.error(e);
       }
@@ -368,6 +412,7 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
       customerName: finalName,
       customerAvatar: finalAvatar,
       customerWaVerified: isVerified,
+      customers: updatedCustomers,
       otpModalOpen: false,
       tempPhone: '',
     });
