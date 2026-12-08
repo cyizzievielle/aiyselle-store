@@ -59,18 +59,18 @@ export default function ProductCard({ product }: ProductCardProps) {
   return (
     <div
       onClick={() => openAppDetail(product)}
-      className="neo-card p-5 flex flex-col relative bg-white group cursor-pointer hover:border-[#FF6B95] hover:shadow-[5px_5px_0px_#4E7C59] transition-all h-full"
+      className="neo-card p-3 sm:p-5 flex flex-col relative bg-white group cursor-pointer hover:border-[#FF6B95] hover:shadow-[5px_5px_0px_#4E7C59] transition-all h-full"
     >
       {/* Top Floating Badge */}
-      <div className="flex items-center justify-between mb-3 shrink-0">
+      <div className="flex items-center justify-between gap-1 mb-2 sm:mb-3 shrink-0">
         <span
-          className={`text-[11px] font-black px-2.5 py-0.5 rounded-full border ${theme.bg}`}
+          className={`text-[9.5px] sm:text-[11px] font-black px-2 sm:px-2.5 py-0.5 rounded-full border truncate ${theme.bg}`}
         >
           {theme.tag}
         </span>
 
         {product.badge && (
-          <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FF6B95] text-white border border-[#1E293B] shadow-[1.5px_1.5px_0px_#4E7C59] flex items-center gap-1 animate-pulse">
+          <span className="hidden sm:flex text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FF6B95] text-white border border-[#1E293B] shadow-[1.5px_1.5px_0px_#4E7C59] items-center gap-1 animate-pulse">
             <Flame className="w-2.5 h-2.5" />
             <span>{product.badge}</span>
           </span>
@@ -79,31 +79,31 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       {/* Main Card Info - Aligned to top for all cards */}
       <div className="flex-1 flex flex-col justify-start">
-        <div className="flex items-center gap-3 mb-2.5 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-2.5 shrink-0">
           {/* App official logo squircle */}
           <AppLogo
             product={product}
-            className="w-12 h-12 rounded-2xl shadow-[2.5px_2.5px_0px_#1E293B] group-hover:rotate-6 group-hover:scale-105 transition-transform"
-            textClassName="text-xl"
+            className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl shadow-[2px_2px_0px_#1E293B] sm:shadow-[2.5px_2.5px_0px_#1E293B] group-hover:rotate-6 group-hover:scale-105 transition-transform"
+            textClassName="text-lg sm:text-xl"
           />
 
           <div className="min-w-0 flex-1">
-            <h3 className="font-fun font-bold text-base sm:text-lg text-[#0F172A] truncate leading-tight group-hover:text-[#FF6B95] transition-colors">
+            <h3 className="font-fun font-bold text-sm sm:text-lg text-[#0F172A] truncate leading-tight group-hover:text-[#FF6B95] transition-colors">
               {product.name}
             </h3>
-            <span className="text-[11px] font-extrabold text-[#FF6B95] block">
+            <span className="text-[10.5px] sm:text-[11px] font-extrabold text-[#FF6B95] block">
               Mulai Rp {(lowestPrice / 1000).toFixed(0)}rb
             </span>
           </div>
         </div>
 
-        <p className="text-xs text-slate-600 line-clamp-2 min-h-[34px] mb-3 font-medium leading-relaxed">
+        <p className="hidden sm:line-clamp-2 text-xs text-slate-600 min-h-[34px] mb-3 font-medium leading-relaxed">
           {product.description}
         </p>
 
-        {/* Interactive Variant Tabs (if more than 1 variant) */}
+        {/* Interactive Variant Tabs (Desktop/Tablet) */}
         {availableVariants.length > 1 && (
-          <div className="mb-2.5">
+          <div className="hidden sm:block mb-2.5">
             <div className="text-[10px] font-black text-slate-500 uppercase tracking-wider mb-1">
               Pilih Paket:
             </div>
@@ -132,8 +132,8 @@ export default function ProductCard({ product }: ProductCardProps) {
           </div>
         )}
 
-        {/* Interactive Duration Pills with Live Price Selector */}
-        <div className="mb-3.5" onClick={(e) => e.stopPropagation()}>
+        {/* Interactive Duration Pills (Desktop/Tablet) */}
+        <div className="hidden sm:block mb-3.5" onClick={(e) => e.stopPropagation()}>
           <div className="text-[10px] font-black text-slate-500 uppercase tracking-wider mb-1">
             Pilihan Durasi:
           </div>
@@ -168,14 +168,14 @@ export default function ProductCard({ product }: ProductCardProps) {
       </div>
 
       {/* Footer Price & Interactive Action */}
-      <div className="pt-3 mt-auto border-t-2 border-slate-100 flex items-center justify-between shrink-0">
-        <div>
-          <span className="text-[10px] text-slate-400 line-through block font-mono">
+      <div className="pt-2 sm:pt-3 mt-auto border-t sm:border-t-2 border-slate-100 flex items-center justify-between gap-1 shrink-0">
+        <div className="min-w-0">
+          <span className="hidden sm:block text-[10px] text-slate-400 line-through font-mono">
             Rp {product.originalPrice.toLocaleString('id-ID')}
           </span>
           <div className="flex items-baseline gap-1">
-            <span className="text-xs text-slate-500 font-bold">Total:</span>
-            <span className="text-sm font-black text-[#FF6B95]">
+            <span className="hidden sm:inline text-xs text-slate-500 font-bold">Total:</span>
+            <span className="text-xs sm:text-sm font-black text-[#FF6B95]">
               Rp {selectedPriceObj.price.toLocaleString('id-ID')}
             </span>
           </div>
@@ -187,9 +187,10 @@ export default function ProductCard({ product }: ProductCardProps) {
             e.stopPropagation();
             openAppDetail(product);
           }}
-          className="inline-flex items-center gap-1 bg-[#FF6B95] hover:bg-[#E11D48] text-white font-black text-[10.5px] py-1 px-2.5 rounded-xl border-1.5 border-[#1E293B] shadow-[2px_2px_0px_#4E7C59] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1 bg-[#FF6B95] hover:bg-[#E11D48] text-white font-black text-[10px] sm:text-[10.5px] py-1 px-2 sm:px-2.5 rounded-xl border-1.5 border-[#1E293B] shadow-[1.5px_1.5px_0px_#4E7C59] sm:shadow-[2px_2px_0px_#4E7C59] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer shrink-0"
         >
-          <span>Detail &amp; Paket</span>
+          <span className="sm:hidden">Pilih</span>
+          <span className="hidden sm:inline">Detail &amp; Paket</span>
           <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" />
         </button>
       </div>

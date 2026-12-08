@@ -147,9 +147,9 @@ export default function StorefrontView() {
   }
 
   return (
-    <div className="space-y-6 sm:space-y-8 pb-20">
+    <div className="space-y-4 sm:space-y-8 pb-16 sm:pb-20">
       {/* SECTION 1: HERO BANNER (PINK & GREEN PASTEL PALETTE) */}
-      <section className="relative overflow-hidden rounded-2xl sm:rounded-[32px] border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#1E293B] sm:shadow-[6px_6px_0px_#1E293B] bg-gradient-to-br from-pink-100/90 via-[#FCFAF7] to-emerald-100/80 px-4 py-6 sm:px-10 sm:py-12">
+      <section className="relative overflow-hidden rounded-2xl sm:rounded-[32px] border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#1E293B] sm:shadow-[6px_6px_0px_#1E293B] bg-gradient-to-br from-pink-100/90 via-[#FCFAF7] to-emerald-100/80 px-4 py-5 sm:px-10 sm:py-12">
         {/* Floating Pastel Bubbles & Glow */}
         <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-pink-300/35 blur-3xl pointer-events-none -mr-20 -mt-20" />
         <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-emerald-300/35 blur-3xl pointer-events-none -ml-20 -mb-20" />
@@ -310,18 +310,18 @@ export default function StorefrontView() {
       </section>
 
       {/* SECTION 2: INTERACTIVE BUDGET FILTER & SMART FINDER WIDGET */}
-      <section className="p-5 sm:p-6 rounded-3xl bg-white border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#1E293B] space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <section className="p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border-[2.5px] border-[#1E293B] shadow-[3px_3px_0px_#1E293B] sm:shadow-[4px_4px_0px_#1E293B] space-y-2.5 sm:space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-base sm:text-lg font-fun font-bold text-[#0F172A]">
-                🎯 Filter Sesuai Budget Kamu
+              <span className="text-sm sm:text-lg font-fun font-bold text-[#0F172A]">
+                🎯 Filter Budget
               </span>
-              <span className="text-xs px-2.5 py-0.5 rounded-full bg-rose-100 text-[#FF6B95] font-black border border-rose-300">
+              <span className="text-[11px] sm:text-xs px-2 sm:px-2.5 py-0.5 rounded-full bg-rose-100 text-[#FF6B95] font-black border border-rose-300">
                 {filteredProducts.length} akun cocok
               </span>
             </div>
-            <p className="text-xs text-slate-500 font-medium">
+            <p className="hidden sm:block text-xs text-slate-500 font-medium">
               Pilih kisaran harga untuk menemukan paket akun yang paling pas dengan kantongmu
             </p>
           </div>
@@ -329,7 +329,7 @@ export default function StorefrontView() {
           <button
             type="button"
             onClick={() => setQuizModalOpen(true)}
-            className="neo-btn bg-amber-200 hover:bg-amber-300 text-xs py-2 px-4 shadow-[2px_2px_0px_#1E293B] shrink-0"
+            className="hidden sm:inline-flex neo-btn bg-amber-200 hover:bg-amber-300 text-xs py-2 px-4 shadow-[2px_2px_0px_#1E293B] shrink-0"
           >
             <Sparkles className="w-3.5 h-3.5 text-amber-700" />
             <span>Bingung Sharing / Private? Cek Kuis</span>
@@ -337,7 +337,7 @@ export default function StorefrontView() {
         </div>
 
         {/* Budget Pills Selector */}
-        <div className="flex flex-wrap gap-2 pt-1">
+        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 sm:gap-2 pt-0.5">
           {BUDGET_RANGES.map((b) => {
             const isSelected = selectedBudget === b.id;
             return (
@@ -345,11 +345,10 @@ export default function StorefrontView() {
                 key={b.id}
                 type="button"
                 onClick={() => setSelectedBudget(b.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer ${
-                  isSelected
-                    ? 'bg-[#1E293B] text-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#FF6B95]'
-                    : 'bg-slate-50 text-slate-700 border-2 border-slate-200 hover:border-slate-400'
-                }`}
+                className={`px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-black transition-all cursor-pointer shrink-0 ${isSelected
+                  ? 'bg-[#1E293B] text-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#FF6B95]'
+                  : 'bg-slate-50 text-slate-700 border-2 border-slate-200 hover:border-slate-400'
+                  }`}
               >
                 {b.label}
               </button>
@@ -546,19 +545,17 @@ export default function StorefrontView() {
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-4 py-2 rounded-full text-xs font-black transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
-                    isSelected
-                      ? 'bg-[#FF6B95] text-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B]'
-                      : 'bg-white text-[#0F172A] border-2 border-[#1E293B] hover:bg-slate-50 shadow-[2px_2px_0px_#1E293B]'
-                  }`}
+                  className={`px-4 py-2 rounded-full text-xs font-black transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${isSelected
+                    ? 'bg-[#FF6B95] text-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B]'
+                    : 'bg-white text-[#0F172A] border-2 border-[#1E293B] hover:bg-slate-50 shadow-[2px_2px_0px_#1E293B]'
+                    }`}
                 >
                   <span>{cat.label}</span>
                   <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                      isSelected
-                        ? 'bg-white/20 text-white'
-                        : 'bg-slate-100 text-slate-600'
-                    }`}
+                    className={`text-[10px] px-1.5 py-0.2 rounded-full ${isSelected
+                      ? 'bg-white/20 text-white'
+                      : 'bg-slate-100 text-slate-600'
+                      }`}
                   >
                     {count}
                   </span>
@@ -610,9 +607,9 @@ export default function StorefrontView() {
           )}
         </div>
 
-        {/* Product Cards Grid */}
+        {/* Product Cards Grid (2 columns compact on mobile, 4 on desktop) */}
         {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
             {filteredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -693,17 +690,15 @@ export default function StorefrontView() {
             return (
               <div
                 key={`${buyer.name}-${idx}`}
-                className={`min-w-[165px] sm:min-w-0 snap-start p-3.5 rounded-2xl border-2 border-[#1E293B] flex flex-col justify-between gap-2 ${
-                  idx === 0
-                    ? 'bg-gradient-to-br from-amber-100/80 to-white shadow-[3px_3px_0px_#FF6B95]'
-                    : 'bg-white shadow-[2.5px_2.5px_0px_#4E7C59]'
-                }`}
+                className={`min-w-[165px] sm:min-w-0 snap-start p-3.5 rounded-2xl border-2 border-[#1E293B] flex flex-col justify-between gap-2 ${idx === 0
+                  ? 'bg-gradient-to-br from-amber-100/80 to-white shadow-[3px_3px_0px_#FF6B95]'
+                  : 'bg-white shadow-[2.5px_2.5px_0px_#4E7C59]'
+                  }`}
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className={`font-fun font-bold ${
-                      isTop3 ? 'text-xl' : 'text-xs px-2 py-0.5 rounded-full bg-slate-100 border border-slate-300 text-slate-700'
-                    }`}
+                    className={`font-fun font-bold ${isTop3 ? 'text-xl' : 'text-xs px-2 py-0.5 rounded-full bg-slate-100 border border-slate-300 text-slate-700'
+                      }`}
                   >
                     {medals[idx]}
                   </span>
