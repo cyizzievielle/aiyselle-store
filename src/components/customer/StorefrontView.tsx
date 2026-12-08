@@ -55,7 +55,7 @@ const maskBuyerName = (rawName: string): string => {
     .join(' ');
 };
 
-export default function StorefrontView() {
+export default function StorefrontView({ initialCategory }: { initialCategory?: string } = {}) {
   const {
     products,
     orders,
@@ -90,7 +90,16 @@ export default function StorefrontView() {
       .sort((a, b) => b.totalSpend - a.totalSpend || b.count - a.count)
       .slice(0, 5);
   }, [orders]);
-  const [selectedCategory, setSelectedCategory] = useState('Semua');
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory || 'Semua');
+
+  useEffect(() => {
+    if (initialCategory) {
+      setSelectedCategory(initialCategory);
+      setTimeout(() => {
+        document.getElementById('katalog-produk')?.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+    }
+  }, [initialCategory]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBudget, setSelectedBudget] = useState('all');
   const [sortBy, setSortBy] = useState<'popular' | 'price-asc' | 'price-desc' | 'name'>('popular');

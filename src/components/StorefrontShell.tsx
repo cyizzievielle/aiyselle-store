@@ -18,9 +18,10 @@ import { ArrowUp } from 'lucide-react';
 
 interface StorefrontShellProps {
   initialProductSlug?: string;
+  initialCategory?: string;
 }
 
-export default function StorefrontShell({ initialProductSlug }: StorefrontShellProps) {
+export default function StorefrontShell({ initialProductSlug, initialCategory }: StorefrontShellProps) {
   const {
     viewMode,
     setViewMode,
@@ -129,7 +130,7 @@ export default function StorefrontShell({ initialProductSlug }: StorefrontShellP
         return isAdminAuthenticated ? <AdminView /> : <StorefrontView />;
       case 'storefront':
       default:
-        return <StorefrontView />;
+        return <StorefrontView initialCategory={initialCategory} />;
     }
   };
 
