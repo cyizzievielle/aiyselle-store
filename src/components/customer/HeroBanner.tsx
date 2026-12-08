@@ -7,7 +7,7 @@ const SLIDES = [
   {
     tag: 'promo gajian',
     title: 'Nonton & Desain Puas, Dompet Tetap Senyum! 🍓',
-    subtitle: 'Akun premium sharing legal, mulai dari 18 ribuan. Garansi penuh selama masa aktif!',
+    subtitle: 'Akun premium sharing (Blackmarket / BM), harga hemat mulai ribuan rupiah. Garansi penuh selama masa aktif!',
     accentBg: 'linear-gradient(135deg, #FFE4E6 0%, #FEF3C7 50%, #EDE9FE 100%)',
     badge: 'Diskon Up to 70%',
     badgeColor: 'bg-rose-500 text-white',

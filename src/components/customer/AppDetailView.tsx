@@ -105,7 +105,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
       list.push('Akses Penuh Fitur Eksklusif Pro');
     } else {
       list.push('Akses Fitur Premium Penuh Tanpa Iklan');
-      list.push('Akun Legal & Stabil');
+      list.push('Akun Blackmarket (BM) & Stabil');
     }
 
     // Standard guarantees
@@ -297,7 +297,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
             </div>
             <div className="flex items-center gap-1 text-[11px] font-black text-[#2D6A4F] bg-emerald-100/70 px-2.5 py-1 rounded-xl border border-emerald-300">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#4E7C59]" />
-              <span>Legal &amp; Terverifikasi</span>
+              <span>Blackmarket (BM) • Bergaransi</span>
             </div>
           </div>
         </div>
