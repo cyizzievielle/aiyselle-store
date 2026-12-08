@@ -267,6 +267,135 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    // ==========================================
+    // SET / UPDATE USERNAME & PASSWORD FROM PROFILE
+    // ==========================================
+    if (action === 'set-credentials') {
+      const phone = normalizePhone(String(body.phone || ''));
+      const rawUsername = normalizeUsername(String(body.username || ''));
+      const displayName = String(body.displayName || '').trim() || 'Sobat Aiyselle';
+      const newPassword = String(body.newPassword || '');
+      const avatar = String(body.avatar || '🌸');
+      const waVerified = Boolean(body.waVerified);
+
+      if (phone.length < 9) {
+        return NextResponse.json({ success: false, message: 'Nomor WhatsApp tidak valid.' }, { status: 400 });
+      }
+      if (!/^[a-z0-9_.]{3,24}$/.test(rawUsername)) {
+        return NextResponse.json(
+          { success: false, message: 'Username harus 3–24 karakter (huruf kecil, angka, titik, atau _).' },
+          { status: 400 }
+        );
+      }
+      if (newPassword && newPassword.length < 4) {
+        return NextResponse.json({ success: false, message: 'Password minimal 4 karakter.' }, { status: 400 });
+      }
+
+      // Find existing by phone
+      let existing: StoredAccount | null = null;
+      for (const acc of accountStore.values()) {
+        if (acc.phone === phone) {
+          existing = acc;
+          break;
+        }
+      }
+
+      // Ensure username isn't taken by another phone
+      const ownerOfUsername = accountStore.get(rawUsername);
+      if (ownerOfUsername && ownerOfUsername.phone !== phone) {
+        return NextResponse.json(
+          { success: false, message: `Username "@${rawUsername}" sudah dipakai akun lain.` },
+          { status: 409 }
+        );
+      }
+
+      if (existing) {
+        if (existing.username !== rawUsername) {
+          accountStore.delete(existing.username);
+        }
+        existing.username = rawUsername;
+        existing.displayName = displayName;
+        existing.avatar = avatar;
+        existing.waVerified = waVerified || existing.waVerified;
+        if (newPassword) {
+          existing.passwordHash = hashPassword(newPassword);
+        }
+        accountStore.set(rawUsername, existing);
+
+        if (isSupabaseConfigured() && supabase) {
+          await supabase
+            .from('customer_accounts')
+            .update({
+              username: existing.username,
+              display_name: existing.displayName,
+              avatar: existing.avatar,
+              wa_verified: existing.waVerified,
+              ...(newPassword ? { password_hash: existing.passwordHash } : {}),
+            })
+            .eq('phone', phone);
+        }
+
+        return NextResponse.json({
+          success: true,
+          message: 'Username & password berhasil diperbarui!',
+          account: {
+            id: existing.id,
+            username: existing.username,
+            displayName: existing.displayName,
+            phone: existing.phone,
+            avatar: existing.avatar,
+            waVerified: existing.waVerified,
+          },
+        });
+      }
+
+      if (!newPassword) {
+        return NextResponse.json(
+          { success: false, message: 'Silakan masukkan password baru (minimal 4 karakter).' },
+          { status: 400 }
+        );
+      }
+
+      const id = `ACC-${Date.now().toString(36).toUpperCase()}`;
+      const passwordHash = hashPassword(newPassword);
+      const created: StoredAccount = {
+        id,
+        username: rawUsername,
+        displayName,
+        phone,
+        passwordHash,
+        avatar,
+        waVerified,
+        createdAt: new Date().toISOString(),
+      };
+      accountStore.set(rawUsername, created);
+
+      if (isSupabaseConfigured()) {
+        await insertSupabaseCustomerAccount({
+          id: created.id,
+          username: created.username,
+          display_name: created.displayName,
+          phone: created.phone,
+          password_hash: created.passwordHash,
+          avatar: created.avatar,
+          wa_verified: created.waVerified,
+        });
+      }
+
+      return NextResponse.json({
+        success: true,
+        message: 'Username & password akun berhasil disimpan!',
+        account: {
+          id: created.id,
+          username: created.username,
+          displayName: created.displayName,
+          phone: created.phone,
+          avatar: created.avatar,
+          waVerified: created.waVerified,
+        },
+      });
+    }
+
     return NextResponse.json({ success: false, message: 'Aksi tidak valid.' }, { status: 400 });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Terjadi kesalahan server';

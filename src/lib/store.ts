@@ -360,32 +360,32 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
 
     const updatedCustomers = existingCust
       ? customers.map((c) =>
-          c.id === existingCust.id
-            ? {
-                ...c,
-                name: finalName,
-                avatar: finalAvatar,
-                waVerified: isVerified || c.waVerified,
-                notes: finalUsername ? `@${finalUsername}` : c.notes,
-              }
-            : c
-        )
-      : [
-          {
-            id: `CUST-${Date.now().toString().slice(-5)}`,
+        c.id === existingCust.id
+          ? {
+            ...c,
             name: finalName,
-            wa: clean,
-            email: '',
-            joinDate: new Date().toISOString().split('T')[0],
-            totalOrders: 0,
-            totalSpend: 0,
-            activeSubscriptions: [],
             avatar: finalAvatar,
-            waVerified: isVerified,
-            notes: finalUsername ? `@${finalUsername}` : 'Pelanggan Terdaftar',
-          },
-          ...customers,
-        ];
+            waVerified: isVerified || c.waVerified,
+            notes: finalUsername ? `@${finalUsername}` : c.notes,
+          }
+          : c
+      )
+      : [
+        {
+          id: `CUST-${Date.now().toString().slice(-5)}`,
+          name: finalName,
+          wa: clean,
+          email: '',
+          joinDate: new Date().toISOString().split('T')[0],
+          totalOrders: 0,
+          totalSpend: 0,
+          activeSubscriptions: [],
+          avatar: finalAvatar,
+          waVerified: isVerified,
+          notes: finalUsername ? `@${finalUsername}` : 'Pelanggan Terdaftar',
+        },
+        ...customers,
+      ];
 
     if (typeof window !== 'undefined') {
       try {
@@ -594,21 +594,21 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
       const updatedOrders = state.orders.map((o) =>
         o.id === orderId
           ? {
-              ...o,
-              status: 'done' as const,
-              accountUsername: credentials.username,
-              accountPassword: credentials.password,
-            }
+            ...o,
+            status: 'done' as const,
+            accountUsername: credentials.username,
+            accountPassword: credentials.password,
+          }
           : o
       );
       const updatedCurrentInvoice =
         state.currentInvoiceOrder?.id === orderId
           ? {
-              ...state.currentInvoiceOrder,
-              status: 'done' as const,
-              accountUsername: credentials.username,
-              accountPassword: credentials.password,
-            }
+            ...state.currentInvoiceOrder,
+            status: 'done' as const,
+            accountUsername: credentials.username,
+            accountPassword: credentials.password,
+          }
           : state.currentInvoiceOrder;
 
       return {
@@ -656,21 +656,21 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
       const updatedOrders = state.orders.map((o) =>
         o.id === orderId
           ? {
-              ...o,
-              status: 'processing' as const,
-              paymentProofUrl: proofUrl,
-              proofUploadedAt: now,
-            }
+            ...o,
+            status: 'processing' as const,
+            paymentProofUrl: proofUrl,
+            proofUploadedAt: now,
+          }
           : o
       );
       const updatedInvoice =
         state.currentInvoiceOrder?.id === orderId
           ? {
-              ...state.currentInvoiceOrder,
-              status: 'processing' as const,
-              paymentProofUrl: proofUrl,
-              proofUploadedAt: now,
-            }
+            ...state.currentInvoiceOrder,
+            status: 'processing' as const,
+            paymentProofUrl: proofUrl,
+            proofUploadedAt: now,
+          }
           : state.currentInvoiceOrder;
 
       return {
@@ -698,26 +698,26 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
       const updatedOrders = state.orders.map((o) =>
         o.id === id
           ? {
-              ...o,
-              accountUsername: username,
-              accountPassword: password,
-              accountProfilePin: profilePin || o.accountProfilePin,
-              accountRules: rules,
-              status: 'done' as const,
-            }
+            ...o,
+            accountUsername: username,
+            accountPassword: password,
+            accountProfilePin: profilePin || o.accountProfilePin,
+            accountRules: rules,
+            status: 'done' as const,
+          }
           : o
       );
 
       const updatedInvoice =
         state.currentInvoiceOrder?.id === id
           ? {
-              ...state.currentInvoiceOrder,
-              accountUsername: username,
-              accountPassword: password,
-              accountProfilePin: profilePin || state.currentInvoiceOrder.accountProfilePin,
-              accountRules: rules,
-              status: 'done' as const,
-            }
+            ...state.currentInvoiceOrder,
+            accountUsername: username,
+            accountPassword: password,
+            accountProfilePin: profilePin || state.currentInvoiceOrder.accountProfilePin,
+            accountRules: rules,
+            status: 'done' as const,
+          }
           : state.currentInvoiceOrder;
 
       return {
@@ -739,11 +739,11 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
         updatedCustomers = updatedCustomers.map((c) =>
           c.id === existingCustomer.id
             ? {
-                ...c,
-                totalOrders: c.totalOrders + 1,
-                totalSpend: c.totalSpend + order.amount,
-                activeSubscriptions: Array.from(new Set([...c.activeSubscriptions, order.product])),
-              }
+              ...c,
+              totalOrders: c.totalOrders + 1,
+              totalSpend: c.totalSpend + order.amount,
+              activeSubscriptions: Array.from(new Set([...c.activeSubscriptions, order.product])),
+            }
             : c
         );
       } else {
@@ -851,12 +851,12 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
           updatedOrders = updatedOrders.map((o) =>
             o.id === order.id
               ? {
-                  ...o,
-                  accountUsername: details.newCredentials?.username,
-                  accountPassword: details.newCredentials?.password || o.accountPassword,
-                  accountProfilePin: details.newCredentials?.pin || o.accountProfilePin,
-                  status: 'done' as const,
-                }
+                ...o,
+                accountUsername: details.newCredentials?.username,
+                accountPassword: details.newCredentials?.password || o.accountPassword,
+                accountProfilePin: details.newCredentials?.pin || o.accountProfilePin,
+                status: 'done' as const,
+              }
               : o
           );
         }
@@ -866,18 +866,18 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
         warranties: state.warranties.map((w) =>
           w.id === id
             ? {
-                ...w,
-                status: 'resolved',
-                refundAmount: actionType === 'refund' ? refundNominal : w.refundAmount,
-                refundProofUrl: details?.refundProofUrl || w.refundProofUrl,
-                solution:
-                  details?.solutionNote ||
-                  (actionType === 'replace'
-                    ? 'Akun baru telah dikirimkan ke WhatsApp customer 🌸'
-                    : actionType === 'refund'
+              ...w,
+              status: 'resolved',
+              refundAmount: actionType === 'refund' ? refundNominal : w.refundAmount,
+              refundProofUrl: details?.refundProofUrl || w.refundProofUrl,
+              solution:
+                details?.solutionNote ||
+                (actionType === 'replace'
+                  ? 'Akun baru telah dikirimkan ke WhatsApp customer 🌸'
+                  : actionType === 'refund'
                     ? `Dana sebesar Rp ${refundNominal.toLocaleString('id-ID')} telah di-refund ke ${w.refundMethod || 'rekening'} customer 💕`
                     : 'Kendala telah diselesaikan dengan ramah.'),
-              }
+            }
             : w
         ),
         orders: updatedOrders,
@@ -958,8 +958,8 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
         type === 'hashtag'
           ? 'hashtags'
           : type === 'buyKeyword'
-          ? 'buyKeywords'
-          : 'ignoreKeywords';
+            ? 'buyKeywords'
+            : 'ignoreKeywords';
       if (state.xSettings[key].includes(clean)) return state;
       return {
         xSettings: {
@@ -976,8 +976,8 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
         type === 'hashtag'
           ? 'hashtags'
           : type === 'buyKeyword'
-          ? 'buyKeywords'
-          : 'ignoreKeywords';
+            ? 'buyKeywords'
+            : 'ignoreKeywords';
       return {
         xSettings: {
           ...state.xSettings,
