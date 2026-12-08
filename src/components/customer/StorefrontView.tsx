@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useAppStore } from '@/lib/store';
 import ProductCard from './ProductCard';
 import AppDetailView from './AppDetailView';
@@ -8,6 +8,7 @@ import InfoNoticeModal from './InfoNoticeModal';
 import QuizModal from './QuizModal';
 import PricelistModal from './PricelistModal';
 import AppLogo from '@/components/ui/AppLogo';
+import { ScrollProgressBar, ScrollReveal, Tilt3D } from '@/components/ui/MotionEffects';
 import {
   Search,
   Sparkles,
@@ -96,6 +97,23 @@ export default function StorefrontView() {
   const [noticeModalOpen, setNoticeModalOpen] = useState(false);
   const [quizModalOpen, setQuizModalOpen] = useState(false);
   const [pricelistModalOpen, setPricelistModalOpen] = useState(false);
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        setScrollY(Math.min(400, window.scrollY || 0));
+        rafId = 0;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   // Filter & sort logic
   const filteredProducts = useMemo(() => {
@@ -148,18 +166,19 @@ export default function StorefrontView() {
 
   return (
     <div className="space-y-4 sm:space-y-8 pb-16 sm:pb-20 animate-fade-up">
+      <ScrollProgressBar />
       {/* SECTION 1: HERO BANNER (PINK & GREEN PASTEL PALETTE) */}
       <section className="relative overflow-hidden rounded-2xl sm:rounded-[32px] border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#1E293B] sm:shadow-[6px_6px_0px_#1E293B] bg-gradient-to-br from-pink-100/90 via-[#FCFAF7] to-emerald-100/80 px-4 py-5 sm:px-10 sm:py-12">
         {/* Floating Pastel Bubbles & Glow */}
         <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-pink-300/35 blur-3xl pointer-events-none -mr-20 -mt-20 animate-blob" />
         <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-emerald-300/35 blur-3xl pointer-events-none -ml-20 -mb-20 animate-blob" />
 
-        {/* Interactive Floating App Shortcut Icons (Desktop/Tablet) */}
+        {/* Interactive Floating App Shortcut Icons with Scroll Parallax (Desktop/Tablet) */}
         {[
-          { id: 'netflix', pos: 'top-6 left-8 animate-float' },
-          { id: 'spotify', pos: 'bottom-8 left-12 animate-float-delayed' },
-          { id: 'canva', pos: 'top-8 right-10 animate-float-delayed' },
-          { id: 'chatgpt', pos: 'bottom-8 right-12 animate-float' },
+          { id: 'netflix', pos: 'top-6 left-8 animate-float', depth: 0.08 },
+          { id: 'spotify', pos: 'bottom-8 left-12 animate-float-delayed', depth: -0.06 },
+          { id: 'canva', pos: 'top-8 right-10 animate-float-delayed', depth: 0.07 },
+          { id: 'chatgpt', pos: 'bottom-8 right-12 animate-float', depth: -0.07 },
         ].map((item) => {
           const prod = products.find((p) => p.id === item.id);
           if (!prod) return null;
@@ -169,6 +188,7 @@ export default function StorefrontView() {
               type="button"
               onClick={() => openAppDetail(prod)}
               title={`Lihat paket ${prod.name}`}
+              style={{ transform: `translateY(${(scrollY * item.depth).toFixed(1)}px)` }}
               className={`hidden md:flex absolute ${item.pos} z-10 p-1 rounded-2xl bg-white/90 border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] hover:scale-115 active:scale-95 transition-transform cursor-pointer`}
             >
               <AppLogo product={prod} className="w-10 h-10 rounded-xl shadow-none border-0" />
@@ -345,6 +365,7 @@ export default function StorefrontView() {
       </section>
 
       {/* SECTION 2: INTERACTIVE BUDGET FILTER & SMART FINDER WIDGET */}
+      <ScrollReveal>
       <section className="p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border-[2.5px] border-[#1E293B] shadow-[3px_3px_0px_#1E293B] sm:shadow-[4px_4px_0px_#1E293B] space-y-2.5 sm:space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
           <div>
@@ -391,8 +412,10 @@ export default function StorefrontView() {
           })}
         </div>
       </section>
+      </ScrollReveal>
 
-      {/* SECTION 3: TOP 4 SPOTLIGHT BESTSELLERS (INTERACTIVE CAROUSEL / BENTO) */}
+      {/* SECTION 3: TOP 4 SPOTLIGHT BESTSELLERS (INTERACTIVE 3D TILT) */}
+      <ScrollReveal delayMs={60}>
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -411,10 +434,10 @@ export default function StorefrontView() {
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
           {topBestsellers.map((item) => (
+            <Tilt3D key={item.product.id} maxTilt={6} className="rounded-[26px] h-full">
             <div
-              key={item.product.id}
               onClick={() => openAppDetail(item.product)}
-              className="neo-card p-4 flex flex-col justify-between bg-gradient-to-br from-white via-white to-pink-50/40 cursor-pointer group hover:border-[#FF6B95] transition-all"
+              className="neo-card p-4 flex flex-col justify-between bg-gradient-to-br from-white via-white to-pink-50/40 cursor-pointer group hover:border-[#FF6B95] transition-all h-full"
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
@@ -462,11 +485,14 @@ export default function StorefrontView() {
                 </button>
               </div>
             </div>
+            </Tilt3D>
           ))}
         </div>
       </section>
+      </ScrollReveal>
 
       {/* SECTION: HOW'S TO SHOP IN AIYSELLE STORE */}
+      <ScrollReveal delayMs={80}>
       <section className="bg-gradient-to-br from-pink-50 via-white to-emerald-50 rounded-3xl border-3 border-[#1E293B] p-5 sm:p-6 shadow-[5px_5px_0px_#1E293B]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 border-b-2 border-slate-200 pb-4">
           <div>
@@ -562,6 +588,7 @@ export default function StorefrontView() {
           </div>
         </div>
       </section>
+      </ScrollReveal>
 
       {/* SECTION 4: CATEGORY TABS & SORT CONTROLS */}
       <section className="space-y-3">
@@ -700,6 +727,7 @@ export default function StorefrontView() {
       </section>
 
       {/* SECTION 6.5: LEADERBOARD PEMBELIAN (TOP BUYERS) */}
+      <ScrollReveal delayMs={60}>
       <section className="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-amber-50/70 via-white to-pink-50/70 border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#1E293B] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -758,8 +786,10 @@ export default function StorefrontView() {
           })}
         </div>
       </section>
+      </ScrollReveal>
 
       {/* SECTION 7: LIVE CUSTIE REVIEWS TICKER */}
+      <ScrollReveal delayMs={80}>
       <section className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
@@ -835,6 +865,7 @@ export default function StorefrontView() {
           </a>
         </div>
       </section>
+      </ScrollReveal>
 
       {/* FLOATING WHATSAPP CUSTOMER CARE WIDGET */}
       <a

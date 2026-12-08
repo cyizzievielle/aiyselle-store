@@ -5,6 +5,7 @@ import { Product } from '@/lib/types';
 import { useAppStore } from '@/lib/store';
 import { ArrowRight, Sparkles, Check, Flame } from 'lucide-react';
 import AppLogo from '@/components/ui/AppLogo';
+import { Tilt3D } from '@/components/ui/MotionEffects';
 
 interface ProductCardProps {
   product: Product;
@@ -57,6 +58,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const theme = getCategoryTheme(product.category);
 
   return (
+    <Tilt3D maxTilt={4} className="h-full rounded-[26px]">
     <div
       onClick={() => openAppDetail(product)}
       className="neo-card p-3 sm:p-5 flex flex-col relative bg-white group cursor-pointer hover:border-[#FF6B95] hover:shadow-[5px_5px_0px_#4E7C59] transition-all h-full"
@@ -195,5 +197,6 @@ export default function ProductCard({ product }: ProductCardProps) {
         </button>
       </div>
     </div>
+    </Tilt3D>
   );
 }

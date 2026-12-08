@@ -1,0 +1,161 @@
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
+
+/**
+ * Slim top scroll-progress indicator driven by requestAnimationFrame.
+ */
+export function ScrollProgressBar() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    let rafId = 0;
+    const update = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight =
+        document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      setProgress(pct);
+      rafId = 0;
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return (
+    <div
+      className="fixed top-0 left-0 right-0 h-[3px] z-50 pointer-events-none bg-transparent"
+      aria-hidden="true"
+    >
+      <div
+        className="h-full bg-gradient-to-r from-[#FF6B95] via-[#FB7185] to-[#4E7C59] origin-left transition-transform duration-75"
+        style={{ transform: `scaleX(${progress})` }}
+      />
+    </div>
+  );
+}
+
+interface ScrollRevealProps {
+  children: React.ReactNode;
+  className?: string;
+  delayMs?: number;
+}
+
+/**
+ * Smooth IntersectionObserver scroll-reveal wrapper (fade + subtle upward glide).
+ */
+export function ScrollReveal({ children, className = '', delayMs = 0 }: ScrollRevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delayMs}ms` }}
+      className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
+        visible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-5 scale-[0.985]'
+      } ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+interface Tilt3DProps {
+  children: React.ReactNode;
+  className?: string;
+  maxTilt?: number;
+  onClick?: () => void;
+}
+
+/**
+ * Subtle, classy 3D perspective tilt card with soft specular glare on pointer hover.
+ */
+export function Tilt3D({ children, className = '', maxTilt = 5, onClick }: Tilt3DProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [style, setStyle] = useState<React.CSSProperties>({});
+  const [glare, setGlare] = useState<{ x: number; y: number; opacity: number }>({
+    x: 50,
+    y: 50,
+    opacity: 0,
+  });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    const rotY = (px - 0.5) * (maxTilt * 2);
+    const rotX = (0.5 - py) * (maxTilt * 2);
+
+    setStyle({
+      transform: `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(4px)`,
+      transition: 'transform 120ms ease-out',
+    });
+    setGlare({ x: px * 100, y: py * 100, opacity: 0.14 });
+  };
+
+  const handleMouseLeave = () => {
+    setStyle({
+      transform: 'perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0px)',
+      transition: 'transform 350ms cubic-bezier(0.16, 1, 0.3, 1)',
+    });
+    setGlare((g) => ({ ...g, opacity: 0 }));
+  };
+
+  return (
+    <div
+      ref={ref}
+      onClick={onClick}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={style}
+      className={`relative transform-gpu ${className}`}
+    >
+      {children}
+      <div
+        className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
+        style={{
+          opacity: glare.opacity,
+          background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.85), transparent 60%)`,
+        }}
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
