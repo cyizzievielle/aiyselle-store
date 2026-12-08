@@ -516,7 +516,17 @@ html.dark [class*="bg-indigo-50"] {
   background-color: rgba(56, 189, 248, 0.14) !important;
 }
 
-html.dark [class*="bg-gradient-to-"]:not([class*="from-[#FF6B95]"]):not([class*="from-[#4E7C59]"]) {
+html.dark [class*="bg-gradient-to-"][class*="from-pink-"],
+html.dark [class*="bg-gradient-to-"][class*="from-rose-"],
+html.dark [class*="bg-gradient-to-"][class*="from-amber-"],
+html.dark [class*="bg-gradient-to-"][class*="from-emerald-"],
+html.dark [class*="bg-gradient-to-"][class*="from-sky-"],
+html.dark [class*="bg-gradient-to-"][class*="from-purple-"],
+html.dark [class*="bg-gradient-to-"][class*="from-teal-"],
+html.dark .bg-\[\#FFFDF9\],
+html.dark .bg-\[\#FAF8F5\],
+html.dark .bg-\[\#FCFAF7\] {
+  background-color: #161F36 !important;
   background-image: linear-gradient(135deg, #161F36 0%, #111827 55%, #132520 100%) !important;
 }
 
