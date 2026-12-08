@@ -147,30 +147,36 @@ export default function StorefrontView() {
   }
 
   return (
-    <div className="space-y-8 pb-20">
+    <div className="space-y-6 sm:space-y-8 pb-20">
       {/* SECTION 1: HERO BANNER (PINK & GREEN PASTEL PALETTE) */}
-      <section className="relative overflow-hidden rounded-[32px] border-[2.5px] border-[#1E293B] shadow-[6px_6px_0px_#1E293B] bg-gradient-to-br from-pink-100/90 via-[#FCFAF7] to-emerald-100/80 px-6 py-10 sm:px-10 sm:py-12">
+      <section className="relative overflow-hidden rounded-2xl sm:rounded-[32px] border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#1E293B] sm:shadow-[6px_6px_0px_#1E293B] bg-gradient-to-br from-pink-100/90 via-[#FCFAF7] to-emerald-100/80 px-4 py-6 sm:px-10 sm:py-12">
         {/* Floating Pastel Bubbles & Glow */}
         <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-pink-300/35 blur-3xl pointer-events-none -mr-20 -mt-20" />
         <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-emerald-300/35 blur-3xl pointer-events-none -ml-20 -mb-20" />
 
-        <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center gap-4 sm:gap-5">
+        <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center gap-3.5 sm:gap-5">
           {/* Mascot Status Pill - Pink & Green Palette */}
           <div className="flex justify-center w-full">
-            <div className="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#4E7C59] text-xs font-black text-[#0F172A] select-none hover:scale-105 transition-transform">
-              <span className="w-2 h-2 rounded-full bg-[#FF6B95]" />
-              <span className="text-[#FF6B95]">Toko Resmi</span>
+            <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-3 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#4E7C59] text-[10px] sm:text-xs font-black text-[#0F172A] select-none">
+              <span className="inline-flex items-center gap-1">
+                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#FF6B95]" />
+                <span className="text-[#FF6B95]">Toko Resmi</span>
+              </span>
               <span className="text-slate-300">•</span>
-              <span className="w-2 h-2 rounded-full bg-[#4E7C59]" />
-              <span className="text-[#4E7C59]">Garansi Replace 100%</span>
-              <span className="text-slate-300">•</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-              <span className="text-emerald-700 font-extrabold">Buka 08.00–23.00 WIB</span>
+              <span className="inline-flex items-center gap-1">
+                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#4E7C59]" />
+                <span className="text-[#4E7C59]">Garansi Replace 100%</span>
+              </span>
+              <span className="text-slate-300 hidden sm:inline">•</span>
+              <span className="inline-flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="text-emerald-700 font-extrabold">08.00–23.00 WIB</span>
+              </span>
             </div>
           </div>
 
           {/* Main Title with Pink & Green Highlights */}
-          <h1 className="font-fun font-bold text-3xl sm:text-5xl lg:text-6xl text-[#0F172A] tracking-tight leading-tight max-w-3xl mx-auto">
+          <h1 className="font-fun font-bold text-2xl sm:text-5xl lg:text-6xl text-[#0F172A] tracking-tight leading-tight max-w-3xl mx-auto">
             Jajan Akun Digital,{' '}
             <span className="text-[#FF6B95] underline decoration-wavy decoration-pink-300 decoration-2">
               Full Garansi Replace
@@ -232,71 +238,73 @@ export default function StorefrontView() {
             </div>
           </div>
 
-          {/* Feature Badges Grid: Pink & Green Palette */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2 max-w-3xl mx-auto">
-            <button
-              type="button"
-              onClick={() => setViewMode('warranty')}
-              className="neo-pill-tag bg-pink-50 hover:bg-pink-100 border-pink-300 text-pink-900 font-bold"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#FF6B95]" />
-              <span>🛡️ Pusat Garansi &amp; Refund</span>
-            </button>
+          {/* Feature Badges Grid: Clean 2x2 on Mobile, Wrap on Desktop */}
+          <div className="w-full max-w-3xl mx-auto space-y-2 pt-1">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => setViewMode('warranty')}
+                className="neo-pill-tag justify-center bg-pink-50 hover:bg-pink-100 border-pink-300 text-pink-900 font-bold text-[11px] sm:text-xs"
+              >
+                <span>🛡️ Pusat Garansi</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setViewMode('history')}
-              className="neo-pill-tag bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-900 font-bold"
-            >
-              <FileText className="w-3.5 h-3.5 text-[#4E7C59]" />
-              <span>📜 Riwayat Pesanan Saya</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('history')}
+                className="neo-pill-tag justify-center bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-900 font-bold text-[11px] sm:text-xs"
+              >
+                <span>📜 Riwayat Order</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setQuizModalOpen(true)}
-              className="neo-pill-tag bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-900"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[#FF6B95]" />
-              <span>Kuis Rekomendasi</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setQuizModalOpen(true)}
+                className="neo-pill-tag justify-center bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-900 text-[11px] sm:text-xs"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-[#FF6B95] shrink-0" />
+                <span>Kuis Paket</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setPricelistModalOpen(true)}
-              className="neo-pill-tag bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-900"
-            >
-              <Zap className="w-3.5 h-3.5 text-[#4E7C59]" />
-              <span>Menu Pricelist</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setPricelistModalOpen(true)}
+                className="neo-pill-tag justify-center bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-900 text-[11px] sm:text-xs"
+              >
+                <Zap className="w-3.5 h-3.5 text-[#4E7C59] shrink-0" />
+                <span>Menu Pricelist</span>
+              </button>
+            </div>
 
-            <a
-              href="https://wa.me/6285175312601"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="neo-pill-tag bg-[#4E7C59] hover:bg-[#3D6647] text-white border-[#1E293B]"
-            >
-              <MessageCircle className="w-3.5 h-3.5 text-white" />
-              <span>WA: 0851-7531-2601</span>
-            </a>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <a
+                href="https://wa.me/6285175312601"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neo-pill-tag bg-[#4E7C59] hover:bg-[#3D6647] text-white border-[#1E293B] text-[11px] sm:text-xs"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-white shrink-0" />
+                <span>WA Admin</span>
+              </a>
 
-            <a
-              href="https://t.me/aiyselleproofs"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="neo-pill-tag bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-900"
-            >
-              <span>📢 Proofs: t.me/aiyselleproofs</span>
-            </a>
+              <a
+                href="https://t.me/aiyselleproofs"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neo-pill-tag bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-900 text-[11px] sm:text-xs"
+              >
+                <span>📢 Proofs</span>
+              </a>
 
-            <a
-              href="https://x.com/aiyselle"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="neo-pill-tag bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-800"
-            >
-              <span>𝕏 @aiyselle</span>
-            </a>
+              <a
+                href="https://x.com/aiyselle"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neo-pill-tag bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-800 text-[11px] sm:text-xs"
+              >
+                <span>𝕏 @aiyselle</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -367,7 +375,7 @@ export default function StorefrontView() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
           {topBestsellers.map((item) => (
             <div
               key={item.product.id}
@@ -447,10 +455,10 @@ export default function StorefrontView() {
           </button>
         </div>
 
-        {/* 5 Steps Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+        {/* 5 Steps Grid (Horizontal swipe on mobile, grid on desktop) */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 no-scrollbar sm:grid sm:grid-cols-2 lg:grid-cols-5 sm:overflow-visible sm:pb-0">
           {/* Step 1 */}
-          <div className="bg-white rounded-2xl border-2 border-[#1E293B] p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
+          <div className="min-w-[220px] sm:min-w-0 snap-start bg-white rounded-2xl border-2 border-[#1E293B] p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="w-8 h-8 rounded-xl bg-pink-100 border border-[#1E293B] flex items-center justify-center text-lg shadow-[1px_1px_0px_#1E293B]">💃🏻</span>
@@ -464,7 +472,7 @@ export default function StorefrontView() {
           </div>
 
           {/* Step 2 */}
-          <div className="bg-white rounded-2xl border-2 border-[#1E293B] p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
+          <div className="min-w-[220px] sm:min-w-0 snap-start bg-white rounded-2xl border-2 border-[#1E293B] p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="w-8 h-8 rounded-xl bg-emerald-100 border border-[#1E293B] flex items-center justify-center text-lg shadow-[1px_1px_0px_#1E293B]">📱</span>
@@ -478,7 +486,7 @@ export default function StorefrontView() {
           </div>
 
           {/* Step 3 */}
-          <div className="bg-white rounded-2xl border-2 border-[#1E293B] p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
+          <div className="min-w-[220px] sm:min-w-0 snap-start bg-white rounded-2xl border-2 border-[#1E293B] p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="w-8 h-8 rounded-xl bg-amber-100 border border-[#1E293B] flex items-center justify-center text-lg shadow-[1px_1px_0px_#1E293B]">💸</span>
@@ -492,7 +500,7 @@ export default function StorefrontView() {
           </div>
 
           {/* Step 4 */}
-          <div className="bg-white rounded-2xl border-2 border-[#1E293B] p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
+          <div className="min-w-[220px] sm:min-w-0 snap-start bg-white rounded-2xl border-2 border-[#1E293B] p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="w-8 h-8 rounded-xl bg-purple-100 border border-[#1E293B] flex items-center justify-center text-lg shadow-[1px_1px_0px_#1E293B]">🧸</span>
@@ -506,7 +514,7 @@ export default function StorefrontView() {
           </div>
 
           {/* Step 5 */}
-          <div className="bg-rose-50 rounded-2xl border-2 border-rose-300 p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform sm:col-span-2 lg:col-span-1">
+          <div className="min-w-[220px] sm:min-w-0 snap-start bg-rose-50 rounded-2xl border-2 border-rose-300 p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform sm:col-span-2 lg:col-span-1">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="w-8 h-8 rounded-xl bg-rose-200 border border-[#1E293B] flex items-center justify-center text-lg shadow-[1px_1px_0px_#1E293B]">🥺</span>
@@ -678,14 +686,14 @@ export default function StorefrontView() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 no-scrollbar sm:grid sm:grid-cols-2 lg:grid-cols-5 sm:overflow-visible sm:pb-0">
           {topBuyers.map((buyer, idx) => {
             const medals = ['🥇', '🥈', '🥉', '#4', '#5'];
             const isTop3 = idx < 3;
             return (
               <div
                 key={`${buyer.name}-${idx}`}
-                className={`p-3.5 rounded-2xl border-2 border-[#1E293B] flex flex-col justify-between gap-2 ${
+                className={`min-w-[165px] sm:min-w-0 snap-start p-3.5 rounded-2xl border-2 border-[#1E293B] flex flex-col justify-between gap-2 ${
                   idx === 0
                     ? 'bg-gradient-to-br from-amber-100/80 to-white shadow-[3px_3px_0px_#FF6B95]'
                     : 'bg-white shadow-[2.5px_2.5px_0px_#4E7C59]'
@@ -742,11 +750,11 @@ export default function StorefrontView() {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 no-scrollbar sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:pb-0">
           {testimonials.slice(0, 8).map((rev) => (
             <div
               key={rev.id}
-              className="p-3.5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] space-y-1.5 flex flex-col justify-between"
+              className="min-w-[250px] sm:min-w-0 snap-start p-3.5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] space-y-1.5 flex flex-col justify-between"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">

@@ -79,29 +79,29 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
       </div>
 
       {/* Main Header Bar */}
-      <header className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-3">
+      <header className="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
         {/* Brand Logo & Mascots */}
         <div
           onClick={() => setViewMode('storefront')}
-          className="flex items-center gap-3 cursor-pointer group select-none"
+          className="flex items-center gap-2 sm:gap-3 cursor-pointer group select-none min-w-0"
         >
-          <div className="relative">
+          <div className="relative shrink-0">
             <img
               src="/images/aiyselle-logo.svg"
               alt="Aiyselle Store Logo"
-              className="w-11 h-11 object-contain group-hover:scale-105 group-hover:rotate-3 transition-transform"
+              className="w-9 h-9 sm:w-11 sm:h-11 object-contain group-hover:scale-105 group-hover:rotate-3 transition-transform"
             />
-            <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border border-[#1E293B] flex items-center justify-center text-[8px] font-black text-white">
+            <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-emerald-500 border border-[#1E293B] flex items-center justify-center text-[7px] sm:text-[8px] font-black text-white">
               ✓
             </span>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="font-fun font-bold text-xl sm:text-2xl text-[#0F172A] tracking-tight">
+              <span className="font-fun font-bold text-base sm:text-2xl text-[#0F172A] tracking-tight truncate">
                 Aiyselle&apos;s <span className="text-[#FF6B95]">Store</span>
               </span>
-              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-pink-100 border border-pink-300 text-[#FF6B95] font-black shadow-[1.5px_1.5px_0px_#4E7C59] hidden sm:inline-flex items-center gap-1">
+              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-pink-100 border border-pink-300 text-[#FF6B95] font-black shadow-[1.5px_1.5px_0px_#4E7C59] hidden lg:inline-flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#FF6B95]" />
                 <span>Full Garansi Replace 100% Anti-Macet</span>
               </span>
@@ -113,9 +113,9 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
         </div>
 
         {/* Right Navigation Controls */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Mode Switcher (Customer Nav vs Admin) */}
-          <div className="flex items-center bg-slate-100 p-1 rounded-full border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          {/* Desktop Mode Switcher (Hidden on Mobile, moved to clean mobile bar below) */}
+          <div className="hidden sm:flex items-center bg-slate-100 p-1 rounded-full border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
             <button
               type="button"
               onClick={() => setViewMode('storefront')}
@@ -139,8 +139,7 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Garansi &amp; Refund</span>
-              <span className="sm:hidden">Garansi</span>
+              <span>Garansi &amp; Refund</span>
             </button>
 
             <button
@@ -153,8 +152,7 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
               }`}
             >
               <FileText className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Riwayat Order</span>
-              <span className="sm:hidden">Riwayat</span>
+              <span>Riwayat Order</span>
             </button>
 
             {/* Admin tab is only visible when admin is authenticated */}
@@ -178,7 +176,7 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenNotice}
-            className="sm:hidden w-9 h-9 rounded-full bg-emerald-100 border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center text-xs font-bold shrink-0"
+            className="sm:hidden w-8 h-8 rounded-full bg-emerald-100 border-2 border-[#1E293B] shadow-[1.5px_1.5px_0px_#1E293B] flex items-center justify-center text-xs font-bold shrink-0"
             title="S&K & Panduan"
           >
             📋
@@ -245,6 +243,67 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
           )}
         </div>
       </header>
+
+      {/* Mobile Clean 2nd-Row Navigation Bar */}
+      <div className="sm:hidden px-3 pb-2 pt-0.5">
+        <div
+          className={`grid ${isAdminAuthenticated ? 'grid-cols-4' : 'grid-cols-3'} gap-1 bg-slate-100 p-1 rounded-2xl border-2 border-[#1E293B]`}
+        >
+          <button
+            type="button"
+            onClick={() => setViewMode('storefront')}
+            className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl text-[11px] font-black transition-all cursor-pointer whitespace-nowrap ${
+              viewMode === 'storefront'
+                ? 'bg-[#FF6B95] text-white shadow-xs'
+                : 'text-[#0F172A]'
+            }`}
+          >
+            <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+            <span>Toko</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setViewMode('warranty')}
+            className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl text-[11px] font-black transition-all cursor-pointer whitespace-nowrap ${
+              viewMode === 'warranty'
+                ? 'bg-[#FF6B95] text-white shadow-xs'
+                : 'text-[#0F172A]'
+            }`}
+          >
+            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+            <span>Garansi</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setViewMode('history')}
+            className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl text-[11px] font-black transition-all cursor-pointer whitespace-nowrap ${
+              viewMode === 'history'
+                ? 'bg-[#FF6B95] text-white shadow-xs'
+                : 'text-[#0F172A]'
+            }`}
+          >
+            <FileText className="w-3.5 h-3.5 shrink-0" />
+            <span>Riwayat</span>
+          </button>
+
+          {isAdminAuthenticated && (
+            <button
+              type="button"
+              onClick={() => setViewMode(viewMode === 'admin' ? 'storefront' : 'admin')}
+              className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl text-[11px] font-black transition-all cursor-pointer whitespace-nowrap ${
+                viewMode === 'admin'
+                  ? 'bg-[#4E7C59] text-white shadow-xs'
+                  : 'bg-emerald-100 text-[#2D6A4F]'
+              }`}
+            >
+              <span>⚡</span>
+              <span>Admin</span>
+            </button>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
