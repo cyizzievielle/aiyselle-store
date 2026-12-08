@@ -25,7 +25,53 @@ import {
   AtSign,
   Edit3,
   ArrowLeft,
+  Image as ImageIcon,
 } from 'lucide-react';
+
+const BANNER_PRESETS: { id: string; label: string; gradient: string }[] = [
+  {
+    id: 'strawberry-matcha',
+    label: 'Strawberry Matcha',
+    gradient: 'linear-gradient(135deg, #FF6B95 0%, #FF8FAB 48%, #4E7C59 100%)',
+  },
+  {
+    id: 'sakura-sunset',
+    label: 'Sakura Sunset',
+    gradient: 'linear-gradient(135deg, #F43F5E 0%, #FB7185 50%, #FBBF24 100%)',
+  },
+  {
+    id: 'matcha-latte',
+    label: 'Matcha Latte',
+    gradient: 'linear-gradient(135deg, #2D6A4F 0%, #4E7C59 55%, #A7F3D0 100%)',
+  },
+  {
+    id: 'midnight-aurora',
+    label: 'Midnight Aurora',
+    gradient: 'linear-gradient(135deg, #0F172A 0%, #312E81 55%, #FF6B95 100%)',
+  },
+  {
+    id: 'cotton-candy',
+    label: 'Cotton Candy',
+    gradient: 'linear-gradient(135deg, #EC4899 0%, #A855F7 55%, #38BDF8 100%)',
+  },
+  {
+    id: 'peach-cream',
+    label: 'Peach Cream',
+    gradient: 'linear-gradient(135deg, #FB7185 0%, #FDBA74 60%, #FEF08A 100%)',
+  },
+];
+
+const getBannerStyle = (bannerVal: string): React.CSSProperties => {
+  if (bannerVal && (bannerVal.startsWith('data:image') || bannerVal.startsWith('http'))) {
+    return {
+      backgroundImage: `url(${bannerVal})`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    };
+  }
+  const preset = BANNER_PRESETS.find((b) => b.id === bannerVal) || BANNER_PRESETS[0];
+  return { backgroundImage: preset.gradient };
+};
 
 const CUTE_AVATARS = [
   '🌸',
@@ -58,6 +104,7 @@ export default function ProfileModal() {
     customerName,
     customerPhone,
     customerAvatar,
+    customerBanner,
     customerWaVerified,
     customerVerificationCode,
     updateCustomerProfile,
@@ -71,6 +118,7 @@ export default function ProfileModal() {
   const [nameInput, setNameInput] = useState('');
   const [phoneInput, setPhoneInput] = useState('');
   const [avatarInput, setAvatarInput] = useState('🌸');
+  const [bannerInput, setBannerInput] = useState('strawberry-matcha');
   const [modalMode, setModalMode] = useState<'view' | 'edit'>('view');
   const [showSecurityFields, setShowSecurityFields] = useState(false);
   const [usernameInput, setUsernameInput] = useState('');
@@ -94,8 +142,9 @@ export default function ProfileModal() {
   const [saveSuccessNotice, setSaveSuccessNotice] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const bannerInputRef = useRef<HTMLInputElement>(null);
 
-  // Sync state when modal opens or customer changes
+  // Sync state & lookup server account when modal opens
   useEffect(() => {
     if (profileModalOpen) {
       setNameInput(customerName || 'Sobat Aiyselle');
@@ -104,6 +153,7 @@ export default function ProfileModal() {
       if (cleanPhone.startsWith('0')) cleanPhone = cleanPhone.substring(1);
       setPhoneInput(cleanPhone);
       setAvatarInput(customerAvatar || '🌸');
+      setBannerInput(customerBanner || 'strawberry-matcha');
       setUsernameInput(customerUsername || '');
       setNewPasswordInput('');
       setShowSecurityFields(false);
@@ -117,8 +167,31 @@ export default function ProfileModal() {
       setVerifyNotice(null);
       setSaveSuccessNotice(false);
       setActiveTab('profile');
+
+      if (customerPhone) {
+        fetch('/api/customer-auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'lookup', phone: customerPhone }),
+        })
+          .then((r) => r.json())
+          .then((data) => {
+            if (data?.success && data.account) {
+              const acc = data.account;
+              if (acc.username) setUsernameInput(acc.username);
+              if (acc.banner) setBannerInput(acc.banner);
+              if (acc.avatar) setAvatarInput(acc.avatar);
+              loginCustomer(acc.phone, acc.displayName, acc.avatar, {
+                username: acc.username,
+                waVerified: acc.waVerified,
+                banner: acc.banner,
+              });
+            }
+          })
+          .catch(() => {});
+      }
     }
-  }, [profileModalOpen, customerName, customerPhone, customerAvatar]);
+  }, [profileModalOpen, customerName, customerPhone, customerAvatar, customerBanner, customerUsername, loginCustomer]);
 
   // Countdown timer for OTP
   useEffect(() => {
@@ -164,6 +237,44 @@ export default function ProfileModal() {
           setAvatarInput(compressedDataUrl);
         }
         setIsUploadingPhoto(false);
+      };
+      img.src = event.target?.result as string;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  // Handle custom banner upload with 640x220 canvas compression
+  const handleBannerUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      alert('Mohon pilih file gambar (JPG, PNG, atau WebP).');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const targetW = 640;
+        const targetH = 220;
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          const imgRatio = img.width / img.height;
+          const targetRatio = targetW / targetH;
+          let sx = 0, sy = 0, sw = img.width, sh = img.height;
+          if (imgRatio > targetRatio) {
+            sw = img.height * targetRatio;
+            sx = (img.width - sw) / 2;
+          } else {
+            sh = img.width / targetRatio;
+            sy = (img.height - sh) / 2;
+          }
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+          setBannerInput(canvas.toDataURL('image/jpeg', 0.8));
+        }
       };
       img.src = event.target?.result as string;
     };
@@ -273,6 +384,7 @@ export default function ProfileModal() {
             displayName: nameInput.trim() || 'Sobat Aiyselle',
             newPassword: newPasswordInput,
             avatar: avatarInput,
+            banner: bannerInput,
             waVerified: nextVerified,
           }),
         });
@@ -292,12 +404,14 @@ export default function ProfileModal() {
       loginCustomer(clean, nameInput.trim() || 'Sobat Aiyselle', avatarInput, {
         username: savedUsername,
         waVerified: nextVerified,
+        banner: bannerInput,
       });
     } else {
       updateCustomerProfile({
         name: nameInput.trim() || 'Sobat Aiyselle',
         phone: clean,
         avatar: avatarInput,
+        banner: bannerInput,
         waVerified: nextVerified,
       });
     }
@@ -326,20 +440,37 @@ export default function ProfileModal() {
   return (
     <div className="modal-overlay p-3 sm:p-4" onClick={closeProfileModal}>
       <div
-        className="modal-sheet max-w-lg w-full text-[#0F172A] relative animate-in zoom-in-95 duration-200 bg-white !p-0 overflow-hidden flex flex-col max-h-[90vh]"
+        className="modal-sheet max-w-lg w-full text-[#0F172A] relative animate-in zoom-in-95 duration-200 bg-white !p-0 !border !border-slate-200/80 !shadow-2xl !rounded-[28px] overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* ========================================== */}
         {/* VIEW PROFILE MODE (DEFAULT FIRST SCREEN) */}
         {/* ========================================== */}
         {modalMode === 'view' ? (
-          <div className="overflow-y-auto">
-            {/* Cover Banner */}
-            <div className="relative h-24 bg-gradient-to-r from-[#FF6B95] via-[#FF8FAB] to-[#4E7C59] p-4 flex items-start justify-end">
+          <div className="overflow-y-auto animate-in fade-in duration-200">
+            {/* Customizable Cover Banner */}
+            <div
+              className="relative h-28 sm:h-32 p-3.5 flex items-start justify-between transition-all duration-300"
+              style={getBannerStyle(bannerInput)}
+            >
+              <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10 pointer-events-none" />
+              <button
+                type="button"
+                onClick={() => {
+                  setModalMode('edit');
+                  setActiveTab('profile');
+                }}
+                className="relative z-10 px-2.5 py-1 rounded-full bg-black/35 hover:bg-black/50 backdrop-blur-md text-white text-[11px] font-bold flex items-center gap-1.5 cursor-pointer transition-all"
+                title="Ganti Banner Sampul"
+              >
+                <ImageIcon className="w-3 h-3" />
+                <span>Ganti Banner</span>
+              </button>
+
               <button
                 type="button"
                 onClick={closeProfileModal}
-                className="w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-slate-200 flex items-center justify-center text-slate-700 font-bold text-xs cursor-pointer shadow-xs"
+                className="relative z-10 w-8 h-8 rounded-full bg-white/85 hover:bg-white backdrop-blur-md flex items-center justify-center text-slate-700 font-bold text-xs cursor-pointer shadow-sm transition-all"
                 aria-label="Tutup"
               >
                 ✕
@@ -347,10 +478,10 @@ export default function ProfileModal() {
             </div>
 
             {/* Profile Identity */}
-            <div className="px-5 pb-5 -mt-11 space-y-4">
+            <div className="px-5 pb-5 -mt-11 relative z-10 space-y-4">
               <div className="flex items-end justify-between gap-3">
                 <div className="relative shrink-0">
-                  <div className="w-20 h-20 rounded-3xl bg-white border-[3px] border-[#1E293B] shadow-[3px_3px_0px_#1E293B] flex items-center justify-center overflow-hidden">
+                  <div className="w-20 h-20 rounded-3xl bg-white ring-4 ring-white shadow-lg flex items-center justify-center overflow-hidden">
                     {isImageAvatar ? (
                       <img src={avatarInput} alt="Avatar" className="w-full h-full object-cover" />
                     ) : (
@@ -368,7 +499,7 @@ export default function ProfileModal() {
                 </div>
 
                 {customerWaVerified ? (
-                  <span className="mb-1 text-[11px] font-black px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 inline-flex items-center gap-1">
+                  <span className="mb-1 text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1 shadow-xs">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                     <span>Verified Member</span>
                   </span>
@@ -379,7 +510,7 @@ export default function ProfileModal() {
                       setModalMode('edit');
                       setActiveTab('verify');
                     }}
-                    className="mb-1 text-[11px] font-black px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 cursor-pointer transition-colors"
+                    className="mb-1 text-[11px] font-bold px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 cursor-pointer transition-colors"
                   >
                     ⚡ Verifikasi WA
                   </button>
@@ -390,23 +521,23 @@ export default function ProfileModal() {
                 <h3 className="font-fun font-bold text-xl text-[#0F172A] leading-tight">
                   {nameInput || customerName || 'Sobat Aiyselle'}
                 </h3>
-                <p className="text-xs font-semibold text-slate-500 mt-0.5">
+                <p className="text-xs font-medium text-slate-500 mt-0.5">
                   {customerUsername ? `@${customerUsername}` : 'Pelanggan Aiyselle Store'}
                 </p>
               </div>
 
               {/* Member Stats */}
               <div className="grid grid-cols-2 gap-2.5">
-                <div className="p-3 rounded-2xl bg-pink-50/70 border border-pink-200">
-                  <span className="text-[10.5px] font-bold text-slate-500 block">
+                <div className="p-3.5 rounded-2xl bg-pink-50/70 border border-pink-200/80 transition-transform hover:-translate-y-0.5">
+                  <span className="text-[11px] font-semibold text-slate-500 block">
                     🛍️ Total Pesanan
                   </span>
                   <span className="font-fun font-bold text-lg text-[#0F172A]">
                     {matchedOrders.length}x Order
                   </span>
                 </div>
-                <div className="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-                  <span className="text-[10.5px] font-bold text-slate-500 block">
+                <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 transition-transform hover:-translate-y-0.5">
+                  <span className="text-[11px] font-semibold text-slate-500 block">
                     💎 Total Belanja
                   </span>
                   <span className="font-fun font-bold text-lg text-[#4E7C59]">
@@ -416,8 +547,8 @@ export default function ProfileModal() {
               </div>
 
               {/* Clean Info Rows */}
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 divide-y divide-slate-200 text-xs">
-                <div className="px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/60 divide-y divide-slate-200/70 text-xs">
+                <div className="px-4 py-3 flex items-center justify-between gap-2">
                   <span className="text-slate-500 font-semibold flex items-center gap-2">
                     <Phone className="w-3.5 h-3.5 text-[#4E7C59]" />
                     <span>WhatsApp</span>
@@ -427,7 +558,7 @@ export default function ProfileModal() {
                   </span>
                 </div>
 
-                <div className="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div className="px-4 py-3 flex items-center justify-between gap-2">
                   <span className="text-slate-500 font-semibold flex items-center gap-2">
                     <AtSign className="w-3.5 h-3.5 text-[#FF6B95]" />
                     <span>Username Login</span>
@@ -438,7 +569,7 @@ export default function ProfileModal() {
                 </div>
               </div>
 
-              {/* Action Buttons */}
+              {/* Smooth Action Buttons */}
               <div className="pt-1 flex items-center gap-2.5">
                 <button
                   type="button"
@@ -446,7 +577,7 @@ export default function ProfileModal() {
                     setModalMode('edit');
                     setActiveTab('profile');
                   }}
-                  className="neo-btn-primary flex-1 py-2.5 px-4 text-xs font-fun font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[2px_2px_0px_#4E7C59]"
+                  className="flex-1 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs sm:text-sm font-fun font-bold flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-pink-500/20 active:scale-[0.98] transition-all"
                 >
                   <Edit3 className="w-4 h-4" />
                   <span>Edit Profil</span>
@@ -460,7 +591,7 @@ export default function ProfileModal() {
                       closeProfileModal();
                     }
                   }}
-                  className="px-4 py-2.5 rounded-2xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition-colors"
+                  className="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-rose-50 text-rose-600 border border-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shrink-0 active:scale-[0.98] transition-all"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Keluar</span>
@@ -624,6 +755,47 @@ export default function ProfileModal() {
                       ✨ Pilih Stiker
                     </button>
                   </div>
+                </div>
+              </div>
+
+              {/* Banner Sampul Picker */}
+              <div className="p-3 rounded-2xl bg-slate-50/70 border border-slate-200 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                    <ImageIcon className="w-3.5 h-3.5 text-[#FF6B95]" />
+                    <span>Banner Sampul Profil</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => bannerInputRef.current?.click()}
+                    className="text-[11px] font-bold text-[#FF6B95] hover:underline cursor-pointer"
+                  >
+                    📷 Upload Gambar
+                  </button>
+                  <input
+                    ref={bannerInputRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={handleBannerUpload}
+                    className="hidden"
+                  />
+                </div>
+
+                <div className="grid grid-cols-6 gap-1.5">
+                  {BANNER_PRESETS.map((b) => (
+                    <button
+                      key={b.id}
+                      type="button"
+                      onClick={() => setBannerInput(b.id)}
+                      title={b.label}
+                      style={{ backgroundImage: b.gradient }}
+                      className={`h-7 rounded-xl cursor-pointer transition-all ${
+                        bannerInput === b.id
+                          ? 'ring-2 ring-[#FF6B95] ring-offset-1 scale-105'
+                          : 'opacity-80 hover:opacity-100'
+                      }`}
+                    />
+                  ))}
                 </div>
               </div>
 

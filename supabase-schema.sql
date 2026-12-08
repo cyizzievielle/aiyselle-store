@@ -83,6 +83,7 @@ CREATE TABLE IF NOT EXISTS public.customer_accounts (
     phone TEXT NOT NULL UNIQUE,
     password_hash TEXT NOT NULL,
     avatar TEXT DEFAULT '🌸',
+    banner TEXT DEFAULT 'strawberry-matcha',
     wa_verified BOOLEAN NOT NULL DEFAULT false,
     created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
 );

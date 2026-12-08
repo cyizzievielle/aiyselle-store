@@ -40,6 +40,7 @@ const getInitialCustomerSession = () => {
       customerPhone: '',
       customerName: '',
       customerAvatar: '🌸',
+      customerBanner: 'strawberry-matcha',
       customerWaVerified: false,
     };
   try {
@@ -53,6 +54,7 @@ const getInitialCustomerSession = () => {
           customerPhone: parsed.phone,
           customerName: parsed.name || 'Sobat Aiyselle',
           customerAvatar: parsed.avatar || '🌸',
+          customerBanner: parsed.banner || 'strawberry-matcha',
           customerWaVerified: Boolean(parsed.waVerified),
         };
       }
@@ -66,6 +68,7 @@ const getInitialCustomerSession = () => {
     customerPhone: '',
     customerName: '',
     customerAvatar: '🌸',
+    customerBanner: 'strawberry-matcha',
     customerWaVerified: false,
   };
 };
@@ -149,6 +152,7 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
   customerPhone: initCustomer.customerPhone,
   customerName: initCustomer.customerName || 'Customer',
   customerAvatar: initCustomer.customerAvatar || '🌸',
+  customerBanner: initCustomer.customerBanner || 'strawberry-matcha',
   customerWaVerified: initCustomer.customerWaVerified || false,
   customerVerificationCode: '',
   profileModalOpen: false,
@@ -242,7 +246,13 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
   openProfileModal: () => set({ profileModalOpen: true }),
   closeProfileModal: () => set({ profileModalOpen: false }),
 
-  updateCustomerProfile: (data: { name?: string; phone?: string; avatar?: string; waVerified?: boolean }) => {
+  updateCustomerProfile: (data: {
+    name?: string;
+    phone?: string;
+    avatar?: string;
+    banner?: string;
+    waVerified?: boolean;
+  }) => {
     set((state) => {
       let cleanPhone = data.phone !== undefined ? data.phone.replace(/\D/g, '') : state.customerPhone;
       if (cleanPhone.startsWith('62')) cleanPhone = '0' + cleanPhone.substring(2);
@@ -250,6 +260,7 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
 
       const nextName = data.name !== undefined ? data.name.trim() : state.customerName;
       const nextAvatar = data.avatar !== undefined ? data.avatar : state.customerAvatar;
+      const nextBanner = data.banner !== undefined ? data.banner : state.customerBanner;
       const nextVerified = data.waVerified !== undefined ? data.waVerified : state.customerWaVerified;
 
       if (typeof window !== 'undefined') {
@@ -261,6 +272,7 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
               phone: cleanPhone,
               name: nextName,
               avatar: nextAvatar,
+              banner: nextBanner,
               waVerified: nextVerified,
             })
           );
@@ -289,6 +301,7 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
         customerPhone: cleanPhone,
         customerName: nextName,
         customerAvatar: nextAvatar,
+        customerBanner: nextBanner,
         customerWaVerified: nextVerified,
         customers: updatedCustomers,
       };
@@ -347,7 +360,7 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
     phone: string,
     name?: string,
     avatar?: string,
-    extra?: { username?: string; waVerified?: boolean }
+    extra?: { username?: string; waVerified?: boolean; banner?: string }
   ) => {
     let clean = phone.replace(/\D/g, '');
     if (clean.startsWith('62')) clean = '0' + clean.substring(2);
@@ -363,8 +376,9 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
 
     const finalName = (name && name.trim()) || existingCust?.name || matchedOrder?.customerName || 'Sobat Aiyselle';
     const finalAvatar = avatar || existingCust?.avatar || '🌸';
+    const finalBanner = extra?.banner || get().customerBanner || 'strawberry-matcha';
     const isVerified = extra?.waVerified ?? existingCust?.waVerified ?? false;
-    const finalUsername = extra?.username || '';
+    const finalUsername = extra?.username ?? get().customerUsername ?? '';
 
     const updatedCustomers = existingCust
       ? customers.map((c) =>
@@ -404,6 +418,7 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
             phone: clean,
             name: finalName,
             avatar: finalAvatar,
+            banner: finalBanner,
             waVerified: isVerified,
           })
         );
@@ -419,6 +434,7 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
       customerPhone: clean,
       customerName: finalName,
       customerAvatar: finalAvatar,
+      customerBanner: finalBanner,
       customerWaVerified: isVerified,
       customers: updatedCustomers,
       otpModalOpen: false,

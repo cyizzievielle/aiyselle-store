@@ -205,6 +205,7 @@ export interface SupabaseCustomerAccountRow {
   phone: string;
   password_hash: string;
   avatar?: string;
+  banner?: string;
   wa_verified: boolean;
   created_at: string;
 }
@@ -231,6 +232,7 @@ export async function insertSupabaseCustomerAccount(account: {
   phone: string;
   password_hash: string;
   avatar?: string;
+  banner?: string;
   wa_verified: boolean;
 }): Promise<{ ok: boolean; error?: string }> {
   if (!supabase) return { ok: false, error: 'Supabase not configured' };

@@ -14,6 +14,7 @@ interface StoredAccount {
   phone: string;
   passwordHash: string;
   avatar: string;
+  banner: string;
   waVerified: boolean;
   createdAt: string;
 }
@@ -64,6 +65,7 @@ export async function POST(req: NextRequest) {
       const phone = normalizePhone(String(body.phone || ''));
       const password = String(body.password || '');
       const avatar = String(body.avatar || '🌸');
+      const banner = String(body.banner || 'strawberry-matcha');
       const waVerified = Boolean(body.waVerified);
 
       if (!/^[a-z0-9_.]{3,24}$/.test(username)) {
@@ -147,6 +149,7 @@ export async function POST(req: NextRequest) {
         phone,
         passwordHash,
         avatar,
+        banner,
         waVerified: true,
         createdAt: new Date().toISOString(),
       };
@@ -161,6 +164,7 @@ export async function POST(req: NextRequest) {
           phone: newAcc.phone,
           password_hash: newAcc.passwordHash,
           avatar: newAcc.avatar,
+          banner: newAcc.banner,
           wa_verified: true,
         });
         if (supabase) {
@@ -187,6 +191,7 @@ export async function POST(req: NextRequest) {
           displayName: newAcc.displayName,
           phone: newAcc.phone,
           avatar: newAcc.avatar,
+          banner: newAcc.banner,
           waVerified: newAcc.waVerified,
         },
       });
@@ -232,6 +237,7 @@ export async function POST(req: NextRequest) {
             phone: sbRow.phone,
             passwordHash: sbRow.password_hash,
             avatar: sbRow.avatar || '🌸',
+            banner: sbRow.banner || 'strawberry-matcha',
             waVerified: sbRow.wa_verified,
             createdAt: sbRow.created_at,
           };
@@ -262,6 +268,7 @@ export async function POST(req: NextRequest) {
           displayName: matched.displayName,
           phone: matched.phone,
           avatar: matched.avatar,
+          banner: matched.banner || 'strawberry-matcha',
           waVerified: matched.waVerified,
         },
       });
@@ -276,6 +283,7 @@ export async function POST(req: NextRequest) {
       const displayName = String(body.displayName || '').trim() || 'Sobat Aiyselle';
       const newPassword = String(body.newPassword || '');
       const avatar = String(body.avatar || '🌸');
+      const banner = String(body.banner || 'strawberry-matcha');
       const waVerified = Boolean(body.waVerified);
 
       if (phone.length < 9) {
@@ -316,6 +324,7 @@ export async function POST(req: NextRequest) {
         existing.username = rawUsername;
         existing.displayName = displayName;
         existing.avatar = avatar;
+        existing.banner = banner;
         existing.waVerified = waVerified || existing.waVerified;
         if (newPassword) {
           existing.passwordHash = hashPassword(newPassword);
@@ -329,6 +338,7 @@ export async function POST(req: NextRequest) {
               username: existing.username,
               display_name: existing.displayName,
               avatar: existing.avatar,
+              banner: existing.banner,
               wa_verified: existing.waVerified,
               ...(newPassword ? { password_hash: existing.passwordHash } : {}),
             })
@@ -344,6 +354,7 @@ export async function POST(req: NextRequest) {
             displayName: existing.displayName,
             phone: existing.phone,
             avatar: existing.avatar,
+            banner: existing.banner,
             waVerified: existing.waVerified,
           },
         });
@@ -365,6 +376,7 @@ export async function POST(req: NextRequest) {
         phone,
         passwordHash,
         avatar,
+        banner,
         waVerified,
         createdAt: new Date().toISOString(),
       };
@@ -378,6 +390,7 @@ export async function POST(req: NextRequest) {
           phone: created.phone,
           password_hash: created.passwordHash,
           avatar: created.avatar,
+          banner: created.banner,
           wa_verified: created.waVerified,
         });
       }
@@ -391,7 +404,57 @@ export async function POST(req: NextRequest) {
           displayName: created.displayName,
           phone: created.phone,
           avatar: created.avatar,
+          banner: created.banner,
           waVerified: created.waVerified,
+        },
+      });
+    }
+
+    // ==========================================
+    // SYNC / LOOKUP ACCOUNT BY PHONE
+    // ==========================================
+    if (action === 'lookup') {
+      const phone = normalizePhone(String(body.phone || ''));
+      if (!phone) {
+        return NextResponse.json({ success: false, account: null });
+      }
+      let found: StoredAccount | null = null;
+      for (const acc of accountStore.values()) {
+        if (acc.phone === phone) {
+          found = acc;
+          break;
+        }
+      }
+      if (!found && isSupabaseConfigured()) {
+        const sbRow = await findSupabaseCustomerAccount(phone);
+        if (sbRow) {
+          found = {
+            id: sbRow.id,
+            username: sbRow.username,
+            displayName: sbRow.display_name,
+            phone: sbRow.phone,
+            passwordHash: sbRow.password_hash,
+            avatar: sbRow.avatar || '🌸',
+            banner: sbRow.banner || 'strawberry-matcha',
+            waVerified: sbRow.wa_verified,
+            createdAt: sbRow.created_at,
+          };
+          accountStore.set(found.username, found);
+        }
+      }
+      if (!found) {
+        return NextResponse.json({ success: true, account: null });
+      }
+      return NextResponse.json({
+        success: true,
+        account: {
+          id: found.id,
+          username: found.username,
+          displayName: found.displayName,
+          phone: found.phone,
+          avatar: found.avatar,
+          banner: found.banner || 'strawberry-matcha',
+          waVerified: found.waVerified,
         },
       });
     }

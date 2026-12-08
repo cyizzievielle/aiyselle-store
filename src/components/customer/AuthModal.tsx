@@ -124,6 +124,7 @@ export default function AuthModal() {
       loginCustomer(acc.phone, acc.displayName, acc.avatar, {
         username: acc.username,
         waVerified: acc.waVerified,
+        banner: acc.banner,
       });
     } catch {
       setIsSubmitting(false);

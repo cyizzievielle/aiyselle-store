@@ -74,6 +74,7 @@ export interface CustomerAccount {
   displayName: string;
   phone: string;
   avatar: string;
+  banner?: string;
   waVerified: boolean;
   createdAt: string;
 }
@@ -191,6 +192,7 @@ export interface AppStoreState {
   customerPhone: string;
   customerName: string;
   customerAvatar: string;
+  customerBanner: string;
   customerWaVerified: boolean;
   customerVerificationCode: string;
   profileModalOpen: boolean;
@@ -245,11 +247,22 @@ export interface AppStoreState {
   closeOtpModal: () => void;
   openProfileModal: () => void;
   closeProfileModal: () => void;
-  updateCustomerProfile: (data: { name?: string; phone?: string; avatar?: string; waVerified?: boolean }) => void;
+  updateCustomerProfile: (data: {
+    name?: string;
+    phone?: string;
+    avatar?: string;
+    banner?: string;
+    waVerified?: boolean;
+  }) => void;
   sendWaVerificationCode: (phone: string, name?: string) => Promise<any>;
   verifyWaCode: (phone: string, code: string) => Promise<{ success: boolean; message: string }>;
   verifyOtp: (code: string) => boolean;
-  loginCustomer: (phone: string, name?: string, avatar?: string, extra?: { username?: string; waVerified?: boolean }) => void;
+  loginCustomer: (
+    phone: string,
+    name?: string,
+    avatar?: string,
+    extra?: { username?: string; waVerified?: boolean; banner?: string }
+  ) => void;
   logout: () => void;
   
   openAppDetail: (product: Product) => void;
