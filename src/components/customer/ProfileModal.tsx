@@ -23,6 +23,8 @@ import {
   Eye,
   EyeOff,
   AtSign,
+  Edit3,
+  ArrowLeft,
 } from 'lucide-react';
 
 const CUTE_AVATARS = [
@@ -69,6 +71,7 @@ export default function ProfileModal() {
   const [nameInput, setNameInput] = useState('');
   const [phoneInput, setPhoneInput] = useState('');
   const [avatarInput, setAvatarInput] = useState('🌸');
+  const [modalMode, setModalMode] = useState<'view' | 'edit'>('view');
   const [showSecurityFields, setShowSecurityFields] = useState(false);
   const [usernameInput, setUsernameInput] = useState('');
   const [newPasswordInput, setNewPasswordInput] = useState('');
@@ -105,6 +108,7 @@ export default function ProfileModal() {
       setNewPasswordInput('');
       setShowSecurityFields(false);
       setSecurityError('');
+      setModalMode('view');
       setVerificationStep('idle');
       setOtpInput('');
       setIsSendingOtp(false);
@@ -301,8 +305,8 @@ export default function ProfileModal() {
     setSaveSuccessNotice(true);
     setTimeout(() => {
       setSaveSuccessNotice(false);
-      closeProfileModal();
-    }, 1200);
+      setModalMode('view');
+    }, 1000);
   };
 
   // Count orders matching customer
@@ -313,6 +317,10 @@ export default function ProfileModal() {
       (cleanCurrentPhone.length >= 8 && o.customerWa.replace(/\D/g, '').endsWith(cleanCurrentPhone.slice(-8)))
   );
 
+  const totalSpend = matchedOrders
+    .filter((o) => o.status !== 'refunded')
+    .reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
+
   const isImageAvatar = avatarInput.startsWith('data:image') || avatarInput.startsWith('http');
 
   return (
@@ -321,31 +329,166 @@ export default function ProfileModal() {
         className="modal-sheet max-w-lg w-full text-[#0F172A] relative animate-in zoom-in-95 duration-200 bg-white !p-0 overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Clean Header */}
-        <div className="px-5 py-4 bg-gradient-to-r from-pink-50/80 via-white to-emerald-50/70 border-b border-slate-200 flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="relative shrink-0">
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center overflow-hidden">
-                {isImageAvatar ? (
-                  <img src={avatarInput} alt="Avatar" className="w-full h-full object-cover" />
+        {/* ========================================== */}
+        {/* VIEW PROFILE MODE (DEFAULT FIRST SCREEN) */}
+        {/* ========================================== */}
+        {modalMode === 'view' ? (
+          <div className="overflow-y-auto">
+            {/* Cover Banner */}
+            <div className="relative h-24 bg-gradient-to-r from-[#FF6B95] via-[#FF8FAB] to-[#4E7C59] p-4 flex items-start justify-end">
+              <button
+                type="button"
+                onClick={closeProfileModal}
+                className="w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-slate-200 flex items-center justify-center text-slate-700 font-bold text-xs cursor-pointer shadow-xs"
+                aria-label="Tutup"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Profile Identity */}
+            <div className="px-5 pb-5 -mt-11 space-y-4">
+              <div className="flex items-end justify-between gap-3">
+                <div className="relative shrink-0">
+                  <div className="w-20 h-20 rounded-3xl bg-white border-[3px] border-[#1E293B] shadow-[3px_3px_0px_#1E293B] flex items-center justify-center overflow-hidden">
+                    {isImageAvatar ? (
+                      <img src={avatarInput} alt="Avatar" className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="text-4xl">{avatarInput}</span>
+                    )}
+                  </div>
+                  {customerWaVerified && (
+                    <div
+                      className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-500 border-2 border-white text-white flex items-center justify-center text-xs font-black shadow-sm"
+                      title="WhatsApp Terverifikasi"
+                    >
+                      ✓
+                    </div>
+                  )}
+                </div>
+
+                {customerWaVerified ? (
+                  <span className="mb-1 text-[11px] font-black px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 inline-flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Verified Member</span>
+                  </span>
                 ) : (
-                  <span className="text-xl">{avatarInput}</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setModalMode('edit');
+                      setActiveTab('verify');
+                    }}
+                    className="mb-1 text-[11px] font-black px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 cursor-pointer transition-colors"
+                  >
+                    ⚡ Verifikasi WA
+                  </button>
                 )}
               </div>
-              {customerWaVerified && (
-                <div
-                  className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white text-white flex items-center justify-center text-[9px] font-black"
-                  title="WhatsApp Terverifikasi"
-                >
-                  ✓
+
+              <div>
+                <h3 className="font-fun font-bold text-xl text-[#0F172A] leading-tight">
+                  {nameInput || customerName || 'Sobat Aiyselle'}
+                </h3>
+                <p className="text-xs font-semibold text-slate-500 mt-0.5">
+                  {customerUsername ? `@${customerUsername}` : 'Pelanggan Aiyselle Store'}
+                </p>
+              </div>
+
+              {/* Member Stats */}
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="p-3 rounded-2xl bg-pink-50/70 border border-pink-200">
+                  <span className="text-[10.5px] font-bold text-slate-500 block">
+                    🛍️ Total Pesanan
+                  </span>
+                  <span className="font-fun font-bold text-lg text-[#0F172A]">
+                    {matchedOrders.length}x Order
+                  </span>
                 </div>
-              )}
+                <div className="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                  <span className="text-[10.5px] font-bold text-slate-500 block">
+                    💎 Total Belanja
+                  </span>
+                  <span className="font-fun font-bold text-lg text-[#4E7C59]">
+                    Rp {totalSpend.toLocaleString('id-ID')}
+                  </span>
+                </div>
+              </div>
+
+              {/* Clean Info Rows */}
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 divide-y divide-slate-200 text-xs">
+                <div className="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <span className="text-slate-500 font-semibold flex items-center gap-2">
+                    <Phone className="w-3.5 h-3.5 text-[#4E7C59]" />
+                    <span>WhatsApp</span>
+                  </span>
+                  <span className="font-mono font-bold text-[#0F172A]">
+                    +62 {phoneInput || '-'}
+                  </span>
+                </div>
+
+                <div className="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <span className="text-slate-500 font-semibold flex items-center gap-2">
+                    <AtSign className="w-3.5 h-3.5 text-[#FF6B95]" />
+                    <span>Username Login</span>
+                  </span>
+                  <span className="font-mono font-bold text-[#0F172A]">
+                    {customerUsername ? `@${customerUsername}` : 'Belum diatur'}
+                  </span>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="pt-1 flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setModalMode('edit');
+                    setActiveTab('profile');
+                  }}
+                  className="neo-btn-primary flex-1 py-2.5 px-4 text-xs font-fun font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[2px_2px_0px_#4E7C59]"
+                >
+                  <Edit3 className="w-4 h-4" />
+                  <span>Edit Profil</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (confirm('Yakin ingin keluar dari akun pelanggan ini?')) {
+                      logout();
+                      closeProfileModal();
+                    }
+                  }}
+                  className="px-4 py-2.5 rounded-2xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition-colors"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Keluar</span>
+                </button>
+              </div>
             </div>
+          </div>
+        ) : (
+          <>
+        {/* ========================================== */}
+        {/* EDIT PROFILE MODE */}
+        {/* ========================================== */}
+        {/* Clean Header */}
+        <div className="px-5 py-3.5 bg-gradient-to-r from-pink-50/80 via-white to-emerald-50/70 border-b border-slate-200 flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <button
+              type="button"
+              onClick={() => setModalMode('view')}
+              className="w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-700 cursor-pointer shrink-0 transition-colors"
+              title="Kembali ke Profil"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </button>
 
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="font-fun font-bold text-base sm:text-lg text-[#0F172A] leading-tight">
-                  Profil Pelanggan
+                <h3 className="font-fun font-bold text-base text-[#0F172A] leading-tight">
+                  Edit Profil
                 </h3>
                 {customerWaVerified ? (
                   <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
@@ -358,7 +501,7 @@ export default function ProfileModal() {
                 )}
               </div>
               <p className="text-[11px] text-slate-500 font-medium truncate">
-                {customerUsername ? `@${customerUsername} • ` : ''}Kelola foto, nama panggilan &amp; nomor WhatsApp kamu
+                {customerUsername ? `@${customerUsername} • ` : ''}Ubah foto, nama, password &amp; verifikasi WA
               </p>
             </div>
           </div>
@@ -923,6 +1066,8 @@ export default function ProfileModal() {
           </div>
         )}
         </div>
+          </>
+        )}
       </div>
     </div>
   );
