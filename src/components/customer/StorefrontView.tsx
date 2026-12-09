@@ -380,19 +380,19 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             onClick={() => {
               if (discordProduct) openAppDetail(discordProduct);
             }}
-            className="text-left p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-[#5865F2] to-[#3c45a5] text-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] hover:-translate-y-0.5 transition-all cursor-pointer group"
+            className="text-left p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-pink-100/90 via-[#FFFDF9] to-emerald-100/90 text-[#0F172A] border-2 border-[#1E293B] shadow-[3px_3px_0px_#FF6B95] hover:-translate-y-0.5 transition-all cursor-pointer group"
           >
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-xl sm:text-2xl">👾</span>
-              <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-white/20 text-white border border-white/30">
-                Ready • Legal
+              <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] border border-pink-300">
+                Nitro &amp; Boost
               </span>
             </div>
-            <h3 className="font-fun font-bold text-sm sm:text-base text-white flex items-center gap-1.5">
+            <h3 className="font-fun font-bold text-sm sm:text-base text-[#0F172A] group-hover:text-[#FF6B95] transition-colors flex items-center gap-1.5">
               <span>Discord Need</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </h3>
-            <p className="text-[11px] text-indigo-100/90 font-medium line-clamp-1">
+            <p className="text-[11px] text-slate-600 font-medium line-clamp-1">
               Nitro Vilog, Server Boost, Shop Deco
             </p>
           </button>
