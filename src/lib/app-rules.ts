@@ -1028,6 +1028,7 @@ export function generateWhatsAppAccountDelivery(params: {
     `━━━━━━━━━━━━━━━━━━━━━━\n` +
     `🛡️ *KEBIJAKAN GARANSI & REFUND*\n` +
     `━━━━━━━━━━━━━━━━━━━━━━\n` +
+    `• ⚠️ *SYARAT WAJIB KERAS GARANSI:* Setelah data akun diberikan oleh admin, kamu *WAJIB kirim bukti screenshot (SS) berhasil login maksimal 1×24 jam* (tanpa crop). Tidak kirim SS login dalam 1×24 jam = *GARANSI HANGUS*!\n` +
     `• ${appConfig.warranty.coverage}\n` +
     `• Batas Waktu Klaim: Maksimal 3 Hari sejak kendala terjadi (SLA fixing 1–3 hari).\n` +
     `• Ketentuan Refund: Refund dana HANYA diberikan jika terdapat kesalahan dari pihak seller (stok kosong / gagal fixing). Jika bukan kesalahan seller, garansi berupa Replace Akun Baru.\n` +

@@ -102,6 +102,13 @@ export default function InfoNoticeModal({ isOpen, onClose }: InfoNoticeModalProp
               </p>
             </div>
 
+            <div className="flex items-start gap-2.5 p-2.5 rounded-xl bg-rose-50 border-2 border-rose-300">
+              <span className="text-lg shrink-0">📸</span>
+              <p className="text-[#9F1239]">
+                <strong className="text-[#E11D48] uppercase">SYARAT WAJIB KERAS GARANSI (1×24 JAM) :</strong> Setelah data akun diberikan admin, kamu <strong>WAJIB kirim bukti screenshot (SS) berhasil login maksimal 1×24 jam</strong> (tanpa crop). Tidak kirim SS login dalam 1×24 jam = <strong>GARANSI HANGUS!</strong>
+              </p>
+            </div>
+
             <div className="flex items-start gap-2.5 p-2.5 rounded-xl bg-rose-50 border border-rose-200">
               <span className="text-lg shrink-0">🥺</span>
               <p>

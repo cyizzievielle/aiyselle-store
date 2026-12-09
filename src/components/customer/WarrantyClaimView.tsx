@@ -276,6 +276,19 @@ export default function WarrantyClaimView() {
         </div>
       </section>
 
+      {/* ⚠️ SYARAT WAJIB KERAS GARANSI: SS LOGIN 1x24 JAM */}
+      <div className="p-4 sm:p-5 rounded-2xl bg-rose-50 border-2 border-rose-400 shadow-[4px_4px_0px_#E11D48] flex items-start gap-3.5">
+        <span className="text-2xl sm:text-3xl shrink-0">📸</span>
+        <div className="space-y-1">
+          <h4 className="font-fun font-bold text-sm sm:text-base text-[#BE123C]">
+            SYARAT WAJIB KERAS GARANSI: SEND SS LOGIN 1×24 JAM!
+          </h4>
+          <p className="text-xs sm:text-sm text-[#881337] font-medium leading-relaxed">
+            Setelah data akun dishare oleh admin, pembeli <strong>WAJIB mengirimkan screenshot (SS) bukti berhasil login dalam waktu maksimal 1×24 jam</strong> (tanpa crop). Klaim garansi tanpa riwayat SS login 1×24 jam dinyatakan <strong>HANGUS / TIDAK BERLAKU</strong>.
+          </p>
+        </div>
+      </div>
+
       {/* 🥺 STEP 5 ADVICE CALLOUT */}
       <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-rose-50 via-pink-50 to-amber-50 border-2 border-[#1E293B] shadow-[4px_4px_0px_#1E293B] flex items-start gap-3.5">
         <span className="text-2xl sm:text-3xl shrink-0">🥺</span>
