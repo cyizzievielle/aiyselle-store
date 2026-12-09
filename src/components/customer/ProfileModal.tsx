@@ -1107,60 +1107,67 @@ export default function ProfileModal() {
             </form>
           )}
 
-        {/* Tab 2: KOLEKSI AVATAR / STIKER LUCU */}
-        {activeTab === 'avatar' && (
-          <div className="py-4 space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="font-fun font-bold text-sm text-[#0F172A]">
-                  Pilih Stiker Aesthetic
-                </p>
-                <p className="text-[11px] text-slate-500 font-medium">
-                  Klik salah satu stiker untuk menjadikannya foto profil kamu:
-                </p>
+          {/* Tab: KOLEKSI AVATAR / STIKER LUCU */}
+          {activeTab === 'avatar' && (
+            <div className="space-y-4 animate-in fade-in duration-200">
+              <div className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                <div className="min-w-0">
+                  <p className="font-fun font-bold text-sm text-[#0F172A]">
+                    Pilih Stiker atau Upload Foto
+                  </p>
+                  <p className="text-[11px] text-slate-500 font-medium">
+                    Klik salah satu stiker aesthetic atau unggah foto dari galeri
+                  </p>
+                </div>
+                <div className="w-12 h-12 rounded-2xl bg-pink-50 border border-pink-200 flex items-center justify-center overflow-hidden shrink-0 shadow-xs">
+                  {isImageAvatar ? (
+                    <img src={avatarInput} alt="Avatar saat ini" className="w-full h-full object-cover" />
+                  ) : (
+                    <span className="text-2xl">{avatarInput || '🌸'}</span>
+                  )}
+                </div>
               </div>
-              <span className="text-3xl p-2 rounded-2xl bg-pink-50 border-2 border-[#1E293B]">
-                {avatarInput}
-              </span>
-            </div>
 
-            <div className="grid grid-cols-5 sm:grid-cols-6 gap-2.5 max-h-64 overflow-y-auto p-1">
-              {CUTE_AVATARS.map((emoji) => (
+              <div className="grid grid-cols-5 sm:grid-cols-6 gap-2 max-h-60 overflow-y-auto p-1">
+                {CUTE_AVATARS.map((emoji) => (
+                  <button
+                    key={emoji}
+                    type="button"
+                    onClick={() => setAvatarInput(emoji)}
+                    className={`h-12 rounded-2xl border flex items-center justify-center text-2xl transition-all duration-150 cursor-pointer ${
+                      avatarInput === emoji
+                        ? 'bg-pink-50 border-[#FF6B95] ring-2 ring-[#FF6B95]/30 scale-105 shadow-sm'
+                        : 'bg-white border-slate-200 hover:border-pink-300 hover:bg-pink-50/40 active:scale-95'
+                    }`}
+                  >
+                    {emoji}
+                  </button>
+                ))}
+              </div>
+
+              <div className="pt-1 flex items-center gap-2">
+                <label className="px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors shrink-0">
+                  <Camera className="w-3.5 h-3.5 text-[#FF6B95]" />
+                  <span>Upload Foto</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handlePhotoUpload}
+                    className="hidden"
+                  />
+                </label>
                 <button
-                  key={emoji}
                   type="button"
-                  onClick={() => setAvatarInput(emoji)}
-                  className={`w-12 h-12 rounded-2xl border-2 flex items-center justify-center text-2xl transition-all cursor-pointer ${
-                    avatarInput === emoji
-                      ? 'bg-pink-100 border-[#FF6B95] shadow-[2px_2px_0px_#FF6B95] scale-105'
-                      : 'bg-white border-[#1E293B] hover:bg-slate-50 hover:scale-102 shadow-xs'
-                  }`}
+                  onClick={() => {
+                    handleSaveProfile();
+                  }}
+                  className="flex-1 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs font-fun font-bold cursor-pointer shadow-md shadow-pink-500/20 active:scale-[0.98] transition-all"
                 >
-                  {emoji}
+                  Simpan Avatar ✓
                 </button>
-              ))}
+              </div>
             </div>
-
-            <div className="pt-2 flex items-center justify-between">
-              <button
-                type="button"
-                onClick={() => setActiveTab('profile')}
-                className="neo-btn bg-white hover:bg-slate-100 text-xs py-2 px-3 font-bold cursor-pointer"
-              >
-                ← Kembali ke Profil
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  handleSaveProfile();
-                }}
-                className="neo-btn-primary text-xs py-2 px-4 font-fun font-bold cursor-pointer shadow-[2px_2px_0px_#4E7C59]"
-              >
-                Gunakan Avatar Ini ✓
-              </button>
-            </div>
-          </div>
-        )}
+          )}
 
         {/* Tab 3: VERIFIKASI NOMOR WHATSAPP */}
         {activeTab === 'verify' && (
