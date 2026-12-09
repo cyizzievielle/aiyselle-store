@@ -81,7 +81,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     customerName: 'k**i',
     product: 'Netflix 1P1U',
     rating: 5,
-    comment: 'udh mendarat min, fastresp bgtt makasiii',
+    comment: 'awalnya sempet bingung pas mau login di hp, terus dibantuin min-aiy step by step sampe bisa nonton. sejauh ini aman bgt ga pernah ke-logout, bakal perpanjang disini terus sih',
     createdAt: '2026-10-25T10:00:00.000Z',
   },
   {
@@ -90,7 +90,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     customerName: '@v**a',
     product: 'Spotify Famplan',
     rating: 5,
-    comment: 'makasii min udh nyala spotify nyaaa',
+    comment: 'udah bulan ke-3 langganan spotify famplan disini dan aman2 aja playlist ga ilang sama sekali, harganya jg ramah kantong bgt makasii min',
     createdAt: '2026-10-26T14:20:00.000Z',
   },
   {
@@ -108,7 +108,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     customerName: '@r**o',
     product: 'ChatGPT Plus',
     rating: 5,
-    comment: 'sempet kendala tp lgsg diganti baru, makasi min',
+    comment: 'kmrn sempet kena kendala di akun pertama, trs aku kirim ss ke wa langsung diproses replace akun baru hari itu jg ga pake drama sama sekali',
     createdAt: '2026-10-28T16:40:00.000Z',
   },
   {
@@ -126,7 +126,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     customerName: '@g**n',
     product: 'Server Boost 14x',
     rating: 5,
-    comment: 'udh masuk 14x boost nya min, done yaa',
+    comment: 'server komunitas aku lgsg naik ke level 3 cuma kirim link invite aja tanpa ribet login, udah jalan beberapa minggu msh aman anti revoke',
     createdAt: '2026-11-05T19:05:00.000Z',
   },
   {
@@ -135,7 +135,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     customerName: 't**a',
     product: 'CapCut Pro',
     rating: 5,
-    comment: 'work semua fitur pro nya, makasiii min ♡',
+    comment: 'work min, makasiii ♡',
     createdAt: '2026-11-08T15:30:00.000Z',
   },
   {
@@ -144,7 +144,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     customerName: 'a**f',
     product: 'Gemini AI Pro',
     rating: 5,
-    comment: 'acc nya udh aktif min, thx u',
+    comment: 'invite join fam nya cepet bgt ga nyampe 5 menit udh acc, penyimpanan google one 2TB sama gemini pro nya kebuka semua buat bantu skripsian. makasi bgt min!',
     createdAt: '2026-11-12T08:50:00.000Z',
   },
   {
@@ -162,7 +162,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     customerName: 'd**a',
     product: 'Discord Shop Deco',
     rating: 5,
-    comment: 'done min, cepet bgtt prosesnya',
+    comment: 'lumayan bgt beli avatar frame sama profile effect disini jatuhnya jauh lebih murah dr harga ori discord, prosesnya jg cepet',
     createdAt: '2026-11-20T13:45:00.000Z',
   },
   {
@@ -171,7 +171,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     customerName: '@m**a',
     product: 'Viu Anti-Limit',
     rating: 5,
-    comment: 'lancar dipake nonton di hp, tyy min',
+    comment: 'done min, tyy',
     createdAt: '2026-11-24T21:15:00.000Z',
   },
   {
@@ -180,7 +180,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     customerName: 'z**i',
     product: 'Disney+ Sharing',
     rating: 5,
-    comment: 'order malem2 tetep fastresp, makasi min',
+    comment: 'order malem2 tetep fastresp bgt adminnya, login di tv dibantuin otp sampe beres. rekomen buat yg cari akun murah tapi tetep aman',
     createdAt: '2026-11-29T22:00:00.000Z',
   },
 ];
