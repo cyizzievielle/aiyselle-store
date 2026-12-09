@@ -117,38 +117,42 @@ export default function InfoNoticeModal({ isOpen, onClose }: InfoNoticeModalProp
         {/* Tab 2: S&K Tiap Aplikasi (Format Terpadu & Interaktif) */}
         {activeTab === 'apps' && (
           <div className="space-y-3">
-            {/* Horizontal App Selector Pills */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-              {[
-                { key: 'apple_music', label: 'Apple Music' },
-                { key: 'capcut', label: 'CapCut Pro' },
-                { key: 'viu', label: 'Viu Premium' },
-                { key: 'youtube_indplan', label: 'YouTube Indplan' },
-                { key: 'youtube_famplan', label: 'YouTube Famplan' },
-                { key: 'vidio', label: 'Vidio Premier' },
-                { key: 'visionplus', label: 'Vision+' },
-                { key: 'picsart', label: 'Picsart Gold' },
-                { key: 'alightmotion', label: 'Alight Motion' },
-                { key: 'iqiyi', label: 'iQIYI' },
-                { key: 'wetv', label: 'WeTV' },
-                { key: 'netflix', label: 'Netflix' },
-                { key: 'spotify', label: 'Spotify' },
-                { key: 'canva', label: 'Canva Pro' },
-                { key: 'chatgpt', label: 'ChatGPT Plus' },
-              ].map((item) => (
-                <button
-                  key={item.key}
-                  type="button"
-                  onClick={() => setSelectedAppKey(item.key)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer shrink-0 ${
-                    selectedAppKey === item.key
-                      ? 'bg-[#1E293B] text-white border border-[#1E293B] shadow-[2px_2px_0px_#FF6B95]'
-                      : 'bg-slate-100 text-slate-700 hover:bg-pink-100 hover:text-[#BE123C]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+            {/* Clean App Selector Dropdown */}
+            <div className="space-y-1.5">
+              <label
+                htmlFor="snk-app-select"
+                className="block text-[11px] font-bold text-slate-600 dark:text-slate-300"
+              >
+                Pilih Aplikasi untuk melihat S&amp;K:
+              </label>
+              <select
+                id="snk-app-select"
+                value={selectedAppKey}
+                onChange={(e) => setSelectedAppKey(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-2xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs sm:text-sm font-bold text-[#0F172A] dark:text-white outline-none focus:border-[#FF6B95] focus:ring-2 focus:ring-pink-100 cursor-pointer shadow-xs"
+              >
+                {[
+                  { key: 'apple_music', label: 'Apple Music' },
+                  { key: 'capcut', label: 'CapCut Pro' },
+                  { key: 'viu', label: 'Viu Premium' },
+                  { key: 'youtube_indplan', label: 'YouTube Indplan' },
+                  { key: 'youtube_famplan', label: 'YouTube Famplan' },
+                  { key: 'vidio', label: 'Vidio Premier' },
+                  { key: 'visionplus', label: 'Vision+' },
+                  { key: 'picsart', label: 'Picsart Gold' },
+                  { key: 'alightmotion', label: 'Alight Motion' },
+                  { key: 'iqiyi', label: 'iQIYI' },
+                  { key: 'wetv', label: 'WeTV' },
+                  { key: 'netflix', label: 'Netflix' },
+                  { key: 'spotify', label: 'Spotify' },
+                  { key: 'canva', label: 'Canva Pro' },
+                  { key: 'chatgpt', label: 'ChatGPT Plus' },
+                ].map((item) => (
+                  <option key={item.key} value={item.key}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
             </div>
 
             {/* Standardized App Rules Card */}
