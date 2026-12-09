@@ -17,6 +17,7 @@ export interface Product {
   id: string;
   name: string;
   logo: string;
+  logoUrl?: string;
   category: string;
   description: string;
   originalPrice: number;

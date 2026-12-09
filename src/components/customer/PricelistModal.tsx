@@ -34,7 +34,7 @@ export default function PricelistModal({ isOpen, onClose }: PricelistModalProps)
                   Aiyselle&apos;s Store ˚୨୧⋆ Pricelist Lengkap &amp; Terpercaya
                 </h3>
                 <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] border border-pink-300">
-                  35 Aplikasi Digital
+                  {products.length} Aplikasi Digital
                 </span>
               </div>
               <p className="text-xs text-[#4E7C59] font-bold">

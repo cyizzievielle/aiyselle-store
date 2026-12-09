@@ -31,7 +31,7 @@ export default function AppLogo({
         <img
           src={src}
           alt={`${product.name} logo`}
-          className="w-full h-full object-cover"
+          className={src.endsWith('.svg') ? 'w-full h-full object-contain p-1.5' : 'w-full h-full object-cover'}
           loading="lazy"
           onError={() => setImgError(true)}
         />
