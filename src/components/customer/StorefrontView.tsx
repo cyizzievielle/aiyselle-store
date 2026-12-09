@@ -26,6 +26,10 @@ import {
   CheckCircle2,
   ThumbsUp,
   FileText,
+  Star,
+  Gamepad2,
+  Gem,
+  ShoppingBag,
 } from 'lucide-react';
 
 const CATEGORIES = [
@@ -257,14 +261,17 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
 
           {/* Live Social Proof Micro-Strip with Animated CountUp */}
           <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 text-[10px] sm:text-xs font-extrabold text-slate-700">
-            <span className="px-2.5 py-0.5 rounded-full bg-white/85 border border-pink-200 shadow-xs">
-              ⚡ <CountUp target={1240} suffix="+" /> Order Selesai
+            <span className="px-2.5 py-0.5 rounded-full bg-white/85 border border-pink-200 shadow-xs inline-flex items-center gap-1">
+              <Zap className="w-3 h-3 text-[#FF6B95] fill-[#FF6B95]" />
+              <CountUp target={1240} suffix="+" /> Order Selesai
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-white/85 border border-amber-200 shadow-xs">
-              ⭐ <CountUp target={4.9} decimals={1} suffix="/5" /> Rating Custie
+            <span className="px-2.5 py-0.5 rounded-full bg-white/85 border border-amber-200 shadow-xs inline-flex items-center gap-1">
+              <Star className="w-3 h-3 text-amber-500 fill-amber-400" />
+              <CountUp target={4.9} decimals={1} suffix="/5" /> Rating Custie
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-white/85 border border-emerald-200 shadow-xs">
-              🛡️ Proses 5–10 Menit
+            <span className="px-2.5 py-0.5 rounded-full bg-white/85 border border-emerald-200 shadow-xs inline-flex items-center gap-1">
+              <ShieldCheck className="w-3 h-3 text-[#4E7C59]" />
+              <span>Proses 5–10 Menit</span>
             </span>
           </div>
 
@@ -323,7 +330,8 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
               }}
               className="neo-btn-primary py-2.5 px-5 text-xs sm:text-sm font-fun font-bold flex items-center gap-2 cursor-pointer"
             >
-              <span>🔥 Jelajahi Katalog</span>
+              <Flame className="w-4 h-4 fill-white" />
+              <span>Jelajahi Katalog</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
@@ -358,18 +366,20 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
               setComingSoonHub(null);
               document.getElementById('katalog-produk')?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="text-left p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-pink-50 via-white to-emerald-50 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 border-2 border-[#1E293B] dark:border-slate-700 shadow-[3px_3px_0px_#1E293B] hover:-translate-y-0.5 transition-all cursor-pointer group"
+            className="text-left p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-pink-50 via-white to-emerald-50 border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] hover:-translate-y-0.5 transition-all cursor-pointer group"
           >
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xl sm:text-2xl">✨</span>
+            <div className="flex items-center justify-between mb-2">
+              <span className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] text-white border border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center">
+                <Sparkles className="w-4 h-4" />
+              </span>
               <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
                 35 Apps Ready
               </span>
             </div>
-            <h3 className="font-fun font-bold text-sm sm:text-base text-[#0F172A] dark:text-white group-hover:text-[#FF6B95] transition-colors">
+            <h3 className="font-fun font-bold text-sm sm:text-base text-[#0F172A] group-hover:text-[#FF6B95] transition-colors">
               App Premium
             </h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium line-clamp-1">
+            <p className="text-[11px] text-slate-500 font-medium line-clamp-1">
               Netflix, Spotify, Canva, ChatGPT, dll.
             </p>
           </button>
@@ -382,8 +392,10 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             }}
             className="text-left p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-pink-100/90 via-[#FFFDF9] to-emerald-100/90 text-[#0F172A] border-2 border-[#1E293B] shadow-[3px_3px_0px_#FF6B95] hover:-translate-y-0.5 transition-all cursor-pointer group"
           >
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xl sm:text-2xl">👾</span>
+            <div className="flex items-center justify-between mb-2">
+              <span className="w-9 h-9 rounded-xl bg-[#5865F2] border border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center p-1.5">
+                <img src="/images/apps/discord.svg" alt="Discord" className="w-full h-full object-contain" />
+              </span>
               <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] border border-pink-300">
                 Nitro &amp; Boost
               </span>
@@ -401,15 +413,17 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           <button
             type="button"
             onClick={() => setComingSoonHub((prev) => (prev === 'robux' ? null : 'robux'))}
-            className="text-left p-3.5 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-amber-400 transition-all cursor-pointer relative overflow-hidden"
+            className="text-left p-3.5 sm:p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 hover:border-amber-400 transition-all cursor-pointer relative overflow-hidden"
           >
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xl sm:text-2xl">🎮</span>
+            <div className="flex items-center justify-between mb-2">
+              <span className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 border border-amber-300 flex items-center justify-center">
+                <Gamepad2 className="w-4 h-4" />
+              </span>
               <span className="text-[9.5px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 uppercase">
                 Coming Soon
               </span>
             </div>
-            <h3 className="font-fun font-bold text-sm sm:text-base text-slate-700 dark:text-slate-200">
+            <h3 className="font-fun font-bold text-sm sm:text-base text-slate-700">
               Robux Murah
             </h3>
             <p className="text-[11px] text-slate-400 font-medium line-clamp-1">
@@ -421,15 +435,17 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           <button
             type="button"
             onClick={() => setComingSoonHub((prev) => (prev === 'topup' ? null : 'topup'))}
-            className="text-left p-3.5 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-pink-400 transition-all cursor-pointer relative overflow-hidden"
+            className="text-left p-3.5 sm:p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 hover:border-pink-400 transition-all cursor-pointer relative overflow-hidden"
           >
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xl sm:text-2xl">💎</span>
+            <div className="flex items-center justify-between mb-2">
+              <span className="w-9 h-9 rounded-xl bg-pink-100 text-[#FF6B95] border border-pink-300 flex items-center justify-center">
+                <Gem className="w-4 h-4" />
+              </span>
               <span className="text-[9.5px] font-black px-2 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] border border-pink-300 uppercase">
                 Coming Soon
               </span>
             </div>
-            <h3 className="font-fun font-bold text-sm sm:text-base text-slate-700 dark:text-slate-200">
+            <h3 className="font-fun font-bold text-sm sm:text-base text-slate-700">
               Top Up Game
             </h3>
             <p className="text-[11px] text-slate-400 font-medium line-clamp-1">
@@ -439,11 +455,19 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         </div>
 
         {comingSoonHub && (
-          <div className="p-3.5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs animate-in fade-in duration-200">
-            <div className="font-semibold text-amber-900 dark:text-amber-200">
-              {comingSoonHub === 'robux'
-                ? '🎮 Layanan Robux Rate Murah (Gamepass & Via Login) sedang disiapkan dan segera dibuka di Aiyselle Store!'
-                : '💎 Layanan Top Up All Game (MLBB, Valorant, Genshin, Free Fire, dll.) segera hadir dengan proses kilat!'}
+          <div className="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs animate-in fade-in duration-200">
+            <div className="font-semibold text-amber-900 flex items-center gap-2">
+              {comingSoonHub === 'robux' ? (
+                <>
+                  <Gamepad2 className="w-4 h-4 text-amber-600 shrink-0" />
+                  <span>Layanan Robux Rate Murah (Gamepass &amp; Via Login) sedang disiapkan dan segera dibuka di Aiyselle Store!</span>
+                </>
+              ) : (
+                <>
+                  <Gem className="w-4 h-4 text-[#FF6B95] shrink-0" />
+                  <span>Layanan Top Up All Game (MLBB, Valorant, Genshin, Free Fire, dll.) segera hadir dengan proses kilat!</span>
+                </>
+              )}
             </div>
             <button
               type="button"

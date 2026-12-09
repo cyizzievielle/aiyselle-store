@@ -27,6 +27,8 @@ import {
   Tag,
   Star,
   Award,
+  Rocket,
+  Palette,
 } from 'lucide-react';
 
 interface AppDetailViewProps {
@@ -243,11 +245,13 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
               />
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] border border-pink-300 text-[10px] font-black uppercase tracking-wider">
-                    👾 Discord Need Center
+                  <span className="px-2.5 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] border border-pink-300 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1">
+                    <Sparkles className="w-3 h-3" />
+                    <span>Discord Need Center</span>
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#4E7C59] border border-emerald-300 text-[10px] font-bold">
-                    Aman • Anti Revoke
+                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#4E7C59] border border-emerald-300 text-[10px] font-bold inline-flex items-center gap-1">
+                    <ShieldCheck className="w-3 h-3" />
+                    <span>Aman • Anti Revoke</span>
                   </span>
                 </div>
                 <h1 className="font-fun font-bold text-2xl sm:text-3xl leading-tight text-[#0F172A]">
@@ -273,22 +277,23 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
           {/* Section Switcher Pills */}
           <div className="relative z-10 flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-200/80">
             {[
-              { id: 'all', label: '✨ Semua Layanan' },
-              { id: 'nitro', label: '⚡ Nitro Boost Vilog' },
-              { id: 'boost', label: '🚀 Server Boost (1–3 Bln)' },
-              { id: 'deco', label: '🎨 Profile / Avatar / Frame' },
+              { id: 'all', label: 'Semua Layanan', icon: <Sparkles className="w-3.5 h-3.5" /> },
+              { id: 'nitro', label: 'Nitro Boost Vilog', icon: <Zap className="w-3.5 h-3.5" /> },
+              { id: 'boost', label: 'Server Boost (1–3 Bln)', icon: <Rocket className="w-3.5 h-3.5" /> },
+              { id: 'deco', label: 'Profile / Avatar / Frame', icon: <Palette className="w-3.5 h-3.5" /> },
             ].map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setDiscordTab(tab.id as any)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border inline-flex items-center gap-1.5 ${
                   discordTab === tab.id
                     ? 'bg-[#FF6B95] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
                     : 'bg-white/90 text-[#0F172A] border-slate-200 hover:border-pink-300 hover:bg-pink-50'
                 }`}
               >
-                {tab.label}
+                {tab.icon}
+                <span>{tab.label}</span>
               </button>
             ))}
           </div>
@@ -299,7 +304,10 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
           <section className="space-y-3">
             <div>
               <h2 className="font-fun font-bold text-lg text-[#0F172A] flex items-center gap-2">
-                <span>⚡ Nitro Boost All User (Vilog)</span>
+                <span className="w-7 h-7 rounded-xl bg-pink-100 text-[#FF6B95] border border-pink-300 inline-flex items-center justify-center">
+                  <Zap className="w-4 h-4 fill-[#FF6B95]" />
+                </span>
+                <span>Nitro Boost All User (Vilog)</span>
               </h2>
               <p className="text-xs text-slate-500">
                 Bisa untuk akun lama maupun baru, langsung aktif di akun Discord pribadi kamu.
@@ -345,7 +353,8 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                     onClick={() => openCheckout(product, nitroVariant.name, opt.duration)}
                     className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs sm:text-sm font-fun font-bold cursor-pointer flex items-center justify-center gap-2 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#4E7C59] active:scale-[0.98] transition-all"
                   >
-                    <span>⚡ Order Nitro Sekarang</span>
+                    <Zap className="w-4 h-4 fill-white" />
+                    <span>Order Nitro Sekarang</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -358,8 +367,11 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
         {(discordTab === 'all' || discordTab === 'boost') && boostVariant && (
           <section className="space-y-3">
             <div>
-              <h2 className="font-fun font-bold text-lg text-[#0F172A]">
-                🚀 Server Boost Discord (1 &amp; 3 Bulan)
+              <h2 className="font-fun font-bold text-lg text-[#0F172A] flex items-center gap-2">
+                <span className="w-7 h-7 rounded-xl bg-emerald-100 text-[#4E7C59] border border-emerald-300 inline-flex items-center justify-center">
+                  <Rocket className="w-4 h-4" />
+                </span>
+                <span>Server Boost Discord (1 &amp; 3 Bulan)</span>
               </h2>
               <p className="text-xs text-slate-500">
                 Cukup kirim link invite server Discord kamu (tidak perlu login akun). Naikkan Level Server &amp; unlock Vanity URL!
@@ -368,16 +380,17 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {[
-                { title: '⏱️ Paket 1 Bulan', badge: 'Fleksibel', items: boost1M },
-                { title: '🔥 Paket 3 Bulan', badge: 'Lebih Hemat', items: boost3M },
+                { title: 'Paket 1 Bulan', icon: <Clock className="w-4 h-4 text-[#4E7C59]" />, badge: 'Fleksibel', items: boost1M },
+                { title: 'Paket 3 Bulan', icon: <Flame className="w-4 h-4 text-[#FF6B95]" />, badge: 'Lebih Hemat', items: boost3M },
               ].map((group) => (
                 <div
                   key={group.title}
                   className="p-4 sm:p-5 rounded-3xl bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#1E293B] space-y-3"
                 >
                   <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <h3 className="font-fun font-bold text-sm sm:text-base text-[#0F172A]">
-                      {group.title}
+                    <h3 className="font-fun font-bold text-sm sm:text-base text-[#0F172A] flex items-center gap-2">
+                      {group.icon}
+                      <span>{group.title}</span>
                     </h3>
                     <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#4E7C59] border border-emerald-200">
                       {group.badge}
@@ -428,8 +441,11 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
         {(discordTab === 'all' || discordTab === 'deco') && decoVariant && (
           <section className="space-y-3">
             <div>
-              <h2 className="font-fun font-bold text-lg text-[#0F172A]">
-                🎨 Shop Deco: Profile / Avatar / Nameplates / Frame
+              <h2 className="font-fun font-bold text-lg text-[#0F172A] flex items-center gap-2">
+                <span className="w-7 h-7 rounded-xl bg-pink-100 text-[#FF6B95] border border-pink-300 inline-flex items-center justify-center">
+                  <Palette className="w-4 h-4" />
+                </span>
+                <span>Shop Deco: Profile / Avatar / Nameplates / Frame</span>
               </h2>
               <p className="text-xs text-slate-500">
                 Beli dekorasi Discord Shop lebih murah dari harga IDR resmi! Pilih nominal yang sesuai item incaranmu:
