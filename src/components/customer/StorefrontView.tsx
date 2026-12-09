@@ -177,17 +177,17 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
     <div className="space-y-4 sm:space-y-8 pb-16 sm:pb-20 animate-fade-up">
       <ScrollProgressBar />
       {/* SECTION 1: HERO BANNER (PINK & GREEN PASTEL PALETTE) */}
-      <section className="relative overflow-hidden rounded-2xl sm:rounded-[32px] border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#1E293B] sm:shadow-[6px_6px_0px_#1E293B] bg-gradient-to-br from-pink-100/90 via-[#FCFAF7] to-emerald-100/80 px-4 py-5 sm:px-10 sm:py-12">
+      <section className="relative overflow-hidden rounded-2xl sm:rounded-[28px] border-[2px] border-[#1E293B] shadow-[4px_4px_0px_#1E293B] bg-gradient-to-br from-pink-100/90 via-[#FCFAF7] to-emerald-100/80 px-4 py-4 sm:px-8 sm:py-6">
         {/* Floating Pastel Bubbles & Glow */}
-        <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-pink-300/35 blur-3xl pointer-events-none -mr-20 -mt-20 animate-blob" />
-        <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-emerald-300/35 blur-3xl pointer-events-none -ml-20 -mb-20 animate-blob" />
+        <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-pink-300/35 blur-3xl pointer-events-none -mr-16 -mt-16 animate-blob" />
+        <div className="absolute bottom-0 left-0 w-60 h-60 rounded-full bg-emerald-300/35 blur-3xl pointer-events-none -ml-16 -mb-16 animate-blob" />
 
         {/* Interactive Floating App Shortcut Icons with Scroll Parallax & Subtle Rotate (Desktop/Tablet) */}
         {[
-          { id: 'netflix', pos: 'top-6 left-8 animate-float', depth: 0.08, rot: -0.025 },
-          { id: 'spotify', pos: 'bottom-8 left-12 animate-float-delayed', depth: -0.06, rot: 0.02 },
-          { id: 'canva', pos: 'top-8 right-10 animate-float-delayed', depth: 0.07, rot: 0.025 },
-          { id: 'chatgpt', pos: 'bottom-8 right-12 animate-float', depth: -0.07, rot: -0.02 },
+          { id: 'netflix', pos: 'top-4 left-5 animate-float', depth: 0.06, rot: -0.02 },
+          { id: 'spotify', pos: 'bottom-4 left-8 animate-float-delayed', depth: -0.05, rot: 0.02 },
+          { id: 'canva', pos: 'top-4 right-5 animate-float-delayed', depth: 0.06, rot: 0.02 },
+          { id: 'chatgpt', pos: 'bottom-4 right-8 animate-float', depth: -0.05, rot: -0.02 },
         ].map((item) => {
           const prod = products.find((p) => p.id === item.id);
           if (!prod) return null;
@@ -202,24 +202,24 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
                   scrollY * item.rot
                 ).toFixed(1)}deg)`,
               }}
-              className={`hidden md:flex absolute ${item.pos} z-10 p-1 rounded-2xl bg-white/90 border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] hover:scale-115 active:scale-95 transition-transform cursor-pointer`}
+              className={`hidden md:flex absolute ${item.pos} z-10 p-1 rounded-2xl bg-white/90 border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] hover:scale-110 active:scale-95 transition-transform cursor-pointer`}
             >
-              <AppLogo product={prod} className="w-10 h-10 rounded-xl shadow-none border-0" />
+              <AppLogo product={prod} className="w-8 h-8 rounded-xl shadow-none border-0" />
             </button>
           );
         })}
 
-        <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center gap-3.5 sm:gap-5">
+        <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center text-center gap-2.5 sm:gap-3.5">
           {/* Mascot Status Pill - Pink & Green Palette */}
           <div className="flex justify-center w-full">
-            <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-3 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#4E7C59] text-[10px] sm:text-xs font-black text-[#0F172A] select-none">
+            <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-3 py-1 rounded-full bg-white border-2 border-[#1E293B] shadow-[2px_2px_0px_#4E7C59] text-[10px] sm:text-[11px] font-black text-[#0F172A] select-none">
               <span className="inline-flex items-center gap-1">
-                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#FF6B95]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B95]" />
                 <span className="text-[#FF6B95]">Toko Resmi</span>
               </span>
               <span className="text-slate-300">•</span>
               <span className="inline-flex items-center gap-1">
-                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#4E7C59]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4E7C59]" />
                 <span className="text-[#4E7C59]">Garansi Replace 100%</span>
               </span>
               <span className="text-slate-300 hidden sm:inline">•</span>
@@ -231,7 +231,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           </div>
 
           {/* Main Title with Pink & Green Highlights */}
-          <h1 className="font-fun font-bold text-2xl sm:text-5xl lg:text-6xl text-[#0F172A] tracking-tight leading-tight max-w-3xl mx-auto">
+          <h1 className="font-fun font-bold text-xl sm:text-3xl lg:text-[2.25rem] text-[#0F172A] tracking-tight leading-snug max-w-2xl mx-auto">
             Jajan Akun Digital,{' '}
             <span className="text-[#FF6B95] underline decoration-wavy decoration-pink-300 decoration-2">
               Full Garansi Replace
@@ -242,35 +242,35 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             </span>
           </h1>
 
-          <p className="text-xs sm:text-base font-semibold text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm font-semibold text-slate-600 max-w-xl mx-auto leading-relaxed">
             Streaming film bioskop, dengerin lagu tanpa iklan, edit foto/video tanpa watermark,
             hingga AI coding tercanggih. Proses kilat 5–10 menit dengan garansi ganti baru 100%!
           </p>
 
           {/* Live Social Proof Micro-Strip with Animated CountUp */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[10.5px] sm:text-xs font-extrabold text-slate-700">
-            <span className="px-2.5 py-1 rounded-full bg-white/85 border border-pink-200 shadow-xs">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 text-[10px] sm:text-xs font-extrabold text-slate-700">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/85 border border-pink-200 shadow-xs">
               ⚡ <CountUp target={1240} suffix="+" /> Order Selesai
             </span>
-            <span className="px-2.5 py-1 rounded-full bg-white/85 border border-amber-200 shadow-xs">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/85 border border-amber-200 shadow-xs">
               ⭐ <CountUp target={4.9} decimals={1} suffix="/5" /> Rating Custie
             </span>
-            <span className="px-2.5 py-1 rounded-full bg-white/85 border border-emerald-200 shadow-xs">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/85 border border-emerald-200 shadow-xs">
               🛡️ Proses 5–10 Menit
             </span>
           </div>
 
           {/* Interactive Universal Search Input */}
-          <div className="max-w-2xl w-full mx-auto pt-1">
+          <div className="max-w-xl w-full mx-auto pt-0.5">
             <div className="relative w-full flex items-center">
-              <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
+              <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari akun favoritmu... misal: Netflix, Spotify, Canva, ChatGPT..."
-                style={{ paddingLeft: '3.25rem', paddingRight: '2.5rem' }}
-                className="neo-input text-xs sm:text-sm py-3.5 w-full bg-white/95 shadow-[4px_4px_0px_#1E293B]"
+                style={{ paddingLeft: '3rem', paddingRight: '2.5rem' }}
+                className="neo-input text-xs sm:text-sm py-2.5 sm:py-3 w-full bg-white/95 shadow-[3px_3px_0px_#1E293B]"
               />
               {searchQuery && (
                 <button
