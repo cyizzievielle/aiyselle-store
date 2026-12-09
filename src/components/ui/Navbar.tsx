@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useAppStore } from '@/lib/store';
 import {
   Sparkles,
@@ -23,6 +24,7 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
   const {
     viewMode,
     setViewMode,
+    closeAppDetail,
     isLoggedIn,
     customerName,
     customerAvatar,
@@ -32,6 +34,19 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
     logout,
     isAdminAuthenticated,
   } = useAppStore();
+
+  const router = useRouter();
+
+  const handleGoHome = () => {
+    closeAppDetail();
+    setViewMode('storefront');
+    if (typeof window !== 'undefined') {
+      if (window.location.pathname !== '/') {
+        router.push('/');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   const [isDark, setIsDark] = useState(false);
 
@@ -107,9 +122,11 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
       {/* Main Header Bar */}
       <header className="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
         {/* Brand Logo & Mascots */}
-        <div
-          onClick={() => setViewMode('storefront')}
-          className="flex items-center gap-2 sm:gap-3 cursor-pointer group select-none min-w-0"
+        <button
+          type="button"
+          onClick={handleGoHome}
+          title="Kembali ke Beranda"
+          className="flex items-center gap-2 sm:gap-3 cursor-pointer group select-none min-w-0 text-left"
         >
           <div className="relative shrink-0">
             <img
@@ -136,7 +153,7 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
               Premium Digital Accounts &amp; Social Listening Lead Tracker
             </p>
           </div>
-        </div>
+        </button>
 
         {/* Right Navigation Controls */}
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
@@ -144,7 +161,7 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
           <div className="hidden sm:flex items-center bg-slate-100 p-1 rounded-full border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
             <button
               type="button"
-              onClick={() => setViewMode('storefront')}
+              onClick={handleGoHome}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer ${
                 viewMode === 'storefront'
                   ? 'bg-[#FF6B95] text-white shadow-xs'
@@ -292,7 +309,7 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
         >
           <button
             type="button"
-            onClick={() => setViewMode('storefront')}
+            onClick={handleGoHome}
             className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl text-[11px] font-black transition-all cursor-pointer whitespace-nowrap ${
               viewMode === 'storefront'
                 ? 'bg-[#FF6B95] text-white shadow-xs'
