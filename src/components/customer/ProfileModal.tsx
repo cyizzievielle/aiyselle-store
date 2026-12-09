@@ -126,7 +126,7 @@ export default function ProfileModal() {
   const [showNewPw, setShowNewPw] = useState(false);
   const [securityError, setSecurityError] = useState('');
   const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
-  const [activeTab, setActiveTab] = useState<'profile' | 'avatar' | 'verify'>('profile');
+  const [activeTab, setActiveTab] = useState<'profile' | 'security' | 'avatar' | 'verify'>('profile');
 
   // Verification flow state (via Official Bot)
   const [verificationStep, setVerificationStep] = useState<'idle' | 'sent' | 'success'>('idle');
@@ -363,7 +363,7 @@ export default function ProfileModal() {
       : customerWaVerified || verificationStep === 'success';
     let savedUsername = customerUsername || '';
 
-    if (showSecurityFields && (usernameInput.trim() || newPasswordInput)) {
+    if (activeTab === 'security' || (showSecurityFields && (usernameInput.trim() || newPasswordInput))) {
       const cleanUser = usernameInput.trim().toLowerCase().replace(/^@/, '');
       if (!/^[a-z0-9_.]{3,24}$/.test(cleanUser)) {
         setSecurityError('Username harus 3–24 karakter (huruf kecil, angka, titik, atau _).');
@@ -563,9 +563,30 @@ export default function ProfileModal() {
                     <AtSign className="w-3.5 h-3.5 text-[#FF6B95]" />
                     <span>Username Login</span>
                   </span>
-                  <span className="font-mono font-bold text-[#0F172A]">
-                    {customerUsername ? `@${customerUsername}` : 'Belum diatur'}
-                  </span>
+                  {customerUsername ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setModalMode('edit');
+                        setActiveTab('security');
+                      }}
+                      className="font-mono font-bold text-[#0F172A] hover:text-[#FF6B95] flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <span>@{customerUsername}</span>
+                      <span className="text-[10px] font-sans font-bold text-[#FF6B95] underline">Ubah</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setModalMode('edit');
+                        setActiveTab('security');
+                      }}
+                      className="px-2.5 py-1 rounded-full bg-pink-100 hover:bg-pink-200 text-[#E11D48] text-[11px] font-bold cursor-pointer transition-colors"
+                    >
+                      Atur Username →
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -649,38 +670,51 @@ export default function ProfileModal() {
 
         {/* Scrollable Body */}
         <div className="px-5 pt-3.5 pb-5 overflow-y-auto space-y-4">
-          {/* Soft Segmented Tab Bar */}
-          <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-2xl border border-slate-200">
+          {/* Soft Segmented Tab Bar (4 clear tabs) */}
+          <div className="grid grid-cols-4 gap-1 p-1 bg-slate-100 rounded-2xl border border-slate-200">
             <button
               type="button"
               onClick={() => setActiveTab('profile')}
-              className={`px-2 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap ${
+              className={`px-1.5 py-2 rounded-xl text-[11px] font-bold transition-all cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap ${
                 activeTab === 'profile'
                   ? 'bg-white text-[#0F172A] shadow-sm border border-slate-200'
                   : 'text-slate-500 hover:text-[#0F172A]'
               }`}
             >
               <User className="w-3.5 h-3.5 text-[#FF6B95] shrink-0" />
-              <span>Data Profil</span>
+              <span>Profil</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('security')}
+              className={`px-1.5 py-2 rounded-xl text-[11px] font-bold transition-all cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap ${
+                activeTab === 'security'
+                  ? 'bg-white text-[#0F172A] shadow-sm border border-slate-200'
+                  : 'text-slate-500 hover:text-[#0F172A]'
+              }`}
+            >
+              <Lock className="w-3.5 h-3.5 text-[#FF6B95] shrink-0" />
+              <span>Akun &amp; PW</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab('avatar')}
-              className={`px-2 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap ${
+              className={`px-1.5 py-2 rounded-xl text-[11px] font-bold transition-all cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap ${
                 activeTab === 'avatar'
                   ? 'bg-white text-[#0F172A] shadow-sm border border-slate-200'
                   : 'text-slate-500 hover:text-[#0F172A]'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-              <span>Pilih Avatar</span>
+              <span>Avatar</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab('verify')}
-              className={`px-2 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap ${
+              className={`px-1.5 py-2 rounded-xl text-[11px] font-bold transition-all cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap ${
                 activeTab === 'verify'
                   ? 'bg-white text-[#0F172A] shadow-sm border border-slate-200'
                   : 'text-slate-500 hover:text-[#0F172A]'
@@ -689,12 +723,101 @@ export default function ProfileModal() {
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
               <span>Verif WA</span>
               {customerWaVerified && (
-                <span className="w-4 h-4 rounded-full bg-emerald-500 text-white text-[9px] font-black flex items-center justify-center shrink-0">
+                <span className="w-3.5 h-3.5 rounded-full bg-emerald-500 text-white text-[8px] font-black flex items-center justify-center shrink-0">
                   ✓
                 </span>
               )}
             </button>
           </div>
+
+          {/* Tab: AKUN & PASSWORD (DEDICATED, SUPER CLEAR) */}
+          {activeTab === 'security' && (
+            <form onSubmit={handleSaveProfile} className="space-y-3.5 animate-in fade-in duration-200">
+              <div className="p-3.5 rounded-2xl bg-pink-50/70 border border-pink-200 text-xs text-slate-700 space-y-1">
+                <p className="font-bold text-[#0F172A] flex items-center gap-1.5">
+                  <Lock className="w-3.5 h-3.5 text-[#FF6B95]" />
+                  <span>Login Lintas HP &amp; Browser</span>
+                </p>
+                <p className="text-[11px] leading-relaxed text-slate-600">
+                  Atur <strong>Username</strong> &amp; <strong>Password</strong> supaya kamu bisa masuk ke akun ini dari HP, laptop, atau browser manapun.
+                </p>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Username Login <span className="text-rose-500">*</span>
+                </label>
+                <div className="flex items-center rounded-xl border border-slate-300 bg-slate-50/50 focus-within:bg-white focus-within:border-[#FF6B95] focus-within:ring-2 focus-within:ring-pink-100 overflow-hidden">
+                  <span className="pl-3 pr-1.5 text-slate-400">
+                    <AtSign className="w-4 h-4" />
+                  </span>
+                  <input
+                    type="text"
+                    value={usernameInput}
+                    onChange={(e) => {
+                      setUsernameInput(e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g, ''));
+                      setSecurityError('');
+                    }}
+                    placeholder="contoh: cyizzie"
+                    className="w-full min-w-0 flex-1 py-2.5 pr-3 text-xs font-mono font-bold text-[#0F172A] outline-none bg-transparent"
+                    required
+                  />
+                </div>
+                <p className="text-[10.5px] text-slate-400 font-medium mt-1">
+                  3–24 karakter: huruf kecil, angka, titik, atau underscore tanpa spasi.
+                </p>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Password Baru {customerUsername ? '(kosongkan jika tidak ingin ganti)' : <span className="text-rose-500">*</span>}
+                </label>
+                <div className="flex items-center rounded-xl border border-slate-300 bg-slate-50/50 focus-within:bg-white focus-within:border-[#FF6B95] focus-within:ring-2 focus-within:ring-pink-100 overflow-hidden">
+                  <span className="pl-3 pr-2 text-slate-400">
+                    <Lock className="w-4 h-4" />
+                  </span>
+                  <input
+                    type={showNewPw ? 'text' : 'password'}
+                    value={newPasswordInput}
+                    onChange={(e) => {
+                      setNewPasswordInput(e.target.value);
+                      setSecurityError('');
+                    }}
+                    placeholder="Minimal 4 karakter"
+                    className="w-full min-w-0 flex-1 py-2.5 text-xs font-semibold text-[#0F172A] outline-none bg-transparent"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowNewPw((v) => !v)}
+                    className="px-3 text-slate-400 hover:text-slate-600 cursor-pointer"
+                  >
+                    {showNewPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              {securityError && (
+                <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-[#E11D48]">
+                  ⚠️ {securityError}
+                </div>
+              )}
+
+              {saveSuccessNotice && (
+                <div className="p-2.5 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>Username &amp; password berhasil disimpan!</span>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs sm:text-sm font-fun font-bold flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-pink-500/20 active:scale-[0.98] transition-all"
+              >
+                <Save className="w-4 h-4" />
+                <span>Simpan Username &amp; Password</span>
+              </button>
+            </form>
+          )}
 
           {/* Tab 1: DATA AKUN & UPLOAD FOTO */}
           {activeTab === 'profile' && (
