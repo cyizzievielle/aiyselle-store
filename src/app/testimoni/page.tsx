@@ -30,7 +30,13 @@ const MIN_AIY_REPLIES = [
 ];
 
 export default function TestimoniPage() {
-  const { testimonials, addTestimonial, customerName, isLoggedIn } = useAppStore();
+  const { testimonials, addTestimonial, customerName, isLoggedIn, products } = useAppStore();
+
+  const productOptions = useMemo(() => {
+    const names = products.map((p) => p.name);
+    const extras = ['Discord Nitro Vilog', 'Discord Server Boost', 'Discord Shop Deco'];
+    return Array.from(new Set([...names, ...extras]));
+  }, [products]);
 
   const [viewStyle, setViewStyle] = useState<'chat' | 'cards'>('chat');
   const [searchQuery, setSearchQuery] = useState('');
@@ -39,7 +45,7 @@ export default function TestimoniPage() {
 
   // Submit form state
   const [nameInput, setNameInput] = useState(isLoggedIn && customerName ? customerName : '');
-  const [productInput, setProductInput] = useState('Netflix 1P1U');
+  const [productInput, setProductInput] = useState('Netflix');
   const [ratingInput, setRatingInput] = useState(5);
   const [commentInput, setCommentInput] = useState('');
   const [submittedNotice, setSubmittedNotice] = useState(false);
@@ -198,14 +204,18 @@ export default function TestimoniPage() {
                 <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
                   Produk yang Dibeli
                 </label>
-                <input
-                  type="text"
+                <select
                   value={productInput}
                   onChange={(e) => setProductInput(e.target.value)}
-                  placeholder="cth: Discord Nitro / Netflix 1P1U"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95] cursor-pointer"
                   required
-                />
+                >
+                  {productOptions.map((name) => (
+                    <option key={name} value={name}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div>
