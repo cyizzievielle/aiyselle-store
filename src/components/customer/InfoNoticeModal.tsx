@@ -42,33 +42,30 @@ export default function InfoNoticeModal({ isOpen, onClose }: InfoNoticeModalProp
           <button
             type="button"
             onClick={() => setActiveTab('cara')}
-            className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-black transition-all cursor-pointer shrink-0 ${
-              activeTab === 'cara'
-                ? 'bg-[#FF6B95] text-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B]'
-                : 'bg-white text-[#0F172A] border-2 border-[#1E293B] hover:bg-slate-50'
-            }`}
+            className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-black transition-all cursor-pointer shrink-0 ${activeTab === 'cara'
+              ? 'bg-[#FF6B95] text-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B]'
+              : 'bg-white text-[#0F172A] border-2 border-[#1E293B] hover:bg-slate-50'
+              }`}
           >
             📋 Cara Belanja
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('apps')}
-            className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-black transition-all cursor-pointer shrink-0 ${
-              activeTab === 'apps'
-                ? 'bg-[#FF6B95] text-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B]'
-                : 'bg-white text-[#0F172A] border-2 border-[#1E293B] hover:bg-slate-50'
-            }`}
+            className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-black transition-all cursor-pointer shrink-0 ${activeTab === 'apps'
+              ? 'bg-[#FF6B95] text-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B]'
+              : 'bg-white text-[#0F172A] border-2 border-[#1E293B] hover:bg-slate-50'
+              }`}
           >
             📱 S&amp;K Tiap Aplikasi
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('snk')}
-            className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-black transition-all cursor-pointer shrink-0 ${
-              activeTab === 'snk'
-                ? 'bg-[#FF6B95] text-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B]'
-                : 'bg-white text-[#0F172A] border-2 border-[#1E293B] hover:bg-slate-50'
-            }`}
+            className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-black transition-all cursor-pointer shrink-0 ${activeTab === 'snk'
+              ? 'bg-[#FF6B95] text-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B]'
+              : 'bg-white text-[#0F172A] border-2 border-[#1E293B] hover:bg-slate-50'
+              }`}
           >
             🛡️ Ketentuan Garansi
           </button>
@@ -147,6 +144,8 @@ export default function InfoNoticeModal({ isOpen, onClose }: InfoNoticeModalProp
                   { key: 'spotify', label: 'Spotify' },
                   { key: 'canva', label: 'Canva Pro' },
                   { key: 'chatgpt', label: 'ChatGPT Plus' },
+                  { key: 'gemini_plus', label: 'Gemini AI Plus' },
+                  { key: 'gemini_pro', label: 'Gemini AI Pro' },
                 ].map((item) => (
                   <option key={item.key} value={item.key}>
                     {item.label}

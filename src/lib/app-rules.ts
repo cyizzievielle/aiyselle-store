@@ -762,6 +762,61 @@ export const APP_SPECIFIC_RULES: Record<string, AppRulesConfig> = {
     },
     penalty: 'Melakukan pembelian berbayar tambahan = Akun ditarik & denda sesuai tagihan Amazon.',
   },
+
+  // 18. GEMINI AI PLUS (INVITE / JOIN FAM / AKUN SELLER & CUST)
+  gemini_plus: {
+    id: 'gemini_plus',
+    appName: 'Google Gemini AI Plus',
+    badge: 'Famplan',
+    category: 'AI & Produktivitas',
+    durationStandard: '25–30 hari dihitung 1 Bulan.',
+    deviceLimit: 'Bisa via Invite Join Family (email cust) atau akun siap pakai dari seller.',
+    rules: [
+      'Untuk sistem Invite / Join Family: wajib kirim alamat email Google aktif yang BELUM pernah join grup family lain dalam 12 bulan terakhir (atau sesuai limit Google).',
+      'Untuk sistem Akun dari Seller: langsung login memakai email & password yang diberikan admin (dilarang ubah data recovery/password).',
+      'Untuk sistem Akun dari Customer (Vilog): pastikan 2FA / verifikasi login siap dikonfirmasi saat admin proses.',
+      'Membeli berarti sudah memahami risiko akun blackmarket (BM): Membeli = Setuju S&K = No Refund & No Drama.',
+    ],
+    restrictions: [
+      'DILARANG keluar dari grup Family secara sepihak sebelum masa aktif selesai.',
+      'DILARANG mengubah pengaturan pembayaran, billing, atau membatalkan langganan Google One / Gemini.',
+      'Untuk akun dari seller: DILARANG mengganti password, nama profil, atau email pemulihan.',
+    ],
+    warranty: {
+      coverage: 'FULL GARANSI REPLACE 100% jika status Plus tiba-tiba nonaktif bukan karena kesalahan pembeli.',
+      claimRequirement: 'Kirim screenshot halaman langganan Gemini / Google One (tanpa crop) & nomor order.',
+      isNoRefund: true,
+    },
+    penalty: 'Melanggar S&K (keluar family sepihak / ubah data akun seller) = Garansi hangus tanpa refund.',
+  },
+
+  // 19. GEMINI AI PRO (INVITE / JOIN FAM / AKUN SELLER & CUST)
+  gemini_pro: {
+    id: 'gemini_pro',
+    appName: 'Google Gemini AI Pro (2TB / Advanced)',
+    badge: 'Famplan',
+    category: 'AI & Produktivitas',
+    durationStandard: '25–30 hari dihitung 1 Bulan.',
+    deviceLimit: 'Bisa via Invite Join Family (email cust) atau akun penuh dari seller / customer.',
+    rules: [
+      'Untuk sistem Invite / Join Family: gunakan email Google yang bersih (tidak terkena cooldown pindah family 12 bulan) lalu klik Accept Invite dari admin.',
+      'Untuk sistem Akun dari Seller: gunakan akun sesuai instruksi admin tanpa mengubah password atau data keamanan.',
+      'Untuk sistem Akun dari Customer: wajib standby saat aktivasi agar proses invite/upgrade berjalan mulus.',
+      'Penyimpanan Google Drive / Google One yang didapat bersifat sementara selama masa langganan aktif; harap backup data penting secara berkala.',
+      'Membeli = Setuju S&K akun Blackmarket (BM): No Refund jika bukan kesalahan seller.',
+    ],
+    restrictions: [
+      'DILARANG keluar dari grup Family atau menghapus anggota family lain.',
+      'DILARANG mengutak-atik metode pembayaran, billing Google Play, atau cancel plan.',
+      'DILARANG memakai akun untuk spam / pelanggaran ToS Google yang menyebabkan akun tersuspend.',
+    ],
+    warranty: {
+      coverage: 'FULL GARANSI REPLACE 100% selama masa aktif apabila plan Pro / Advanced drop.',
+      claimRequirement: 'Wajib sertakan screenshot status Gemini / Google One (full screen, tanpa crop).',
+      isNoRefund: true,
+    },
+    penalty: 'Keluar grup family sepihak / suspend karena pelanggaran ToS / ganti data akun = Garansi hangus.',
+  },
 };
 
 /**
@@ -848,6 +903,14 @@ export function getAppRules(productName: string, variant?: string): AppRulesConf
   // ChatGPT
   if (norm.includes('chatgpt') || norm.includes('gpt')) {
     return APP_SPECIFIC_RULES.chatgpt;
+  }
+
+  // Gemini AI (Plus & Pro)
+  if (norm.includes('gemini')) {
+    if (vNorm.includes('pro') || norm.includes('pro')) {
+      return APP_SPECIFIC_RULES.gemini_pro;
+    }
+    return APP_SPECIFIC_RULES.gemini_plus;
   }
 
   // Disney+ (Private vs Sharing)
