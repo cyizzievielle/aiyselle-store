@@ -106,6 +106,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
   const [noticeModalOpen, setNoticeModalOpen] = useState(false);
   const [quizModalOpen, setQuizModalOpen] = useState(false);
   const [pricelistModalOpen, setPricelistModalOpen] = useState(false);
+  const [comingSoonHub, setComingSoonHub] = useState<'robux' | 'topup' | null>(null);
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
@@ -124,10 +125,17 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
     };
   }, []);
 
-  // Filter & sort logic
+  // Filter & sort logic (App Premium only — Discord Need has its own dedicated hub & view)
+  const discordProduct = useMemo(
+    () => products.find((p) => p.id === 'discord'),
+    [products]
+  );
+
   const filteredProducts = useMemo(() => {
     return products
       .filter((p) => {
+        if (p.id === 'discord') return false;
+
         // Category filter
         const matchCat =
           selectedCategory === 'Semua' || p.category === selectedCategory;
@@ -338,6 +346,114 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             </button>
           </div>
         </div>
+      </section>
+
+      {/* SECTION 1B: 4 STORE HUBS (APP PREMIUM, DISCORD NEED, ROBUX, TOP UP) */}
+      <section className="space-y-3">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+          {/* 1. App Premium */}
+          <button
+            type="button"
+            onClick={() => {
+              setComingSoonHub(null);
+              document.getElementById('katalog-produk')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="text-left p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-pink-50 via-white to-emerald-50 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 border-2 border-[#1E293B] dark:border-slate-700 shadow-[3px_3px_0px_#1E293B] hover:-translate-y-0.5 transition-all cursor-pointer group"
+          >
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-xl sm:text-2xl">✨</span>
+              <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                35 Apps Ready
+              </span>
+            </div>
+            <h3 className="font-fun font-bold text-sm sm:text-base text-[#0F172A] dark:text-white group-hover:text-[#FF6B95] transition-colors">
+              App Premium
+            </h3>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium line-clamp-1">
+              Netflix, Spotify, Canva, ChatGPT, dll.
+            </p>
+          </button>
+
+          {/* 2. Discord Need */}
+          <button
+            type="button"
+            onClick={() => {
+              if (discordProduct) openAppDetail(discordProduct);
+            }}
+            className="text-left p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-[#5865F2] to-[#3c45a5] text-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] hover:-translate-y-0.5 transition-all cursor-pointer group"
+          >
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-xl sm:text-2xl">👾</span>
+              <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-white/20 text-white border border-white/30">
+                Ready • Legal
+              </span>
+            </div>
+            <h3 className="font-fun font-bold text-sm sm:text-base text-white flex items-center gap-1.5">
+              <span>Discord Need</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </h3>
+            <p className="text-[11px] text-indigo-100/90 font-medium line-clamp-1">
+              Nitro Vilog, Server Boost, Shop Deco
+            </p>
+          </button>
+
+          {/* 3. Robux Coming Soon */}
+          <button
+            type="button"
+            onClick={() => setComingSoonHub((prev) => (prev === 'robux' ? null : 'robux'))}
+            className="text-left p-3.5 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-amber-400 transition-all cursor-pointer relative overflow-hidden"
+          >
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-xl sm:text-2xl">🎮</span>
+              <span className="text-[9.5px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 uppercase">
+                Coming Soon
+              </span>
+            </div>
+            <h3 className="font-fun font-bold text-sm sm:text-base text-slate-700 dark:text-slate-200">
+              Robux Murah
+            </h3>
+            <p className="text-[11px] text-slate-400 font-medium line-clamp-1">
+              Gamepass &amp; Via Login • Segera Hadir
+            </p>
+          </button>
+
+          {/* 4. Top Up Game Coming Soon */}
+          <button
+            type="button"
+            onClick={() => setComingSoonHub((prev) => (prev === 'topup' ? null : 'topup'))}
+            className="text-left p-3.5 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-pink-400 transition-all cursor-pointer relative overflow-hidden"
+          >
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-xl sm:text-2xl">💎</span>
+              <span className="text-[9.5px] font-black px-2 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] border border-pink-300 uppercase">
+                Coming Soon
+              </span>
+            </div>
+            <h3 className="font-fun font-bold text-sm sm:text-base text-slate-700 dark:text-slate-200">
+              Top Up Game
+            </h3>
+            <p className="text-[11px] text-slate-400 font-medium line-clamp-1">
+              MLBB, Valorant, Genshin, FF • Segera Hadir
+            </p>
+          </button>
+        </div>
+
+        {comingSoonHub && (
+          <div className="p-3.5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs animate-in fade-in duration-200">
+            <div className="font-semibold text-amber-900 dark:text-amber-200">
+              {comingSoonHub === 'robux'
+                ? '🎮 Layanan Robux Rate Murah (Gamepass & Via Login) sedang disiapkan dan segera dibuka di Aiyselle Store!'
+                : '💎 Layanan Top Up All Game (MLBB, Valorant, Genshin, Free Fire, dll.) segera hadir dengan proses kilat!'}
+            </div>
+            <button
+              type="button"
+              onClick={() => setComingSoonHub(null)}
+              className="text-[11px] font-bold text-amber-700 dark:text-amber-300 hover:underline self-end sm:self-auto cursor-pointer shrink-0"
+            >
+              Tutup ✕
+            </button>
+          </div>
+        )}
       </section>
 
       {/* SECTION 2: INTERACTIVE BUDGET FILTER & SMART FINDER WIDGET */}
