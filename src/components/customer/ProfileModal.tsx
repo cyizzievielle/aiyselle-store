@@ -740,7 +740,7 @@ export default function ProfileModal() {
                   <span>Login Lintas HP &amp; Browser</span>
                 </p>
                 <p className="text-[11px] leading-relaxed text-slate-600">
-                  Atur <strong>Username</strong> &amp; <strong>Password</strong> supaya kamu bisa masuk ke akun ini dari HP, laptop, atau browser manapun.
+                  atur <strong>Username</strong> &amp; <strong>Password</strong> biar Custie bisa login ke akun ini dari HP, laptop, atau browser mana aja.
                 </p>
               </div>
 

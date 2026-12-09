@@ -78,7 +78,7 @@ export default function PricelistModal({ isOpen, onClose }: PricelistModalProps)
                 </span>
               </div>
               <p className="text-[11.5px] text-[#4E7C59] dark:text-emerald-400 font-semibold truncate">
-                Klik langsung paket harga untuk order atau lihat detail lengkapnya
+                klik aja paketnya buat langsung co ya custie ♡
               </p>
             </div>
           </div>
@@ -101,7 +101,7 @@ export default function PricelistModal({ isOpen, onClose }: PricelistModalProps)
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Cari nama aplikasi atau paket (misal: Netflix, Discord, Nitro, Canva)..."
+              placeholder="cari app atau paket fav custie... cth: netflix, discord, nitro, canva..."
               className="w-full pl-10 pr-8 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-semibold text-[#0F172A] dark:text-white outline-none focus:border-[#FF6B95]"
             />
             {search && (
@@ -121,11 +121,10 @@ export default function PricelistModal({ isOpen, onClose }: PricelistModalProps)
                 key={f.id}
                 type="button"
                 onClick={() => setFilter(f.id)}
-                className={`px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer border ${
-                  filter === f.id
-                    ? 'bg-[#FF6B95] text-white border-[#FF6B95] shadow-xs'
-                    : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600 hover:border-pink-300'
-                }`}
+                className={`px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer border ${filter === f.id
+                  ? 'bg-[#FF6B95] text-white border-[#FF6B95] shadow-xs'
+                  : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600 hover:border-pink-300'
+                  }`}
               >
                 {f.label}
               </button>
@@ -159,11 +158,10 @@ export default function PricelistModal({ isOpen, onClose }: PricelistModalProps)
                 return (
                   <div
                     key={product.id}
-                    className={`rounded-2xl border bg-white dark:bg-slate-800/90 shadow-xs hover:shadow-md transition-all overflow-hidden flex flex-col ${
-                      isDiscord
-                        ? 'sm:col-span-2 lg:col-span-3 border-pink-300 dark:border-pink-700'
-                        : 'border-slate-200 dark:border-slate-700'
-                    }`}
+                    className={`rounded-2xl border bg-white dark:bg-slate-800/90 shadow-xs hover:shadow-md transition-all overflow-hidden flex flex-col ${isDiscord
+                      ? 'sm:col-span-2 lg:col-span-3 border-pink-300 dark:border-pink-700'
+                      : 'border-slate-200 dark:border-slate-700'
+                      }`}
                   >
                     {/* Clean Theme-Consistent Card Header */}
                     <div className="px-3.5 py-2.5 bg-gradient-to-r from-pink-50/80 via-white to-emerald-50/70 dark:from-slate-800 dark:via-slate-800 dark:to-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
@@ -190,9 +188,8 @@ export default function PricelistModal({ isOpen, onClose }: PricelistModalProps)
 
                     {/* Body with Variants & Clickable Pricing */}
                     <div
-                      className={`p-3 text-[11px] font-semibold flex-1 ${
-                        isDiscord ? 'grid grid-cols-1 md:grid-cols-3 gap-3' : 'space-y-2.5'
-                      }`}
+                      className={`p-3 text-[11px] font-semibold flex-1 ${isDiscord ? 'grid grid-cols-1 md:grid-cols-3 gap-3' : 'space-y-2.5'
+                        }`}
                     >
                       {variants.length > 0 ? (
                         variants.map((v) => (

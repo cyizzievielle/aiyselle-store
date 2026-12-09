@@ -258,7 +258,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                   Discord Nitro, Server Boost &amp; Shop Deco
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-xl">
-                  Upgrade akun &amp; server Discord kamu tanpa kartu kredit luar negeri. Proses cepat via Vilog / Invite Link Server!
+                  buat custie yang mau upgrade akun &amp; server Discord tanpa cc luar negeri. proses gercep via Vilog / Invite Link Server!
                 </p>
               </div>
             </div>
@@ -270,7 +270,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
               className="px-4 py-2.5 rounded-2xl bg-[#4E7C59] hover:bg-[#3d6946] text-white text-xs font-extrabold flex items-center justify-center gap-2 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B] shrink-0 transition-transform active:scale-95"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Tanya Admin Discord</span>
+              <span>chat Min-Aiy dulu</span>
             </a>
           </div>
 
@@ -354,7 +354,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                     className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs sm:text-sm font-fun font-bold cursor-pointer flex items-center justify-center gap-2 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#4E7C59] active:scale-[0.98] transition-all"
                   >
                     <Zap className="w-4 h-4 fill-white" />
-                    <span>Order Nitro Sekarang</span>
+                    <span>gass order Nitro</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>

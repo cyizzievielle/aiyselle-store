@@ -255,15 +255,15 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           </h1>
 
           <p className="text-xs sm:text-sm font-semibold text-slate-600 max-w-xl mx-auto leading-relaxed">
-            Streaming film bioskop, dengerin lagu tanpa iklan, edit foto/video tanpa watermark,
-            hingga AI coding tercanggih. Proses kilat 5–10 menit dengan garansi ganti baru 100%!
+            buat custie yang mau streaming film bioskop, dengerin lagu no ads, edit no watermark,
+            sampe AI coding tercanggih. proses gercep 5–10 mnt &amp; garansi replace 100%!
           </p>
 
           {/* Live Social Proof Micro-Strip with Animated CountUp */}
           <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 text-[10px] sm:text-xs font-extrabold text-slate-700">
             <span className="px-2.5 py-0.5 rounded-full bg-white/85 border border-pink-200 shadow-xs inline-flex items-center gap-1">
               <Zap className="w-3 h-3 text-[#FF6B95] fill-[#FF6B95]" />
-              <CountUp target={1240} suffix="+" /> Order Selesai
+              <CountUp target={1240} suffix="+" /> Order Custie
             </span>
             <span className="px-2.5 py-0.5 rounded-full bg-white/85 border border-amber-200 shadow-xs inline-flex items-center gap-1">
               <Star className="w-3 h-3 text-amber-500 fill-amber-400" />
@@ -271,7 +271,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             </span>
             <span className="px-2.5 py-0.5 rounded-full bg-white/85 border border-emerald-200 shadow-xs inline-flex items-center gap-1">
               <ShieldCheck className="w-3 h-3 text-[#4E7C59]" />
-              <span>Proses 5–10 Menit</span>
+              <span>gercep 5–10 mnt</span>
             </span>
           </div>
 
@@ -283,7 +283,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Cari akun favoritmu... misal: Netflix, Spotify, Canva, ChatGPT..."
+                placeholder="cari app fav kamu custie... cth: netflix, spotify, canva, nitro..."
                 style={{ paddingLeft: '3rem', paddingRight: '2.5rem' }}
                 className="neo-input text-xs sm:text-sm py-2.5 sm:py-3 w-full bg-white/95 shadow-[3px_3px_0px_#1E293B]"
               />
@@ -331,7 +331,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
               className="neo-btn-primary py-2.5 px-5 text-xs sm:text-sm font-fun font-bold flex items-center gap-2 cursor-pointer"
             >
               <Flame className="w-4 h-4 fill-white" />
-              <span>Jelajahi Katalog</span>
+              <span>gass jelajahi katalog</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
