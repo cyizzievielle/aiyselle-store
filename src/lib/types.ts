@@ -29,6 +29,15 @@ export interface Product {
   gradient?: string;
 }
 
+export interface CartItem {
+  id: string; // `${product.id}::${variant}::${duration}`
+  product: Product;
+  variant: string;
+  duration: string;
+  price: number;
+  quantity: number;
+}
+
 export interface Order {
   id: string;
   customerId: string;
@@ -210,6 +219,24 @@ export interface AppStoreState {
   logoutAdmin: () => void;
   changeAdminPassword: (newPass: string) => Promise<{ success: boolean; message?: string }>;
   
+  // Cart
+  cart: CartItem[];
+  cartModalOpen: boolean;
+  openCartModal: () => void;
+  closeCartModal: () => void;
+  addToCart: (product: Product, variant?: string, duration?: string) => void;
+  removeFromCart: (itemId: string) => void;
+  updateCartQty: (itemId: string, delta: number) => void;
+  clearCart: () => void;
+  createCartOrder: (details: {
+    customerName: string;
+    customerWa: string;
+    customerEmail?: string;
+    device?: string;
+    location?: string;
+    paymentMethod: string;
+  }) => Order | null;
+
   // Storefront, Warranty & History
   warrantyPreselectedOrderId: string | null;
   selectedProduct: Product | null;

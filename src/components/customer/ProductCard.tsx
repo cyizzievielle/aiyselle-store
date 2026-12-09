@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Product } from '@/lib/types';
 import { useAppStore } from '@/lib/store';
-import { ArrowRight, Sparkles, Check, Flame } from 'lucide-react';
+import { ArrowRight, Sparkles, Check, Flame, ShoppingCart } from 'lucide-react';
 import AppLogo from '@/components/ui/AppLogo';
 import { Tilt3D } from '@/components/ui/MotionEffects';
 
@@ -12,7 +12,8 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const { openCheckout, openAppDetail } = useAppStore();
+  const { openAppDetail, addToCart } = useAppStore();
+  const [justAdded, setJustAdded] = useState(false);
 
   // Selected variant state on the card
   const availableVariants = product.variants || [];
@@ -183,18 +184,38 @@ export default function ProductCard({ product }: ProductCardProps) {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            openAppDetail(product);
-          }}
-          className="inline-flex items-center gap-1 bg-[#FF6B95] hover:bg-[#E11D48] text-white font-black text-[10px] sm:text-[10.5px] py-1 px-2 sm:px-2.5 rounded-xl border-1.5 border-[#1E293B] shadow-[1.5px_1.5px_0px_#4E7C59] sm:shadow-[2px_2px_0px_#4E7C59] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer shrink-0"
-        >
-          <span className="sm:hidden">Pilih</span>
-          <span className="hidden sm:inline">Detail &amp; Paket</span>
-          <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" />
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              addToCart(product, activeVariantName, selectedDuration);
+              setJustAdded(true);
+              setTimeout(() => setJustAdded(false), 1200);
+            }}
+            title="Tambah ke Keranjang"
+            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl border-1.5 border-[#1E293B] flex items-center justify-center transition-all cursor-pointer shrink-0 ${
+              justAdded
+                ? 'bg-[#4E7C59] text-white'
+                : 'bg-pink-50 hover:bg-pink-100 text-[#FF6B95]'
+            }`}
+          >
+            {justAdded ? <Check className="w-3.5 h-3.5" /> : <ShoppingCart className="w-3.5 h-3.5" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              openAppDetail(product);
+            }}
+            className="inline-flex items-center gap-1 bg-[#FF6B95] hover:bg-[#E11D48] text-white font-black text-[10px] sm:text-[10.5px] py-1 px-2 sm:px-2.5 rounded-xl border-1.5 border-[#1E293B] shadow-[1.5px_1.5px_0px_#4E7C59] sm:shadow-[2px_2px_0px_#4E7C59] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer shrink-0"
+          >
+            <span className="sm:hidden">Pilih</span>
+            <span className="hidden sm:inline">Detail &amp; Paket</span>
+            <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" />
+          </button>
+        </div>
       </div>
     </div>
     </Tilt3D>

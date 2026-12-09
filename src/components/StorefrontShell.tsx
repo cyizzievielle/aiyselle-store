@@ -8,6 +8,7 @@ import WarrantyClaimView from '@/components/customer/WarrantyClaimView';
 import CustomerOrderHistoryView from '@/components/customer/CustomerOrderHistoryView';
 import AuthModal from '@/components/customer/AuthModal';
 import CheckoutModal from '@/components/customer/CheckoutModal';
+import CartModal from '@/components/customer/CartModal';
 import InvoiceModal from '@/components/customer/InvoiceModal';
 import InfoNoticeModal from '@/components/customer/InfoNoticeModal';
 import ProfileModal from '@/components/customer/ProfileModal';
@@ -161,6 +162,7 @@ export default function StorefrontShell({ initialProductSlug, initialCategory }:
       <AuthModal />
       <ProfileModal />
       <CheckoutModal />
+      <CartModal />
       <InvoiceModal />
       <InfoNoticeModal
         isOpen={globalNoticeOpen}

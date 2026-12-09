@@ -3,6 +3,7 @@
 import { create } from 'zustand';
 import {
   Product,
+  CartItem,
   Order,
   Customer,
   Warranty,
@@ -111,6 +112,29 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     createdAt: '2026-10-28T16:40:00.000Z',
   },
 ];
+
+const getInitialCart = (): CartItem[] => {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = localStorage.getItem('aiyselle_cart');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return [];
+};
+
+const saveCartStorage = (cart: CartItem[]) => {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem('aiyselle_cart', JSON.stringify(cart));
+  } catch {
+    // ignore
+  }
+};
 
 const getInitialTestimonials = (): Testimonial[] => {
   if (typeof window === 'undefined') return DEFAULT_TESTIMONIALS;
@@ -526,6 +550,137 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
       checkoutModalOpen: true,
     });
   },
+  // Cart
+  cart: getInitialCart(),
+  cartModalOpen: false,
+  openCartModal: () => set({ cartModalOpen: true }),
+  closeCartModal: () => set({ cartModalOpen: false }),
+  addToCart: (product: Product, variant?: string, duration?: string) => {
+    const vName = variant || product.variants?.[0]?.name || '';
+    const varObj = product.variants?.find((v) => v.name === vName);
+    const dName = duration || varObj?.options[0]?.duration || product.prices[0]?.duration || '1 Bulan';
+    const optObj = varObj?.options.find((o) => o.duration === dName);
+    const flatObj = product.prices.find((p) => p.duration === dName);
+    const price = optObj?.price ?? flatObj?.price ?? product.startingPrice;
+    const itemId = `${product.id}::${vName}::${dName}`;
+
+    const current = get().cart;
+    const existing = current.find((c) => c.id === itemId);
+    const nextCart = existing
+      ? current.map((c) => (c.id === itemId ? { ...c, quantity: c.quantity + 1 } : c))
+      : [...current, { id: itemId, product, variant: vName, duration: dName, price, quantity: 1 }];
+
+    saveCartStorage(nextCart);
+    set({ cart: nextCart });
+  },
+  removeFromCart: (itemId: string) => {
+    const nextCart = get().cart.filter((c) => c.id !== itemId);
+    saveCartStorage(nextCart);
+    set({ cart: nextCart });
+  },
+  updateCartQty: (itemId: string, delta: number) => {
+    const nextCart = get()
+      .cart.map((c) => (c.id === itemId ? { ...c, quantity: c.quantity + delta } : c))
+      .filter((c) => c.quantity > 0);
+    saveCartStorage(nextCart);
+    set({ cart: nextCart });
+  },
+  clearCart: () => {
+    saveCartStorage([]);
+    set({ cart: [] });
+  },
+  createCartOrder: (details) => {
+    const { cart, appliedVoucher, orders, transactions, customers } = get();
+    if (cart.length === 0) return null;
+
+    const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    let finalAmount = subtotal;
+    if (appliedVoucher) {
+      finalAmount = Math.max(0, Math.round(subtotal - (subtotal * appliedVoucher.discount) / 100));
+    }
+
+    const summaryItems = cart
+      .map((item) => {
+        const label = item.variant ? `${item.product.name} (${item.variant} - ${item.duration})` : `${item.product.name} (${item.duration})`;
+        return item.quantity > 1 ? `${item.quantity}x ${label}` : label;
+      })
+      .join(', ');
+
+    const newOrderId = `ORD-${1010 + orders.length + 1}`;
+    const cleanWa = details.customerWa.replace(/\D/g, '');
+    const newOrder: Order = {
+      id: newOrderId,
+      customerId: `CUST-${cleanWa.slice(-4) || '001'}`,
+      customerName: details.customerName,
+      customerWa: details.customerWa,
+      customerEmail: details.customerEmail,
+      device: details.device,
+      location: details.location,
+      product: summaryItems,
+      duration: `${cart.reduce((s, i) => s + i.quantity, 0)} Item`,
+      amount: finalAmount,
+      status: 'new',
+      createdAt: new Date().toISOString(),
+      paymentMethod: details.paymentMethod,
+      voucherCode: appliedVoucher?.code,
+      deliveryMethod: 'both',
+    };
+
+    const newTransaction: Transaction = {
+      id: `TRX-${Date.now().toString().slice(-4)}`,
+      date: new Date().toISOString(),
+      description: `Order #${newOrderId} - ${cart.length} item (${details.customerName})`,
+      type: 'income',
+      amount: finalAmount,
+      status: 'pending',
+    };
+
+    const existingCustIndex = customers.findIndex(
+      (c) => c.wa.replace(/\D/g, '') === cleanWa
+    );
+    let updatedCustomers = [...customers];
+    if (existingCustIndex >= 0) {
+      const cust = updatedCustomers[existingCustIndex];
+      updatedCustomers[existingCustIndex] = {
+        ...cust,
+        name: details.customerName,
+        totalOrders: cust.totalOrders + 1,
+        totalSpend: cust.totalSpend + finalAmount,
+        activeSubscriptions: [
+          ...new Set([...cust.activeSubscriptions, ...cart.map((i) => i.product.name)]),
+        ],
+      };
+    } else {
+      updatedCustomers = [
+        {
+          id: newOrder.customerId,
+          name: details.customerName,
+          wa: details.customerWa,
+          email: details.customerEmail || `${details.customerName.toLowerCase().replace(/\s+/g, '')}@gmail.com`,
+          joinDate: new Date().toISOString(),
+          totalOrders: 1,
+          totalSpend: finalAmount,
+          activeSubscriptions: cart.map((i) => i.product.name),
+        },
+        ...customers,
+      ];
+    }
+
+    saveCartStorage([]);
+    set({
+      orders: [newOrder, ...orders],
+      transactions: [newTransaction, ...transactions],
+      customers: updatedCustomers,
+      cart: [],
+      cartModalOpen: false,
+      appliedVoucher: null,
+      invoiceModalOpen: true,
+      currentInvoiceOrder: newOrder,
+    });
+
+    return newOrder;
+  },
+
   closeCheckout: () =>
     set({
       checkoutModalOpen: false,

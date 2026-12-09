@@ -29,6 +29,7 @@ import {
   Award,
   Rocket,
   Palette,
+  ShoppingCart,
 } from 'lucide-react';
 
 interface AppDetailViewProps {
@@ -37,7 +38,15 @@ interface AppDetailViewProps {
 }
 
 export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
-  const { openCheckout } = useAppStore();
+  const { openCheckout, addToCart } = useAppStore();
+  const [addedKey, setAddedKey] = useState<string | null>(null);
+
+  const handleAddToCart = (variantName: string, duration: string) => {
+    addToCart(product, variantName, duration);
+    const key = `${variantName}::${duration}`;
+    setAddedKey(key);
+    setTimeout(() => setAddedKey((prev) => (prev === key ? null : prev)), 1400);
+  };
 
   const [houseRulesOpen, setHouseRulesOpen] = useState(true);
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
@@ -348,15 +357,39 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                     </ul>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => openCheckout(product, nitroVariant.name, opt.duration)}
-                    className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs sm:text-sm font-fun font-bold cursor-pointer flex items-center justify-center gap-2 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#4E7C59] active:scale-[0.98] transition-all"
-                  >
-                    <Zap className="w-4 h-4 fill-white" />
-                    <span>gass order Nitro</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleAddToCart(nitroVariant.name, opt.duration)}
+                      className={`px-3 py-2.5 rounded-2xl border-2 border-[#1E293B] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all shrink-0 ${
+                        addedKey === `${nitroVariant.name}::${opt.duration}`
+                          ? 'bg-[#4E7C59] text-white'
+                          : 'bg-pink-50 hover:bg-pink-100 text-[#FF6B95]'
+                      }`}
+                    >
+                      {addedKey === `${nitroVariant.name}::${opt.duration}` ? (
+                        <>
+                          <Check className="w-4 h-4" />
+                          <span>Masuk</span>
+                        </>
+                      ) : (
+                        <>
+                          <ShoppingCart className="w-4 h-4" />
+                          <span>+ Keranjang</span>
+                        </>
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => openCheckout(product, nitroVariant.name, opt.duration)}
+                      className="flex-1 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs sm:text-sm font-fun font-bold cursor-pointer flex items-center justify-center gap-2 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#4E7C59] active:scale-[0.98] transition-all"
+                    >
+                      <Zap className="w-4 h-4 fill-white" />
+                      <span>gass order Nitro</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -421,6 +454,22 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                             </span>
                             <button
                               type="button"
+                              onClick={() => handleAddToCart(boostVariant.name, opt.duration)}
+                              title="Tambah ke Keranjang"
+                              className={`p-1.5 rounded-xl border border-slate-300 cursor-pointer transition-colors ${
+                                addedKey === `${boostVariant.name}::${opt.duration}`
+                                  ? 'bg-[#4E7C59] text-white border-[#4E7C59]'
+                                  : 'bg-white hover:bg-pink-50 text-[#FF6B95]'
+                              }`}
+                            >
+                              {addedKey === `${boostVariant.name}::${opt.duration}` ? (
+                                <Check className="w-3.5 h-3.5" />
+                              ) : (
+                                <ShoppingCart className="w-3.5 h-3.5" />
+                              )}
+                            </button>
+                            <button
+                              type="button"
                               onClick={() => openCheckout(product, boostVariant.name, opt.duration)}
                               className="px-3 py-1.5 rounded-xl bg-[#4E7C59] hover:bg-[#3d6946] text-white text-[11px] font-bold cursor-pointer active:scale-95 transition-all"
                             >
@@ -477,13 +526,31 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                         Rp {opt.price.toLocaleString('id-ID')}
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => openCheckout(product, decoVariant.name, opt.duration)}
-                      className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs font-bold cursor-pointer shrink-0 active:scale-95 transition-all shadow-xs"
-                    >
-                      Order
-                    </button>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => handleAddToCart(decoVariant.name, opt.duration)}
+                        title="Tambah ke Keranjang"
+                        className={`p-2 rounded-xl border border-slate-300 cursor-pointer transition-colors ${
+                          addedKey === `${decoVariant.name}::${opt.duration}`
+                            ? 'bg-[#4E7C59] text-white border-[#4E7C59]'
+                            : 'bg-pink-50 hover:bg-pink-100 text-[#FF6B95]'
+                        }`}
+                      >
+                        {addedKey === `${decoVariant.name}::${opt.duration}` ? (
+                          <Check className="w-3.5 h-3.5" />
+                        ) : (
+                          <ShoppingCart className="w-3.5 h-3.5" />
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openCheckout(product, decoVariant.name, opt.duration)}
+                        className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs font-bold cursor-pointer shrink-0 active:scale-95 transition-all shadow-xs"
+                      >
+                        Order
+                      </button>
+                    </div>
                   </div>
                 );
               })}
@@ -972,14 +1039,40 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                         <span className="text-slate-400 font-medium">Auto-Verify QRIS</span>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => openCheckout(product, item.variantName, item.duration)}
-                        className="neo-btn-primary w-full py-2.5 text-xs sm:text-sm font-fun font-bold shadow-[2.5px_2.5px_0px_#4E7C59] hover:shadow-[3.5px_3.5px_0px_#4E7C59] active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-1.5"
-                      >
-                        <span>⚡ Beli Sekarang</span>
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                      </button>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleAddToCart(item.variantName, item.duration)}
+                          title="Tambah ke Keranjang"
+                          className={`py-2.5 px-3 rounded-2xl border-2 border-[#1E293B] text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition-all shrink-0 ${
+                            addedKey === `${item.variantName}::${item.duration}`
+                              ? 'bg-[#4E7C59] text-white'
+                              : 'bg-pink-50 hover:bg-pink-100 text-[#FF6B95]'
+                          }`}
+                        >
+                          {addedKey === `${item.variantName}::${item.duration}` ? (
+                            <>
+                              <Check className="w-4 h-4" />
+                              <span>Masuk</span>
+                            </>
+                          ) : (
+                            <>
+                              <ShoppingCart className="w-4 h-4" />
+                              <span className="hidden sm:inline">+ Keranjang</span>
+                            </>
+                          )}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => openCheckout(product, item.variantName, item.duration)}
+                          className="neo-btn-primary flex-1 py-2.5 text-xs sm:text-sm font-fun font-bold shadow-[2.5px_2.5px_0px_#4E7C59] hover:shadow-[3.5px_3.5px_0px_#4E7C59] active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-1.5"
+                        >
+                          <Zap className="w-4 h-4 fill-white" />
+                          <span>Beli Sekarang</span>
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 );

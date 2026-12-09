@@ -14,6 +14,7 @@ import {
   MessageCircle,
   Moon,
   Sun,
+  ShoppingCart,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -33,7 +34,11 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
     openOtpModal,
     logout,
     isAdminAuthenticated,
+    cart,
+    openCartModal,
   } = useAppStore();
+
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   const router = useRouter();
 
@@ -214,6 +219,24 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
               </button>
             )}
           </div>
+
+          {/* Cart Button */}
+          {viewMode !== 'admin' && (
+            <button
+              type="button"
+              onClick={openCartModal}
+              title="Keranjang Belanja"
+              className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-pink-50 hover:bg-pink-100 border-2 border-[#1E293B] shadow-[1.5px_1.5px_0px_#1E293B] sm:shadow-[2px_2px_0px_#1E293B] flex items-center justify-center text-[#FF6B95] cursor-pointer transition-transform hover:scale-105 shrink-0"
+              aria-label="Buka Keranjang Belanja"
+            >
+              <ShoppingCart className="w-4 h-4" />
+              {cartCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#4E7C59] text-white border border-[#1E293B] text-[9px] font-black flex items-center justify-center shadow-xs">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+          )}
 
           {/* Theme Toggle (Light / Dark) */}
           <button
