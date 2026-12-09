@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
+import Link from 'next/link';
 import { useAppStore } from '@/lib/store';
 import ProductCard from './ProductCard';
 import AppDetailView from './AppDetailView';
@@ -919,13 +920,23 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setViewMode('history')}
-            className="self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-pink-100 hover:bg-pink-200 text-[#E11D48] border border-pink-300 text-xs font-black cursor-pointer transition-colors"
-          >
-            ⭐ Sudah Order? Tulis Testimoni
-          </button>
+          <div className="flex items-center gap-2 flex-wrap">
+            <Link
+              href="/testimoni"
+              className="px-3.5 py-1.5 rounded-full bg-[#4E7C59] hover:bg-[#3d6946] text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs"
+            >
+              <span>Lihat Semua (/testimoni)</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setViewMode('history')}
+              className="px-3.5 py-1.5 rounded-full bg-pink-100 hover:bg-pink-200 text-[#E11D48] border border-pink-300 text-xs font-black cursor-pointer transition-colors"
+            >
+              ⭐ Sudah Order? Tulis Testimoni
+            </button>
+          </div>
         </div>
 
         <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 no-scrollbar sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:pb-0">

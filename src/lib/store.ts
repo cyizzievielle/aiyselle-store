@@ -81,7 +81,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     customerName: 'Nadia P.',
     product: 'Netflix 1P1U',
     rating: 5,
-    comment: 'Gila cepet banget 3 menit langsung dikirim lewat WA! Adminnya ramah poll, rekomen!',
+    comment: 'gila cepet bgt 3 menit lgsg dikirim lewat WA! adminnya ramah poll, rekomen!',
     createdAt: '2026-10-25T10:00:00.000Z',
   },
   {
@@ -90,7 +90,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     customerName: 'Bima R.',
     product: 'Spotify Famplan',
     rating: 5,
-    comment: 'Sudah langganan 4 bulan disini aman sentosa no logout. Harganya paling masuk akal!',
+    comment: 'udh langganan 4 bulan disini aman sentosa no logout. harganya paling masuk akal!',
     createdAt: '2026-10-26T14:20:00.000Z',
   },
   {
@@ -99,7 +99,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     customerName: 'Caca M.',
     product: 'Canva Pro EDU',
     rating: 5,
-    comment: 'Buat ngerjain tugas kampus ngebantu banget, akses semua template langsung kebuka!',
+    comment: 'buat ngerjain tugas kampus ngebantu bgt, akses semua template lgsg kebuka!',
     createdAt: '2026-10-27T09:15:00.000Z',
   },
   {
@@ -108,8 +108,80 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
     customerName: 'Putra K.',
     product: 'ChatGPT Plus',
     rating: 5,
-    comment: 'Sempat kendala login, klaim garansi langsung dapet replace baru ga pake ribet. Top!',
+    comment: 'sempet kendala login, klaim garansi lgsg dapet replace baru ga pake ribet. top!',
     createdAt: '2026-10-28T16:40:00.000Z',
+  },
+  {
+    id: 'REV-005',
+    orderId: 'ORD-1005',
+    customerName: 'Rara S.',
+    product: 'Discord Nitro Vilog',
+    rating: 5,
+    comment: 'nitro boost 1 bln lgsg masuk ke akun utama aku dlm 5 menitan, min-aiy gercep bgt!',
+    createdAt: '2026-11-02T11:20:00.000Z',
+  },
+  {
+    id: 'REV-006',
+    orderId: 'ORD-1006',
+    customerName: 'Kevan A.',
+    product: 'Server Boost 14x',
+    rating: 5,
+    comment: 'server komunitas lgsg level 3 dong cuma kirim link invite, anti revoke & murah parah!',
+    createdAt: '2026-11-05T19:05:00.000Z',
+  },
+  {
+    id: 'REV-007',
+    orderId: 'ORD-1007',
+    customerName: 'Salsa D.',
+    product: 'CapCut Pro',
+    rating: 5,
+    comment: 'edit jedag jedug & export 4k no watermark lancar jaya, custie puas bgt plss ♡',
+    createdAt: '2026-11-08T15:30:00.000Z',
+  },
+  {
+    id: 'REV-008',
+    orderId: 'ORD-1008',
+    customerName: 'Farel Z.',
+    product: 'Gemini AI Pro',
+    rating: 5,
+    comment: 'invite join fam lgsg acc, 2TB drive + gemini advanced kebuka semua. gokil sih!',
+    createdAt: '2026-11-12T08:50:00.000Z',
+  },
+  {
+    id: 'REV-009',
+    orderId: 'ORD-1009',
+    customerName: 'Aurel N.',
+    product: 'YouTube Indplan',
+    rating: 5,
+    comment: 'nonton youtube no iklan + bonus yt music di akun gmail sendiri, ga ribet sama sekali.',
+    createdAt: '2026-11-16T20:10:00.000Z',
+  },
+  {
+    id: 'REV-010',
+    orderId: 'ORD-1010',
+    customerName: 'Dika W.',
+    product: 'Discord Shop Deco',
+    rating: 5,
+    comment: 'beli avatar frame & profile effect hemat belasan ribu dari harga ori discord, trusted!',
+    createdAt: '2026-11-20T13:45:00.000Z',
+  },
+  {
+    id: 'REV-011',
+    orderId: 'ORD-1011',
+    customerName: 'Mila T.',
+    product: 'Viu Anti-Limit',
+    rating: 5,
+    comment: 'maraton drakor tiap malem no limit screen, dikasih tutor lengkap juga sama min-aiy.',
+    createdAt: '2026-11-24T21:15:00.000Z',
+  },
+  {
+    id: 'REV-012',
+    orderId: 'ORD-1012',
+    customerName: 'Zaki H.',
+    product: 'Disney+ Sharing',
+    rating: 5,
+    comment: 'order malem2 tetep dilayanin cepet, login tv dibantuin otp sampai beres. mantap!',
+    createdAt: '2026-11-29T22:00:00.000Z',
   },
 ];
 
@@ -142,7 +214,11 @@ const getInitialTestimonials = (): Testimonial[] => {
     const raw = localStorage.getItem('aiyselle_testimonials');
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        const existingIds = new Set(parsed.map((t: Testimonial) => t.id));
+        const missingDefaults = DEFAULT_TESTIMONIALS.filter((d) => !existingIds.has(d.id));
+        return [...parsed, ...missingDefaults];
+      }
     }
   } catch (e) {
     console.error('Error reading testimonials', e);
