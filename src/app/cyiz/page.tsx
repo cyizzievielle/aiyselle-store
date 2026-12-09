@@ -11,12 +11,12 @@ export default function CyizAdminPage() {
   }, [router]);
 
   return (
-    <div className="min-h-screen bg-[#FFFDF9] flex items-center justify-center p-4">
-      <div className="text-center space-y-3 bg-white p-6 rounded-3xl border-2 border-[#1E293B] shadow-[4px_4px_0px_#1E293B]">
-        <div className="w-12 h-12 rounded-2xl bg-pink-100 border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center text-2xl mx-auto animate-bounce">
+    <div className="min-h-screen bg-[#FFFDF9] dark:bg-slate-950 flex items-center justify-center p-4">
+      <div className="text-center space-y-3 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl">
+        <div className="w-12 h-12 rounded-2xl bg-pink-50 dark:bg-pink-950/50 border border-pink-200 dark:border-pink-800 flex items-center justify-center text-2xl mx-auto animate-bounce">
           🔐
         </div>
-        <p className="text-xs font-bold text-[#0F172A]">Mengalihkan ke Portal Admin Aiyselle...</p>
+        <p className="text-xs font-bold text-[#0F172A] dark:text-slate-100">Mengalihkan ke Portal Admin Aiyselle...</p>
       </div>
     </div>
   );

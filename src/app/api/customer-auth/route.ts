@@ -6,6 +6,15 @@ import {
   findSupabaseCustomerAccount,
   insertSupabaseCustomerAccount,
 } from '@/lib/supabase';
+import {
+  checkRateLimit,
+  clearRateLimit,
+  createSignedToken,
+  getClientIp,
+  verifySignedToken,
+} from '@/lib/server-auth';
+
+export const CUSTOMER_COOKIE_NAME = 'aiyselle_customer_session';
 
 interface StoredAccount {
   id: string;
@@ -182,7 +191,7 @@ export async function POST(req: NextRequest) {
         }
       }
 
-      return NextResponse.json({
+      const res = NextResponse.json({
         success: true,
         message: `Akun @${username} berhasil dibuat & terverifikasi!`,
         account: {
@@ -195,14 +204,42 @@ export async function POST(req: NextRequest) {
           waVerified: newAcc.waVerified,
         },
       });
+      res.cookies.set(
+        CUSTOMER_COOKIE_NAME,
+        createSignedToken({ role: 'customer', username: newAcc.username, phone: newAcc.phone }),
+        {
+          httpOnly: true,
+          sameSite: 'lax',
+          secure: process.env.NODE_ENV === 'production',
+          path: '/',
+          maxAge: 60 * 60 * 24 * 14,
+        }
+      );
+      return res;
     }
 
     // ==========================================
     // LOGIN WITH USERNAME OR PHONE + PASSWORD
     // ==========================================
     if (action === 'login') {
+      const ip = getClientIp(req);
       const rawIdentifier = String(body.identifier || '').trim();
       const password = String(body.password || '');
+
+      const loginLimit = checkRateLimit(
+        `cust-login:${ip}:${rawIdentifier.toLowerCase()}`,
+        8,
+        5 * 60 * 1000
+      );
+      if (!loginLimit.allowed) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: `Terlalu banyak percobaan login. Tunggu ${loginLimit.retryAfterSeconds} detik lagi.`,
+          },
+          { status: 429 }
+        );
+      }
 
       if (!rawIdentifier || !password) {
         return NextResponse.json(
@@ -259,7 +296,8 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      return NextResponse.json({
+      clearRateLimit(`cust-login:${ip}:${rawIdentifier.toLowerCase()}`);
+      const res = NextResponse.json({
         success: true,
         message: `Selamat datang kembali, ${matched.displayName}!`,
         account: {
@@ -271,6 +309,93 @@ export async function POST(req: NextRequest) {
           banner: matched.banner || 'strawberry-matcha',
           waVerified: matched.waVerified,
         },
+      });
+      res.cookies.set(
+        CUSTOMER_COOKIE_NAME,
+        createSignedToken({ role: 'customer', username: matched.username, phone: matched.phone }),
+        {
+          httpOnly: true,
+          sameSite: 'lax',
+          secure: process.env.NODE_ENV === 'production',
+          path: '/',
+          maxAge: 60 * 60 * 24 * 14,
+        }
+      );
+      return res;
+    }
+
+    // ==========================================
+    // RESET PASSWORD VIA VERIFIED WA OTP TOKEN
+    // ==========================================
+    if (action === 'reset_password') {
+      const phone = normalizePhone(String(body.phone || ''));
+      const newPassword = String(body.newPassword || '');
+      const otpProofToken = String(body.otpProofToken || '');
+
+      if (phone.length < 9) {
+        return NextResponse.json({ success: false, message: 'Nomor WhatsApp tidak valid.' }, { status: 400 });
+      }
+      if (newPassword.length < 4) {
+        return NextResponse.json({ success: false, message: 'Password baru minimal 4 karakter.' }, { status: 400 });
+      }
+
+      const proof = verifySignedToken<{ purpose: string; phone: string }>(otpProofToken);
+      const expectedWa62 = phone.startsWith('0') ? '62' + phone.substring(1) : phone;
+      if (!proof || proof.purpose !== 'otp_verified' || proof.phone !== expectedWa62) {
+        return NextResponse.json(
+          { success: false, message: 'Sesi verifikasi OTP tidak valid atau sudah kedaluwarsa.' },
+          { status: 401 }
+        );
+      }
+
+      let target: StoredAccount | null = null;
+      for (const acc of accountStore.values()) {
+        if (acc.phone === phone) {
+          target = acc;
+          break;
+        }
+      }
+
+      if (!target && isSupabaseConfigured()) {
+        const sbRow = await findSupabaseCustomerAccount(phone);
+        if (sbRow) {
+          target = {
+            id: sbRow.id,
+            username: sbRow.username,
+            displayName: sbRow.display_name,
+            phone: sbRow.phone,
+            passwordHash: sbRow.password_hash,
+            avatar: sbRow.avatar || '🌸',
+            banner: sbRow.banner || 'strawberry-matcha',
+            waVerified: sbRow.wa_verified,
+            createdAt: sbRow.created_at,
+          };
+          accountStore.set(target.username, target);
+        }
+      }
+
+      if (!target) {
+        return NextResponse.json(
+          { success: false, message: 'Nomor WhatsApp ini belum terdaftar. Silakan daftar akun baru.' },
+          { status: 404 }
+        );
+      }
+
+      const newHash = hashPassword(newPassword);
+      target.passwordHash = newHash;
+      target.waVerified = true;
+      accountStore.set(target.username, target);
+
+      if (isSupabaseConfigured() && supabase) {
+        await supabase
+          .from('customer_accounts')
+          .update({ password_hash: newHash, wa_verified: true })
+          .eq('phone', phone);
+      }
+
+      return NextResponse.json({
+        success: true,
+        message: `Password untuk @${target.username} berhasil direset! Silakan login dengan password baru.`,
       });
     }
 

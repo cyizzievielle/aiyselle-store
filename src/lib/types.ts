@@ -199,15 +199,15 @@ export interface AppStoreState {
   otpModalOpen: boolean;
   tempPhone: string;
   
-  // Admin Auth (Single Password Protection, Hidden)
+  // Admin Auth (Server-verified HttpOnly session)
   isAdminAuthenticated: boolean;
   adminPasswordModalOpen: boolean;
-  adminPassword: string;
   openAdminAuthModal: () => void;
   closeAdminAuthModal: () => void;
-  loginAdmin: (password: string) => boolean;
+  loginAdmin: (password: string) => Promise<{ success: boolean; message?: string }>;
+  checkAdminSession: () => Promise<boolean>;
   logoutAdmin: () => void;
-  changeAdminPassword: (newPass: string) => void;
+  changeAdminPassword: (newPass: string) => Promise<{ success: boolean; message?: string }>;
   
   // Storefront, Warranty & History
   warrantyPreselectedOrderId: string | null;
@@ -255,7 +255,10 @@ export interface AppStoreState {
     waVerified?: boolean;
   }) => void;
   sendWaVerificationCode: (phone: string, name?: string) => Promise<any>;
-  verifyWaCode: (phone: string, code: string) => Promise<{ success: boolean; message: string }>;
+  verifyWaCode: (
+    phone: string,
+    code: string
+  ) => Promise<{ success: boolean; message: string; otpProofToken?: string }>;
   verifyOtp: (code: string) => boolean;
   loginCustomer: (
     phone: string,

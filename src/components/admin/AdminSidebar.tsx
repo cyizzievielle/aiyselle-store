@@ -239,13 +239,15 @@ export default function AdminSidebar() {
               <div className="flex gap-2 pt-1">
                 <button
                   type="button"
-                  onClick={() => {
+                  onClick={async () => {
                     if (!newPasswordVal.trim()) return;
-                    changeAdminPassword(newPasswordVal.trim());
-                    setPasswordNotice('✓ Password berhasil diubah!');
-                    setTimeout(() => {
-                      setIsChangePasswordOpen(false);
-                    }, 800);
+                    const res = await changeAdminPassword(newPasswordVal.trim());
+                    setPasswordNotice(res.success ? '✓ Password berhasil diubah!' : `⚠️ ${res.message || 'Gagal mengubah password'}`);
+                    if (res.success) {
+                      setTimeout(() => {
+                        setIsChangePasswordOpen(false);
+                      }, 800);
+                    }
                   }}
                   className="neo-btn flex-1 py-2 px-3 bg-[#4E7C59] hover:bg-[#3D6E4A] text-white border-[#1E293B] text-xs font-bold cursor-pointer"
                 >

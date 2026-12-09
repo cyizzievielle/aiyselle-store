@@ -30,7 +30,7 @@ export default function AdminPasswordModal() {
 
   if (!adminPasswordModalOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!password.trim()) {
       setErrorMessage('Silakan masukkan password admin.');
@@ -38,17 +38,16 @@ export default function AdminPasswordModal() {
     }
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      const success = loginAdmin(password.trim());
-      setIsSubmitting(false);
+    setErrorMessage('');
+    const result = await loginAdmin(password.trim());
+    setIsSubmitting(false);
 
-      if (success) {
-        setPassword('');
-        setErrorMessage('');
-      } else {
-        setErrorMessage('Password salah! Silakan periksa kembali.');
-      }
-    }, 250);
+    if (result.success) {
+      setPassword('');
+      setErrorMessage('');
+    } else {
+      setErrorMessage(result.message || 'Password salah! Silakan periksa kembali.');
+    }
   };
 
   const handleCancel = () => {
@@ -62,28 +61,28 @@ export default function AdminPasswordModal() {
       onClick={handleCancel}
     >
       <div
-        className="bg-white border-[2.5px] border-[#1E293B] rounded-3xl shadow-[8px_8px_0px_#1E293B] max-w-sm w-full p-6 text-[#0F172A] relative animate-in zoom-in-95 duration-200 space-y-4"
+        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl shadow-2xl max-w-sm w-full p-6 text-[#0F172A] dark:text-slate-100 relative animate-in zoom-in-95 duration-200 space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           type="button"
           onClick={handleCancel}
-          className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 border border-[#1E293B] flex items-center justify-center text-xs font-bold absolute right-4 top-4 cursor-pointer"
+          className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-xs font-bold absolute right-4 top-4 cursor-pointer"
         >
           ✕
         </button>
 
         {/* Lock Icon Header */}
         <div className="text-center space-y-2 pt-1">
-          <div className="w-14 h-14 rounded-3xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] text-white flex items-center justify-center text-2xl mx-auto">
+          <div className="w-14 h-14 rounded-3xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] text-white flex items-center justify-center text-2xl mx-auto shadow-md">
             🔐
           </div>
           <div>
-            <h3 className="font-fun font-bold text-lg text-[#0F172A]">
+            <h3 className="font-fun font-bold text-lg text-[#0F172A] dark:text-white">
               Akses Panel Admin
             </h3>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
               Halaman ini bersifat rahasia. Masukkan password admin untuk membuka pusat kendali.
             </p>
           </div>

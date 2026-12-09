@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import { useAppStore } from '@/lib/store';
-import { isSupabaseConfigured, insertSupabaseOrder } from '@/lib/supabase';
 import AppLogo from '@/components/ui/AppLogo';
 import {
   X,
@@ -47,10 +46,11 @@ export default function CheckoutModal() {
   const [inputName, setInputName] = useState('');
   const [inputWa, setInputWa] = useState('');
   const [inputEmail, setInputEmail] = useState('');
-  const [inputDevice, setInputDevice] = useState('iPhone 13 / Windows Laptop');
-  const [inputLocation, setInputLocation] = useState('Jakarta Selatan');
+  const [inputDevice, setInputDevice] = useState('');
+  const [inputLocation, setInputLocation] = useState('');
   const [voucherInput, setVoucherInput] = useState('');
   const [voucherMsg, setVoucherMsg] = useState<{ text: string; isError: boolean } | null>(null);
+  const [submitError, setSubmitError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Sync logged in customer info or sensible defaults
@@ -113,10 +113,11 @@ export default function CheckoutModal() {
     setVoucherMsg({ text: res.message, isError: !res.success });
   };
 
-  const handleOrderSubmit = (e: React.FormEvent) => {
+  const handleOrderSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError('');
     if (!inputName.trim() || !inputWa.trim()) {
-      alert('Mohon lengkapi Nama Penerima dan Nomor WhatsApp.');
+      setSubmitError('Mohon lengkapi Nama Penerima dan Nomor WhatsApp.');
       return;
     }
 
@@ -126,36 +127,56 @@ export default function CheckoutModal() {
     }
 
     setIsSubmitting(true);
-    setTimeout(async () => {
-      const order = createOrder({
+    try {
+      // Server-side price, stock & voucher verification
+      const apiRes = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          productId: selectedProduct.id,
+          variant: currentVariant,
+          duration: selectedDuration,
+          voucherCode: appliedVoucher?.code || '',
+          customerName: inputName.trim(),
+          customerWa: fullWa,
+          customerEmail:
+            inputEmail.trim() || `${inputName.toLowerCase().replace(/\s+/g, '')}@gmail.com`,
+          device: inputDevice.trim() || 'Semua Device',
+          location: inputLocation.trim() || 'Indonesia',
+          paymentMethod: 'QRIS',
+        }),
+      });
+      const apiData = await apiRes.json();
+      if (!apiRes.ok || !apiData.success) {
+        setSubmitError(apiData.message || 'Gagal memproses pesanan.');
+        setIsSubmitting(false);
+        return;
+      }
+
+      createOrder({
         customerName: inputName.trim(),
         customerWa: fullWa,
-        customerEmail: inputEmail.trim() || `${inputName.toLowerCase().replace(/\s+/g, '')}@gmail.com`,
+        customerEmail:
+          inputEmail.trim() || `${inputName.toLowerCase().replace(/\s+/g, '')}@gmail.com`,
         device: inputDevice.trim() || 'Semua Device',
         location: inputLocation.trim() || 'Indonesia',
         paymentMethod: 'QRIS',
       });
-
-      if (order && isSupabaseConfigured()) {
-        try {
-          await insertSupabaseOrder(order);
-        } catch (err) {
-          console.error('Supabase order insert error:', err);
-        }
-      }
-
+    } catch {
+      setSubmitError('Gagal menghubungi server. Coba beberapa saat lagi.');
+    } finally {
       setIsSubmitting(false);
-    }, 350);
+    }
   };
 
   return (
     <div className="modal-overlay p-3 sm:p-5" onClick={closeCheckout}>
       <div
-        className="bg-white border-2 border-[#1E293B] rounded-3xl shadow-[8px_8px_0px_#1E293B] max-w-4xl w-full text-[#0F172A] overflow-hidden flex flex-col my-auto max-h-[92vh] animate-in fade-in zoom-in-95 duration-200"
+        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl shadow-2xl max-w-4xl w-full text-[#0F172A] dark:text-slate-100 overflow-hidden flex flex-col my-auto max-h-[92vh] animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* TOP BAR / HEADER (STRAWBERRY & MATCHA) */}
-        <div className="bg-gradient-to-r from-pink-100 via-[#FCFAF7] to-emerald-100 px-5 sm:px-6 py-3.5 border-b-2 border-[#1E293B] flex items-center justify-between shrink-0">
+        <div className="bg-gradient-to-r from-pink-50/90 via-white to-emerald-50/90 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 px-5 sm:px-6 py-3.5 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             {/* Squircle product official icon */}
             <AppLogo
@@ -564,7 +585,7 @@ export default function CheckoutModal() {
                 </div>
 
                 {/* SLIP TAGIHAN / RINCIAN BIAYA (ELEGANT RECEIPT CARD) */}
-                <div className="p-3.5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] space-y-2 text-xs min-w-0">
+                <div className="p-3.5 rounded-2xl bg-slate-50/70 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm space-y-2 text-xs min-w-0">
                   <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
                     <span className="font-fun font-bold text-slate-800 flex items-center gap-1.5 text-xs">
                       <Receipt className="w-3.5 h-3.5 text-[#FF6B95]" />
@@ -618,10 +639,15 @@ export default function CheckoutModal() {
 
               {/* ACTION BUTTON & SECURITY BADGE */}
               <div className="space-y-1.5 pt-1">
+                {submitError && (
+                  <div className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs font-bold text-[#E11D48]">
+                    ⚠️ {submitError}
+                  </div>
+                )}
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="neo-btn-primary w-full py-3 text-sm sm:text-base font-fun font-bold cursor-pointer shadow-[3px_3px_0px_#4E7C59] hover:shadow-[4px_4px_0px_#4E7C59] active:translate-y-0.5 transition-all"
+                  className="w-full py-3 rounded-2xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-sm sm:text-base font-fun font-bold cursor-pointer shadow-lg shadow-pink-500/20 active:scale-[0.98] transition-all disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <span className="flex items-center gap-2">

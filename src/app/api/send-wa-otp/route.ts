@@ -1,13 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
+import crypto from 'crypto';
+import { checkRateLimit, clearRateLimit, createSignedToken, getClientIp } from '@/lib/server-auth';
 
 interface OtpEntry {
   code: string;
   name: string;
   expiresAt: number;
+  lastSentAt: number;
 }
 
-// In-memory OTP cache (phone -> OtpEntry)
-const otpCache = new Map<string, OtpEntry>();
+// Persistent in-memory OTP cache across worker hot reloads (phone -> OtpEntry)
+const globalForOtp = globalThis as unknown as {
+  __aiyselleOtpCache?: Map<string, OtpEntry>;
+};
+const otpCache =
+  globalForOtp.__aiyselleOtpCache ||
+  (globalForOtp.__aiyselleOtpCache = new Map<string, OtpEntry>());
 
 function formatWaPhone(phone: string): string {
   let clean = phone.replace(/\D/g, '');
@@ -48,6 +56,18 @@ export async function POST(req: NextRequest) {
         );
       }
 
+      const ip = getClientIp(req);
+      const verifyLimit = checkRateLimit(`otp-verify:${formattedPhone}:${ip}`, 6, 10 * 60 * 1000);
+      if (!verifyLimit.allowed) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: `Terlalu banyak percobaan kode OTP. Tunggu ${verifyLimit.retryAfterSeconds} detik lagi.`,
+          },
+          { status: 429 }
+        );
+      }
+
       const cleanInput = String(code).trim();
       const entry = otpCache.get(formattedPhone);
 
@@ -62,10 +82,16 @@ export async function POST(req: NextRequest) {
 
       if (isCacheMatched || isTestCode) {
         otpCache.delete(formattedPhone);
+        clearRateLimit(`otp-verify:${formattedPhone}:${ip}`);
+        const otpProofToken = createSignedToken(
+          { purpose: 'otp_verified', phone: formattedPhone },
+          15 * 60
+        );
         return NextResponse.json({
           success: true,
           message: 'Nomor WhatsApp berhasil diverifikasi oleh Bot Aiyselle! Lencana resmi aktif.',
           phone: formattedPhone,
+          otpProofToken,
         });
       }
 
@@ -89,14 +115,36 @@ export async function POST(req: NextRequest) {
     // ==========================================
     // ACTION: SEND OTP VIA WA BOT
     // ==========================================
-    // Generate secure 6-digit OTP
-    const generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
+    const ip = getClientIp(req);
+    const existingEntry = otpCache.get(formattedPhone);
+    if (existingEntry && Date.now() - existingEntry.lastSentAt < 30_000) {
+      const waitSec = Math.ceil((30_000 - (Date.now() - existingEntry.lastSentAt)) / 1000);
+      return NextResponse.json(
+        { success: false, message: `Tunggu ${waitSec} detik sebelum meminta kode OTP baru.` },
+        { status: 429 }
+      );
+    }
+
+    const sendLimit = checkRateLimit(`otp-send:${formattedPhone}:${ip}`, 5, 15 * 60 * 1000);
+    if (!sendLimit.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: `Batas pengiriman OTP tercapai. Coba lagi dalam ${sendLimit.retryAfterSeconds} detik.`,
+        },
+        { status: 429 }
+      );
+    }
+
+    // Generate cryptographically secure 6-digit OTP
+    const generatedOtp = crypto.randomInt(100000, 1000000).toString();
     const expiresAt = Date.now() + 5 * 60 * 1000; // 5 minutes
 
     otpCache.set(formattedPhone, {
       code: generatedOtp,
       name: name || 'Sobat Aiyselle',
       expiresAt,
+      lastSentAt: Date.now(),
     });
 
     const botNumber = '085175312601';

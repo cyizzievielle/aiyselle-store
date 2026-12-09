@@ -26,12 +26,19 @@ export default function AuthModal() {
     tempPhone,
   } = useAppStore();
 
-  const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [mode, setMode] = useState<'login' | 'register' | 'forgot'>('login');
 
   // Login states
   const [loginIdentifier, setLoginIdentifier] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [showLoginPw, setShowLoginPw] = useState(false);
+
+  // Forgot password states
+  const [forgotPhone, setForgotPhone] = useState('');
+  const [forgotStep, setForgotStep] = useState<'phone' | 'otp'>('phone');
+  const [forgotOtpInput, setForgotOtpInput] = useState('');
+  const [forgotNewPassword, setForgotNewPassword] = useState('');
+  const [showForgotPw, setShowForgotPw] = useState(false);
 
   // Register states
   const [regUsername, setRegUsername] = useState('');
@@ -57,6 +64,10 @@ export default function AuthModal() {
       if (clean.startsWith('62')) clean = clean.substring(2);
       if (clean.startsWith('0')) clean = clean.substring(1);
       setRegPhone(clean);
+      setForgotPhone(clean);
+      setForgotStep('phone');
+      setForgotOtpInput('');
+      setForgotNewPassword('');
       setLoginIdentifier(clean ? '0' + clean : '');
       setLoginPassword('');
       setRegUsername('');
@@ -231,25 +242,115 @@ export default function AuthModal() {
     }
   };
 
+  // ==========================================
+  // HANDLER: FORGOT PASSWORD -> SEND OTP
+  // ==========================================
+  const handleSendForgotOtp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg('');
+    setSuccessMsg('');
+
+    const cleanPhone = formatPhone08(forgotPhone);
+    if (cleanPhone.length < 10) {
+      setErrorMsg('Nomor WhatsApp tidak valid (minimal 10 digit).');
+      return;
+    }
+
+    setIsSubmitting(true);
+    const otpRes = await sendWaVerificationCode(cleanPhone, 'Sobat Aiyselle');
+    setIsSubmitting(false);
+
+    if (!otpRes.success) {
+      setErrorMsg(otpRes.message || 'Gagal mengirim kode OTP ke WhatsApp.');
+      return;
+    }
+
+    setForgotStep('otp');
+    setCountdown(60);
+    setSuccessMsg(`Bot Aiyselle mengirim kode 6-digit ke WA +62 ${forgotPhone}.`);
+  };
+
+  // ==========================================
+  // HANDLER: FORGOT PASSWORD -> VERIFY & RESET
+  // ==========================================
+  const handleResetPasswordSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg('');
+    setSuccessMsg('');
+
+    if (forgotOtpInput.trim().length < 6) {
+      setErrorMsg('Masukkan 6 digit kode OTP dari WhatsApp.');
+      return;
+    }
+    if (forgotNewPassword.length < 4) {
+      setErrorMsg('Password baru minimal 4 karakter.');
+      return;
+    }
+
+    const cleanPhone = formatPhone08(forgotPhone);
+    setIsSubmitting(true);
+
+    const verifyRes = await verifyWaCode(cleanPhone, forgotOtpInput.trim());
+    if (!verifyRes.success || !verifyRes.otpProofToken) {
+      setIsSubmitting(false);
+      setErrorMsg(verifyRes.message || 'Kode OTP salah atau sudah kedaluwarsa.');
+      return;
+    }
+
+    try {
+      const resetRes = await fetch('/api/customer-auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'reset_password',
+          phone: cleanPhone,
+          newPassword: forgotNewPassword,
+          otpProofToken: verifyRes.otpProofToken,
+        }),
+      });
+      const resetData = await resetRes.json();
+      setIsSubmitting(false);
+
+      if (!resetRes.ok || !resetData.success) {
+        setErrorMsg(resetData.message || 'Gagal mereset password.');
+        return;
+      }
+
+      setMode('login');
+      setLoginIdentifier(cleanPhone);
+      setLoginPassword('');
+      setSuccessMsg(resetData.message || 'Password berhasil direset! Silakan login.');
+    } catch {
+      setIsSubmitting(false);
+      setErrorMsg('Gagal menghubungi server saat reset password.');
+    }
+  };
+
   return (
     <div className="modal-overlay p-3 sm:p-4" onClick={closeOtpModal}>
       <div
-        className="modal-sheet max-w-md w-full text-[#0F172A] relative animate-in zoom-in-95 duration-200 bg-white !p-0 overflow-hidden flex flex-col max-h-[92vh]"
+        className="modal-sheet max-w-md w-full text-[#0F172A] dark:text-slate-100 relative animate-in zoom-in-95 duration-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl shadow-2xl !p-0 overflow-hidden flex flex-col max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-5 py-4 bg-gradient-to-r from-pink-50/80 via-white to-emerald-50/70 border-b border-slate-200 flex items-center justify-between shrink-0">
+        <div className="px-5 py-4 bg-gradient-to-r from-pink-50/80 via-white to-emerald-50/70 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] border-2 border-[#1E293B] flex items-center justify-center text-lg shadow-[2px_2px_0px_#1E293B] text-white shrink-0">
-              {mode === 'login' ? '🔐' : '✨'}
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] flex items-center justify-center text-lg shadow-sm text-white shrink-0">
+              {mode === 'login' ? '🔐' : mode === 'forgot' ? '🔑' : '✨'}
             </div>
             <div>
-              <h3 className="font-fun font-bold text-base sm:text-lg text-[#0F172A] leading-tight">
-                {mode === 'login' ? 'Masuk Akun Pelanggan' : 'Buat Akun Baru'}
+              <h3 className="font-fun font-bold text-base sm:text-lg text-[#0F172A] dark:text-white leading-tight">
+                {mode === 'login'
+                  ? 'Masuk Akun Pelanggan'
+                  : mode === 'forgot'
+                  ? 'Reset Password Akun'
+                  : 'Buat Akun Baru'}
               </h3>
-              <p className="text-[11px] text-slate-500 font-medium">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
                 {mode === 'login'
                   ? 'Login dari HP / laptop mana saja dengan akun kamu'
+                  : mode === 'forgot'
+                  ? 'Verifikasi OTP WhatsApp untuk atur password baru'
                   : 'Daftar username, display name & verifikasi WhatsApp'}
               </p>
             </div>
@@ -257,7 +358,7 @@ export default function AuthModal() {
           <button
             type="button"
             onClick={closeOtpModal}
-            className="w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-600 font-bold text-xs cursor-pointer"
+            className="w-8 h-8 rounded-full bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-600 dark:text-slate-300 font-bold text-xs cursor-pointer"
           >
             ✕
           </button>
@@ -380,20 +481,159 @@ export default function AuthModal() {
                 )}
               </button>
 
-              <p className="text-center text-[11px] text-slate-500 font-medium">
-                Belum punya akun?{' '}
+              <div className="flex items-center justify-between text-[11px]">
                 <button
                   type="button"
                   onClick={() => {
-                    setMode('register');
+                    setMode('forgot');
+                    setForgotStep('phone');
                     setErrorMsg('');
+                    setSuccessMsg('');
                   }}
-                  className="text-[#FF6B95] font-bold hover:underline cursor-pointer"
+                  className="text-slate-500 dark:text-slate-400 hover:text-[#FF6B95] font-semibold hover:underline cursor-pointer"
                 >
-                  Daftar Akun Baru →
+                  Lupa password?
                 </button>
-              </p>
+                <p className="text-slate-500 dark:text-slate-400 font-medium">
+                  Belum punya akun?{' '}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('register');
+                      setErrorMsg('');
+                      setSuccessMsg('');
+                    }}
+                    className="text-[#FF6B95] font-bold hover:underline cursor-pointer"
+                  >
+                    Daftar Baru →
+                  </button>
+                </p>
+              </div>
             </form>
+          )}
+
+          {/* ========================================== */}
+          {/* TAB 3: FORGOT PASSWORD VIA WA OTP */}
+          {/* ========================================== */}
+          {mode === 'forgot' && (
+            <div className="space-y-3.5 animate-in fade-in duration-200">
+              {forgotStep === 'phone' ? (
+                <form onSubmit={handleSendForgotOtp} className="space-y-3.5">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      Nomor WhatsApp Terdaftar
+                    </label>
+                    <div className="flex items-center rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50/50 dark:bg-slate-800 focus-within:border-[#FF6B95] overflow-hidden">
+                      <span className="px-3 py-2.5 bg-slate-100 dark:bg-slate-700 border-r border-slate-300 dark:border-slate-600 text-xs font-bold text-slate-700 dark:text-slate-200 shrink-0">
+                        +62
+                      </span>
+                      <input
+                        type="tel"
+                        value={forgotPhone}
+                        onChange={(e) => {
+                          let val = e.target.value.replace(/\D/g, '');
+                          if (val.startsWith('62')) val = val.substring(2);
+                          if (val.startsWith('0')) val = val.substring(1);
+                          setForgotPhone(val);
+                          if (errorMsg) setErrorMsg('');
+                        }}
+                        placeholder="81234567890"
+                        className="w-full min-w-0 flex-1 py-2.5 px-3 text-xs font-mono font-bold text-[#0F172A] dark:text-white outline-none bg-transparent"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  {errorMsg && (
+                    <div className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-[#E11D48] text-xs font-bold">
+                      ⚠️ {errorMsg}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs sm:text-sm font-fun font-bold cursor-pointer shadow-md shadow-pink-500/20 disabled:opacity-50"
+                  >
+                    {isSubmitting ? 'Mengirim OTP WA...' : 'Kirim Kode Reset ke WhatsApp →'}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('login');
+                      setErrorMsg('');
+                    }}
+                    className="w-full text-center text-xs font-bold text-slate-500 hover:text-[#0F172A] dark:hover:text-white cursor-pointer"
+                  >
+                    ← Kembali ke Login
+                  </button>
+                </form>
+              ) : (
+                <form onSubmit={handleResetPasswordSubmit} className="space-y-3.5">
+                  {successMsg && (
+                    <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+                      {successMsg}
+                    </div>
+                  )}
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      Kode OTP 6 Digit (dari WhatsApp)
+                    </label>
+                    <input
+                      type="text"
+                      maxLength={6}
+                      value={forgotOtpInput}
+                      onChange={(e) => setForgotOtpInput(e.target.value.replace(/\D/g, ''))}
+                      placeholder="••••••"
+                      className="w-full py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-center font-mono font-black text-lg tracking-[0.35em] text-[#0F172A] dark:text-white outline-none focus:border-[#FF6B95]"
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      Password Baru
+                    </label>
+                    <div className="flex items-center rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50/50 dark:bg-slate-800 focus-within:border-[#FF6B95] overflow-hidden">
+                      <span className="pl-3 pr-2 text-slate-400">
+                        <Lock className="w-4 h-4" />
+                      </span>
+                      <input
+                        type={showForgotPw ? 'text' : 'password'}
+                        value={forgotNewPassword}
+                        onChange={(e) => setForgotNewPassword(e.target.value)}
+                        placeholder="Minimal 4 karakter"
+                        className="w-full min-w-0 flex-1 py-2.5 text-xs font-semibold text-[#0F172A] dark:text-white outline-none bg-transparent"
+                        required
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowForgotPw((v) => !v)}
+                        className="px-3 text-slate-400 hover:text-slate-600 cursor-pointer"
+                      >
+                        {showForgotPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      </button>
+                    </div>
+                  </div>
+
+                  {errorMsg && (
+                    <div className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-[#E11D48] text-xs font-bold">
+                      ⚠️ {errorMsg}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#4E7C59] to-[#3d6946] hover:brightness-105 text-white text-xs sm:text-sm font-fun font-bold cursor-pointer shadow-md disabled:opacity-50"
+                  >
+                    {isSubmitting ? 'Menyimpan...' : 'Simpan Password Baru ✓'}
+                  </button>
+                </form>
+              )}
+            </div>
           )}
 
           {/* ========================================== */}

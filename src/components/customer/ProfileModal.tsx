@@ -140,6 +140,7 @@ export default function ProfileModal() {
   const [countdown, setCountdown] = useState(0);
   const [verifyNotice, setVerifyNotice] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [saveSuccessNotice, setSaveSuccessNotice] = useState(false);
+  const [confirmLogout, setConfirmLogout] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const bannerInputRef = useRef<HTMLInputElement>(null);
@@ -440,7 +441,7 @@ export default function ProfileModal() {
   return (
     <div className="modal-overlay p-3 sm:p-4" onClick={closeProfileModal}>
       <div
-        className="modal-sheet max-w-lg w-full text-[#0F172A] relative animate-in zoom-in-95 duration-200 bg-white !p-0 !border !border-slate-200/80 !shadow-2xl !rounded-[28px] overflow-hidden flex flex-col max-h-[90vh]"
+        className="modal-sheet max-w-lg w-full text-[#0F172A] dark:text-slate-100 relative animate-in zoom-in-95 duration-200 bg-white dark:bg-slate-900 !p-0 !border !border-slate-200/80 dark:!border-slate-700 !shadow-2xl !rounded-[28px] overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* ========================================== */}
@@ -1084,25 +1085,43 @@ export default function ProfileModal() {
               <div className="pt-1 flex items-center gap-2">
                 <button
                   type="submit"
-                  className="neo-btn-primary flex-1 py-2.5 px-4 text-xs font-fun font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[2px_2px_0px_#4E7C59]"
+                  className="flex-1 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs font-fun font-bold flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-pink-500/20 active:scale-[0.98] transition-all"
                 >
                   <Save className="w-4 h-4" />
                   <span>Simpan Perubahan</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (confirm('Yakin ingin keluar dari akun pelanggan ini?')) {
-                      logout();
-                      closeProfileModal();
-                    }
-                  }}
-                  className="px-3.5 py-2.5 rounded-2xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition-colors"
-                >
-                  <LogOut className="w-3.5 h-3.5" />
-                  <span>Keluar</span>
-                </button>
+                {!confirmLogout ? (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmLogout(true)}
+                    className="px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-rose-600 border border-rose-200 dark:border-rose-800 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition-colors"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>Keluar</span>
+                  </button>
+                ) : (
+                  <div className="flex items-center gap-1.5 shrink-0 animate-in fade-in duration-150">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setConfirmLogout(false);
+                        logout();
+                        closeProfileModal();
+                      }}
+                      className="px-3 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer transition-colors"
+                    >
+                      Ya, Keluar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmLogout(false)}
+                      className="px-2.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-600 dark:text-slate-300 text-xs font-bold cursor-pointer transition-colors"
+                    >
+                      Batal
+                    </button>
+                  </div>
+                )}
               </div>
             </form>
           )}
@@ -1171,13 +1190,13 @@ export default function ProfileModal() {
 
         {/* Tab 3: VERIFIKASI NOMOR WHATSAPP */}
         {activeTab === 'verify' && (
-          <div className="py-4 space-y-4">
+          <div className="space-y-4 animate-in fade-in duration-200">
             {/* Status Card */}
             <div
-              className={`p-4 rounded-3xl border-2 space-y-2 ${
+              className={`p-4 rounded-2xl border space-y-2 ${
                 customerWaVerified || verificationStep === 'success'
-                  ? 'bg-emerald-50 border-emerald-400 text-emerald-900'
-                  : 'bg-amber-50 border-amber-400 text-amber-900'
+                  ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
+                  : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200'
               }`}
             >
               <div className="flex items-start gap-2.5">
@@ -1192,7 +1211,7 @@ export default function ProfileModal() {
                       ? 'Nomor WhatsApp Kamu Sudah Terverifikasi ✓'
                       : 'Verifikasi Nomor WhatsApp Kamu'}
                   </h4>
-                  <p className="text-[11.5px] leading-relaxed mt-1">
+                  <p className="text-[11.5px] leading-relaxed mt-1 opacity-90">
                     {customerWaVerified || verificationStep === 'success'
                       ? 'Lencana terverifikasi aktif. Kredensial akun digital dan klaim garansi dapat diproses instan tanpa validasi ulang.'
                       : 'Nomor WhatsApp yang terverifikasi memudahkan klaim garansi ganti baru dan pengiriman akun kilat 100% aman.'}
@@ -1205,11 +1224,11 @@ export default function ProfileModal() {
             {!(customerWaVerified || verificationStep === 'success') ? (
               <div className="space-y-3.5">
                 <div>
-                  <label className="block text-xs font-black text-[#0F172A] mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Nomor WhatsApp yang akan diverifikasi:
                   </label>
-                  <div className="flex items-center rounded-2xl border-2 border-[#1E293B] bg-white overflow-hidden shadow-xs">
-                    <span className="px-3 py-2 bg-slate-100 border-r-2 border-[#1E293B] text-xs font-black text-slate-700">
+                  <div className="flex items-center rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 overflow-hidden focus-within:border-[#FF6B95]">
+                    <span className="px-3 py-2.5 bg-slate-100 dark:bg-slate-700 border-r border-slate-300 dark:border-slate-600 text-xs font-bold text-slate-700 dark:text-slate-200">
                       🇮🇩 +62
                     </span>
                     <input
@@ -1222,7 +1241,7 @@ export default function ProfileModal() {
                         setPhoneInput(val);
                       }}
                       placeholder="812-3456-7890"
-                      className="w-full px-3 py-2 text-xs font-mono font-bold text-[#0F172A] outline-none"
+                      className="w-full px-3 py-2.5 text-xs font-mono font-bold text-[#0F172A] dark:text-white outline-none bg-transparent"
                     />
                   </div>
                 </div>
@@ -1232,7 +1251,7 @@ export default function ProfileModal() {
                     type="button"
                     onClick={handleRequestWaOtp}
                     disabled={isSendingOtp}
-                    className="neo-btn bg-[#4E7C59] text-white hover:bg-[#3d6946] w-full py-2.5 text-xs font-fun font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[2px_2px_0px_#1E293B] disabled:opacity-50"
+                    className="w-full py-2.5 px-4 rounded-2xl bg-[#4E7C59] hover:bg-[#3d6946] text-white text-xs font-fun font-bold flex items-center justify-center gap-2 cursor-pointer shadow-md active:scale-[0.98] transition-all disabled:opacity-50"
                   >
                     <ShieldCheck className="w-4 h-4" />
                     <span>{isSendingOtp ? 'Menghubungi Bot WhatsApp...' : '📲 Kirim Kode Verifikasi via Bot WhatsApp'}</span>
@@ -1242,35 +1261,35 @@ export default function ProfileModal() {
                 {verificationStep === 'sent' && (
                   <div className="space-y-3.5 animate-in fade-in">
                     {/* Official Bot Delivery Banner */}
-                    <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-white to-pink-50 border-2 border-[#1E293B] text-xs text-[#0F172A] space-y-3 shadow-[2px_2px_0px_#1E293B]">
-                      <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+                    <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-white to-pink-50 dark:from-slate-800 dark:via-slate-800 dark:to-slate-800 border border-emerald-200 dark:border-slate-700 text-xs text-[#0F172A] dark:text-slate-100 space-y-3">
+                      <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-700">
                         <div className="flex items-center gap-2">
                           <div className="w-8 h-8 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-base font-bold shadow-xs">
                             🤖
                           </div>
                           <div>
-                            <p className="font-fun font-bold text-xs text-[#0F172A]">
+                            <p className="font-fun font-bold text-xs text-[#0F172A] dark:text-white">
                               Bot Resmi Aiyselle Store
                             </p>
-                            <p className="text-[10px] text-slate-500 font-mono font-bold">
+                            <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono font-bold">
                               +62 851-7531-2601 • Online
                             </p>
                           </div>
                         </div>
 
-                        <span className="text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                        <span className="text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700">
                           TERKIRIM KE WA ✓
                         </span>
                       </div>
 
-                      <div className="space-y-1 text-slate-700 leading-relaxed text-[11.5px]">
+                      <div className="space-y-1 text-slate-700 dark:text-slate-300 leading-relaxed text-[11.5px]">
                         <p>
                           Bot resmi Aiyselle telah mengirimkan <strong>6 digit kode verifikasi</strong> ke chat WhatsApp kamu:
                         </p>
-                        <p className="font-mono font-black text-sm text-[#0F172A] bg-white py-1 px-2.5 rounded-xl border border-slate-200 inline-block shadow-xs">
+                        <p className="font-mono font-black text-sm text-[#0F172A] dark:text-white bg-white dark:bg-slate-900 py-1 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 inline-block shadow-xs">
                           📱 +62 {phoneInput}
                         </p>
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
                           Silakan buka aplikasi WhatsApp kamu sekarang, cek pesan dari Aiyselle Store, lalu ketik kodenya di bawah:
                         </p>
                       </div>
@@ -1288,7 +1307,7 @@ export default function ProfileModal() {
                               }
                             }
                           }}
-                          className="neo-btn bg-emerald-600 text-white hover:bg-emerald-700 py-1.5 px-3 text-[11px] font-black flex items-center gap-1.5 cursor-pointer shadow-[1.5px_1.5px_0px_#1E293B]"
+                          className="rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 py-1.5 px-3 text-[11px] font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                           <span>Buka Aplikasi WhatsApp</span>
@@ -1307,7 +1326,7 @@ export default function ProfileModal() {
 
                     {/* Input OTP Form */}
                     <form onSubmit={handleSubmitOtp} className="space-y-2.5">
-                      <label className="block text-xs font-black text-[#0F172A]">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
                         Ketik 6 Digit Kode dari WhatsApp Bot:
                       </label>
                       <input
@@ -1316,14 +1335,14 @@ export default function ProfileModal() {
                         value={otpInput}
                         onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, ''))}
                         placeholder="• • • • • •"
-                        className="neo-input text-center font-mono font-black text-xl tracking-[0.4em] py-2.5 w-full bg-white border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]"
+                        className="text-center font-mono font-black text-xl tracking-[0.4em] py-2.5 w-full bg-white dark:bg-slate-800 text-[#0F172A] dark:text-white rounded-xl border border-slate-300 dark:border-slate-600 focus:border-[#FF6B95] outline-none"
                         autoFocus
                       />
 
                       <button
                         type="submit"
                         disabled={otpInput.length < 6 || isVerifyingOtp}
-                        className="neo-btn-primary w-full py-2.5 text-xs font-fun font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[2px_2px_0px_#4E7C59] disabled:opacity-50"
+                        className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs font-fun font-bold flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-pink-500/20 active:scale-[0.98] transition-all disabled:opacity-50"
                       >
                         <Check className="w-4 h-4 stroke-[3]" />
                         <span>{isVerifyingOtp ? 'Memverifikasi...' : 'Verifikasi Sekarang ✓'}</span>
@@ -1334,19 +1353,19 @@ export default function ProfileModal() {
               </div>
             ) : (
               <div className="text-center py-4 space-y-3">
-                <div className="w-14 h-14 rounded-full bg-emerald-100 border-2 border-emerald-400 text-emerald-600 flex items-center justify-center text-2xl mx-auto shadow-xs">
+                <div className="w-14 h-14 rounded-full bg-emerald-100 dark:bg-emerald-900/50 border border-emerald-300 dark:border-emerald-700 text-emerald-600 flex items-center justify-center text-2xl mx-auto">
                   ✓
                 </div>
-                <p className="font-fun font-bold text-base text-emerald-800">
+                <p className="font-fun font-bold text-base text-emerald-800 dark:text-emerald-300">
                   Nomor WhatsApp Berhasil Diverifikasi!
                 </p>
-                <p className="text-xs text-slate-600 max-w-xs mx-auto">
+                <p className="text-xs text-slate-600 dark:text-slate-400 max-w-xs mx-auto">
                   Profil kamu kini memiliki tanda centang hijau resmi <strong>Verified Customer</strong>.
                 </p>
                 <button
                   type="button"
                   onClick={() => setActiveTab('profile')}
-                  className="neo-btn bg-white hover:bg-slate-50 text-xs py-2 px-4 font-bold border-2 border-[#1E293B] cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer transition-colors"
                 >
                   Lihat Profil Saya
                 </button>

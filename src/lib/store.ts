@@ -192,34 +192,64 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
   isScraping: false,
   lastScrapedAt: 'Baru saja',
 
-  // Admin Auth (Single Password Protection, Hidden)
+  // Admin Auth (Server-verified HttpOnly cookie session)
   isAdminAuthenticated: false,
   adminPasswordModalOpen: false,
-  adminPassword: typeof window !== 'undefined' ? localStorage.getItem('aiyselle_admin_pwd') || '1234' : '1234',
 
   openAdminAuthModal: () => set({ adminPasswordModalOpen: true }),
   closeAdminAuthModal: () => set({ adminPasswordModalOpen: false }),
-  loginAdmin: (password: string) => {
-    const currentPass = get().adminPassword || '1234';
-    if (password === currentPass) {
-      set({
-        isAdminAuthenticated: true,
-        adminPasswordModalOpen: false,
-        viewMode: 'admin',
-      });
-      return true;
+  checkAdminSession: async () => {
+    try {
+      const res = await fetch('/api/admin-auth', { method: 'GET' });
+      const data = await res.json();
+      if (data.authenticated) {
+        set({ isAdminAuthenticated: true });
+        return true;
+      }
+      return false;
+    } catch {
+      return false;
     }
-    return false;
   },
-  logoutAdmin: () =>
+  loginAdmin: async (password: string) => {
+    try {
+      const res = await fetch('/api/admin-auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'login', password }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        set({
+          isAdminAuthenticated: true,
+          adminPasswordModalOpen: false,
+          viewMode: 'admin',
+        });
+        return { success: true };
+      }
+      return { success: false, message: data.message || 'Password salah! Silakan periksa kembali.' };
+    } catch (err: any) {
+      return { success: false, message: `Gagal menghubungi server: ${err?.message || 'Network error'}` };
+    }
+  },
+  logoutAdmin: () => {
+    fetch('/api/admin-auth', { method: 'DELETE' }).catch(() => {});
     set({
       isAdminAuthenticated: false,
       viewMode: 'storefront',
-    }),
-  changeAdminPassword: (newPass: string) => {
-    set({ adminPassword: newPass });
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('aiyselle_admin_pwd', newPass);
+    });
+  },
+  changeAdminPassword: async (newPass: string) => {
+    try {
+      const res = await fetch('/api/admin-auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'change_password', newPassword: newPass }),
+      });
+      const data = await res.json();
+      return { success: Boolean(res.ok && data.success), message: data.message };
+    } catch (err: any) {
+      return { success: false, message: err?.message || 'Gagal mengubah password.' };
     }
   },
 
@@ -342,16 +372,14 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
       const data = await res.json();
       if (data.success) {
         get().updateCustomerProfile({ waVerified: true });
-        return { success: true, message: data.message };
+        return {
+          success: true,
+          message: data.message,
+          otpProofToken: data.otpProofToken,
+        };
       }
       return { success: false, message: data.message || 'Kode verifikasi salah atau sudah kedaluwarsa.' };
     } catch (err: any) {
-      // Fallback check in case network issue
-      const localCode = get().customerVerificationCode;
-      if (inputCode.trim() === '123456' || (localCode && inputCode.trim() === localCode)) {
-        get().updateCustomerProfile({ waVerified: true });
-        return { success: true, message: 'Nomor WhatsApp berhasil diverifikasi! Lencana Terverifikasi aktif.' };
-      }
       return { success: false, message: `Gagal memverifikasi kode: ${err.message}` };
     }
   },
