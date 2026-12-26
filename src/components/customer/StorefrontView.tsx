@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import { useAppStore } from '@/lib/store';
 import ProductCard from './ProductCard';
 import AppDetailView from './AppDetailView';
@@ -9,7 +10,7 @@ import InfoNoticeModal from './InfoNoticeModal';
 import QuizModal from './QuizModal';
 import PricelistModal from './PricelistModal';
 import AppLogo from '@/components/ui/AppLogo';
-import { ScrollProgressBar, ScrollReveal, Tilt3D, CountUp } from '@/components/ui/MotionEffects';
+import { ScrollProgressBar, ScrollReveal, Tilt3D, CountUp, GsapHero3D } from '@/components/ui/MotionEffects';
 import {
   Search,
   Sparkles,
@@ -208,17 +209,18 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
       <ScrollProgressBar />
 
       {/* SECTION 1: HERO BANNER (PINK & GREEN PASTEL PALETTE) */}
+      <GsapHero3D>
       <section className="relative overflow-hidden rounded-2xl sm:rounded-[28px] border-[2px] border-[#1E293B] shadow-[4px_4px_0px_#1E293B] bg-gradient-to-br from-pink-100/90 via-[#FCFAF7] to-emerald-100/80 px-4 py-4 sm:px-8 sm:py-6">
         {/* Floating Pastel Bubbles & Glow */}
         <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-pink-300/35 blur-3xl pointer-events-none -mr-16 -mt-16 animate-blob" />
         <div className="absolute bottom-0 left-0 w-60 h-60 rounded-full bg-emerald-300/35 blur-3xl pointer-events-none -ml-16 -mb-16 animate-blob" />
 
-        {/* Interactive Floating App Shortcut Icons with Scroll Parallax & Subtle Rotate (Desktop/Tablet) */}
+        {/* Interactive Floating App Shortcut Icons with GSAP 3D Float & Scroll Parallax */}
         {[
-          { id: 'netflix', pos: 'top-4 left-5 animate-float', depth: 0.06, rot: -0.02 },
-          { id: 'spotify', pos: 'bottom-4 left-8 animate-float-delayed', depth: -0.05, rot: 0.02 },
-          { id: 'canva', pos: 'top-4 right-5 animate-float-delayed', depth: 0.06, rot: 0.02 },
-          { id: 'chatgpt', pos: 'bottom-4 right-8 animate-float', depth: -0.05, rot: -0.02 },
+          { id: 'netflix', pos: 'top-4 left-5', depth: 0.06, rot: -0.02 },
+          { id: 'spotify', pos: 'bottom-4 left-8', depth: -0.05, rot: 0.02 },
+          { id: 'canva', pos: 'top-4 right-5', depth: 0.06, rot: 0.02 },
+          { id: 'chatgpt', pos: 'bottom-4 right-8', depth: -0.05, rot: -0.02 },
         ].map((item) => {
           const prod = products.find((p) => p.id === item.id);
           if (!prod) return null;
@@ -233,7 +235,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
                   scrollY * item.rot
                 ).toFixed(1)}deg)`,
               }}
-              className={`hidden md:flex absolute ${item.pos} z-10 p-1 rounded-2xl bg-white/90 border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] hover:scale-110 active:scale-95 transition-transform cursor-pointer`}
+              className={`gsap-float-icon hidden md:flex absolute ${item.pos} z-10 p-1 rounded-2xl bg-white/90 border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] hover:scale-110 active:scale-95 transition-transform cursor-pointer`}
             >
               <AppLogo product={prod} className="w-8 h-8 rounded-xl shadow-none border-0" />
             </button>
@@ -242,7 +244,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
 
         <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center text-center gap-2.5 sm:gap-3.5">
           {/* Mascot Status Pill - Pink & Green Palette */}
-          <div className="flex justify-center w-full">
+          <div className="gsap-hero-stagger flex justify-center w-full">
             <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-3 py-1 rounded-full bg-white border-2 border-[#1E293B] shadow-[2px_2px_0px_#4E7C59] text-[10px] sm:text-[11px] font-black text-[#0F172A] select-none">
               <span className="inline-flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B95]" />
@@ -262,7 +264,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           </div>
 
           {/* Main Title with Pink & Green Highlights */}
-          <h1 className="font-fun font-bold text-xl sm:text-3xl lg:text-[2.25rem] text-[#0F172A] tracking-tight leading-snug max-w-2xl mx-auto">
+          <h1 className="gsap-hero-stagger font-fun font-bold text-xl sm:text-3xl lg:text-[2.25rem] text-[#0F172A] tracking-tight leading-snug max-w-2xl mx-auto">
             Jajan Akun Digital,{' '}
             <span className="text-[#FF6B95] underline decoration-wavy decoration-pink-300 decoration-2">
               Full Garansi Replace
@@ -341,7 +343,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           </div>
 
           {/* Clean Primary Action Buttons (Simplified, Less Clutter) */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+          <div className="gsap-hero-stagger flex flex-wrap items-center justify-center gap-2.5 pt-1">
             <button
               type="button"
               onClick={() => {
@@ -374,18 +376,22 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           </div>
         </div>
       </section>
+      </GsapHero3D>
 
       {/* SECTION 1B: 4 STORE HUBS (APP PREMIUM, DISCORD NEED, ROBUX, TOP UP) */}
       <section className="space-y-3">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
           {/* 1. App Premium */}
-          <button
+          <motion.button
             type="button"
+            whileHover={{ y: -3, scale: 1.015 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 22 }}
             onClick={() => {
               setComingSoonHub(null);
               document.getElementById('katalog-produk')?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="text-left p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-pink-50 via-white to-emerald-50 border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] hover:-translate-y-0.5 transition-all cursor-pointer group"
+            className="text-left p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-pink-50 via-white to-emerald-50 border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] transition-colors cursor-pointer group"
           >
             <div className="flex items-center justify-between mb-2">
               <span className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] text-white border border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center">
@@ -401,15 +407,18 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             <p className="text-[11px] text-slate-500 font-medium line-clamp-1">
               Netflix, Spotify, Canva, ChatGPT, dll.
             </p>
-          </button>
+          </motion.button>
 
           {/* 2. Discord Need */}
-          <button
+          <motion.button
             type="button"
+            whileHover={{ y: -3, scale: 1.015 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 22 }}
             onClick={() => {
               if (discordProduct) openAppDetail(discordProduct);
             }}
-            className="text-left p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-pink-100/90 via-[#FFFDF9] to-emerald-100/90 text-[#0F172A] border-2 border-[#1E293B] shadow-[3px_3px_0px_#FF6B95] hover:-translate-y-0.5 transition-all cursor-pointer group"
+            className="text-left p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-pink-100/90 via-[#FFFDF9] to-emerald-100/90 text-[#0F172A] border-2 border-[#1E293B] shadow-[3px_3px_0px_#FF6B95] transition-colors cursor-pointer group"
           >
             <div className="flex items-center justify-between mb-2">
               <span className="w-9 h-9 rounded-xl bg-[#5865F2] border border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center p-1.5">
@@ -426,13 +435,16 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             <p className="text-[11px] text-slate-600 font-medium line-clamp-1">
               Nitro Vilog, Server Boost, Shop Deco
             </p>
-          </button>
+          </motion.button>
 
           {/* 3. Robux Coming Soon */}
-          <button
+          <motion.button
             type="button"
+            whileHover={{ y: -2, scale: 1.01 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 22 }}
             onClick={() => setComingSoonHub((prev) => (prev === 'robux' ? null : 'robux'))}
-            className="text-left p-3.5 sm:p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 hover:border-amber-400 transition-all cursor-pointer relative overflow-hidden"
+            className="text-left p-3.5 sm:p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 hover:border-amber-400 transition-colors cursor-pointer relative overflow-hidden"
           >
             <div className="flex items-center justify-between mb-2">
               <span className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 border border-amber-300 flex items-center justify-center">
@@ -448,13 +460,16 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             <p className="text-[11px] text-slate-400 font-medium line-clamp-1">
               Gamepass &amp; Via Login • Segera Hadir
             </p>
-          </button>
+          </motion.button>
 
           {/* 4. Top Up Game Coming Soon */}
-          <button
+          <motion.button
             type="button"
+            whileHover={{ y: -2, scale: 1.01 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 22 }}
             onClick={() => setComingSoonHub((prev) => (prev === 'topup' ? null : 'topup'))}
-            className="text-left p-3.5 sm:p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 hover:border-pink-400 transition-all cursor-pointer relative overflow-hidden"
+            className="text-left p-3.5 sm:p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 hover:border-pink-400 transition-colors cursor-pointer relative overflow-hidden"
           >
             <div className="flex items-center justify-between mb-2">
               <span className="w-9 h-9 rounded-xl bg-pink-100 text-[#FF6B95] border border-pink-300 flex items-center justify-center">
@@ -470,7 +485,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             <p className="text-[11px] text-slate-400 font-medium line-clamp-1">
               MLBB, Valorant, Genshin, FF • Segera Hadir
             </p>
-          </button>
+          </motion.button>
         </div>
 
         {comingSoonHub && (
@@ -1051,7 +1066,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         href="https://wa.me/6285175312601"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 p-2 sm:pr-4 rounded-full bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] hover:scale-105 transition-transform group cursor-pointer"
+        className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-30 flex items-center gap-2.5 p-2 sm:pr-4 rounded-full bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] hover:scale-105 transition-transform group cursor-pointer"
       >
         <div className="w-10 h-10 rounded-full bg-[#4E7C59] border-2 border-[#1E293B] flex items-center justify-center text-white text-base shadow-xs shrink-0 group-hover:rotate-6 transition-transform">
           <MessageCircle className="w-5 h-5 text-white" />

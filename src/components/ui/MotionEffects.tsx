@@ -1,44 +1,34 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import {
+  motion,
+  useScroll,
+  useSpring,
+  useMotionValue,
+  useMotionTemplate,
+} from 'framer-motion';
+import gsap from 'gsap';
 
 /**
- * Slim top scroll-progress indicator driven by requestAnimationFrame.
+ * Slim top scroll-progress indicator driven by Framer Motion spring physics.
  */
 export function ScrollProgressBar() {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    let rafId = 0;
-    const update = () => {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const docHeight =
-        document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const pct = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
-      setProgress(pct);
-      rafId = 0;
-    };
-
-    const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   return (
     <div
       className="fixed top-0 left-0 right-0 h-[3px] z-50 pointer-events-none bg-transparent"
       aria-hidden="true"
     >
-      <div
-        className="h-full bg-gradient-to-r from-[#FF6B95] via-[#FB7185] to-[#4E7C59] origin-left transition-transform duration-75"
-        style={{ transform: `scaleX(${progress})` }}
+      <motion.div
+        className="h-full bg-gradient-to-r from-[#FF6B95] via-[#FB7185] to-[#4E7C59] origin-left"
+        style={{ scaleX }}
       />
     </div>
   );
@@ -51,45 +41,24 @@ interface ScrollRevealProps {
 }
 
 /**
- * Smooth IntersectionObserver scroll-reveal wrapper (fade + subtle upward glide).
+ * Smooth Framer Motion 3D scroll-reveal wrapper (perspective + subtle upward glide).
  */
 export function ScrollReveal({ children, className = '', delayMs = 0 }: ScrollRevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
-        visible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-5 scale-[0.985]'
-      } ${className}`}
+    <motion.div
+      initial={{ opacity: 0, y: 22, scale: 0.985, rotateX: 3 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{
+        duration: 0.55,
+        delay: delayMs / 1000,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      style={{ transformPerspective: 1000 }}
+      className={`will-change-transform ${className}`}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }
 
@@ -101,16 +70,19 @@ interface Tilt3DProps {
 }
 
 /**
- * Subtle, classy 3D perspective tilt card with soft specular glare on pointer hover.
+ * Spring-driven 3D perspective tilt card (Framer Motion) with dynamic specular glare & mobile tactile bounce.
  */
 export function Tilt3D({ children, className = '', maxTilt = 5, onClick }: Tilt3DProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [style, setStyle] = useState<React.CSSProperties>({});
-  const [glare, setGlare] = useState<{ x: number; y: number; opacity: number }>({
-    x: 50,
-    y: 50,
-    opacity: 0,
-  });
+  const rawRotateX = useMotionValue(0);
+  const rawRotateY = useMotionValue(0);
+  const glareX = useMotionValue(50);
+  const glareY = useMotionValue(50);
+  const glareOpacity = useMotionValue(0);
+
+  const rotateX = useSpring(rawRotateX, { stiffness: 260, damping: 22 });
+  const rotateY = useSpring(rawRotateY, { stiffness: 260, damping: 22 });
+  const glareBg = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.85), transparent 60%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = ref.current;
@@ -120,42 +92,102 @@ export function Tilt3D({ children, className = '', maxTilt = 5, onClick }: Tilt3
     const rect = el.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    const rotY = (px - 0.5) * (maxTilt * 2);
-    const rotX = (0.5 - py) * (maxTilt * 2);
 
-    setStyle({
-      transform: `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(4px)`,
-      transition: 'transform 120ms ease-out',
-    });
-    setGlare({ x: px * 100, y: py * 100, opacity: 0.14 });
+    rawRotateY.set((px - 0.5) * (maxTilt * 2));
+    rawRotateX.set((0.5 - py) * (maxTilt * 2));
+    glareX.set(px * 100);
+    glareY.set(py * 100);
+    glareOpacity.set(0.16);
   };
 
   const handleMouseLeave = () => {
-    setStyle({
-      transform: 'perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0px)',
-      transition: 'transform 350ms cubic-bezier(0.16, 1, 0.3, 1)',
-    });
-    setGlare((g) => ({ ...g, opacity: 0 }));
+    rawRotateX.set(0);
+    rawRotateY.set(0);
+    glareOpacity.set(0);
   };
 
   return (
-    <div
+    <motion.div
       ref={ref}
       onClick={onClick}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={style}
+      whileHover={{ y: -3, scale: 1.01 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+      style={{
+        rotateX,
+        rotateY,
+        transformPerspective: 950,
+        transformStyle: 'preserve-3d',
+      }}
       className={`relative transform-gpu ${className}`}
     >
       {children}
-      <div
-        className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
+      <motion.div
+        className="pointer-events-none absolute inset-0 rounded-[inherit]"
         style={{
-          opacity: glare.opacity,
-          background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.85), transparent 60%)`,
+          opacity: glareOpacity,
+          background: glareBg,
         }}
         aria-hidden="true"
       />
+    </motion.div>
+  );
+}
+
+/**
+ * GSAP-powered 3D entrance & ambient floating container for Hero section.
+ * Targets `.gsap-hero-stagger` and `.gsap-float-icon` inside children.
+ */
+export function GsapHero3D({
+  children,
+  className = '',
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.from('.gsap-hero-stagger', {
+        y: 18,
+        opacity: 0,
+        rotateX: 8,
+        duration: 0.65,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+
+      gsap.to('.gsap-float-icon', {
+        y: -8,
+        rotationY: 12,
+        rotationZ: 3,
+        duration: 2.6,
+        stagger: {
+          each: 0.35,
+          from: 'random',
+        },
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div ref={containerRef} style={{ perspective: '1000px' }} className={className}>
+      {children}
     </div>
   );
 }
