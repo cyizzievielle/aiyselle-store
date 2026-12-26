@@ -208,6 +208,17 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
     <div className="space-y-4 sm:space-y-8 pb-16 sm:pb-20 animate-fade-up">
       <ScrollProgressBar />
 
+      {/* OFFICIAL AIYSELLE STORE VISUAL BANNER (FULL 16:9 UNCROPPED) */}
+      <div className="max-w-4xl mx-auto">
+        <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#1E293B] shadow-[4px_4px_0px_#1E293B] bg-[#FFF5F8]">
+          <img
+            src="/images/aiyselle-banner.jpg"
+            alt="Aiyselle Store — @fairyiellea"
+            className="w-full h-auto block"
+          />
+        </div>
+      </div>
+
       {/* SECTION 1: HERO BANNER (PINK & GREEN PASTEL PALETTE) */}
       <GsapHero3D>
       <section className="relative overflow-hidden rounded-2xl sm:rounded-[28px] border-[2px] border-[#1E293B] shadow-[4px_4px_0px_#1E293B] bg-gradient-to-br from-pink-100/90 via-[#FCFAF7] to-emerald-100/80 px-4 py-4 sm:px-8 sm:py-6">
