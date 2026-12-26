@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Product } from '@/lib/types';
 import { useAppStore } from '@/lib/store';
-import { ArrowRight, Sparkles, Check, Flame, ShoppingCart } from 'lucide-react';
+import { ArrowRight, Sparkles, Check, Flame, ShoppingCart, Film, Music, Bot, Wand2, Smartphone } from 'lucide-react';
 import AppLogo from '@/components/ui/AppLogo';
 import { Tilt3D } from '@/components/ui/MotionEffects';
 
@@ -44,19 +44,20 @@ export default function ProductCard({ product }: ProductCardProps) {
   const getCategoryTheme = (cat: string) => {
     switch (cat) {
       case 'Streaming':
-        return { bg: 'bg-rose-50 text-[#E11D48] border-rose-200', tag: '🎬 Streaming' };
+        return { bg: 'bg-rose-50 text-[#E11D48] border-rose-200', tag: 'Streaming', icon: <Film className="w-3 h-3" /> };
       case 'Musik':
-        return { bg: 'bg-emerald-50 text-[#3D6E4A] border-emerald-200', tag: '🎧 Musik' };
+        return { bg: 'bg-emerald-50 text-[#3D6E4A] border-emerald-200', tag: 'Musik', icon: <Music className="w-3 h-3" /> };
       case 'AI & Belajar':
-        return { bg: 'bg-emerald-50 text-[#2D6A4F] border-emerald-200', tag: '🤖 AI & Edu' };
+        return { bg: 'bg-emerald-50 text-[#2D6A4F] border-emerald-200', tag: 'AI & Edu', icon: <Bot className="w-3 h-3" /> };
       case 'Editing':
-        return { bg: 'bg-pink-50 text-[#FF6B95] border-pink-200', tag: '✨ Editing' };
+        return { bg: 'bg-pink-50 text-[#FF6B95] border-pink-200', tag: 'Editing', icon: <Wand2 className="w-3 h-3" /> };
       default:
-        return { bg: 'bg-teal-50 text-[#134E4A] border-teal-200', tag: '📱 Tools' };
+        return { bg: 'bg-teal-50 text-[#134E4A] border-teal-200', tag: 'Tools', icon: <Smartphone className="w-3 h-3" /> };
     }
   };
 
   const theme = getCategoryTheme(product.category);
+  const cleanBadge = product.badge?.replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\s]+/u, '').trim();
 
   return (
     <Tilt3D maxTilt={4} className="h-full rounded-[26px]">
@@ -67,15 +68,16 @@ export default function ProductCard({ product }: ProductCardProps) {
       {/* Top Floating Badge */}
       <div className="flex items-center justify-between gap-1 mb-2 sm:mb-3 shrink-0">
         <span
-          className={`text-[9.5px] sm:text-[11px] font-black px-2 sm:px-2.5 py-0.5 rounded-full border truncate ${theme.bg}`}
+          className={`text-[9.5px] sm:text-[11px] font-black px-2 sm:px-2.5 py-0.5 rounded-full border truncate inline-flex items-center gap-1 ${theme.bg}`}
         >
-          {theme.tag}
+          {theme.icon}
+          <span>{theme.tag}</span>
         </span>
 
-        {product.badge && (
+        {cleanBadge && (
           <span className="hidden sm:flex text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FF6B95] text-white border border-[#1E293B] shadow-[1.5px_1.5px_0px_#4E7C59] items-center gap-1 animate-pulse">
             <Flame className="w-2.5 h-2.5" />
-            <span>{product.badge}</span>
+            <span>{cleanBadge}</span>
           </span>
         )}
       </div>

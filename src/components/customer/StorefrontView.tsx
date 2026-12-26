@@ -31,23 +31,40 @@ import {
   Gamepad2,
   Gem,
   ShoppingBag,
+  Film,
+  Music,
+  Bot,
+  Wand2,
+  Smartphone,
+  Trophy,
+  Clock,
+  Target,
 } from 'lucide-react';
+import {
+  StrawberryIcon,
+  SparkleIcon,
+  RibbonHeartIcon,
+  MatchaLeafIcon,
+  CrownBadgeIcon,
+  MedalRankBadge,
+  TelegramCustomIcon,
+} from '@/components/ui/CustomIcons';
 
 const CATEGORIES = [
-  { id: 'Semua', label: '🌸 Semua Produk', desc: 'Seluruh Katalog' },
-  { id: 'Streaming', label: '🎬 Streaming & Film', desc: 'Film & Serial' },
-  { id: 'Musik', label: '🎧 Musik & Podcast', desc: 'Lagu & Audio' },
-  { id: 'AI & Belajar', label: '🤖 AI & Edukasi', desc: 'Study & Work' },
-  { id: 'Editing', label: '✨ Desain & Editing', desc: 'Desain & Foto' },
-  { id: 'Tools & Lain', label: '📱 Tools & Utility', desc: 'Utility App' },
+  { id: 'Semua', label: 'Semua Produk', icon: 'strawberry' },
+  { id: 'Streaming', label: 'Streaming & Film', icon: 'film' },
+  { id: 'Musik', label: 'Musik & Podcast', icon: 'music' },
+  { id: 'AI & Belajar', label: 'AI & Edukasi', icon: 'bot' },
+  { id: 'Editing', label: 'Desain & Editing', icon: 'wand' },
+  { id: 'Tools & Lain', label: 'Tools & Utility', icon: 'phone' },
 ];
 
 const BUDGET_RANGES = [
   { id: 'all', label: 'Semua Harga', max: Infinity, min: 0 },
-  { id: 'under-10k', label: '⚡ Di bawah 10rb', max: 10000, min: 0 },
-  { id: '10k-25k', label: '💰 10rb – 25rb', max: 25000, min: 10000 },
-  { id: '25k-50k', label: '💎 25rb – 50rb', max: 50000, min: 25000 },
-  { id: 'above-50k', label: '👑 Di atas 50rb', max: Infinity, min: 50000 },
+  { id: 'under-10k', label: 'Di bawah 10rb', max: 10000, min: 0 },
+  { id: '10k-25k', label: '10rb – 25rb', max: 25000, min: 10000 },
+  { id: '25k-50k', label: '25rb – 50rb', max: 50000, min: 25000 },
+  { id: 'above-50k', label: 'Di atas 50rb', max: Infinity, min: 50000 },
 ];
 
 const maskBuyerName = (rawName: string): string => {
@@ -488,8 +505,11 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
           <div>
             <div className="flex items-center gap-2">
+              <span className="w-7 h-7 rounded-xl bg-pink-100 border border-[#1E293B] flex items-center justify-center shadow-[1.5px_1.5px_0px_#4E7C59]">
+                <Target className="w-4 h-4 text-[#FF6B95]" />
+              </span>
               <span className="text-sm sm:text-lg font-fun font-bold text-[#0F172A]">
-                🎯 Filter Budget
+                Filter Budget
               </span>
               <span className="text-[11px] sm:text-xs px-2 sm:px-2.5 py-0.5 rounded-full bg-rose-100 text-[#FF6B95] font-black border border-rose-300">
                 {filteredProducts.length} akun cocok
@@ -537,21 +557,25 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
+            <span className="w-7 h-7 rounded-xl bg-[#FF6B95] text-white border border-[#1E293B] flex items-center justify-center shadow-[1.5px_1.5px_0px_#1E293B]">
+              <Flame className="w-4 h-4 fill-white" />
+            </span>
             <span className="font-fun font-bold text-lg sm:text-xl text-[#0F172A]">
-              🔥 Top 4 Paling Diburu Custie
+              Top 4 Paling Diburu Custie
             </span>
             <span className="text-xs text-slate-500 font-semibold hidden sm:inline">
               • Tap akun buat langsung checkout
             </span>
           </div>
 
-          <span className="text-xs font-black text-[#FF6B95]">
-            Diupdate Setiap Hari ✨
+          <span className="text-xs font-black text-[#FF6B95] inline-flex items-center gap-1">
+            <span>Diupdate Setiap Hari</span>
+            <SparkleIcon className="w-3.5 h-3.5" />
           </span>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
-          {topBestsellers.map((item) => (
+          {topBestsellers.map((item, bIdx) => (
             <Tilt3D key={item.product.id} maxTilt={6} className="rounded-[26px] h-full">
             <div
               onClick={() => openAppDetail(item.product)}
@@ -559,7 +583,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-lg">{item.medal}</span>
+                  <MedalRankBadge rank={bIdx + 1} />
                   <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-100 text-[#FF6B95] border border-rose-300">
                     {item.tag}
                   </span>
@@ -615,10 +639,12 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 border-b-2 border-slate-200 pb-4">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF6B95] text-white border-2 border-[#1E293B] text-[11px] font-black tracking-wider uppercase mb-1 shadow-[2px_2px_0px_#1E293B]">
-              <span>🛍️ PANDUAN BELANJA</span>
+              <ShoppingBag className="w-3.5 h-3.5" />
+              <span>PANDUAN BELANJA</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#0F172A] tracking-tight">
-              How&apos;s to Shop in Aiyselle Store ⁉️ 🫪
+            <h2 className="text-xl sm:text-2xl font-black text-[#0F172A] tracking-tight flex items-center gap-2">
+              <span>How&apos;s to Shop in Aiyselle Store</span>
+              <StrawberryIcon className="w-5 h-5 shrink-0" />
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 font-medium">
               Ikuti 5 langkah simpel ini biar transaksi kilat &amp; garansi akunmu tetap aman terjaga yaa ♡
@@ -629,7 +655,8 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             onClick={() => setNoticeModalOpen(true)}
             className="px-4 py-2 bg-white text-[#0F172A] hover:bg-[#FFE5EC] border-2 border-[#1E293B] rounded-2xl text-xs font-black shadow-[3px_3px_0px_#1E293B] transition-transform active:translate-x-0.5 active:translate-y-0.5 cursor-pointer self-start sm:self-auto shrink-0 flex items-center gap-1.5"
           >
-            <span>📜 Baca Ketentuan Garansi</span>
+            <FileText className="w-3.5 h-3.5 text-[#FF6B95]" />
+            <span>Baca Ketentuan Garansi</span>
           </button>
         </div>
 
@@ -639,7 +666,9 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           <div className="min-w-[220px] sm:min-w-0 snap-start bg-white rounded-2xl border-2 border-[#1E293B] p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="w-8 h-8 rounded-xl bg-pink-100 border border-[#1E293B] flex items-center justify-center text-lg shadow-[1px_1px_0px_#1E293B]">💃🏻</span>
+                <span className="w-8 h-8 rounded-xl bg-pink-100 border border-[#1E293B] flex items-center justify-center shadow-[1px_1px_0px_#1E293B]">
+                  <StrawberryIcon className="w-4 h-4" />
+                </span>
                 <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-100 border border-slate-300 text-slate-700">Langkah 1</span>
               </div>
               <h4 className="font-black text-xs text-[#0F172A] mb-1">choose ur app + duration</h4>
@@ -653,12 +682,14 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           <div className="min-w-[220px] sm:min-w-0 snap-start bg-white rounded-2xl border-2 border-[#1E293B] p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="w-8 h-8 rounded-xl bg-emerald-100 border border-[#1E293B] flex items-center justify-center text-lg shadow-[1px_1px_0px_#1E293B]">📱</span>
+                <span className="w-8 h-8 rounded-xl bg-emerald-100 border border-[#1E293B] flex items-center justify-center shadow-[1px_1px_0px_#1E293B]">
+                  <Smartphone className="w-4 h-4 text-[#4E7C59]" />
+                </span>
                 <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800">Langkah 2</span>
               </div>
               <h4 className="font-black text-xs text-[#0F172A] mb-1">isi data device + lokasi</h4>
               <p className="text-[11px] text-slate-600 leading-relaxed font-medium">
-                wajib diisi buat kebutuhan garansi &amp; bantu menghindari akun ke-logout admin ‼️
+                wajib diisi buat kebutuhan garansi &amp; bantu menghindari akun ke-logout admin
               </p>
             </div>
           </div>
@@ -667,12 +698,14 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           <div className="min-w-[220px] sm:min-w-0 snap-start bg-white rounded-2xl border-2 border-[#1E293B] p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="w-8 h-8 rounded-xl bg-amber-100 border border-[#1E293B] flex items-center justify-center text-lg shadow-[1px_1px_0px_#1E293B]">💸</span>
+                <span className="w-8 h-8 rounded-xl bg-amber-100 border border-[#1E293B] flex items-center justify-center shadow-[1px_1px_0px_#1E293B]">
+                  <CreditCard className="w-4 h-4 text-amber-700" />
+                </span>
                 <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-800">Langkah 3</span>
               </div>
               <h4 className="font-black text-xs text-[#0F172A] mb-1">payment time!</h4>
               <p className="text-[11px] text-slate-600 leading-relaxed font-medium">
-                transfer sesuai total → kirim bukti pembayaran ke WhatsApp Aiyselle Store yang tersedia di web 🫧
+                transfer sesuai total → kirim bukti pembayaran ke WhatsApp Aiyselle Store yang tersedia di web
               </p>
             </div>
           </div>
@@ -681,7 +714,9 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           <div className="min-w-[220px] sm:min-w-0 snap-start bg-white rounded-2xl border-2 border-[#1E293B] p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="w-8 h-8 rounded-xl bg-purple-100 border border-[#1E293B] flex items-center justify-center text-lg shadow-[1px_1px_0px_#1E293B]">🧸</span>
+                <span className="w-8 h-8 rounded-xl bg-purple-100 border border-[#1E293B] flex items-center justify-center shadow-[1px_1px_0px_#1E293B]">
+                  <Clock className="w-4 h-4 text-purple-700" />
+                </span>
                 <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-purple-100 border border-purple-300 text-purple-800">Langkah 4</span>
               </div>
               <h4 className="font-black text-xs text-[#0F172A] mb-1">kindly wait 5–10 mins</h4>
@@ -695,12 +730,14 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           <div className="min-w-[220px] sm:min-w-0 snap-start bg-rose-50 rounded-2xl border-2 border-rose-300 p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform sm:col-span-2 lg:col-span-1">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="w-8 h-8 rounded-xl bg-rose-200 border border-[#1E293B] flex items-center justify-center text-lg shadow-[1px_1px_0px_#1E293B]">🥺</span>
+                <span className="w-8 h-8 rounded-xl bg-rose-200 border border-[#1E293B] flex items-center justify-center shadow-[1px_1px_0px_#1E293B]">
+                  <RibbonHeartIcon className="w-4 h-4" />
+                </span>
                 <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-200 border border-rose-400 text-rose-900">Garansi ♡</span>
               </div>
               <h4 className="font-black text-xs text-[#E11D48] mb-1">ada kendala login?</h4>
               <p className="text-[11px] text-rose-900 leading-relaxed font-medium">
-                jangan langsung panik atau claim penipu yaa 😭 beberapa kendala memang bisa terjadi. chat Aiyselle Store baik-baik &amp; ikuti SNK supaya bisa dibantu / claim garansi ♡
+                jangan langsung panik atau claim penipu yaa, beberapa kendala memang bisa terjadi. chat Aiyselle Store baik-baik &amp; ikuti SNK supaya bisa dibantu / claim garansi ♡
               </p>
             </div>
           </div>
@@ -730,7 +767,15 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
                     : 'bg-white text-[#0F172A] border-2 border-[#1E293B] hover:bg-slate-50 shadow-[2px_2px_0px_#1E293B]'
                     }`}
                 >
-                  <span>{cat.label}</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    {cat.icon === 'strawberry' && <StrawberryIcon className="w-3.5 h-3.5" />}
+                    {cat.icon === 'film' && <Film className="w-3.5 h-3.5" />}
+                    {cat.icon === 'music' && <Music className="w-3.5 h-3.5" />}
+                    {cat.icon === 'bot' && <Bot className="w-3.5 h-3.5" />}
+                    {cat.icon === 'wand' && <Wand2 className="w-3.5 h-3.5" />}
+                    {cat.icon === 'phone' && <Smartphone className="w-3.5 h-3.5" />}
+                    <span>{cat.label}</span>
+                  </span>
                   <span
                     className={`text-[10px] px-1.5 py-0.2 rounded-full ${isSelected
                       ? 'bg-white/20 text-white'
@@ -752,10 +797,10 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
               onChange={(e) => setSortBy(e.target.value as any)}
               className="text-xs font-bold py-1.5 px-3 rounded-xl border-2 border-[#1E293B] bg-white shadow-[2px_2px_0px_#1E293B] outline-none"
             >
-              <option value="popular">🔥 Paling Populer</option>
-              <option value="price-asc">💰 Harga Termurah</option>
-              <option value="price-desc">💎 Harga Tertinggi</option>
-              <option value="name">🔤 Nama A–Z</option>
+              <option value="popular">Paling Populer</option>
+              <option value="price-asc">Harga Termurah</option>
+              <option value="price-desc">Harga Tertinggi</option>
+              <option value="name">Nama A–Z</option>
             </select>
           </div>
         </div>
@@ -765,7 +810,10 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
       <section className="space-y-4">
         <div className="flex items-center justify-between text-xs sm:text-sm font-black text-[#0F172A]">
           <div className="flex items-center gap-2">
-            <span>🧺 RAK AKUN DIGITAL :</span>
+            <span className="w-6 h-6 rounded-lg bg-pink-100 border border-[#1E293B] flex items-center justify-center">
+              <StrawberryIcon className="w-3.5 h-3.5" />
+            </span>
+            <span>RAK AKUN DIGITAL :</span>
             <span className="text-[#FF6B95]">
               {filteredProducts.length} akun ready stock
             </span>
@@ -823,7 +871,8 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
       {/* SECTION 6: PAYMENT METHODS BANNER */}
       <section className="p-6 rounded-3xl bg-gradient-to-r from-pink-100/90 via-[#FCFAF7] to-emerald-100/80 border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] text-center space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#1E293B] text-xs font-black text-[#0F172A] shadow-xs">
-          <span>💳 Metode Pembayaran Resmi</span>
+          <CreditCard className="w-3.5 h-3.5 text-[#FF6B95]" />
+          <span>Metode Pembayaran Resmi</span>
         </div>
         <h3 className="font-fun font-bold text-xl sm:text-2xl text-[#0F172A]">
           Payment : QRIS Aiyselle Store &amp; DANA
@@ -852,12 +901,15 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xl">🏆</span>
+              <span className="w-8 h-8 rounded-xl bg-amber-100 border border-[#1E293B] flex items-center justify-center shadow-[1.5px_1.5px_0px_#FF6B95]">
+                <CrownBadgeIcon className="w-4 h-4" />
+              </span>
               <h2 className="font-fun font-bold text-lg sm:text-xl text-[#0F172A]">
                 Leaderboard Pembeli Terbaik
               </h2>
-              <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
-                Top Sultans ✨
+              <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 inline-flex items-center gap-1">
+                <span>Top Sultans</span>
+                <SparkleIcon className="w-3 h-3" />
               </span>
             </div>
             <p className="text-xs text-slate-500 font-medium mt-0.5">
@@ -868,8 +920,6 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
 
         <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 no-scrollbar sm:grid sm:grid-cols-2 lg:grid-cols-5 sm:overflow-visible sm:pb-0">
           {topBuyers.map((buyer, idx) => {
-            const medals = ['🥇', '🥈', '🥉', '#4', '#5'];
-            const isTop3 = idx < 3;
             return (
               <div
                 key={`${buyer.name}-${idx}`}
@@ -879,12 +929,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
                   }`}
               >
                 <div className="flex items-center justify-between">
-                  <span
-                    className={`font-fun font-bold ${isTop3 ? 'text-xl' : 'text-xs px-2 py-0.5 rounded-full bg-slate-100 border border-slate-300 text-slate-700'
-                      }`}
-                  >
-                    {medals[idx]}
-                  </span>
+                  <MedalRankBadge rank={idx + 1} />
                   <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-[#2D6A4F] border border-emerald-200">
                     {buyer.count}x Order
                   </span>
@@ -913,8 +958,11 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
       <section className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
+            <span className="w-7 h-7 rounded-xl bg-pink-100 border border-[#1E293B] flex items-center justify-center shadow-[1.5px_1.5px_0px_#4E7C59]">
+              <RibbonHeartIcon className="w-4 h-4" />
+            </span>
             <span className="font-fun font-bold text-lg text-[#0F172A]">
-              💬 Kata Custie Aiyselle&apos;s Store
+              Kata Custie Aiyselle&apos;s Store
             </span>
             <span className="text-xs text-slate-500 font-bold">
               • {testimonials.length} Real Testimoni
@@ -933,9 +981,10 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             <button
               type="button"
               onClick={() => setViewMode('history')}
-              className="px-3.5 py-1.5 rounded-full bg-pink-100 hover:bg-pink-200 text-[#E11D48] border border-pink-300 text-xs font-black cursor-pointer transition-colors"
+              className="px-3.5 py-1.5 rounded-full bg-pink-100 hover:bg-pink-200 text-[#E11D48] border border-pink-300 text-xs font-black cursor-pointer transition-colors inline-flex items-center gap-1.5"
             >
-              ⭐ Sudah Order? Tulis Testimoni
+              <Star className="w-3.5 h-3.5 text-[#E11D48] fill-[#FF6B95]" />
+              <span>Sudah Order? Tulis Testimoni</span>
             </button>
           </div>
         </div>
@@ -967,8 +1016,8 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         {/* Telegram Proofs Channel Banner */}
         <div className="p-4 rounded-3xl bg-gradient-to-r from-sky-50 via-white to-pink-50 border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#0088cc] border border-[#1E293B] text-white flex items-center justify-center text-lg shadow-xs shrink-0">
-              ✈️
+            <div className="w-10 h-10 rounded-2xl bg-[#0088cc] border border-[#1E293B] text-white flex items-center justify-center shadow-xs shrink-0">
+              <TelegramCustomIcon className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">

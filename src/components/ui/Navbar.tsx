@@ -15,7 +15,10 @@ import {
   Moon,
   Sun,
   ShoppingCart,
+  Megaphone,
+  Zap,
 } from 'lucide-react';
+import { StrawberryIcon, SparkleIcon, RibbonHeartIcon } from '@/components/ui/CustomIcons';
 
 interface NavbarProps {
   onOpenNotice?: () => void;
@@ -83,12 +86,12 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
       <div className="bg-gradient-to-r from-[#FF5E8E] via-[#FB7185] to-[#4E7C59] text-white text-[11px] sm:text-xs font-bold py-1.5 px-4 overflow-hidden border-b-2 border-[#1E293B] flex items-center justify-between">
         <div className="marquee-container flex-1 overflow-hidden">
           <div className="marquee-content flex items-center gap-6">
-            <span>✨ Aiyselle (@aiyselle) • Toko Akun Digital Premium &amp; Terpercaya</span>
-            <span>💬 WhatsApp Admin: 085175312601</span>
-            <span>📢 Channel Testi &amp; Proof: t.me/aiyselleproofs</span>
-            <span>💳 Pembayaran: QRIS Aiyselle Store &amp; DANA (081368819354 an. Cisa Lxx Vxx)</span>
-            <span>⚡ Garansi Full Replace 100% Anti-Macet</span>
-            <span>🧸 Proses 5–10 Menit, Akun Dikirim Melalui WhatsApp</span>
+            <span className="inline-flex items-center gap-1.5"><SparkleIcon className="w-3.5 h-3.5 shrink-0" /> Aiyselle (@aiyselle) • Toko Akun Digital Premium &amp; Terpercaya</span>
+            <span className="inline-flex items-center gap-1.5"><MessageCircle className="w-3.5 h-3.5 shrink-0" /> WhatsApp Admin: 085175312601</span>
+            <span className="inline-flex items-center gap-1.5"><Megaphone className="w-3.5 h-3.5 shrink-0" /> Channel Testi &amp; Proof: t.me/aiyselleproofs</span>
+            <span className="inline-flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 shrink-0" /> Pembayaran: QRIS Aiyselle Store &amp; DANA (081368819354 an. Cisa Lxx Vxx)</span>
+            <span className="inline-flex items-center gap-1.5"><Zap className="w-3.5 h-3.5 shrink-0" /> Garansi Full Replace 100% Anti-Macet</span>
+            <span className="inline-flex items-center gap-1.5"><RibbonHeartIcon className="w-3.5 h-3.5 shrink-0" /> Proses 5–10 Menit, Akun Dikirim Melalui WhatsApp</span>
           </div>
         </div>
 
@@ -100,7 +103,8 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
             className="inline-flex items-center gap-1 text-[11px] font-black bg-white/20 hover:bg-white/30 px-2.5 py-0.5 rounded-full border border-white/40 cursor-pointer transition-all"
             title="Channel Proof / Testimoni Aiyselle"
           >
-            <span>📢 Proofs</span>
+            <Megaphone className="w-3 h-3" />
+            <span>Proofs</span>
           </a>
 
           <a
@@ -214,8 +218,7 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
                     : 'bg-emerald-100 text-[#2D6A4F] hover:bg-emerald-200'
                 }`}
               >
-                <span className="text-xs">⚡</span>
-                <span>Admin</span>
+                <span className="inline-flex items-center gap-1"><Zap className="w-3 h-3" /> Admin</span>
               </button>
             )}
           </div>
@@ -257,10 +260,10 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenNotice}
-            className="sm:hidden w-8 h-8 rounded-full bg-emerald-100 border-2 border-[#1E293B] shadow-[1.5px_1.5px_0px_#1E293B] flex items-center justify-center text-xs font-bold shrink-0"
+            className="sm:hidden w-8 h-8 rounded-full bg-emerald-100 border-2 border-[#1E293B] shadow-[1.5px_1.5px_0px_#1E293B] flex items-center justify-center text-[#4E7C59] shrink-0"
             title="S&K & Panduan"
           >
-            📋
+            <FileText className="w-4 h-4" />
           </button>
 
           {/* Customer Auth Button */}
