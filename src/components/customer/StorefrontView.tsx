@@ -263,30 +263,6 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
               </span>
             </div>
 
-            {/* Search Input */}
-            <div className="w-full max-w-lg pt-0.5">
-              <div className="relative w-full flex items-center">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="cari app fav kamu custie... (netflix, spotify, canva, nitro)"
-                  style={{ paddingLeft: '2.5rem', paddingRight: '2.25rem' }}
-                  className="w-full py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-medium text-[#0F172A] dark:text-white shadow-xs outline-none focus:border-[#FF6B95] focus:ring-2 focus:ring-pink-100"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 text-[10px] font-bold text-slate-700 dark:text-slate-200 flex items-center justify-center cursor-pointer z-10"
-                  >
-                    ✕
-                  </button>
-                )}
-              </div>
-            </div>
-
             {/* Clean Primary Action Buttons */}
             <div className="gsap-hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-0.5">
               <button
@@ -719,8 +695,30 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
       </section>
       </ScrollReveal>
 
-      {/* SECTION 4: CATEGORY TABS & SORT CONTROLS */}
+      {/* SECTION 4: SEARCH, CATEGORY TABS & SORT CONTROLS */}
       <section id="katalog-produk" className="space-y-3 scroll-mt-24">
+        {/* Search Input */}
+        <div className="relative w-full flex items-center">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="cari app fav kamu custie... (netflix, spotify, canva, website)"
+            style={{ paddingLeft: '2.5rem', paddingRight: '2.25rem' }}
+            className="w-full py-2.5 rounded-2xl border-2 border-[#1E293B] bg-white dark:bg-slate-800 text-xs sm:text-sm font-semibold text-[#0F172A] dark:text-white shadow-[2.5px_2.5px_0px_#1E293B] outline-none focus:border-[#FF6B95]"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 text-[10px] font-bold text-slate-700 dark:text-slate-200 flex items-center justify-center cursor-pointer z-10"
+            >
+              ✕
+            </button>
+          )}
+        </div>
+
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Category Tabs */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
