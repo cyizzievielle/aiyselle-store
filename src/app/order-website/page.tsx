@@ -23,7 +23,22 @@ import {
 } from 'lucide-react';
 
 const STYLE_OPTIONS = ['Pastel Lucu', 'Dark', 'Minimalis'] as const;
-const PAYMENT_OPTIONS = ['QRIS', 'DANA', 'ShopeePay', 'SeaBank', 'BCA'] as const;
+const PAYMENT_OPTIONS = [
+  'QRIS',
+  'DANA',
+  'GoPay',
+  'OVO',
+  'ShopeePay',
+  'LinkAja',
+  'SeaBank',
+  'BCA',
+  'BRI',
+  'Mandiri',
+  'BNI',
+  'BSI',
+  'Bank Jago',
+  'Blu by BCA',
+] as const;
 const FREE_HOST_OPTIONS = ['.vercel.app', '.netlify.app', '.pages.dev', '.github.io'] as const;
 const DOMAIN_ADDON_OPTIONS = ['Tidak pakai dulu', '.my.id', '.web.id', '.biz.id', 'Custom lain'] as const;
 
