@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useAppStore } from '@/lib/store';
 import Navbar from '@/components/ui/Navbar';
 import StorefrontView from '@/components/customer/StorefrontView';
@@ -30,11 +30,24 @@ export default function StorefrontShell({ initialProductSlug, initialCategory }:
     isAdminAuthenticated,
     openAdminAuthModal,
     products,
+    detailProduct,
     openAppDetail,
     closeAppDetail,
   } = useAppStore();
   const [globalNoticeOpen, setGlobalNoticeOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const hasMountedScrollRef = useRef(false);
+
+  // Scroll to top whenever switching views (Toko / Garansi / Riwayat / Admin) or opening/closing product detail
+  useEffect(() => {
+    if (!hasMountedScrollRef.current) {
+      hasMountedScrollRef.current = true;
+      return;
+    }
+    if (typeof window !== 'undefined') {
+      window.scrollTo(0, 0);
+    }
+  }, [viewMode, detailProduct?.id]);
 
   // Sync initial /slug product route on mount
   useEffect(() => {
