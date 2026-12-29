@@ -497,16 +497,37 @@ export default function OrderWebsitePage() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                  List Produk (nama app | jenis &amp; durasi | harga jual | modal *opsional)
-                </label>
+                <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                    List Produk (nama app | jenis &amp; durasi | harga jual | modal *opsional)
+                  </label>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setProductList('Kirim terpisah via chat WA')}
+                      className="px-2 py-0.5 rounded-full bg-pink-50 dark:bg-slate-800 hover:bg-pink-100 border border-pink-200 dark:border-slate-700 text-[10px] font-bold text-[#FF6B95] cursor-pointer"
+                    >
+                      Kirim terpisah via WA
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setProductList('Link pricelist: https://')}
+                      className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-slate-800 hover:bg-emerald-100 border border-emerald-200 dark:border-slate-700 text-[10px] font-bold text-[#4E7C59] cursor-pointer"
+                    >
+                      + Link pricelist
+                    </button>
+                  </div>
+                </div>
                 <textarea
                   rows={4}
                   value={productList}
                   onChange={(e) => setProductList(e.target.value)}
-                  placeholder={"Netflix | 1P1U 1 Bulan | 25.000 | 20.000\nCanva | Pro 1 Bulan | 3.000\nSpotify | Famplan 1 Bulan | 15.000"}
+                  placeholder={"Netflix | 1P1U 1 Bulan | 25.000 | 20.000\nCanva | Pro 1 Bulan | 3.000\n(atau tulis: kirim terpisah / tempel link pricelist kamu di sini)"}
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono font-medium outline-none focus:border-[#FF6B95]"
                 />
+                <p className="text-[10.5px] text-slate-500 mt-1">
+                  Boleh kirim terpisah di chat WA atau cantumkan link pricelist (Google Sheets / Notion / Telegram / web).
+                </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
