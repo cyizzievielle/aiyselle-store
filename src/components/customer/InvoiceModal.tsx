@@ -51,6 +51,7 @@ export default function InvoiceModal() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadSuccessMsg, setUploadSuccessMsg] = useState(false);
+  const [showManualPaymentScreen, setShowManualPaymentScreen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -59,6 +60,7 @@ export default function InvoiceModal() {
       setSelectedFile(null);
       setPreviewUrl(currentInvoiceOrder.paymentProofUrl || null);
       setUploadSuccessMsg(Boolean(currentInvoiceOrder.paymentProofUrl));
+      setShowManualPaymentScreen(false);
     }
   }, [invoiceModalOpen, currentInvoiceOrder]);
 
@@ -156,6 +158,7 @@ export default function InvoiceModal() {
           });
           setIsUploading(false);
           setUploadSuccessMsg(true);
+          setShowManualPaymentScreen(false);
           return;
         }
       } catch (err) {
@@ -168,6 +171,7 @@ export default function InvoiceModal() {
       uploadPaymentProof(currentInvoiceOrder.id, previewUrl);
       setIsUploading(false);
       setUploadSuccessMsg(true);
+      setShowManualPaymentScreen(false);
     }, 600);
   };
 
@@ -262,16 +266,18 @@ export default function InvoiceModal() {
 
         {/* Content Body */}
         <div className="mt-4 space-y-4">
-          {/* CRITICAL NOTICE: PEMBAYARAN MANUAL BUKAN OTOMATIS */}
-          <div className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 via-rose-50 to-pink-50 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B] space-y-1.5">
-            <div className="flex items-center gap-2 text-rose-700 font-fun font-bold text-xs sm:text-sm">
-              <AlertTriangle className="w-4 h-4 shrink-0 text-[#E11D48]" />
-              <span>PEMBAYARAN MANUAL TRANSFER (BUKAN OTOMATIS!)</span>
+          {/* CRITICAL NOTICE: PEMBAYARAN MANUAL BUKAN OTOMATIS (hanya tampil sebelum kirim bukti) */}
+          {!isDone && !(isProcessing || uploadSuccessMsg) && (
+            <div className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 via-rose-50 to-pink-50 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B] space-y-1.5">
+              <div className="flex items-center gap-2 text-rose-700 font-fun font-bold text-xs sm:text-sm">
+                <AlertTriangle className="w-4 h-4 shrink-0 text-[#E11D48]" />
+                <span>PEMBAYARAN MANUAL TRANSFER (BUKAN OTOMATIS!)</span>
+              </div>
+              <p className="text-[11px] text-slate-700 font-medium leading-relaxed">
+                QRIS Aiyselle Store &amp; DANA diproses secara <strong>manual</strong> oleh admin. Setelah transfer, kamu <strong>wajib mengirimkan bukti pembayaran</strong> dengan cara <strong>upload langsung di web</strong> atau <strong>kirim ke WhatsApp</strong> admin.
+              </p>
             </div>
-            <p className="text-[11px] text-slate-700 font-medium leading-relaxed">
-              QRIS Aiyselle Store &amp; DANA diproses secara <strong>manual</strong> oleh admin. Setelah transfer, kamu <strong>wajib mengirimkan bukti pembayaran</strong> dengan cara <strong>upload langsung di web</strong> atau <strong>kirim ke WhatsApp</strong> admin.
-            </p>
-          </div>
+          )}
 
           {/* ============================================================ */}
           {/* SECTION 1: JIKA STATUS DONE (AKUN SUDAH DIKASIH LEWAT WEB) */}
@@ -526,6 +532,92 @@ export default function InvoiceModal() {
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>Ada Kendala Login? Ajukan Klaim Garansi Ganti Akun</span>
                 </button>
+              </div>
+            </div>
+          ) : (isProcessing || uploadSuccessMsg) && !showManualPaymentScreen ? (
+            // ============================================================
+            // SECTION 1.5: KONFIRMASI PEMBAYARAN SUDAH DILAKUKAN (MENUNGGU ADMIN)
+            // ============================================================
+            <div className="space-y-4">
+              <div className="p-5 rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-pink-50 border-2 border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] text-center space-y-3">
+                <div className="w-14 h-14 rounded-2xl bg-[#4E7C59] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center text-white mx-auto">
+                  <CheckCircle2 className="w-8 h-8" />
+                </div>
+
+                <div className="space-y-1">
+                  <span className="inline-block text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+                    ⏳ Sedang Diverifikasi Admin (5–10 Menit)
+                  </span>
+                  <h4 className="font-fun font-bold text-lg sm:text-xl text-[#0F172A]">
+                    Pembayaran Kamu Sudah Diterima!
+                  </h4>
+                  <p className="text-xs text-slate-600 font-medium max-w-md mx-auto leading-relaxed">
+                    Terima kasih custie ♡ Bukti pembayaran kamu sudah masuk ke antrean admin. Akun akan segera dikirim lewat web &amp; WhatsApp setelah mutasi dicek.
+                  </p>
+                </div>
+
+                {/* Ringkasan Order */}
+                <div className="p-3.5 rounded-2xl bg-white border-2 border-[#1E293B] text-left text-xs space-y-1.5 shadow-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-500 font-semibold">ID Pesanan</span>
+                    <span className="font-mono font-black text-[#0F172A]">#{currentInvoiceOrder.id}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-500 font-semibold">Produk</span>
+                    <span className="font-bold text-[#0F172A]">{currentInvoiceOrder.product} ({currentInvoiceOrder.duration})</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-500 font-semibold">Total Dibayar</span>
+                    <span className="font-fun font-bold text-[#FF6B95]">Rp {currentInvoiceOrder.amount.toLocaleString('id-ID')}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-500 font-semibold">Penerima</span>
+                    <span className="font-bold text-[#0F172A]">{currentInvoiceOrder.customerName} ({currentInvoiceOrder.customerWa})</span>
+                  </div>
+                </div>
+
+                {previewUrl && (
+                  <div className="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <span className="text-[10px] font-bold text-slate-500 block">Bukti Transfer Terlampir:</span>
+                    <img
+                      src={previewUrl}
+                      alt="Bukti Transfer Terlampir"
+                      className="max-h-36 w-auto object-contain mx-auto rounded-xl border border-slate-200"
+                    />
+                  </div>
+                )}
+
+                <div className="space-y-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      closeInvoice();
+                      setViewMode('history');
+                    }}
+                    className="w-full py-3 px-4 rounded-2xl bg-[#FF6B95] hover:bg-[#ff5583] text-white font-fun font-bold text-xs sm:text-sm border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] flex items-center justify-center gap-2 cursor-pointer transition-all"
+                  >
+                    <FileCheck className="w-4 h-4" />
+                    <span>Lihat Status di Riwayat Order</span>
+                  </button>
+
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-black text-xs border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center gap-2 cursor-pointer transition-all"
+                  >
+                    <MessageCircle className="w-4 h-4 fill-white text-[#25D366]" />
+                    <span>Chat / Follow Up ke WhatsApp Admin</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowManualPaymentScreen(true)}
+                    className="text-[11px] font-bold text-slate-500 hover:text-[#0F172A] underline cursor-pointer pt-1"
+                  >
+                    ← Lihat QRIS / Ganti Bukti Transfer
+                  </button>
+                </div>
               </div>
             </div>
           ) : (
