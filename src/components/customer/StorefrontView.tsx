@@ -961,7 +961,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         </div>
 
         <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 no-scrollbar sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:pb-0">
-          {testimonials.slice(0, 8).map((rev) => (
+          {testimonials.slice(0, 12).map((rev) => (
             <div
               key={rev.id}
               className="min-w-[250px] sm:min-w-0 snap-start p-3.5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] space-y-1.5 flex flex-col justify-between"
