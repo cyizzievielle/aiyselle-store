@@ -1,0 +1,720 @@
+'use client';
+
+import React, { useMemo, useState } from 'react';
+import Link from 'next/link';
+import Navbar from '@/components/ui/Navbar';
+import AuthModal from '@/components/customer/AuthModal';
+import ProfileModal from '@/components/customer/ProfileModal';
+import CartModal from '@/components/customer/CartModal';
+import InfoNoticeModal from '@/components/customer/InfoNoticeModal';
+import {
+  ArrowLeft,
+  Check,
+  Copy,
+  Globe,
+  Palette,
+  Send,
+  Sparkles,
+  Store,
+  MessageCircle,
+  CreditCard,
+  ShoppingBag,
+  Image as ImageIcon,
+} from 'lucide-react';
+
+const STYLE_OPTIONS = ['Pastel Lucu', 'Dark', 'Minimalis'] as const;
+const PAYMENT_OPTIONS = ['QRIS', 'DANA', 'ShopeePay', 'SeaBank', 'BCA'] as const;
+const FREE_HOST_OPTIONS = ['.vercel.app', '.netlify.app', '.pages.dev', '.github.io'] as const;
+const DOMAIN_ADDON_OPTIONS = ['Tidak pakai dulu', '.my.id', '.web.id', '.biz.id', 'Custom lain'] as const;
+
+export default function OrderWebsitePage() {
+  const [noticeOpen, setNoticeOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  // Identitas Toko
+  const [storeName, setStoreName] = useState('');
+  const [tagline, setTagline] = useState('');
+  const [onlineHours, setOnlineHours] = useState('08.00 – 23.00 WIB');
+  const [logoNote, setLogoNote] = useState('Kirim gambar via chat WA');
+  const [bannerNote, setBannerNote] = useState('Kirim gambar via chat WA');
+
+  // Tema & Desain
+  const [primaryColor, setPrimaryColor] = useState('#FF6B95');
+  const [accentColor, setAccentColor] = useState('#4E7C59');
+  const [extraColor, setExtraColor] = useState('#FFFDF9');
+  const [viewStyle, setViewStyle] = useState<string>('Pastel Lucu');
+  const [specialRequest, setSpecialRequest] = useState('');
+
+  // Kontak & Sosmed
+  const [whatsapp, setWhatsapp] = useState('');
+  const [telegram, setTelegram] = useState('');
+  const [twitterX, setTwitterX] = useState('');
+  const [instagram, setInstagram] = useState('');
+
+  // Produk & Pricelist
+  const [categories, setCategories] = useState('Streaming, Musik, AI, Editing');
+  const [productList, setProductList] = useState('');
+  const [promoCode, setPromoCode] = useState('HEMAT10');
+  const [warrantyTerms, setWarrantyTerms] = useState('Full Garansi Replace 100% sesuai S&K');
+
+  // Pembayaran & Admin
+  const [selectedPayments, setSelectedPayments] = useState<string[]>(['QRIS', 'DANA']);
+  const [paymentDetail, setPaymentDetail] = useState('');
+  const [adminPassword, setAdminPassword] = useState('');
+
+  // Link & Testi
+  const [freeSubdomainName, setFreeSubdomainName] = useState('');
+  const [freeHostSuffix, setFreeHostSuffix] = useState<string>('.pages.dev');
+  const [domainAddon, setDomainAddon] = useState<string>('Tidak pakai dulu');
+  const [customDomainName, setCustomDomainName] = useState('');
+  const [testiLink, setTestiLink] = useState('');
+  const [extraLink, setExtraLink] = useState('');
+
+  const togglePayment = (method: string) => {
+    setSelectedPayments((prev) =>
+      prev.includes(method) ? prev.filter((m) => m !== method) : [...prev, method]
+    );
+  };
+
+  const formattedForm = useMemo(() => {
+    const freeLink = freeSubdomainName.trim()
+      ? `${freeSubdomainName.trim().toLowerCase().replace(/[^a-z0-9-]/g, '')}${freeHostSuffix}`
+      : `(${freeHostSuffix})`;
+
+    const domainText =
+      domainAddon === 'Tidak pakai dulu'
+        ? '-'
+        : customDomainName.trim()
+        ? `${customDomainName.trim()} (${domainAddon})`
+        : domainAddon;
+
+    const paymentText =
+      selectedPayments.length > 0
+        ? `${selectedPayments.join(', ')}${paymentDetail.trim() ? ` (${paymentDetail.trim()})` : ''}`
+        : paymentDetail.trim() || '-';
+
+    return [
+      '˚₊‧꒰ა (๑\'ᵕ\'๑)⸝* 𝐅𝐎𝐑𝐌 𝐃𝐀𝐓𝐀 𝐂𝐔𝐒𝐓𝐎𝐌 𝐖𝐄𝐁𝐒𝐈𝐓𝐄 𝐒𝐓𝐎𝐑𝐄 ໒꒱‧₊˚ 🎀🕊️',
+      '',
+      '  ♡ 𝗶𝗱𝗲𝗻𝘁𝗶𝘁𝗮𝘀 𝘁𝗼𝗸𝗼 🧁',
+      `  ⊹ nama toko   : ${storeName.trim() || '-'}`,
+      `  ⊹ tagline     : ${tagline.trim() || '-'}`,
+      `  ⊹ jam online  : ${onlineHours.trim() || '-'}`,
+      `  ⊹ logo profil : ${logoNote.trim() || '(kirim gambar)'}`,
+      `  ⊹ banner toko : ${bannerNote.trim() || '(kirim gambar)'}`,
+      '',
+      '  ♡ 𝘁𝗲𝗺𝗮 & 𝗱𝗲𝘀𝗮𝗶𝗻 🎨',
+      `  ⊹ warna utama     : ${primaryColor}`,
+      `  ⊹ warna aksen     : ${accentColor}`,
+      `  ⊹ warna tambahan  : ${extraColor}`,
+      `  ⊹ gaya tampilan   : ${viewStyle}`,
+      `  ⊹ request khusus  : ${specialRequest.trim() || '-'}`,
+      '',
+      '  ♡ 𝗸𝗼𝗻𝘁𝗮𝗸 & 𝘀𝗼𝘀𝗺𝗲𝗱 💌',
+      `  ⊹ whatsapp  : ${whatsapp.trim() || '-'}`,
+      `  ⊹ telegram  : ${telegram.trim() || '-'}`,
+      `  ⊹ x / twt   : ${twitterX.trim() || '-'}`,
+      `  ⊹ instagram : ${instagram.trim() || '-'}`,
+      '',
+      '  ♡ 𝗽𝗿𝗼𝗱𝘂𝗸 & 𝗽𝗿𝗶𝗰𝗲𝗹𝗶𝘀𝘁 🛍️',
+      `  ⊹ kategori          : ${categories.trim() || '-'}`,
+      `  ⊹ list produk       :\n${productList.trim() ? productList.trim().split('\n').map((l) => `    • ${l}`).join('\n') : '    -'}`,
+      `  ⊹ kode promo        : ${promoCode.trim() || 'tidak ada'}`,
+      `  ⊹ ketentuan garansi : ${warrantyTerms.trim() || '-'}`,
+      '',
+      '  ♡ 𝗽𝗲𝗺𝗯𝗮𝘆𝗮𝗿𝗮𝗻 & 𝗮𝗱𝗺𝗶𝗻 💳',
+      `  ⊹ metode bayar : ${paymentText}`,
+      `  ⊹ sandi admin  : ${adminPassword.trim() || '-'}`,
+      '',
+      '  ♡ 𝗹𝗶𝗻𝗸 & 𝘁𝗲𝘀𝘁𝗶 🌐',
+      `  ⊹ free (pilih 1) : ${freeLink}`,
+      `  ⊹ domain (add-on): ${domainText}`,
+      `  ⊹ link testi     : ${testiLink.trim() || '-'}`,
+      `  ⊹ link tambahan  : ${extraLink.trim() || '-'}`,
+      '',
+      '૮₍˶ •. • ⑅₎ა created with love, aiyselle 🌷🤍✨',
+    ].join('\n');
+  }, [
+    storeName,
+    tagline,
+    onlineHours,
+    logoNote,
+    bannerNote,
+    primaryColor,
+    accentColor,
+    extraColor,
+    viewStyle,
+    specialRequest,
+    whatsapp,
+    telegram,
+    twitterX,
+    instagram,
+    categories,
+    productList,
+    promoCode,
+    warrantyTerms,
+    selectedPayments,
+    paymentDetail,
+    adminPassword,
+    freeSubdomainName,
+    freeHostSuffix,
+    domainAddon,
+    customDomainName,
+    testiLink,
+    extraLink,
+  ]);
+
+  const handleCopyForm = () => {
+    navigator.clipboard.writeText(formattedForm);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
+  };
+
+  const handleSendWhatsApp = (e: React.FormEvent) => {
+    e.preventDefault();
+    const url = `https://wa.me/6285175312601?text=${encodeURIComponent(formattedForm)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#FFFDF9] dark:bg-slate-950 text-[#0F172A] dark:text-slate-100">
+      <Navbar onOpenNotice={() => setNoticeOpen(true)} />
+
+      <main className="max-w-5xl mx-auto w-full px-3 sm:px-6 py-5 sm:py-8 space-y-6 flex-1 pb-24">
+        {/* Top Navigation */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href="/website"
+            className="px-4 py-2 rounded-2xl bg-white dark:bg-slate-900 hover:bg-pink-50 border-2 border-[#1E293B] dark:border-slate-700 shadow-[2.5px_2.5px_0px_#4E7C59] text-xs sm:text-sm font-bold flex items-center gap-2 transition-transform hover:-translate-x-0.5"
+          >
+            <ArrowLeft className="w-4 h-4 text-[#FF6B95]" />
+            <span>Kembali ke Katalog Website</span>
+          </Link>
+
+          <span className="px-3 py-1 rounded-full bg-pink-100 dark:bg-pink-950/50 border border-pink-300 dark:border-pink-800 text-[11px] font-black text-[#E11D48] dark:text-pink-300">
+            🎀 Form Order Custom Website Store
+          </span>
+        </div>
+
+        {/* Hero Banner */}
+        <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-pink-100/90 via-[#FCFAF7] to-emerald-100/85 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 border-2 border-[#1E293B] dark:border-slate-700 shadow-[5px_5px_0px_#1E293B] p-6 sm:p-8">
+          <div className="space-y-2 max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-pink-300 dark:border-pink-700 text-[11px] font-black text-[#FF6B95]">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>created with love, aiyselle 🌷🤍✨</span>
+            </div>
+            <h1 className="font-fun font-bold text-2xl sm:text-3xl text-[#0F172A] dark:text-white">
+              Form Data Custom Website Store 🎀🕊️
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+              isi data toko impian kamu di bawah ini yaa! nanti formatnya otomatis rapi dan bisa langsung dikirim ke WhatsApp admin atau disalin ♡
+            </p>
+          </div>
+        </section>
+
+        {/* Form + Live Preview Grid */}
+        <form onSubmit={handleSendWhatsApp} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left Column: Form Inputs */}
+          <div className="lg:col-span-7 space-y-5">
+            {/* 1. IDENTITAS TOKO */}
+            <section className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-3.5">
+              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                <Store className="w-4 h-4 text-[#FF6B95]" />
+                <h2 className="font-fun font-bold text-base">♡ identitas toko 🧁</h2>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Nama Toko *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={storeName}
+                    onChange={(e) => setStoreName(e.target.value)}
+                    placeholder="cth: Aiyselle Store"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Jam Online
+                  </label>
+                  <input
+                    type="text"
+                    value={onlineHours}
+                    onChange={(e) => setOnlineHours(e.target.value)}
+                    placeholder="cth: 08.00 – 23.00 WIB"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                  Tagline Toko
+                </label>
+                <input
+                  type="text"
+                  value={tagline}
+                  onChange={(e) => setTagline(e.target.value)}
+                  placeholder="cth: Jajan Akun Gemes, Full Garansi Manis Mulai 1k Aja ♡"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Logo Profil (Link / Info Kirim Gambar)
+                  </label>
+                  <input
+                    type="text"
+                    value={logoNote}
+                    onChange={(e) => setLogoNote(e.target.value)}
+                    placeholder="Kirim gambar via chat WA / link"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Banner Toko (Link / Info Kirim Gambar)
+                  </label>
+                  <input
+                    type="text"
+                    value={bannerNote}
+                    onChange={(e) => setBannerNote(e.target.value)}
+                    placeholder="Kirim gambar via chat WA / link"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+              </div>
+              <p className="text-[10.5px] text-slate-500 flex items-center gap-1">
+                <ImageIcon className="w-3.5 h-3.5 text-[#FF6B95]" />
+                <span>File gambar logo &amp; banner bisa langsung kamu lampirkan di chat WhatsApp setelah klik kirim.</span>
+              </p>
+            </section>
+
+            {/* 2. TEMA & DESAIN */}
+            <section className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#4E7C59] space-y-3.5">
+              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                <Palette className="w-4 h-4 text-[#4E7C59]" />
+                <h2 className="font-fun font-bold text-base">♡ tema &amp; desain 🎨</h2>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Warna Utama
+                  </label>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={primaryColor}
+                      onChange={(e) => setPrimaryColor(e.target.value)}
+                      className="w-8 h-8 rounded-lg border border-slate-300 cursor-pointer shrink-0"
+                    />
+                    <input
+                      type="text"
+                      value={primaryColor}
+                      onChange={(e) => setPrimaryColor(e.target.value)}
+                      className="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[11px] font-mono font-bold"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Warna Aksen
+                  </label>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={accentColor}
+                      onChange={(e) => setAccentColor(e.target.value)}
+                      className="w-8 h-8 rounded-lg border border-slate-300 cursor-pointer shrink-0"
+                    />
+                    <input
+                      type="text"
+                      value={accentColor}
+                      onChange={(e) => setAccentColor(e.target.value)}
+                      className="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[11px] font-mono font-bold"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Warna Tambahan
+                  </label>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={extraColor}
+                      onChange={(e) => setExtraColor(e.target.value)}
+                      className="w-8 h-8 rounded-lg border border-slate-300 cursor-pointer shrink-0"
+                    />
+                    <input
+                      type="text"
+                      value={extraColor}
+                      onChange={(e) => setExtraColor(e.target.value)}
+                      className="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[11px] font-mono font-bold"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1.5">
+                  Gaya Tampilan
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  {STYLE_OPTIONS.map((opt) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() => setViewStyle(opt)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold border cursor-pointer transition-all ${
+                        viewStyle === opt
+                          ? 'bg-[#FF6B95] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
+                          : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700'
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                  Request Khusus
+                </label>
+                <textarea
+                  rows={2}
+                  value={specialRequest}
+                  onChange={(e) => setSpecialRequest(e.target.value)}
+                  placeholder="cth: mau ada kuis rekomendasi paket, animasi lucu, atau section khusus..."
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                />
+              </div>
+            </section>
+
+            {/* 3. KONTAK & SOSMED */}
+            <section className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#1E293B] space-y-3.5">
+              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                <MessageCircle className="w-4 h-4 text-[#FF6B95]" />
+                <h2 className="font-fun font-bold text-base">♡ kontak &amp; sosmed 💌</h2>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    WhatsApp *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={whatsapp}
+                    onChange={(e) => setWhatsapp(e.target.value)}
+                    placeholder="628..."
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Telegram
+                  </label>
+                  <input
+                    type="text"
+                    value={telegram}
+                    onChange={(e) => setTelegram(e.target.value)}
+                    placeholder="@..."
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    X / Twitter
+                  </label>
+                  <input
+                    type="text"
+                    value={twitterX}
+                    onChange={(e) => setTwitterX(e.target.value)}
+                    placeholder="@..."
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Instagram
+                  </label>
+                  <input
+                    type="text"
+                    value={instagram}
+                    onChange={(e) => setInstagram(e.target.value)}
+                    placeholder="@..."
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+              </div>
+            </section>
+
+            {/* 4. PRODUK & PRICELIST */}
+            <section className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-3.5">
+              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                <ShoppingBag className="w-4 h-4 text-[#FF6B95]" />
+                <h2 className="font-fun font-bold text-base">♡ produk &amp; pricelist 🛍️</h2>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                  Kategori Produk
+                </label>
+                <input
+                  type="text"
+                  value={categories}
+                  onChange={(e) => setCategories(e.target.value)}
+                  placeholder="cth: Streaming, Musik, AI, Editing, Discord"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                  List Produk (nama app | jenis &amp; durasi | harga jual | modal *opsional)
+                </label>
+                <textarea
+                  rows={4}
+                  value={productList}
+                  onChange={(e) => setProductList(e.target.value)}
+                  placeholder={"Netflix | 1P1U 1 Bulan | 25.000 | 20.000\nCanva | Pro 1 Bulan | 3.000\nSpotify | Famplan 1 Bulan | 15.000"}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono font-medium outline-none focus:border-[#FF6B95]"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Kode Promo
+                  </label>
+                  <input
+                    type="text"
+                    value={promoCode}
+                    onChange={(e) => setPromoCode(e.target.value)}
+                    placeholder="HEMAT10 / tidak ada"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Ketentuan Garansi
+                  </label>
+                  <input
+                    type="text"
+                    value={warrantyTerms}
+                    onChange={(e) => setWarrantyTerms(e.target.value)}
+                    placeholder="cth: Full Garansi Replace 100%"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+              </div>
+            </section>
+
+            {/* 5. PEMBAYARAN & ADMIN */}
+            <section className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#4E7C59] space-y-3.5">
+              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                <CreditCard className="w-4 h-4 text-[#4E7C59]" />
+                <h2 className="font-fun font-bold text-base">♡ pembayaran &amp; admin 💳</h2>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1.5">
+                  Metode Bayar
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  {PAYMENT_OPTIONS.map((m) => {
+                    const active = selectedPayments.includes(m);
+                    return (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => togglePayment(m)}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition-all ${
+                          active
+                            ? 'bg-[#4E7C59] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
+                            : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700'
+                        }`}
+                      >
+                        {active ? '✓ ' : ''}{m}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    No. Rekening / E-Wallet &amp; Atas Nama
+                  </label>
+                  <input
+                    type="text"
+                    value={paymentDetail}
+                    onChange={(e) => setPaymentDetail(e.target.value)}
+                    placeholder="cth: DANA 0812xxx an. Nama"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Sandi Admin Panel
+                  </label>
+                  <input
+                    type="text"
+                    value={adminPassword}
+                    onChange={(e) => setAdminPassword(e.target.value)}
+                    placeholder="cth: sandi rahasia panel admin"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+              </div>
+            </section>
+
+            {/* 6. LINK & TESTI */}
+            <section className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#1E293B] space-y-3.5">
+              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                <Globe className="w-4 h-4 text-[#FF6B95]" />
+                <h2 className="font-fun font-bold text-base">♡ link &amp; testi 🌐</h2>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                  Link Free (pilih 1 + nama subdomain)
+                </label>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="text"
+                    value={freeSubdomainName}
+                    onChange={(e) => setFreeSubdomainName(e.target.value)}
+                    placeholder="nama-toko"
+                    className="flex-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                  <select
+                    value={freeHostSuffix}
+                    onChange={(e) => setFreeHostSuffix(e.target.value)}
+                    className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold outline-none focus:border-[#FF6B95] cursor-pointer"
+                  >
+                    {FREE_HOST_OPTIONS.map((h) => (
+                      <option key={h} value={h}>
+                        {h}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Domain (Add-On)
+                  </label>
+                  <select
+                    value={domainAddon}
+                    onChange={(e) => setDomainAddon(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold outline-none focus:border-[#FF6B95] cursor-pointer"
+                  >
+                    {DOMAIN_ADDON_OPTIONS.map((d) => (
+                      <option key={d} value={d}>
+                        {d}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {domainAddon !== 'Tidak pakai dulu' && (
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      Nama Domain Diinginkan
+                    </label>
+                    <input
+                      type="text"
+                      value={customDomainName}
+                      onChange={(e) => setCustomDomainName(e.target.value)}
+                      placeholder="cth: tokokamu.my.id"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                  </div>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Link Testi (opsional)
+                  </label>
+                  <input
+                    type="text"
+                    value={testiLink}
+                    onChange={(e) => setTestiLink(e.target.value)}
+                    placeholder="t.me/... / link khusus testi"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Link Tambahan (opsional)
+                  </label>
+                  <input
+                    type="text"
+                    value={extraLink}
+                    onChange={(e) => setExtraLink(e.target.value)}
+                    placeholder="bio / katalog / grup info"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+              </div>
+            </section>
+          </div>
+
+          {/* Right Column: Live Formatted Preview & Submit */}
+          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+            <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[5px_5px_0px_#4E7C59] space-y-3.5">
+              <div className="flex items-center justify-between">
+                <h3 className="font-fun font-bold text-sm text-[#0F172A] dark:text-white">
+                  ✨ Preview Format Form
+                </h3>
+                <button
+                  type="button"
+                  onClick={handleCopyForm}
+                  className="px-3 py-1 rounded-xl bg-pink-50 dark:bg-slate-800 hover:bg-pink-100 border border-pink-300 dark:border-slate-600 text-[11px] font-black text-[#FF6B95] flex items-center gap-1 cursor-pointer transition-colors"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copied ? 'Tersalin ✓' : 'Salin Teks'}</span>
+                </button>
+              </div>
+
+              <pre className="p-3.5 rounded-2xl bg-[#FFFDF9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11px] font-sans whitespace-pre-wrap leading-relaxed text-slate-700 dark:text-slate-200 max-h-[420px] overflow-y-auto">
+                {formattedForm}
+              </pre>
+
+              <button
+                type="submit"
+                className="w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-fun font-bold text-xs sm:text-sm border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] hover:-translate-y-0.5 active:translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer transition-all"
+              >
+                <Send className="w-4 h-4" />
+                <span>Kirim Form ke WhatsApp Admin</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </main>
+
+      <AuthModal />
+      <ProfileModal />
+      <CartModal />
+      <InfoNoticeModal isOpen={noticeOpen} onClose={() => setNoticeOpen(false)} />
+    </div>
+  );
+}

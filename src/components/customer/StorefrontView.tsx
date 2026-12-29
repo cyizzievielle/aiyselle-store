@@ -777,6 +777,26 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             </select>
           </div>
         </div>
+
+        {selectedCategory === 'Website' && (
+          <div className="p-4 rounded-2xl bg-gradient-to-r from-pink-50 via-white to-emerald-50 border-2 border-[#1E293B] shadow-[3px_3px_0px_#FF6B95] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-0.5">
+              <p className="font-fun font-bold text-sm text-[#0F172A]">
+                🎀 Mau Pesan Custom Website Store?
+              </p>
+              <p className="text-xs text-slate-600 font-medium">
+                Isi form data toko, warna, produk, metode bayar &amp; domain kamu langsung di sini!
+              </p>
+            </div>
+            <Link
+              href="/order-website"
+              className="px-4 py-2 rounded-xl bg-[#FF6B95] hover:bg-[#ff5583] text-white text-xs font-fun font-bold border-2 border-[#1E293B] shadow-[2px_2px_0px_#4E7C59] inline-flex items-center justify-center gap-1.5 shrink-0"
+            >
+              <span>Isi Form Order Website</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        )}
       </section>
 
       {/* SECTION 5: CATALOG PRODUCT GRID (RAK AKUN DIGITAL) */}
