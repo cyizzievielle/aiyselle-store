@@ -39,7 +39,19 @@ const PAYMENT_OPTIONS = [
   'Bank Jago',
   'Blu by BCA',
 ] as const;
-const FREE_HOST_OPTIONS = ['.vercel.app', '.netlify.app', '.pages.dev', '.github.io'] as const;
+const FREE_HOST_OPTIONS = [
+  '.vercel.app',
+  '.netlify.app',
+  '.pages.dev',
+  '.workers.dev',
+  '.github.io',
+  '.web.app',
+  '.firebaseapp.com',
+  '.onrender.com',
+  '.up.railway.app',
+  '.surge.sh',
+  '.fly.dev',
+] as const;
 const DOMAIN_ADDON_OPTIONS = ['Tidak pakai dulu', '.my.id', '.web.id', '.biz.id', 'Custom lain'] as const;
 
 export default function OrderWebsitePage() {
