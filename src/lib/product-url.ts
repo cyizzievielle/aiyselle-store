@@ -10,6 +10,8 @@ export function getCategorySlug(category: string): string {
       return 'ai';
     case 'Editing':
       return 'editing';
+    case 'Website':
+      return 'website';
     default:
       return 'tools';
   }
@@ -23,7 +25,7 @@ export function isValidCategorySlugForProduct(slug: string, category: string): b
   return false;
 }
 
-export const CATEGORY_SLUGS = ['streaming', 'listening', 'musik', 'ai', 'editing', 'tools'] as const;
+export const CATEGORY_SLUGS = ['streaming', 'listening', 'musik', 'ai', 'editing', 'website', 'tools'] as const;
 
 export function getCategoryNameFromSlug(slug: string): string | null {
   switch (slug.toLowerCase()) {
@@ -36,6 +38,8 @@ export function getCategoryNameFromSlug(slug: string): string | null {
       return 'AI & Belajar';
     case 'editing':
       return 'Editing';
+    case 'website':
+      return 'Website';
     case 'tools':
       return 'Tools & Lain';
     default:

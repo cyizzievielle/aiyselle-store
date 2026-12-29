@@ -42,11 +42,22 @@ export default function CustomerOrderHistoryView() {
   } = useAppStore();
 
   const [searchQuery, setSearchQuery] = useState(customerPhone || '');
+  const [filterCategory, setFilterCategory] = useState<'all' | 'app' | 'website'>('all');
   const [filterStatus, setFilterStatus] = useState<string>('all');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [reviewingOrderId, setReviewingOrderId] = useState<string | null>(null);
   const [reviewRating, setReviewRating] = useState<number>(5);
   const [reviewComment, setReviewComment] = useState<string>('');
+
+  const isWebsiteOrder = (productName: string) => {
+    const p = productName.toLowerCase();
+    return (
+      p.includes('web') ||
+      p.includes('landing') ||
+      p.includes('undangan') ||
+      p.includes('portfolio')
+    );
+  };
 
   // Sync with logged in customer phone
   React.useEffect(() => {
@@ -65,13 +76,19 @@ export default function CustomerOrderHistoryView() {
       o.customerName.toLowerCase().includes(q) ||
       o.product.toLowerCase().includes(q);
 
+    const isWeb = isWebsiteOrder(o.product);
+    const matchCategory =
+      filterCategory === 'all' ||
+      (filterCategory === 'website' && isWeb) ||
+      (filterCategory === 'app' && !isWeb);
+
     const matchStatus =
       filterStatus === 'all' ||
       (filterStatus === 'done' && o.status === 'done') ||
       (filterStatus === 'pending' && (o.status === 'new' || o.status === 'processing')) ||
       (filterStatus === 'refunded' && o.status === 'refunded');
 
-    return matchSearch && matchStatus;
+    return matchSearch && matchCategory && matchStatus;
   });
 
   const handleCopy = (key: string, text: string) => {
@@ -240,6 +257,28 @@ export default function CustomerOrderHistoryView() {
           </div>
         </div>
 
+        {/* Filter kategori order (Semua / Akun Digital / Website) */}
+        <div className="flex items-center gap-2 border-t border-slate-100 pt-3 overflow-x-auto no-scrollbar">
+          {[
+            { id: 'all', label: 'Semua Kategori' },
+            { id: 'app', label: '📱 Akun Digital' },
+            { id: 'website', label: '🌐 Histori Order Website' },
+          ].map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setFilterCategory(cat.id as 'all' | 'app' | 'website')}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer shrink-0 ${
+                filterCategory === cat.id
+                  ? 'bg-[#FF6B95] text-white border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
+                  : 'bg-pink-50/70 text-[#0F172A] border border-pink-200 hover:bg-pink-100'
+              }`}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+
         {/* Filter status tabs */}
         <div className="flex items-center gap-2 border-t border-slate-100 pt-3 overflow-x-auto no-scrollbar">
           {[
@@ -273,24 +312,40 @@ export default function CustomerOrderHistoryView() {
 
         {filteredOrders.length === 0 ? (
           <div className="p-10 rounded-3xl bg-white border-2 border-dashed border-slate-300 text-center space-y-3">
-            <div className="text-3xl">🔍</div>
+            <div className="text-3xl">{filterCategory === 'website' ? '🌐' : '🔍'}</div>
             <h3 className="font-fun font-bold text-base text-[#0F172A]">
-              Tidak Ada Pesanan yang Cocok
+              {filterCategory === 'website'
+                ? 'Belum Ada Histori Order Website'
+                : 'Tidak Ada Pesanan yang Cocok'}
             </h3>
             <p className="text-xs text-slate-500 max-w-sm mx-auto">
-              Pastikan nomor WhatsApp atau ID Pesanan yang kamu ketik sudah benar seperti saat melakukan pembelian.
+              {filterCategory === 'website'
+                ? 'Kamu belum pernah memesan layanan pembuatan website. Cek katalog website kami untuk mulai order!'
+                : 'Pastikan nomor WhatsApp atau ID Pesanan yang kamu ketik sudah benar seperti saat melakukan pembelian.'}
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery('');
-                setFilterStatus('all');
-              }}
-              className="neo-btn bg-white hover:bg-slate-50 py-2 px-4 text-xs font-bold text-[#0F172A] shadow-[2px_2px_0px_#1E293B] inline-flex items-center gap-1.5"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Tampilkan Semua Pesanan</span>
-            </button>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {filterCategory === 'website' && (
+                <a
+                  href="/website"
+                  className="neo-btn-primary py-2 px-4 text-xs font-fun font-bold shadow-[2px_2px_0px_#4E7C59] inline-flex items-center gap-1.5"
+                >
+                  <ShoppingBag className="w-3.5 h-3.5" />
+                  <span>Lihat Katalog Website</span>
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setFilterCategory('all');
+                  setFilterStatus('all');
+                }}
+                className="neo-btn bg-white hover:bg-slate-50 py-2 px-4 text-xs font-bold text-[#0F172A] shadow-[2px_2px_0px_#1E293B] inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Tampilkan Semua Pesanan</span>
+              </button>
+            </div>
           </div>
         ) : (
           <div className="space-y-4">

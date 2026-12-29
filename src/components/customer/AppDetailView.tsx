@@ -962,124 +962,95 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
         </div>
       </div>
 
-      {/* 6. PACKAGE CARDS LIST (3-COLUMN RESPONSIVE BENTO GRID WITH RICH DETAILS) */}
-      <div className="space-y-7">
-        {Object.entries(groupedByVariant).map(([variantName, items]) => (
-          <div key={variantName} className="space-y-3.5">
-            {/* Group Header Badge */}
-            <div className="flex items-center justify-between pb-2 border-b-2 border-slate-200">
-              <div className="flex items-center gap-2.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FF6B95]" />
-                <span className="font-fun font-bold text-base sm:text-lg text-[#0F172A] uppercase tracking-wider">
+      {/* 6. PACKAGE CARDS LIST (COMPACT & EASY TO SCAN) */}
+      <div className="space-y-6">
+        {Object.entries(groupedByVariant).map(([variantName, items]) => {
+          const groupFeatures =
+            items.length > 0 ? getPackageFeatures(variantName, items[0].duration) : [];
+          return (
+          <div key={variantName} className="space-y-2.5">
+            {/* Group Header */}
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-slate-200">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#FF6B95]" />
+                <span className="font-fun font-bold text-sm sm:text-base text-[#0F172A]">
                   {variantName}
                 </span>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-50 text-[#FF6B95]">
+                  {items.length} Paket
+                </span>
               </div>
-              <span className="text-[10.5px] font-black px-2.5 py-0.5 rounded-full bg-pink-50 text-[#FF6B95] border border-pink-200">
-                {items.length} Pilihan Durasi
+              <span className="text-[10.5px] font-semibold text-[#2D6A4F] flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4E7C59]" />
+                Ready Stock • Auto-Verify QRIS
               </span>
             </div>
 
-            {/* 3-Column Responsive Card Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {items.map((item, idx) => {
-                const features = getPackageFeatures(item.variantName, item.duration);
-                return (
-                  <div
-                    key={`${item.variantName}-${item.duration}-${idx}`}
-                    className="neo-card p-5 flex flex-col justify-between bg-white hover:border-[#FF6B95] hover:shadow-[6px_6px_0px_#4E7C59] transition-all group"
-                  >
-                    <div className="space-y-3">
-                      {/* Top Duration and Variant row */}
-                      <div className="flex items-center justify-between">
-                        <span className="px-3 py-1 rounded-xl bg-pink-50 border border-pink-200 text-[#FF6B95] font-extrabold text-xs flex items-center gap-1.5 shadow-xs">
-                          <Clock className="w-3.5 h-3.5" />
-                          <span>{item.duration}</span>
-                        </span>
-                        <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-50 text-[#2D6A4F] border border-emerald-200">
-                          {item.variantName}
-                        </span>
-                      </div>
+            {/* Compact Benefit Strip */}
+            {groupFeatures.length > 0 && (
+              <div className="rounded-xl bg-emerald-50/60 border border-emerald-200/70 px-3 py-2 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] text-slate-700 font-medium">
+                {groupFeatures.slice(0, 4).map((feat, fIdx) => (
+                  <span key={fIdx} className="inline-flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3 text-[#4E7C59] shrink-0" />
+                    <span>{feat}</span>
+                  </span>
+                ))}
+              </div>
+            )}
 
-                      {/* Price display */}
-                      <div className="py-1">
-                        <span className="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">
-                          Harga Resmi Aiyselle
-                        </span>
-                        <span className="font-fun font-bold text-2xl sm:text-3xl text-[#FF6B95] block mt-0.5">
-                          Rp {item.price.toLocaleString('id-ID')}
-                        </span>
-                        <span className="text-[10px] text-[#2D6A4F] font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 inline-block mt-1">
-                          Hemat s/d 75% vs Langganan Mandiri
-                        </span>
-                      </div>
-
-                      {/* Meticulous Package Feature Checklist */}
-                      <div className="pt-2 border-t border-slate-100 space-y-1.5">
-                        <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">
-                          Benefit &amp; Ketentuan:
-                        </span>
-                        <ul className="space-y-1 text-slate-600 font-semibold text-[11px]">
-                          {features.slice(0, 4).map((feat, fIdx) => (
-                            <li key={fIdx} className="flex items-start gap-1.5 leading-snug">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#4E7C59] shrink-0 mt-0.5" />
-                              <span className="text-slate-700">{feat}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+            {/* Compact Price Grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+              {items.map((item, idx) => (
+                <div
+                  key={`${item.variantName}-${item.duration}-${idx}`}
+                  className="p-3 rounded-2xl bg-white border-2 border-slate-200 hover:border-[#FF6B95] hover:shadow-[2.5px_2.5px_0px_#FF6B95] transition-all flex flex-col justify-between gap-2.5"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-xs font-extrabold text-[#0F172A] flex items-center gap-1">
+                        <Clock className="w-3 h-3 text-[#FF6B95] shrink-0" />
+                        <span>{item.duration}</span>
+                      </span>
                     </div>
-
-                    {/* Card Bottom CTA */}
-                    <div className="pt-3.5 border-t border-slate-100 mt-4 space-y-2">
-                      <div className="flex items-center justify-between text-[10px] font-bold">
-                        <span className="text-[#2D6A4F] flex items-center gap-1">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#4E7C59] animate-pulse" />
-                          <span>Ready Stock</span>
-                        </span>
-                        <span className="text-slate-400 font-medium">Auto-Verify QRIS</span>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => handleAddToCart(item.variantName, item.duration)}
-                          title="Tambah ke Keranjang"
-                          className={`py-2.5 px-3 rounded-2xl border-2 border-[#1E293B] text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition-all shrink-0 ${
-                            addedKey === `${item.variantName}::${item.duration}`
-                              ? 'bg-[#4E7C59] text-white'
-                              : 'bg-pink-50 hover:bg-pink-100 text-[#FF6B95]'
-                          }`}
-                        >
-                          {addedKey === `${item.variantName}::${item.duration}` ? (
-                            <>
-                              <Check className="w-4 h-4" />
-                              <span>Masuk</span>
-                            </>
-                          ) : (
-                            <>
-                              <ShoppingCart className="w-4 h-4" />
-                              <span className="hidden sm:inline">+ Keranjang</span>
-                            </>
-                          )}
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => openCheckout(product, item.variantName, item.duration)}
-                          className="neo-btn-primary flex-1 py-2.5 text-xs sm:text-sm font-fun font-bold shadow-[2.5px_2.5px_0px_#4E7C59] hover:shadow-[3.5px_3.5px_0px_#4E7C59] active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-1.5"
-                        >
-                          <Zap className="w-4 h-4 fill-white" />
-                          <span>Beli Sekarang</span>
-                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                        </button>
-                      </div>
+                    <div className="font-fun font-bold text-base sm:text-lg text-[#FF6B95] mt-1">
+                      Rp {item.price.toLocaleString('id-ID')}
                     </div>
                   </div>
-                );
-              })}
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => handleAddToCart(item.variantName, item.duration)}
+                      title="Tambah ke Keranjang"
+                      aria-label="Tambah ke Keranjang"
+                      className={`w-8 h-8 rounded-xl border border-slate-300 flex items-center justify-center cursor-pointer transition-all shrink-0 ${
+                        addedKey === `${item.variantName}::${item.duration}`
+                          ? 'bg-[#4E7C59] border-[#4E7C59] text-white'
+                          : 'bg-pink-50 hover:bg-pink-100 text-[#FF6B95] border-pink-200'
+                      }`}
+                    >
+                      {addedKey === `${item.variantName}::${item.duration}` ? (
+                        <Check className="w-3.5 h-3.5" />
+                      ) : (
+                        <ShoppingCart className="w-3.5 h-3.5" />
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => openCheckout(product, item.variantName, item.duration)}
+                      className="flex-1 h-8 px-2.5 rounded-xl bg-[#FF6B95] hover:bg-[#ff5583] text-white text-xs font-fun font-bold cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap transition-colors shadow-xs"
+                    >
+                      <span>Beli</span>
+                      <ArrowRight className="w-3 h-3 shrink-0" />
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* 7. BOTTOM PAYMENT NOTICE BANNER */}

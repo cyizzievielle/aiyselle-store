@@ -40,6 +40,7 @@ import {
   Trophy,
   Clock,
   Target,
+  Globe,
 } from 'lucide-react';
 import {
   StrawberryIcon,
@@ -57,6 +58,7 @@ const CATEGORIES = [
   { id: 'Musik', label: 'Musik & Podcast', icon: 'music' },
   { id: 'AI & Belajar', label: 'AI & Edukasi', icon: 'bot' },
   { id: 'Editing', label: 'Desain & Editing', icon: 'wand' },
+  { id: 'Website', label: 'Katalog Website', icon: 'globe' },
   { id: 'Tools & Lain', label: 'Tools & Utility', icon: 'phone' },
 ];
 
@@ -235,9 +237,9 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
 
             {/* Main Title */}
             <h1 className="gsap-hero-stagger font-fun font-bold text-2xl sm:text-3xl lg:text-[2.35rem] text-[#0F172A] dark:text-white tracking-tight leading-snug">
-              Jajan Akun Digital,{' '}
-              <span className="text-[#FF6B95]">Full Garansi Replace</span>{' '}
-              Mulai <span className="text-[#4E7C59]">1k Saja!</span>
+              Jajan Akun Gemes,{' '}
+              <span className="text-[#FF6B95]">Full Garansi Manis</span>{' '}
+              Mulai <span className="text-[#4E7C59]">1k Aja ♡</span>
             </h1>
 
             <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
@@ -744,6 +746,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
                     {cat.icon === 'music' && <Music className="w-3.5 h-3.5" />}
                     {cat.icon === 'bot' && <Bot className="w-3.5 h-3.5" />}
                     {cat.icon === 'wand' && <Wand2 className="w-3.5 h-3.5" />}
+                    {cat.icon === 'globe' && <Globe className="w-3.5 h-3.5" />}
                     {cat.icon === 'phone' && <Smartphone className="w-3.5 h-3.5" />}
                     <span>{cat.label}</span>
                   </span>
@@ -960,11 +963,11 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           </div>
         </div>
 
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 no-scrollbar sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:pb-0">
-          {testimonials.slice(0, 12).map((rev) => (
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2">
+          {testimonials.slice(0, 16).map((rev) => (
             <div
               key={rev.id}
-              className="min-w-[250px] sm:min-w-0 snap-start p-3.5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] space-y-1.5 flex flex-col justify-between"
+              className="min-w-[260px] max-w-[280px] shrink-0 snap-start p-3.5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] space-y-1.5 flex flex-col justify-between"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">

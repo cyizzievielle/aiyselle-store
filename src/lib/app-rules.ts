@@ -926,6 +926,31 @@ export function getAppRules(productName: string, variant?: string): AppRulesConf
     return APP_SPECIFIC_RULES.prime;
   }
 
+  // Katalog Website / Jasa Pembuatan Website
+  if (norm.includes('web') || norm.includes('landing') || norm.includes('undangan') || norm.includes('portfolio')) {
+    return {
+      id: 'website',
+      appName: productName,
+      badge: 'Official',
+      category: 'Jasa Pembuatan Website',
+      durationStandard: 'Pengerjaan 1–4 hari kerja sesuai kompleksitas.',
+      deviceLimit: 'Responsif di Desktop, Tablet, dan Smartphone.',
+      rules: [
+        'Kirimkan brief, referensi warna/tema, dan materi konten via WhatsApp setelah checkout.',
+        'Gratis revisi minor maksimal 2x sebelum website dinyatakan selesai/live.',
+        'Akses source code / link deployment diberikan penuh setelah pelunasan.',
+      ],
+      restrictions: [
+        'Revisi besar yang mengubah struktur utama di luar kesepakatan awal dikenakan biaya tambahan.',
+        'Konten yang melanggar hukum/hak cipta tidak dapat diproses.',
+      ],
+      warranty: {
+        coverage: 'GARANSI MAINTENANCE & PERBAIKAN BUG 30 HARI setelah website live.',
+      },
+      penalty: 'Pembatalan sepihak saat proses pengerjaan sudah berjalan tidak dapat di-refund penuh.',
+    };
+  }
+
   // Fallback standar
   return {
     id: 'default',
