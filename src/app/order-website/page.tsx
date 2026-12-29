@@ -513,7 +513,25 @@ export default function OrderWebsitePage() {
                   <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300">
                     List Produk (nama app | jenis &amp; durasi | harga jual | modal *opsional)
                   </label>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setProductList(
+                          'Netflix | 1P1U 1 Bulan | 25.000 | 20.000\nCanva | Pro 1 Bulan | 3.000 | 1.500\nSpotify | Famplan 1 Bulan | 15.000 | 10.000'
+                        )
+                      }
+                      className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 border border-slate-300 dark:border-slate-700 text-[10px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
+                    >
+                      + Contoh Format
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setProductList('Pakai katalog default (sesuaikan harga jual nanti)')}
+                      className="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-slate-800 hover:bg-amber-100 border border-amber-200 dark:border-slate-700 text-[10px] font-bold text-amber-800 dark:text-amber-300 cursor-pointer"
+                    >
+                      Pakai Katalog Default
+                    </button>
                     <button
                       type="button"
                       onClick={() => setProductList('Kirim terpisah via chat WA')}
@@ -538,7 +556,7 @@ export default function OrderWebsitePage() {
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono font-medium outline-none focus:border-[#FF6B95]"
                 />
                 <p className="text-[10.5px] text-slate-500 mt-1">
-                  Boleh kirim terpisah di chat WA atau cantumkan link pricelist (Google Sheets / Notion / Telegram / web).
+                  Format: <span className="font-mono font-semibold">nama app | jenis &amp; durasi | harga jual | modal</span> — atau boleh kirim terpisah di chat WA / cantumkan link pricelist.
                 </p>
               </div>
 
