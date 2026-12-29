@@ -25,6 +25,7 @@ const PRICELIST_FILTERS = [
   { id: 'Musik', label: 'Musik' },
   { id: 'AI & Belajar', label: 'AI & Belajar' },
   { id: 'Editing', label: 'Editing' },
+  { id: 'Website', label: 'Website' },
 ];
 
 export default function PricelistModal({ isOpen, onClose }: PricelistModalProps) {

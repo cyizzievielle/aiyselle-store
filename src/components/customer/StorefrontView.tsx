@@ -207,6 +207,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
   }
 
   return (
+    <>
     <div className="space-y-4 sm:space-y-8 pb-16 sm:pb-20 animate-fade-up">
       <ScrollProgressBar />
 
@@ -1020,6 +1021,8 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
       </section>
       </ScrollReveal>
 
+      </div>
+
       {/* FLOATING WHATSAPP CUSTOMER CARE WIDGET */}
       <a
         href="https://wa.me/6285175312601"
@@ -1040,7 +1043,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         </div>
       </a>
 
-      {/* Modals */}
+      {/* Modals (rendered outside animate-fade-up so position:fixed anchors to viewport) */}
       <InfoNoticeModal
         isOpen={noticeModalOpen}
         onClose={() => setNoticeModalOpen(false)}
@@ -1053,6 +1056,6 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         isOpen={pricelistModalOpen}
         onClose={() => setPricelistModalOpen(false)}
       />
-    </div>
+    </>
   );
 }
