@@ -110,12 +110,14 @@ const WEB_PRICE_TIERS = [
   { price: 90000, label: '90k', desc: 'Basic' },
   { price: 95000, label: '95k', desc: 'Cute' },
   { price: 100000, label: '100k', desc: 'Standard' },
-  { price: 105000, label: '105k', desc: 'Plus' },
-  { price: 110000, label: '110k', desc: 'Pro' },
+  { price: 110000, label: '110k', desc: 'Plus' },
   { price: 120000, label: '120k', desc: 'Populer' },
-  { price: 125000, label: '125k', desc: 'Custom' },
-  { price: 135000, label: '135k', desc: 'Complete' },
-  { price: 150000, label: '150k', desc: 'Full Custom' },
+  { price: 130000, label: '130k', desc: 'Pro' },
+  { price: 140000, label: '140k', desc: 'Extra' },
+  { price: 150000, label: '150k', desc: 'Custom' },
+  { price: 175000, label: '175k', desc: 'Admin' },
+  { price: 200000, label: '200k', desc: 'Premium' },
+  { price: 250000, label: '250k', desc: 'Full Custom' },
 ] as const;
 
 const BIRTHDAY_FEATURES = [
@@ -2399,7 +2401,7 @@ export default function OrderWebsitePage() {
               {/* Paket Harga Website (90k - 150k) */}
               <div className="p-3.5 rounded-2xl bg-pink-50/60 dark:bg-slate-800/70 border-2 border-pink-200 dark:border-slate-700 space-y-2">
                 <div className="flex items-center justify-between text-xs font-black text-[#0F172A] dark:text-white">
-                  <span>🏷️ Pilih Paket Harga (90k – 150k)</span>
+                  <span>🏷️ Pilih Paket Harga (90k – 250k)</span>
                   <span className="text-[#FF6B95] font-mono">
                     Rp {selectedWebPrice.toLocaleString('id-ID')}
                   </span>

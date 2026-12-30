@@ -837,6 +837,31 @@ export default function InvoiceModal() {
                 </div>
               </div>
 
+              {/* KHUSUS ORDER WEBSITE: LANGKAH SELANJUTNYA ISI FORMAT */}
+              {(currentInvoiceOrder.product.toLowerCase().includes('web') ||
+                currentInvoiceOrder.product.toLowerCase().includes('landing page')) && (
+                <div className="p-4 rounded-3xl bg-gradient-to-r from-pink-50 via-white to-amber-50 border-2 border-[#1E293B] shadow-[3px_3px_0px_#FF6B95] space-y-2.5">
+                  <div className="flex items-center gap-2">
+                    <span className="text-base">🎀</span>
+                    <div>
+                      <h4 className="font-fun font-bold text-xs sm:text-sm text-[#0F172A]">
+                        Langkah Selanjutnya: Isi Format Data Website
+                      </h4>
+                      <p className="text-[10.5px] text-slate-600 font-medium">
+                        Setelah transfer / upload bukti bayar, isi detail nama toko, warna, logo &amp; pricelist kamu di form!
+                      </p>
+                    </div>
+                  </div>
+                  <a
+                    href={`/order-website?orderId=${encodeURIComponent(currentInvoiceOrder.id)}`}
+                    onClick={closeInvoice}
+                    className="w-full py-2.5 px-4 rounded-2xl bg-[#FF6B95] hover:bg-[#ff5583] text-white font-fun font-bold text-xs border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center gap-2 transition-all"
+                  >
+                    <span>✨ Isi Format Data Website Sekarang →</span>
+                  </a>
+                </div>
+              )}
+
               {/* Aturan SNK Preview Singkat */}
               <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-[10.5px] text-slate-600 font-semibold space-y-1">
                 <div className="flex items-center gap-1.5 text-slate-800 font-bold">
