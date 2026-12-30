@@ -13,5 +13,11 @@
       "binding": "WORKER_SELF_REFERENCE",
       "service": "aiyselle-store"
     }
+  ],
+  "routes": [
+    {
+      "pattern": "aiyselle.my.id",
+      "custom_domain": true
+    }
   ]
 }
