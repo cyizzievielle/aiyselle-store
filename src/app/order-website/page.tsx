@@ -97,6 +97,16 @@ const WEB_TYPE_TABS: { id: WebOrderType; emoji: string; label: string; desc: str
   { id: 'custom', emoji: '✨', label: 'Web Lainnya', desc: 'Bio link / portfolio / custom' },
 ];
 
+const WEB_PRICE_TIERS = [
+  { price: 90000, label: '90k', desc: 'Basic' },
+  { price: 95000, label: '95k', desc: 'Cute' },
+  { price: 100000, label: '100k', desc: 'Standard' },
+  { price: 105000, label: '105k', desc: 'Plus' },
+  { price: 110000, label: '110k', desc: 'Pro' },
+  { price: 125000, label: '125k', desc: 'Custom' },
+  { price: 150000, label: '150k', desc: 'Full Custom' },
+] as const;
+
 const BIRTHDAY_FEATURES = [
   'Tiup Lilin Interaktif 🎂',
   'Amplop Surat Ucapan 💌',
@@ -308,6 +318,8 @@ export default function OrderWebsitePage() {
   const [customDomainName, setCustomDomainName] = useState('');
   const [testiLink, setTestiLink] = useState('');
   const [extraLink, setExtraLink] = useState('');
+  const [selectedWebPrice, setSelectedWebPrice] = useState<number>(90000);
+  const [showInvoiceQris, setShowInvoiceQris] = useState(false);
 
   const togglePayment = (method: string) => {
     setSelectedPayments((prev) =>
@@ -2125,23 +2137,102 @@ export default function OrderWebsitePage() {
                 {formattedForm}
               </pre>
 
-              <motion.button
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                type="submit"
-                className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#25D366] to-[#1fb857] hover:brightness-105 text-white font-fun font-bold text-xs sm:text-sm border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Send className="w-4 h-4" />
-                <span>Simpan &amp; Kirim ke WhatsApp Admin 💌</span>
-              </motion.button>
+              {/* Paket Harga Website (90k - 150k) */}
+              <div className="p-3.5 rounded-2xl bg-pink-50/60 dark:bg-slate-800/70 border-2 border-pink-200 dark:border-slate-700 space-y-2">
+                <div className="flex items-center justify-between text-xs font-black text-[#0F172A] dark:text-white">
+                  <span>🏷️ Pilih Paket Harga (90k – 150k)</span>
+                  <span className="text-[#FF6B95] font-mono">
+                    Rp {selectedWebPrice.toLocaleString('id-ID')}
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {WEB_PRICE_TIERS.map((tier) => {
+                    const active = selectedWebPrice === tier.price;
+                    return (
+                      <button
+                        key={tier.price}
+                        type="button"
+                        onClick={() => setSelectedWebPrice(tier.price)}
+                        className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold border-2 transition-all cursor-pointer ${
+                          active
+                            ? 'bg-[#FF6B95] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
+                            : 'bg-white dark:bg-slate-900 text-[#0F172A] dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:border-[#FF6B95]'
+                        }`}
+                      >
+                        {tier.label} · {tier.desc}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
               <button
                 type="button"
-                onClick={() => saveCurrentOrderToWeb()}
-                className="w-full py-2.5 px-4 rounded-2xl bg-pink-50 dark:bg-slate-800 hover:bg-pink-100 text-[#E11D48] dark:text-pink-300 font-bold text-xs border border-pink-300 dark:border-slate-700 cursor-pointer transition-colors"
+                onClick={() => {
+                  saveCurrentOrderToWeb();
+                  setShowInvoiceQris(true);
+                }}
+                className="w-full py-3 px-4 rounded-2xl bg-[#FF6B95] hover:bg-[#ff5583] text-white font-fun font-bold text-xs sm:text-sm border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] flex items-center justify-center gap-2 cursor-pointer transition-all hover:-translate-y-0.5"
               >
-                💾 Simpan ke Web Saja (Tanpa Buka WA)
+                <CreditCard className="w-4 h-4" />
+                <span>Simpan &amp; Tampilkan Invoice QRIS</span>
               </button>
+
+              {/* Invoice & QRIS Pembayaran Langsung di Bawah Format */}
+              {(showInvoiceQris || lastSavedOrderId) && (
+                <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-50 via-white to-pink-50 dark:from-slate-800 dark:to-slate-900 border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] space-y-3 animate-in fade-in duration-200">
+                  <div className="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700 pb-2">
+                    <div>
+                      <span className="text-[10px] font-black text-emerald-700 dark:text-emerald-300 uppercase">
+                        Invoice Pembayaran Web
+                      </span>
+                      <div className="font-mono font-black text-sm text-[#0F172A] dark:text-white">
+                        {lastSavedOrderId || 'WEB-ORDER'}
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-[10px] font-bold text-slate-500 block">Total Bayar</span>
+                      <span className="font-mono font-black text-base text-[#E11D48]">
+                        Rp {selectedWebPrice.toLocaleString('id-ID')}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col items-center gap-2 bg-white dark:bg-slate-950 p-3 rounded-2xl border border-slate-200 dark:border-slate-700">
+                    <img
+                      src="/images/qris-aiyselle.png"
+                      alt="QRIS Aiyselle Store"
+                      className="w-44 h-auto rounded-xl border border-slate-200"
+                    />
+                    <div className="text-center text-[11px] font-bold text-slate-700 dark:text-slate-300">
+                      Scan QRIS Aiyselle Store · atau DANA:{' '}
+                      <span className="font-mono text-[#0284C7]">081368819354</span> (Cisa Lxx Vxx)
+                    </div>
+                  </div>
+
+                  <motion.button
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.97 }}
+                    type="submit"
+                    className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#25D366] to-[#1fb857] hover:brightness-105 text-white font-fun font-bold text-xs sm:text-sm border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <Send className="w-4 h-4" />
+                    <span>Kirim Format &amp; Bukti Bayar ke WA Admin 💌</span>
+                  </motion.button>
+                </div>
+              )}
+
+              {!(showInvoiceQris || lastSavedOrderId) && (
+                <motion.button
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  type="submit"
+                  className="w-full py-2.5 px-4 rounded-2xl bg-[#25D366] hover:brightness-105 text-white font-fun font-bold text-xs border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <Send className="w-3.5 h-3.5" />
+                  <span>Atau Langsung Kirim Format ke WA Admin</span>
+                </motion.button>
+              )}
             </motion.div>
           </div>
         </form>
