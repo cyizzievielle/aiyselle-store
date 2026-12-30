@@ -131,7 +131,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
   const [noticeModalOpen, setNoticeModalOpen] = useState(false);
   const [quizModalOpen, setQuizModalOpen] = useState(false);
   const [pricelistModalOpen, setPricelistModalOpen] = useState(false);
-  const [comingSoonHub, setComingSoonHub] = useState<'robux' | 'topup' | null>(null);
+  const [comingSoonHub, setComingSoonHub] = useState<'robux' | null>(null);
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
@@ -391,46 +391,42 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             </p>
           </motion.button>
 
-          {/* 4. Top Up Game Coming Soon */}
+          {/* 4. Katalog Website */}
           <motion.button
             type="button"
-            whileHover={{ y: -2, scale: 1.01 }}
+            whileHover={{ y: -3, scale: 1.015 }}
             whileTap={{ scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-            onClick={() => setComingSoonHub((prev) => (prev === 'topup' ? null : 'topup'))}
-            className="text-left p-3.5 sm:p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 hover:border-pink-400 transition-colors cursor-pointer relative overflow-hidden"
+            onClick={() => {
+              setComingSoonHub(null);
+              setSelectedCategory('Website');
+              document.getElementById('katalog-produk')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="text-left p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-[#FEF08A]/70 via-[#FFFDF9] to-[#BAE6FD]/60 text-[#0F172A] border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] transition-colors cursor-pointer group"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="w-9 h-9 rounded-xl bg-pink-100 text-[#FF6B95] border border-pink-300 flex items-center justify-center">
-                <Gem className="w-4 h-4" />
+              <span className="w-9 h-9 rounded-xl bg-[#4E7C59] text-white border border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center">
+                <Globe className="w-4 h-4" />
               </span>
-              <span className="text-[9.5px] font-black px-2 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] border border-pink-300 uppercase">
-                Coming Soon
+              <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#FEF08A] text-[#0F172A] border border-[#1E293B]">
+                Start 90k
               </span>
             </div>
-            <h3 className="font-fun font-bold text-sm sm:text-base text-slate-700">
-              Top Up Game
+            <h3 className="font-fun font-bold text-sm sm:text-base text-[#0F172A] group-hover:text-[#FF6B95] transition-colors flex items-center gap-1.5">
+              <span>Katalog Website</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </h3>
-            <p className="text-[11px] text-slate-400 font-medium line-clamp-1">
-              MLBB, Valorant, Genshin, FF • Segera Hadir
+            <p className="text-[11px] text-slate-600 font-medium line-clamp-1">
+              Webstore, Birthday, Undangan &amp; Custom
             </p>
           </motion.button>
         </div>
 
-        {comingSoonHub && (
+        {comingSoonHub === 'robux' && (
           <div className="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs animate-in fade-in duration-200">
             <div className="font-semibold text-amber-900 flex items-center gap-2">
-              {comingSoonHub === 'robux' ? (
-                <>
-                  <Gamepad2 className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>Layanan Robux Rate Murah (Gamepass &amp; Via Login) sedang disiapkan dan segera dibuka di Aiyselle Store!</span>
-                </>
-              ) : (
-                <>
-                  <Gem className="w-4 h-4 text-[#FF6B95] shrink-0" />
-                  <span>Layanan Top Up All Game (MLBB, Valorant, Genshin, Free Fire, dll.) segera hadir dengan proses kilat!</span>
-                </>
-              )}
+              <Gamepad2 className="w-4 h-4 text-amber-600 shrink-0" />
+              <span>Layanan Robux Rate Murah (Gamepass &amp; Via Login) sedang disiapkan dan segera dibuka di Aiyselle Store!</span>
             </div>
             <button
               type="button"

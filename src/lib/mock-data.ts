@@ -1215,8 +1215,8 @@ export const PRODUCTS: Product[] = [
     logo: '🛍️',
     category: 'Website',
     description: 'Bikin website toko online estetik lengkap dengan katalog produk, keranjang, checkout QRIS/WA & panel admin.',
-    originalPrice: 350000,
-    startingPrice: 150000,
+    originalPrice: 250000,
+    startingPrice: 90000,
     badge: 'Best Seller',
     color: '#FF6B95',
     gradient: 'from-pink-500 to-rose-400',
@@ -1224,23 +1224,23 @@ export const PRODUCTS: Product[] = [
       {
         name: 'Template Siap Pakai',
         options: [
-          { duration: 'Basic (1-3 Hari)', price: 150000 },
-          { duration: 'Pro + Custom Domain', price: 250000 },
+          { duration: 'Basic (1-3 Hari)', price: 90000 },
+          { duration: 'Pro + Custom Domain', price: 175000 },
         ],
       },
       {
         name: 'Custom Desain + Admin',
         options: [
-          { duration: 'Full Custom', price: 350000 },
-          { duration: 'Full Custom + Setup VPS/Vercel', price: 500000 },
+          { duration: 'Full Custom', price: 250000 },
+          { duration: 'Full Custom + Setup VPS/Vercel', price: 350000 },
         ],
       },
     ],
     prices: [
-      { duration: 'Basic (1-3 Hari)', price: 150000, variant: 'Template Siap Pakai' },
-      { duration: 'Pro + Custom Domain', price: 250000, variant: 'Template Siap Pakai' },
-      { duration: 'Full Custom', price: 350000, variant: 'Custom Desain + Admin' },
-      { duration: 'Full Custom + Setup VPS/Vercel', price: 500000, variant: 'Custom Desain + Admin' },
+      { duration: 'Basic (1-3 Hari)', price: 90000, variant: 'Template Siap Pakai' },
+      { duration: 'Pro + Custom Domain', price: 175000, variant: 'Template Siap Pakai' },
+      { duration: 'Full Custom', price: 250000, variant: 'Custom Desain + Admin' },
+      { duration: 'Full Custom + Setup VPS/Vercel', price: 350000, variant: 'Custom Desain + Admin' },
     ],
   },
 
@@ -1251,8 +1251,8 @@ export const PRODUCTS: Product[] = [
     logo: '✨',
     category: 'Website',
     description: 'Website bio link / landing page gemes buat jualan, profil sosmed, atau promosi bisnis yang responsif di HP & PC.',
-    originalPrice: 120000,
-    startingPrice: 50000,
+    originalPrice: 150000,
+    startingPrice: 90000,
     badge: 'Hemat',
     color: '#4E7C59',
     gradient: 'from-emerald-500 to-teal-500',
@@ -1260,23 +1260,23 @@ export const PRODUCTS: Product[] = [
       {
         name: 'Bio Link Aesthetic',
         options: [
-          { duration: '1 Hari Jadi', price: 50000 },
-          { duration: 'Plus Animasi & Custom URL', price: 85000 },
+          { duration: '1 Hari Jadi', price: 90000 },
+          { duration: 'Plus Animasi & Custom URL', price: 120000 },
         ],
       },
       {
         name: 'Landing Page Bisnis',
         options: [
-          { duration: 'Single Page (2-3 Hari)', price: 125000 },
-          { duration: 'Multi Section + Form WA', price: 195000 },
+          { duration: 'Single Page (2-3 Hari)', price: 150000 },
+          { duration: 'Multi Section + Form WA', price: 210000 },
         ],
       },
     ],
     prices: [
-      { duration: '1 Hari Jadi', price: 50000, variant: 'Bio Link Aesthetic' },
-      { duration: 'Plus Animasi & Custom URL', price: 85000, variant: 'Bio Link Aesthetic' },
-      { duration: 'Single Page (2-3 Hari)', price: 125000, variant: 'Landing Page Bisnis' },
-      { duration: 'Multi Section + Form WA', price: 195000, variant: 'Landing Page Bisnis' },
+      { duration: '1 Hari Jadi', price: 90000, variant: 'Bio Link Aesthetic' },
+      { duration: 'Plus Animasi & Custom URL', price: 120000, variant: 'Bio Link Aesthetic' },
+      { duration: 'Single Page (2-3 Hari)', price: 150000, variant: 'Landing Page Bisnis' },
+      { duration: 'Multi Section + Form WA', price: 210000, variant: 'Landing Page Bisnis' },
     ],
   },
 
@@ -1287,29 +1287,29 @@ export const PRODUCTS: Product[] = [
     logo: '💌',
     category: 'Website',
     description: 'Undangan digital interaktif dengan galeri foto, peta lokasi, musik latar, hitung mundur, dan konfirmasi RSVP WA.',
-    originalPrice: 100000,
-    startingPrice: 45000,
+    originalPrice: 140000,
+    startingPrice: 90000,
     color: '#EC4899',
     gradient: 'from-pink-400 to-fuchsia-500',
     variants: [
       {
         name: 'Preset Estetik',
         options: [
-          { duration: 'Aktif 6 Bulan', price: 45000 },
-          { duration: 'Aktif Selamanya', price: 75000 },
+          { duration: 'Aktif 6 Bulan', price: 90000 },
+          { duration: 'Aktif Selamanya', price: 115000 },
         ],
       },
       {
         name: 'Custom + RSVP WA',
         options: [
-          { duration: 'Custom Tema + Amplop Digital', price: 95000 },
+          { duration: 'Custom Tema + Amplop Digital', price: 140000 },
         ],
       },
     ],
     prices: [
-      { duration: 'Aktif 6 Bulan', price: 45000, variant: 'Preset Estetik' },
-      { duration: 'Aktif Selamanya', price: 75000, variant: 'Preset Estetik' },
-      { duration: 'Custom Tema + Amplop Digital', price: 95000, variant: 'Custom + RSVP WA' },
+      { duration: 'Aktif 6 Bulan', price: 90000, variant: 'Preset Estetik' },
+      { duration: 'Aktif Selamanya', price: 115000, variant: 'Preset Estetik' },
+      { duration: 'Custom Tema + Amplop Digital', price: 140000, variant: 'Custom + RSVP WA' },
     ],
   },
 
@@ -1321,14 +1321,14 @@ export const PRODUCTS: Product[] = [
     category: 'Website',
     description: 'Website portfolio profesional & estetik buat mahasiswa, freelancer, atau kreator. Siap deploy & ramah SEO.',
     originalPrice: 175000,
-    startingPrice: 75000,
+    startingPrice: 90000,
     color: '#6366F1',
     gradient: 'from-indigo-500 to-purple-500',
     variants: [
       {
         name: 'Single Page',
         options: [
-          { duration: 'Pengerjaan 1-2 Hari', price: 75000 },
+          { duration: 'Pengerjaan 1-2 Hari', price: 90000 },
         ],
       },
       {
@@ -1339,7 +1339,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     prices: [
-      { duration: 'Pengerjaan 1-2 Hari', price: 75000, variant: 'Single Page' },
+      { duration: 'Pengerjaan 1-2 Hari', price: 90000, variant: 'Single Page' },
       { duration: 'Pengerjaan 3-4 Hari', price: 150000, variant: 'Multi Page + Blog' },
     ],
   },
