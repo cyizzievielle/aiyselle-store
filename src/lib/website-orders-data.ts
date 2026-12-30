@@ -296,7 +296,7 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
     bannerNote: '-',
     colors: '-',
     style: 'Custom',
-    specialRequest: 'Sedang dalam proses pengerjaan',
+    specialRequest: 'Sudah live di jaypokedex.pages.dev',
     whatsapp: '-',
     telegram: '-',
     twitter: '-',
@@ -307,14 +307,15 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
     warrantyTerms: '-',
     paymentMethods: 'Sudah Payment ✓',
     adminPassword: '-',
-    targetUrl: '-',
+    targetUrl: 'https://jaypokedex.pages.dev',
     domainAddon: '-',
     testiLink: '-',
-    status: 'building',
-    progressNote: 'Sedang proses pengerjaan 🛠️✨',
+    status: 'live',
+    progressNote: 'Sudah live di jaypokedex.pages.dev ✨',
     createdAt: '2026-12-30T20:40:00.000Z',
     rawForm: `• nama toko   : Webstore Audrey
-• status      : Sedang dalam proses pengerjaan 🛠️`,
+• link live   : https://jaypokedex.pages.dev
+• status      : Live! 🚀✨`,
   },
   {
     id: 'WEB-009',
