@@ -319,6 +319,7 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
 ];
 
 const STORAGE_KEY = 'aiyselle_website_orders';
+const DELETED_STORAGE_KEY = 'aiyselle_website_orders_deleted';
 
 const STATUS_SORT_ORDER: Record<WebsiteOrderStatus, number> = {
   building: 0,
@@ -336,19 +337,26 @@ export function sortWebsiteOrders(orders: WebsiteOrder[]): WebsiteOrder[] {
 export function getInitialWebsiteOrders(): WebsiteOrder[] {
   if (typeof window === 'undefined') return sortWebsiteOrders(DEFAULT_WEBSITE_ORDERS);
   try {
+    const deletedRaw = localStorage.getItem(DELETED_STORAGE_KEY);
+    const deletedIds = new Set<string>(deletedRaw ? JSON.parse(deletedRaw) : []);
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as WebsiteOrder[];
-      if (Array.isArray(parsed) && parsed.length > 0) {
+      if (Array.isArray(parsed)) {
         const defaultMap = new Map(DEFAULT_WEBSITE_ORDERS.map((d) => [d.id, d]));
-        const mergedDefaults = DEFAULT_WEBSITE_ORDERS.map((def) => {
-          const saved = parsed.find((p) => p.id === def.id);
-          return saved ? { ...def, status: saved.status, progressNote: saved.progressNote } : def;
-        });
-        const customSubmitted = parsed.filter((p) => !defaultMap.has(p.id));
+        const mergedDefaults = DEFAULT_WEBSITE_ORDERS.filter((def) => !deletedIds.has(def.id)).map(
+          (def) => {
+            const saved = parsed.find((p) => p.id === def.id);
+            return saved ? { ...def, ...saved } : def;
+          }
+        );
+        const customSubmitted = parsed.filter(
+          (p) => !defaultMap.has(p.id) && !deletedIds.has(p.id)
+        );
         return sortWebsiteOrders([...customSubmitted, ...mergedDefaults]);
       }
     }
+    return sortWebsiteOrders(DEFAULT_WEBSITE_ORDERS.filter((d) => !deletedIds.has(d.id)));
   } catch {
     // ignore storage errors
   }
@@ -359,6 +367,19 @@ export function saveWebsiteOrders(orders: WebsiteOrder[]): void {
   if (typeof window === 'undefined') return;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function markWebsiteOrderDeleted(id: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const raw = localStorage.getItem(DELETED_STORAGE_KEY);
+    const ids: string[] = raw ? JSON.parse(raw) : [];
+    if (!ids.includes(id)) {
+      localStorage.setItem(DELETED_STORAGE_KEY, JSON.stringify([...ids, id]));
+    }
   } catch {
     // ignore storage errors
   }
