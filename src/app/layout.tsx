@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Aiyselle Store — Premium Digital Store & X Social Listening',
-  description: 'Toko Produk Digital Terpercaya & Dashboard Social Listening X Real-Time',
+  title: 'Aiyselle Store — Toko Akun Digital Premium & Website Custom',
+  description: 'Toko Akun Digital Premium Terpercaya, Full Garansi Replace 100% Anti-Macet & Jasa Pembuatan Website Custom.',
   icons: {
     icon: '/images/aiyselle-logo.svg',
     apple: '/images/aiyselle-logo.svg',

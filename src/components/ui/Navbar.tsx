@@ -159,7 +159,7 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
               </span>
             </div>
             <p className="text-[10px] sm:text-[11px] font-bold text-slate-500 hidden sm:block -mt-0.5">
-              Premium Digital Accounts &amp; Social Listening Lead Tracker
+              Toko Akun Digital Premium &amp; Full Garansi Replace
             </p>
           </div>
         </button>
@@ -327,67 +327,6 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
           )}
         </div>
       </header>
-
-      {/* Mobile Clean 2nd-Row Navigation Bar */}
-      <div className="sm:hidden px-3 pb-2 pt-0.5">
-        <div
-          className={`grid ${isAdminAuthenticated ? 'grid-cols-4' : 'grid-cols-3'} gap-1 bg-slate-100 p-1 rounded-2xl border-2 border-[#1E293B]`}
-        >
-          <button
-            type="button"
-            onClick={handleGoHome}
-            className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl text-[11px] font-black transition-all cursor-pointer whitespace-nowrap ${
-              viewMode === 'storefront'
-                ? 'bg-[#FF6B95] text-white shadow-xs'
-                : 'text-[#0F172A]'
-            }`}
-          >
-            <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
-            <span>Toko</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setViewMode('warranty')}
-            className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl text-[11px] font-black transition-all cursor-pointer whitespace-nowrap ${
-              viewMode === 'warranty'
-                ? 'bg-[#FF6B95] text-white shadow-xs'
-                : 'text-[#0F172A]'
-            }`}
-          >
-            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-            <span>Garansi</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setViewMode('history')}
-            className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl text-[11px] font-black transition-all cursor-pointer whitespace-nowrap ${
-              viewMode === 'history'
-                ? 'bg-[#FF6B95] text-white shadow-xs'
-                : 'text-[#0F172A]'
-            }`}
-          >
-            <FileText className="w-3.5 h-3.5 shrink-0" />
-            <span>Riwayat</span>
-          </button>
-
-          {isAdminAuthenticated && (
-            <button
-              type="button"
-              onClick={() => setViewMode(viewMode === 'admin' ? 'storefront' : 'admin')}
-              className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl text-[11px] font-black transition-all cursor-pointer whitespace-nowrap ${
-                viewMode === 'admin'
-                  ? 'bg-[#74B483] text-white shadow-xs'
-                  : 'bg-emerald-100 text-[#2D6A4F]'
-              }`}
-            >
-              <span>⚡</span>
-              <span>Admin</span>
-            </button>
-          )}
-        </div>
-      </div>
     </div>
   );
 }

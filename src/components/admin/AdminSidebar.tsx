@@ -11,7 +11,6 @@ import {
   CalendarClock,
   TicketPercent,
   Users,
-  Radio,
   ShoppingBag,
   ExternalLink,
   ShieldCheck,
@@ -38,7 +37,6 @@ export default function AdminSidebar() {
     orders,
     warranties,
     renewals,
-    tweets,
     logoutAdmin,
     changeAdminPassword,
   } = useAppStore();
@@ -50,7 +48,6 @@ export default function AdminSidebar() {
   const newOrdersCount = orders.filter((o) => o.status === 'new').length;
   const openWarrantyCount = warranties.filter((w) => w.status === 'open').length;
   const urgentRenewCount = renewals.filter((r) => r.daysLeft <= 3 && !r.notified).length;
-  const newTweetsCount = tweets.filter((t) => t.status === 'new').length;
 
   const NAV_ITEMS: TabItem[] = [
     { id: 'overview', label: 'Dashboard', icon: LayoutDashboard },
@@ -61,7 +58,6 @@ export default function AdminSidebar() {
     { id: 'vouchers', label: 'Voucher Promo', icon: TicketPercent },
     { id: 'website-orders', label: 'Order Website', icon: Globe },
     { id: 'customers', label: 'Data Pelanggan', icon: Users },
-    { id: 'x-leads', label: 'Radar X (Leads)', icon: Radio, badge: newTweetsCount ? `${newTweetsCount} Baru` : 'Live', badgeColor: 'pink' },
   ];
 
   return (

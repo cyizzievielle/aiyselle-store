@@ -129,7 +129,7 @@ export default function AdminView() {
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl sm:text-2xl font-fun font-bold text-[#0F172A] tracking-tight">
-                  Pusat Kendali Admin &amp; Radar X
+                  Pusat Kendali Admin
                 </h1>
                 
                 {isDbLive ? (
@@ -149,7 +149,7 @@ export default function AdminView() {
                 )}
               </div>
               <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Kelola pesanan, verifikasi garansi, keuangan otomatis, dan pantau leads streaming X real-time.
+                Kelola pesanan, verifikasi garansi, keuangan otomatis, dan order website.
               </p>
             </div>
 

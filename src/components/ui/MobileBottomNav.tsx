@@ -3,7 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useAppStore } from '@/lib/store';
-import { Home, LayoutGrid, ShoppingCart, ShieldCheck, User } from 'lucide-react';
+import { Home, LayoutGrid, ShoppingCart, ShieldCheck, FileText, Zap } from 'lucide-react';
 
 export default function MobileBottomNav() {
   const {
@@ -12,14 +12,10 @@ export default function MobileBottomNav() {
     closeAppDetail,
     cart,
     openCartModal,
-    isLoggedIn,
-    openProfileModal,
-    openOtpModal,
+    isAdminAuthenticated,
   } = useAppStore();
 
   const cartCount = cart.reduce((sum, i) => sum + i.quantity, 0);
-
-  if (viewMode === 'admin') return null;
 
   const goHome = () => {
     closeAppDetail();
@@ -58,35 +54,39 @@ export default function MobileBottomNav() {
           />
         )}
         <Home className="w-4 h-4 mb-0.5" />
-        <span>Beranda</span>
+        <span>Toko</span>
       </motion.button>
 
-      <motion.button
-        type="button"
-        whileTap={{ scale: 0.9 }}
-        onClick={goCatalog}
-        className="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-slate-600 dark:text-slate-300 cursor-pointer"
-      >
-        <LayoutGrid className="w-4 h-4 mb-0.5 text-[#74B483]" />
-        <span>Katalog</span>
-      </motion.button>
-
-      <motion.button
-        type="button"
-        whileTap={{ scale: 0.9 }}
-        onClick={openCartModal}
-        className="relative flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
-      >
-        <div className="relative">
-          <ShoppingCart className="w-4 h-4 mb-0.5 text-[#FF6B95]" />
-          {cartCount > 0 && (
-            <span className="absolute -top-1.5 -right-2 min-w-[15px] h-[15px] px-1 rounded-full bg-[#74B483] text-white text-[8.5px] font-black flex items-center justify-center">
-              {cartCount}
-            </span>
+      {!isAdminAuthenticated ? (
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.9 }}
+          onClick={goCatalog}
+          className="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-slate-600 dark:text-slate-300 cursor-pointer"
+        >
+          <LayoutGrid className="w-4 h-4 mb-0.5 text-[#74B483]" />
+          <span>Katalog</span>
+        </motion.button>
+      ) : (
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.9 }}
+          onClick={() => setViewMode(viewMode === 'admin' ? 'storefront' : 'admin')}
+          className={`relative flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold cursor-pointer ${
+            viewMode === 'admin' ? 'text-[#74B483]' : 'text-slate-500 dark:text-slate-400'
+          }`}
+        >
+          {viewMode === 'admin' && (
+            <motion.span
+              layoutId="mobileBottomActive"
+              className="absolute inset-0 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 -z-10"
+              transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+            />
           )}
-        </div>
-        <span>Keranjang</span>
-      </motion.button>
+          <Zap className="w-4 h-4 mb-0.5" />
+          <span>Admin</span>
+        </motion.button>
+      )}
 
       <motion.button
         type="button"
@@ -110,11 +110,37 @@ export default function MobileBottomNav() {
       <motion.button
         type="button"
         whileTap={{ scale: 0.9 }}
-        onClick={() => (isLoggedIn ? openProfileModal() : openOtpModal())}
-        className="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-slate-600 dark:text-slate-300 cursor-pointer"
+        onClick={() => setViewMode('history')}
+        className={`relative flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold cursor-pointer ${
+          viewMode === 'history' ? 'text-[#FF6B95]' : 'text-slate-500 dark:text-slate-400'
+        }`}
       >
-        <User className="w-4 h-4 mb-0.5 text-[#FF6B95]" />
-        <span>{isLoggedIn ? 'Profil' : 'Masuk'}</span>
+        {viewMode === 'history' && (
+          <motion.span
+            layoutId="mobileBottomActive"
+            className="absolute inset-0 rounded-xl bg-pink-50 dark:bg-pink-950/50 -z-10"
+            transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+          />
+        )}
+        <FileText className="w-4 h-4 mb-0.5" />
+        <span>Riwayat</span>
+      </motion.button>
+
+      <motion.button
+        type="button"
+        whileTap={{ scale: 0.9 }}
+        onClick={openCartModal}
+        className="relative flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
+      >
+        <div className="relative">
+          <ShoppingCart className="w-4 h-4 mb-0.5 text-[#FF6B95]" />
+          {cartCount > 0 && (
+            <span className="absolute -top-1.5 -right-2 min-w-[15px] h-[15px] px-1 rounded-full bg-[#74B483] text-white text-[8.5px] font-black flex items-center justify-center">
+              {cartCount}
+            </span>
+          )}
+        </div>
+        <span>Keranjang</span>
       </motion.button>
     </nav>
   );
