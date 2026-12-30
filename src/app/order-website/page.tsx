@@ -136,6 +136,25 @@ const CUSTOM_WEB_FEATURE_OPTIONS = [
   'Badge Status / Counter 👀',
 ] as const;
 
+const STORE_FEATURES = [
+  '🔐 Akses Admin Panel',
+  '🛡️ Klaim Garansi & Refund',
+  '💎 Loyalty Card / Poin Member',
+  '📊 Rekap Order & Keuangan',
+  '🛒 Keranjang Belanja (Cart)',
+  '🎟️ Voucher & Kode Promo',
+  '🔔 Reminder Perpanjangan',
+  '🧾 Invoice & Upload Bukti Bayar',
+  '📜 Riwayat Order Pelanggan',
+  '🏆 Leaderboard Top Buyers',
+  '💘 Kuis Rekomendasi Paket',
+  '💬 Testimoni Wall & Form Review',
+  '🔍 Track Order Website',
+  '🌙 Dark / Light Mode Toggle',
+  '📱 Notifikasi WhatsApp Otomatis',
+  '🤖 X / Twitter Lead Tracker',
+] as const;
+
 interface CustomLinkRowItem {
   id: string;
   label: string;
@@ -273,6 +292,22 @@ export default function OrderWebsitePage() {
   const [selectedPayments, setSelectedPayments] = useState<string[]>(['QRIS', 'DANA']);
   const [paymentDetail, setPaymentDetail] = useState('');
   const [adminPassword, setAdminPassword] = useState('');
+
+  // Fitur Website Store
+  const [selectedStoreFeatures, setSelectedStoreFeatures] = useState<string[]>([
+    '🔐 Akses Admin Panel',
+    '🛡️ Klaim Garansi & Refund',
+    '📊 Rekap Order & Keuangan',
+    '🛒 Keranjang Belanja (Cart)',
+    '🧾 Invoice & Upload Bukti Bayar',
+  ]);
+  const [storeExtraFeature, setStoreExtraFeature] = useState('');
+
+  const toggleStoreFeature = (feat: string) => {
+    setSelectedStoreFeatures((prev) =>
+      prev.includes(feat) ? prev.filter((f) => f !== feat) : [...prev, feat]
+    );
+  };
 
   // Link & Testi
   const [freeSubdomainName, setFreeSubdomainName] = useState('');
@@ -544,6 +579,11 @@ export default function OrderWebsitePage() {
       ].join('\n');
     }
 
+    const allStoreFeatures = [
+      ...selectedStoreFeatures,
+      ...(storeExtraFeature.trim() ? [storeExtraFeature.trim()] : []),
+    ];
+
     return [
       '˚₊‧꒰ა (๑\'ᵕ\'๑)⸝* 𝐅𝐎𝐑𝐌 𝐃𝐀𝐓𝐀 𝐂𝐔𝐒𝐓𝐎𝐌 𝐖𝐄𝐁𝐒𝐈𝐓𝐄 𝐒𝐓𝐎𝐑𝐄 ໒꒱‧₊˚ 🎀🕊️',
       '',
@@ -577,6 +617,9 @@ export default function OrderWebsitePage() {
       `  ⊹ metode bayar : ${paymentText}`,
       `  ⊹ sandi admin  : ${adminPassword.trim() || '-'}`,
       '',
+      '  ♡ 𝗳𝗶𝘁𝘂𝗿 𝘄𝗲𝗯𝘀𝗶𝘁𝗲 ✨',
+      `  ⊹ fitur dipilih : ${allStoreFeatures.length > 0 ? allStoreFeatures.join(', ') : '-'}`,
+      '',
       '  ♡ 𝗹𝗶𝗻𝗸 & 𝘁𝗲𝘀𝘁𝗶 🌐',
       `  ⊹ free (pilih 1) : ${freeLink}`,
       `  ⊹ domain (add-on): ${domainText}`,
@@ -608,6 +651,8 @@ export default function OrderWebsitePage() {
     selectedPayments,
     paymentDetail,
     adminPassword,
+    selectedStoreFeatures,
+    storeExtraFeature,
     freeSubdomainName,
     freeHostSuffix,
     domainAddon,
@@ -1871,6 +1916,73 @@ export default function OrderWebsitePage() {
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
                   />
                 </div>
+              </div>
+            </section>
+
+            {/* 5B. FITUR WEBSITE STORE */}
+            <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFF9FE] to-pink-50/40 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-pink-100 dark:border-slate-800">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-8 h-8 rounded-2xl bg-pink-100 dark:bg-pink-950/60 border border-pink-300 dark:border-pink-800 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-4 h-4 text-[#FF6B95]" />
+                  </span>
+                  <div>
+                    <h2 className="font-fun font-bold text-base">♡ fitur website store ✨</h2>
+                    <p className="text-[10.5px] text-slate-500 font-semibold">
+                      pilih fitur apa saja yang mau dipasang di website toko kamu!
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStoreFeatures([...STORE_FEATURES])}
+                    className="px-2.5 py-1 rounded-full bg-pink-50 hover:bg-pink-100 border border-pink-200 text-[10px] font-bold text-[#FF6B95] cursor-pointer"
+                  >
+                    Pilih Semua
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStoreFeatures([])}
+                    className="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[10px] font-bold text-slate-600 cursor-pointer"
+                  >
+                    Reset
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                {STORE_FEATURES.map((feat) => {
+                  const active = selectedStoreFeatures.includes(feat);
+                  return (
+                    <motion.button
+                      key={feat}
+                      type="button"
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => toggleStoreFeature(feat)}
+                      className={`px-3 py-1.5 rounded-full text-[11px] font-bold border cursor-pointer transition-all ${
+                        active
+                          ? 'bg-[#FF6B95] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
+                          : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-pink-200 dark:border-slate-700 hover:bg-pink-50'
+                      }`}
+                    >
+                      {active ? '✓ ' : ''}{feat}
+                    </motion.button>
+                  );
+                })}
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                  Fitur Tambahan Lainnya (opsional)
+                </label>
+                <input
+                  type="text"
+                  value={storeExtraFeature}
+                  onChange={(e) => setStoreExtraFeature(e.target.value)}
+                  placeholder="cth: sistem reseller, cek stok otomatis, integrasi midtrans..."
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                />
               </div>
             </section>
             </>
