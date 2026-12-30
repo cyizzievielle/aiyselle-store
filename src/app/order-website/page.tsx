@@ -807,41 +807,35 @@ export default function OrderWebsitePage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/website"
-            className="px-4 py-2 rounded-2xl bg-white/95 dark:bg-slate-900 hover:bg-pink-50 border-2 border-[#1E293B] dark:border-slate-700 shadow-[3px_3px_0px_#4E7C59] text-xs sm:text-sm font-bold flex items-center gap-2 transition-all hover:-translate-y-0.5 active:scale-95"
+            className="px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-900 hover:bg-[#FEF08A] border-2 border-[#1E293B] dark:border-slate-700 shadow-[3px_3px_0px_#1E293B] text-xs font-bold flex items-center gap-2 transition-all hover:-translate-y-0.5"
           >
             <ArrowLeft className="w-4 h-4 text-[#FF6B95]" />
-            <span>Kembali ke Katalog Website</span>
+            <span>Kembali</span>
           </Link>
 
-          <span className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-100 to-rose-100 dark:from-pink-950/60 dark:to-rose-950/60 border-2 border-[#1E293B] dark:border-pink-800 shadow-[2px_2px_0px_#FF6B95] text-[11px] font-black text-[#E11D48] dark:text-pink-300">
-            🎀 Form Order Custom Website Store 🕊️
+          <span className="px-3.5 py-1 rounded-full bg-[#FEF08A] text-[#0F172A] border-2 border-[#1E293B] shadow-[2px_2px_0px_#FF6B95] text-[11px] font-black">
+            🧸 Custom Web Order
           </span>
         </div>
 
-        {/* Hero Banner */}
-        <section className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-pink-100/95 via-[#FFF9FB] to-emerald-100/90 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 border-2 border-[#1E293B] dark:border-slate-700 shadow-[6px_6px_0px_#1E293B] p-6 sm:p-8">
-          <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-pink-200/40 blur-2xl pointer-events-none" />
-          <div className="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-emerald-200/40 blur-2xl pointer-events-none" />
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-2.5 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/95 dark:bg-slate-800 border border-pink-300 dark:border-pink-700 text-[11px] font-black text-[#FF6B95] shadow-xs">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>˚₊‧꒰ა (๑&apos;ᵕ&apos;๑)⸝* created with love, aiyselle 🌷🤍✨</span>
-              </div>
-              <h1 className="font-fun font-bold text-2xl sm:text-3xl text-[#0F172A] dark:text-white leading-snug">
-                Form Data Custom Website Store 🎀🕊️
+        {/* Hero Banner (Compact Kidcore) */}
+        <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#FCE7F3] via-[#FEF9C3]/65 to-[#E0F2FE] dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 border-2 border-[#1E293B] dark:border-slate-700 shadow-[5px_5px_0px_#1E293B] p-5 sm:p-6">
+          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-1.5">
+              <h1 className="font-fun font-bold text-xl sm:text-2xl text-[#0F172A] dark:text-white">
+                Order Custom Website 🎀✨
               </h1>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
-                isi data toko impian kamu di bawah ini yaa! nanti formatnya otomatis lucu &amp; rapi, tinggal salin atau langsung kirim ke WhatsApp admin ♡
+              <p className="text-xs text-slate-700 dark:text-slate-300 font-semibold">
+                Pilih jenis web, isi datanya, langsung kirim ke WA admin!
               </p>
             </div>
 
-            <div className="flex flex-wrap md:flex-col gap-1.5 shrink-0 text-[11px] font-bold">
-              <span className="px-3 py-1 rounded-full bg-white/90 dark:bg-slate-800 border border-pink-200 text-[#FF6B95] shadow-xs">
-                🧁 100% Custom Sesuai Request
+            <div className="flex flex-wrap gap-1.5 shrink-0 text-[10.5px] font-black text-[#0F172A]">
+              <span className="px-2.5 py-1 rounded-full bg-[#FEF08A] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+                🧁 100% Custom
               </span>
-              <span className="px-3 py-1 rounded-full bg-white/90 dark:bg-slate-800 border border-emerald-200 text-[#4E7C59] shadow-xs">
-                🌷 Preview Format Otomatis
+              <span className="px-2.5 py-1 rounded-full bg-[#BAE6FD] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+                ⚡ Format Otomatis
               </span>
             </div>
           </div>

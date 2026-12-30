@@ -41,14 +41,15 @@
 body {
   font-family: var(--font-main);
   color: var(--color-navy);
-  background-color: #FAF8F5;
-  /* Strawberry Milk & Matcha Latte Aura Backdrop */
+  background-color: #FFFDF7;
+  /* Kidcore Pastel Sticker & Polka Backdrop */
   background-image: 
-    radial-gradient(#CBD5E1 1.2px, transparent 1.2px),
-    radial-gradient(circle at 10% 20%, rgba(255, 107, 149, 0.28) 0%, transparent 40%), /* Strawberry */
-    radial-gradient(circle at 90% 30%, rgba(78, 124, 89, 0.25) 0%, transparent 45%), /* Matcha */
-    radial-gradient(circle at 50% 80%, rgba(220, 252, 231, 0.4) 0%, transparent 45%); /* Matcha Cream */
-  background-size: 20px 20px, 100% 100%, 100% 100%, 100% 100%;
+    radial-gradient(rgba(255, 107, 149, 0.22) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 8% 15%, rgba(253, 224, 71, 0.28) 0%, transparent 32%),
+    radial-gradient(circle at 92% 20%, rgba(125, 211, 252, 0.28) 0%, transparent 35%),
+    radial-gradient(circle at 15% 82%, rgba(255, 107, 149, 0.20) 0%, transparent 38%),
+    radial-gradient(circle at 85% 85%, rgba(134, 239, 172, 0.28) 0%, transparent 38%);
+  background-size: 22px 22px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
   background-attachment: fixed;
   min-height: 100vh;
   overflow-x: hidden;

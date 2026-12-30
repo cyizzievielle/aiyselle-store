@@ -211,28 +211,26 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
     <div className="space-y-4 sm:space-y-8 pb-16 sm:pb-20 animate-fade-up">
       <ScrollProgressBar />
 
-      {/* SECTION 1: UNIFIED CLEAN & ELEGANT HERO + OFFICIAL BANNER */}
+      {/* SECTION 1: KIDCORE PASTEL HERO + OFFICIAL BANNER */}
       <GsapHero3D>
-      <section className="relative overflow-hidden rounded-3xl border border-pink-200/80 dark:border-slate-700 shadow-lg bg-gradient-to-br from-pink-50/90 via-[#FFFDF9] to-emerald-50/80 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 p-4 sm:p-7 lg:p-8">
-        {/* Soft Ambient Pastel Glow */}
-        <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-pink-200/30 blur-3xl pointer-events-none -mr-20 -mt-20" />
-        <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-emerald-200/25 blur-3xl pointer-events-none -ml-20 -mb-20" />
+      <section className="relative overflow-hidden rounded-[28px] border-2 border-[#1E293B] dark:border-slate-700 shadow-[5px_5px_0px_#1E293B] bg-gradient-to-br from-[#FFF1F5] via-[#FFFDF7] to-[#FEF9C3]/70 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 p-4 sm:p-6 lg:p-7">
+        {/* Soft Kidcore Pastel Blobs */}
+        <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-sky-200/35 blur-3xl pointer-events-none -mr-16 -mt-16" />
+        <div className="absolute bottom-0 left-0 w-56 h-56 rounded-full bg-yellow-200/35 blur-3xl pointer-events-none -ml-16 -mb-16" />
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
-          {/* Left: Clean Headline, Search & CTA */}
+          {/* Left: Punchy Headline & CTA */}
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-3">
-            {/* Compact Status Pill */}
-            <div className="gsap-hero-stagger inline-flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-0.5 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-800 border border-pink-200 dark:border-slate-700 text-[10px] sm:text-[11px] font-bold text-slate-700 dark:text-slate-200 shadow-xs">
-              <span className="inline-flex items-center gap-1 text-[#FF6B95]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B95]" />
-                Toko Resmi
+            {/* Kidcore Sticker Status Pill */}
+            <div className="gsap-hero-stagger inline-flex flex-wrap items-center justify-center lg:justify-start gap-1.5 text-[10.5px] font-black">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#FEF08A] text-[#0F172A] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+                ⭐ Toko Resmi
               </span>
-              <span className="text-slate-300">•</span>
-              <span className="text-[#4E7C59] dark:text-emerald-400">Garansi Replace 100%</span>
-              <span className="text-slate-300 hidden sm:inline">•</span>
-              <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                08.00–23.00 WIB
+              <span className="px-2.5 py-0.5 rounded-full bg-[#BBF7D0] text-[#0F172A] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+                🛡️ Garansi 100%
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#BAE6FD] text-[#0F172A] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+                ⏰ 08.00–23.00
               </span>
             </div>
 
@@ -243,23 +241,19 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
               Mulai <span className="text-[#4E7C59]">1k Aja ♡</span>
             </h1>
 
-            <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
-              buat custie yang mau streaming, dengerin lagu no ads, edit no watermark, sampe AI &amp; Discord Nitro. proses gercep 5–10 mnt!
+            <p className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 max-w-md">
+              Streaming, Musik, Editing, AI &amp; Discord. Proses kilat 5–10 mnt!
             </p>
 
             {/* Compact Trust Strip */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-[10.5px] sm:text-xs font-bold text-slate-700 dark:text-slate-200">
-              <span className="px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-pink-200/80 dark:border-slate-700 inline-flex items-center gap-1">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-[10.5px] sm:text-xs font-black text-[#0F172A] dark:text-slate-200">
+              <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800 border-2 border-[#1E293B] shadow-[1.5px_1.5px_0px_#FF6B95] inline-flex items-center gap-1">
                 <Zap className="w-3 h-3 text-[#FF6B95] fill-[#FF6B95]" />
                 <CountUp target={1240} suffix="+" /> Order
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-amber-200/80 dark:border-slate-700 inline-flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800 border-2 border-[#1E293B] shadow-[1.5px_1.5px_0px_#FACC15] inline-flex items-center gap-1">
                 <Star className="w-3 h-3 text-amber-500 fill-amber-400" />
                 <CountUp target={4.9} decimals={1} suffix="/5" /> Rating
-              </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 border border-emerald-200/80 dark:border-slate-700 inline-flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3 text-[#4E7C59]" />
-                5–10 mnt
               </span>
             </div>
 
@@ -270,28 +264,28 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
                 onClick={() => {
                   document.getElementById('katalog-produk')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs sm:text-sm font-fun font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-pink-500/20 active:scale-[0.98] transition-all"
+                className="px-5 py-2.5 rounded-2xl bg-[#FF6B95] hover:bg-[#ff5583] text-white text-xs sm:text-sm font-fun font-bold border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer transition-all"
               >
                 <Flame className="w-4 h-4 fill-white" />
-                <span>gass jelajahi katalog</span>
+                <span>Lihat Katalog</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               <button
                 type="button"
                 onClick={() => setPricelistModalOpen(true)}
-                className="px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-white text-xs sm:text-sm font-fun font-bold flex items-center gap-1.5 cursor-pointer shadow-xs transition-all"
+                className="px-4 py-2.5 rounded-2xl bg-[#FEF08A] hover:bg-[#fde047] border-2 border-[#1E293B] text-[#0F172A] text-xs sm:text-sm font-fun font-bold shadow-[3px_3px_0px_#1E293B] hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer transition-all"
               >
-                <Zap className="w-4 h-4 text-[#4E7C59]" />
-                <span>Menu Pricelist</span>
+                <Zap className="w-4 h-4 text-[#0F172A]" />
+                <span>Pricelist</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setQuizModalOpen(true)}
-                className="px-3.5 py-2 rounded-2xl bg-pink-50 dark:bg-pink-950/40 hover:bg-pink-100 border border-pink-200 dark:border-pink-800 text-[#E11D48] dark:text-pink-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all"
+                className="px-3.5 py-2.5 rounded-2xl bg-[#BAE6FD] hover:bg-[#7dd3fc] border-2 border-[#1E293B] text-[#0F172A] text-xs font-fun font-bold shadow-[3px_3px_0px_#1E293B] hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer transition-all"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#FF6B95]" />
+                <Sparkles className="w-3.5 h-3.5" />
                 <span>Kuis Paket</span>
               </button>
             </div>
@@ -300,7 +294,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           {/* Right: Official Brand Visual Banner Card */}
           <div className="lg:col-span-5">
             <Tilt3D maxTilt={4} className="rounded-2xl">
-              <div className="relative overflow-hidden rounded-2xl border border-pink-200/90 dark:border-slate-700 shadow-md bg-[#FFF5F8]">
+              <div className="relative overflow-hidden rounded-2xl border-2 border-[#1E293B] shadow-[4px_4px_0px_#FF6B95] bg-[#FFF5F8]">
                 <img
                   src="/images/aiyselle-banner.jpg"
                   alt="Aiyselle Store — @fairyiellea"
