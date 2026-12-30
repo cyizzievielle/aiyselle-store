@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from '@/components/ui/Navbar';
 import AuthModal from '@/components/customer/AuthModal';
 import ProfileModal from '@/components/customer/ProfileModal';
@@ -20,9 +21,25 @@ import {
   CreditCard,
   ShoppingBag,
   Image as ImageIcon,
+  Plus,
+  Trash2,
 } from 'lucide-react';
 
-const STYLE_OPTIONS = ['Pastel Lucu', 'Dark', 'Minimalis'] as const;
+const STYLE_OPTIONS = [
+  'Pastel Lucu',
+  'Coquette Ribbon',
+  'Matcha Aesthetic',
+  'Dark Cute',
+  'Minimalis',
+] as const;
+
+const COLOR_PRESETS = [
+  { label: '🌸 Strawberry Milk', primary: '#FF6B95', accent: '#4E7C59', extra: '#FFFDF9' },
+  { label: '🍵 Matcha Cream', primary: '#4E7C59', accent: '#FF8FAB', extra: '#F7FAF7' },
+  { label: '🎀 Coquette Pink', primary: '#EC4899', accent: '#F472B6', extra: '#FFF5F8' },
+  { label: '🌙 Midnight Cute', primary: '#A855F7', accent: '#EC4899', extra: '#0F172A' },
+] as const;
+
 const PAYMENT_OPTIONS = [
   'QRIS',
   'DANA',
@@ -51,6 +68,9 @@ const FREE_HOST_OPTIONS = [
   '.up.railway.app',
   '.surge.sh',
   '.fly.dev',
+  '.glitch.me',
+  '.replit.app',
+  '.carrd.co',
 ] as const;
 const DOMAIN_ADDON_OPTIONS = [
   'Tidak pakai dulu',
@@ -58,8 +78,21 @@ const DOMAIN_ADDON_OPTIONS = [
   '.my.id',
   '.web.id',
   '.biz.id',
+  '.com',
+  '.id',
+  '.xyz',
+  '.store',
+  '.shop',
   'Custom lain',
 ] as const;
+
+interface ProductRowItem {
+  id: string;
+  name: string;
+  typeDuration: string;
+  price: string;
+  cost: string;
+}
 
 export default function OrderWebsitePage() {
   const [noticeOpen, setNoticeOpen] = useState(false);
@@ -88,6 +121,11 @@ export default function OrderWebsitePage() {
   // Produk & Pricelist
   const [categories, setCategories] = useState('Streaming, Musik, AI, Editing');
   const [productList, setProductList] = useState('');
+  const [productRows, setProductRows] = useState<ProductRowItem[]>([]);
+  const [draftAppName, setDraftAppName] = useState('');
+  const [draftTypeDuration, setDraftTypeDuration] = useState('');
+  const [draftPrice, setDraftPrice] = useState('');
+  const [draftCost, setDraftCost] = useState('');
   const [promoCode, setPromoCode] = useState('HEMAT10');
   const [warrantyTerms, setWarrantyTerms] = useState('Full Garansi Replace 100% sesuai S&K');
 
@@ -110,6 +148,52 @@ export default function OrderWebsitePage() {
     );
   };
 
+  const handleAddProductRow = () => {
+    if (!draftAppName.trim() || !draftPrice.trim()) return;
+    setProductRows((prev) => [
+      ...prev,
+      {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        name: draftAppName.trim(),
+        typeDuration: draftTypeDuration.trim() || '1 Bulan',
+        price: draftPrice.trim(),
+        cost: draftCost.trim(),
+      },
+    ]);
+    setDraftAppName('');
+    setDraftTypeDuration('');
+    setDraftPrice('');
+    setDraftCost('');
+  };
+
+  const handleRemoveProductRow = (id: string) => {
+    setProductRows((prev) => prev.filter((r) => r.id !== id));
+  };
+
+  const completionPercent = useMemo(() => {
+    const checks = [
+      Boolean(storeName.trim()),
+      Boolean(tagline.trim()),
+      Boolean(whatsapp.trim()),
+      Boolean(categories.trim()),
+      Boolean(productRows.length > 0 || productList.trim()),
+      selectedPayments.length > 0,
+      Boolean(freeSubdomainName.trim() || customDomainName.trim()),
+    ];
+    const doneCount = checks.filter(Boolean).length;
+    return Math.round((doneCount / checks.length) * 100);
+  }, [
+    storeName,
+    tagline,
+    whatsapp,
+    categories,
+    productRows.length,
+    productList,
+    selectedPayments.length,
+    freeSubdomainName,
+    customDomainName,
+  ]);
+
   const formattedForm = useMemo(() => {
     const freeLink = freeSubdomainName.trim()
       ? `${freeSubdomainName.trim().toLowerCase().replace(/[^a-z0-9-]/g, '')}${freeHostSuffix}`
@@ -126,6 +210,18 @@ export default function OrderWebsitePage() {
       selectedPayments.length > 0
         ? `${selectedPayments.join(', ')}${paymentDetail.trim() ? ` (${paymentDetail.trim()})` : ''}`
         : paymentDetail.trim() || '-';
+
+    const rowLines = productRows.map(
+      (r) => `    • ${r.name} | ${r.typeDuration} | ${r.price}${r.cost ? ` | modal ${r.cost}` : ''}`
+    );
+    const textLines = productList.trim()
+      ? productList
+          .trim()
+          .split('\n')
+          .map((l) => `    • ${l}`)
+      : [];
+    const combinedProducts = [...rowLines, ...textLines];
+    const productSectionText = combinedProducts.length > 0 ? combinedProducts.join('\n') : '    -';
 
     return [
       '˚₊‧꒰ა (๑\'ᵕ\'๑)⸝* 𝐅𝐎𝐑𝐌 𝐃𝐀𝐓𝐀 𝐂𝐔𝐒𝐓𝐎𝐌 𝐖𝐄𝐁𝐒𝐈𝐓𝐄 𝐒𝐓𝐎𝐑𝐄 ໒꒱‧₊˚ 🎀🕊️',
@@ -152,7 +248,7 @@ export default function OrderWebsitePage() {
       '',
       '  ♡ 𝗽𝗿𝗼𝗱𝘂𝗸 & 𝗽𝗿𝗶𝗰𝗲𝗹𝗶𝘀𝘁 🛍️',
       `  ⊹ kategori          : ${categories.trim() || '-'}`,
-      `  ⊹ list produk       :\n${productList.trim() ? productList.trim().split('\n').map((l) => `    • ${l}`).join('\n') : '    -'}`,
+      `  ⊹ list produk       :\n${productSectionText}`,
       `  ⊹ kode promo        : ${promoCode.trim() || 'tidak ada'}`,
       `  ⊹ ketentuan garansi : ${warrantyTerms.trim() || '-'}`,
       '',
@@ -185,6 +281,7 @@ export default function OrderWebsitePage() {
     instagram,
     categories,
     productList,
+    productRows,
     promoCode,
     warrantyTerms,
     selectedPayments,
@@ -367,6 +464,27 @@ export default function OrderWebsitePage() {
                 </div>
               </div>
 
+              {/* Preset Palet Lucu */}
+              <div className="flex flex-wrap items-center gap-1.5">
+                {COLOR_PRESETS.map((preset) => (
+                  <motion.button
+                    key={preset.label}
+                    type="button"
+                    whileHover={{ y: -1.5 }}
+                    whileTap={{ scale: 0.96 }}
+                    onClick={() => {
+                      setPrimaryColor(preset.primary);
+                      setAccentColor(preset.accent);
+                      setExtraColor(preset.extra);
+                    }}
+                    className="px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 hover:bg-pink-50 border border-pink-200 dark:border-slate-700 text-[10.5px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  >
+                    <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: preset.primary }} />
+                    <span>{preset.label}</span>
+                  </motion.button>
+                ))}
+              </div>
+
               <div className="grid grid-cols-3 gap-3">
                 <div>
                   <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
@@ -546,12 +664,13 @@ export default function OrderWebsitePage() {
               </div>
 
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2">
                   <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300">
                     List Produk (nama app | jenis &amp; durasi | harga jual | modal *opsional)
                   </label>
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <button
+                    <motion.button
+                      whileTap={{ scale: 0.95 }}
                       type="button"
                       onClick={() =>
                         setProductList(
@@ -561,29 +680,110 @@ export default function OrderWebsitePage() {
                       className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 border border-slate-300 dark:border-slate-700 text-[10px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
                     >
                       + Contoh Format
-                    </button>
-                    <button
+                    </motion.button>
+                    <motion.button
+                      whileTap={{ scale: 0.95 }}
                       type="button"
                       onClick={() => setProductList('Pakai katalog default (sesuaikan harga jual nanti)')}
                       className="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-slate-800 hover:bg-amber-100 border border-amber-200 dark:border-slate-700 text-[10px] font-bold text-amber-800 dark:text-amber-300 cursor-pointer"
                     >
                       Pakai Katalog Default
-                    </button>
-                    <button
+                    </motion.button>
+                    <motion.button
+                      whileTap={{ scale: 0.95 }}
                       type="button"
                       onClick={() => setProductList('Kirim terpisah via chat WA')}
                       className="px-2 py-0.5 rounded-full bg-pink-50 dark:bg-slate-800 hover:bg-pink-100 border border-pink-200 dark:border-slate-700 text-[10px] font-bold text-[#FF6B95] cursor-pointer"
                     >
                       Kirim terpisah via WA
-                    </button>
-                    <button
+                    </motion.button>
+                    <motion.button
+                      whileTap={{ scale: 0.95 }}
                       type="button"
                       onClick={() => setProductList('Link pricelist: https://')}
                       className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-slate-800 hover:bg-emerald-100 border border-emerald-200 dark:border-slate-700 text-[10px] font-bold text-[#4E7C59] cursor-pointer"
                     >
                       + Link pricelist
-                    </button>
+                    </motion.button>
                   </div>
+                </div>
+
+                {/* Interactive Row Builder */}
+                <div className="p-3 rounded-2xl bg-pink-50/60 dark:bg-slate-800/70 border border-pink-200 dark:border-slate-700 space-y-2 mb-2.5">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                    <input
+                      type="text"
+                      value={draftAppName}
+                      onChange={(e) => setDraftAppName(e.target.value)}
+                      placeholder="Nama App (cth: Netflix)"
+                      className="px-2.5 py-1.5 rounded-xl border border-pink-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-[11px] font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                    <input
+                      type="text"
+                      value={draftTypeDuration}
+                      onChange={(e) => setDraftTypeDuration(e.target.value)}
+                      placeholder="Jenis & Durasi"
+                      className="px-2.5 py-1.5 rounded-xl border border-pink-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-[11px] font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                    <input
+                      type="text"
+                      value={draftPrice}
+                      onChange={(e) => setDraftPrice(e.target.value)}
+                      placeholder="Harga Jual (25.000)"
+                      className="px-2.5 py-1.5 rounded-xl border border-pink-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-[11px] font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                    <div className="flex items-center gap-1">
+                      <input
+                        type="text"
+                        value={draftCost}
+                        onChange={(e) => setDraftCost(e.target.value)}
+                        placeholder="Modal*"
+                        className="w-full px-2 py-1.5 rounded-xl border border-pink-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-[11px] font-semibold outline-none focus:border-[#FF6B95]"
+                      />
+                      <motion.button
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.92 }}
+                        type="button"
+                        onClick={handleAddProductRow}
+                        title="Tambah ke List"
+                        className="px-2.5 py-1.5 rounded-xl bg-[#FF6B95] hover:bg-[#ff5583] text-white text-[11px] font-black flex items-center gap-0.5 cursor-pointer shrink-0 shadow-xs"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>Add</span>
+                      </motion.button>
+                    </div>
+                  </div>
+
+                  <AnimatePresence initial={false}>
+                    {productRows.length > 0 && (
+                      <div className="space-y-1 pt-1">
+                        {productRows.map((row) => (
+                          <motion.div
+                            key={row.id}
+                            initial={{ opacity: 0, y: -6, scale: 0.97 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, x: 12, scale: 0.95 }}
+                            transition={{ duration: 0.18 }}
+                            className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-pink-200 dark:border-slate-700 text-[11px]"
+                          >
+                            <span className="font-semibold truncate">
+                              <strong className="text-[#FF6B95]">{row.name}</strong> • {row.typeDuration} •{' '}
+                              <span className="text-[#4E7C59] font-bold">{row.price}</span>
+                              {row.cost && <span className="text-slate-400"> (modal {row.cost})</span>}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveProductRow(row.id)}
+                              className="text-rose-500 hover:text-rose-700 cursor-pointer shrink-0 p-0.5"
+                              aria-label="Hapus item"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </motion.div>
+                        ))}
+                      </div>
+                    )}
+                  </AnimatePresence>
                 </div>
                 <textarea
                   rows={4}
@@ -783,38 +983,67 @@ export default function OrderWebsitePage() {
 
           {/* Right Column: Live Formatted Preview & Submit */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
-            <div className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFFDFE] to-pink-50/50 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[5px_5px_0px_#4E7C59] space-y-3.5">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35 }}
+              className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFFDFE] to-pink-50/50 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[5px_5px_0px_#4E7C59] space-y-3.5"
+            >
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <h3 className="font-fun font-bold text-sm text-[#0F172A] dark:text-white">
                     ✨ Preview Format Form
                   </h3>
                   <p className="text-[10.5px] text-slate-500 font-semibold">
-                    ૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა otomatis rapi &amp; siap kirim!
+                    {completionPercent >= 85
+                      ? '🎀✨ lengkap! siap kirim ke Min-Aiy!'
+                      : completionPercent >= 45
+                      ? '૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა hampir beres, lanjutin yaa~'
+                      : '૮₍ ˶• ᴗ •˶ ₎ა yuk isi pelan-pelan~'}
                   </p>
                 </div>
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.94 }}
                   type="button"
                   onClick={handleCopyForm}
-                  className="px-3 py-1.5 rounded-xl bg-pink-50 dark:bg-slate-800 hover:bg-pink-100 border border-pink-300 dark:border-slate-600 text-[11px] font-black text-[#FF6B95] flex items-center gap-1 cursor-pointer transition-all hover:scale-105 active:scale-95"
+                  className="px-3 py-1.5 rounded-xl bg-pink-50 dark:bg-slate-800 hover:bg-pink-100 border border-pink-300 dark:border-slate-600 text-[11px] font-black text-[#FF6B95] flex items-center gap-1 cursor-pointer"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? 'Tersalin ✓' : 'Salin Teks'}</span>
-                </button>
+                </motion.button>
               </div>
 
-              <pre className="p-3.5 rounded-2xl bg-[#FFFDF9] dark:bg-slate-950 border-2 border-pink-100 dark:border-slate-800 text-[11px] font-sans whitespace-pre-wrap leading-relaxed text-slate-700 dark:text-slate-200 max-h-[420px] overflow-y-auto shadow-inner">
+              {/* Animated Progress Bar */}
+              <div className="space-y-1">
+                <div className="flex items-center justify-between text-[10px] font-black text-slate-500">
+                  <span>Kelengkapan Data</span>
+                  <span className="text-[#FF6B95]">{completionPercent}%</span>
+                </div>
+                <div className="h-2 w-full rounded-full bg-pink-100 dark:bg-slate-800 overflow-hidden border border-pink-200 dark:border-slate-700">
+                  <motion.div
+                    className="h-full rounded-full bg-gradient-to-r from-[#FF6B95] to-[#4E7C59]"
+                    initial={{ width: 0 }}
+                    animate={{ width: `${completionPercent}%` }}
+                    transition={{ type: 'spring', stiffness: 120, damping: 18 }}
+                  />
+                </div>
+              </div>
+
+              <pre className="p-3.5 rounded-2xl bg-[#FFFDF9] dark:bg-slate-950 border-2 border-pink-100 dark:border-slate-800 text-[11px] font-sans whitespace-pre-wrap leading-relaxed text-slate-700 dark:text-slate-200 max-h-[380px] overflow-y-auto shadow-inner">
                 {formattedForm}
               </pre>
 
-              <button
+              <motion.button
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
                 type="submit"
-                className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#25D366] to-[#1fb857] hover:brightness-105 text-white font-fun font-bold text-xs sm:text-sm border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] hover:-translate-y-0.5 active:translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer transition-all"
+                className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#25D366] to-[#1fb857] hover:brightness-105 text-white font-fun font-bold text-xs sm:text-sm border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>Kirim Form ke WhatsApp Admin 💌</span>
-              </button>
-            </div>
+              </motion.button>
+            </motion.div>
           </div>
         </form>
       </main>
