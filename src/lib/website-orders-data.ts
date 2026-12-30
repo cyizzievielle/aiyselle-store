@@ -1,5 +1,19 @@
 export type WebsiteOrderStatus = 'queued' | 'building' | 'preview' | 'live';
 
+export interface WebsitePricelistFile {
+  name: string;
+  url: string;
+  size?: number;
+  type?: string;
+}
+
+export interface WebsitePricelistItem {
+  app: string;
+  variant: string;
+  price: string;
+  modal?: string;
+}
+
 export interface WebsiteOrder {
   id: string;
   webType: 'store' | 'birthday' | 'undangan' | 'custom';
@@ -8,6 +22,12 @@ export interface WebsiteOrder {
   onlineHours: string;
   logoNote: string;
   bannerNote: string;
+  logoUrl?: string;
+  bannerUrl?: string;
+  paymentProofUrl?: string;
+  price?: number;
+  pricelistFiles?: WebsitePricelistFile[];
+  pricelistItems?: WebsitePricelistItem[];
   colors: string;
   style: string;
   specialRequest: string;

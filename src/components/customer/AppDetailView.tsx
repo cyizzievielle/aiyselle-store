@@ -75,6 +75,15 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
 
     const list: string[] = [];
 
+    if (cat === 'Website') {
+      return [
+        'Desain Custom Estetik & Responsif (HP & PC)',
+        'Bisa Request Warna, Tema & Fitur Sesuai Keinginan',
+        'Gratis Setup Deploy (.pages.dev / .vercel.app)',
+        'Include Revisi Ringan & Bantuan Sampai Live',
+      ];
+    }
+
     // Profile & device rule (PIN is strictly for Netflix only)
     if (isNetflix) {
       if (isPrivate) {

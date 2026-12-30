@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Order } from './types';
+import type { WebsiteOrder } from './website-orders-data';
 
 const rawUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseUrl = rawUrl.replace(/\/rest\/v1\/?$/, '').replace(/\/$/, '');
@@ -239,4 +240,192 @@ export async function insertSupabaseCustomerAccount(account: {
   const { error } = await supabase.from('customer_accounts').insert([account]);
   if (error) return { ok: false, error: error.message };
   return { ok: true };
+}
+
+/**
+ * Upload asset order website (Logo Profile, Banner, PDF/Word Pricelist, Bukti Transfer) ke Supabase Storage
+ * dengan fallback ke DataURL (jika file <= 2MB dan storage belum siap)
+ */
+export async function uploadWebsiteAssetToSupabase(
+  orderId: string,
+  folder: 'logo' | 'banner' | 'pricelist' | 'proof',
+  file: File
+): Promise<{ url?: string; error?: string }> {
+  const readAsDataUrl = (): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('Gagal membaca file'));
+      reader.readAsDataURL(file);
+    });
+
+  if (supabase) {
+    try {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const filePath = `website-orders/${orderId}/${folder}_${Date.now()}_${safeName}`;
+      const { error: uploadError } = await supabase.storage
+        .from('payment-proofs')
+        .upload(filePath, file, {
+          cacheControl: '3600',
+          upsert: true,
+        });
+
+      if (!uploadError) {
+        const { data: publicData } = supabase.storage
+          .from('payment-proofs')
+          .getPublicUrl(filePath);
+        if (publicData?.publicUrl) {
+          return { url: publicData.publicUrl };
+        }
+      }
+    } catch {
+      // fall through to DataURL fallback
+    }
+  }
+
+  if (file.size <= 2 * 1024 * 1024) {
+    try {
+      const dataUrl = await readAsDataUrl();
+      return { url: dataUrl };
+    } catch (err: unknown) {
+      return { error: err instanceof Error ? err.message : 'Gagal membaca file' };
+    }
+  }
+
+  return { error: 'Ukuran file maksimal 2MB jika Supabase Storage belum aktif.' };
+}
+
+/**
+ * Simpan / perbarui WebsiteOrder ke Supabase (tabel website_orders, atau fallback ke tabel orders)
+ */
+export async function upsertSupabaseWebsiteOrder(order: WebsiteOrder): Promise<boolean> {
+  if (!supabase) return false;
+
+  try {
+    const { error: webErr } = await supabase.from('website_orders').upsert(
+      {
+        id: order.id,
+        store_name: order.storeName,
+        web_type: order.webType,
+        status: order.status,
+        price: order.price || 90000,
+        payload: order,
+        created_at: order.createdAt,
+      },
+      { onConflict: 'id' }
+    );
+    if (!webErr) return true;
+  } catch {
+    // fallback to orders table
+  }
+
+  try {
+    const { error: orderErr } = await supabase.from('orders').upsert(
+      {
+        id: order.id,
+        customer_id: 'WEB-ORDER',
+        customer_name: order.storeName,
+        customer_wa: order.whatsapp || '-',
+        product: 'WEBSITE_ORDER',
+        duration: order.webType,
+        amount: order.price || 90000,
+        status: order.status === 'live' ? 'done' : order.status === 'building' ? 'processing' : 'new',
+        payment_method: 'QRIS',
+        payment_proof_url: order.paymentProofUrl || null,
+        account_rules: JSON.stringify(order),
+        created_at: order.createdAt,
+      },
+      { onConflict: 'id' }
+    );
+    return !orderErr;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Ambil 1 WebsiteOrder dari Supabase berdasarkan ID Invoice (cth: WEB-011)
+ */
+export async function fetchSupabaseWebsiteOrderById(id: string): Promise<WebsiteOrder | null> {
+  if (!supabase) return null;
+  const cleanId = id.trim().toUpperCase();
+
+  try {
+    const { data, error } = await supabase
+      .from('website_orders')
+      .select('payload')
+      .eq('id', cleanId)
+      .maybeSingle();
+    if (!error && data?.payload) {
+      return data.payload as WebsiteOrder;
+    }
+  } catch {
+    // fallback
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from('orders')
+      .select('account_rules, payment_proof_url')
+      .eq('id', cleanId)
+      .eq('product', 'WEBSITE_ORDER')
+      .maybeSingle();
+    if (!error && data?.account_rules) {
+      const parsed = JSON.parse(data.account_rules) as WebsiteOrder;
+      if (data.payment_proof_url && !parsed.paymentProofUrl) {
+        parsed.paymentProofUrl = data.payment_proof_url;
+      }
+      return parsed;
+    }
+  } catch {
+    // ignore
+  }
+
+  return null;
+}
+
+/**
+ * Ambil seluruh WebsiteOrder dari Supabase
+ */
+export async function fetchSupabaseWebsiteOrders(): Promise<WebsiteOrder[]> {
+  if (!supabase) return [];
+
+  try {
+    const { data, error } = await supabase
+      .from('website_orders')
+      .select('payload')
+      .order('created_at', { ascending: false });
+    if (!error && data && data.length > 0) {
+      return data.map((r) => r.payload as WebsiteOrder).filter(Boolean);
+    }
+  } catch {
+    // fallback
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from('orders')
+      .select('account_rules, payment_proof_url')
+      .eq('product', 'WEBSITE_ORDER')
+      .order('created_at', { ascending: false });
+    if (!error && data) {
+      return data
+        .map((r) => {
+          try {
+            const parsed = JSON.parse(r.account_rules) as WebsiteOrder;
+            if (r.payment_proof_url && !parsed.paymentProofUrl) {
+              parsed.paymentProofUrl = r.payment_proof_url;
+            }
+            return parsed;
+          } catch {
+            return null;
+          }
+        })
+        .filter((x): x is WebsiteOrder => Boolean(x));
+    }
+  } catch {
+    // ignore
+  }
+
+  return [];
 }

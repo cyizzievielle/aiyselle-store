@@ -17,7 +17,14 @@ import {
   sortWebsiteOrders,
   WebsiteOrder,
   WebsiteOrderStatus,
+  WebsitePricelistFile,
+  WebsitePricelistItem,
 } from '@/lib/website-orders-data';
+import {
+  fetchSupabaseWebsiteOrders,
+  uploadWebsiteAssetToSupabase,
+  upsertSupabaseWebsiteOrder,
+} from '@/lib/supabase';
 import {
   ArrowLeft,
   Check,
@@ -33,6 +40,8 @@ import {
   Image as ImageIcon,
   Plus,
   Trash2,
+  FileText,
+  Upload,
   Search,
   ExternalLink,
 } from 'lucide-react';
@@ -322,6 +331,12 @@ export default function OrderWebsitePage() {
   const [extraLink, setExtraLink] = useState('');
   const [selectedWebPrice, setSelectedWebPrice] = useState<number>(90000);
   const [showInvoiceQris, setShowInvoiceQris] = useState(false);
+  const [logoUrl, setLogoUrl] = useState('');
+  const [bannerUrl, setBannerUrl] = useState('');
+  const [paymentProofUrl, setPaymentProofUrl] = useState('');
+  const [pricelistFiles, setPricelistFiles] = useState<WebsitePricelistFile[]>([]);
+  const [uploadingField, setUploadingField] = useState<string>('');
+  const [copiedInvoiceLink, setCopiedInvoiceLink] = useState(false);
 
   const togglePayment = (method: string) => {
     setSelectedPayments((prev) =>
@@ -698,8 +713,100 @@ export default function OrderWebsitePage() {
     setTimeout(() => setCopied(false), 2200);
   };
 
+  useEffect(() => {
+    let active = true;
+    fetchSupabaseWebsiteOrders().then((remote) => {
+      if (!active || remote.length === 0) return;
+      setWebsiteOrders((prev) => {
+        const byId = new Map<string, WebsiteOrder>();
+        prev.forEach((o) => byId.set(o.id, o));
+        remote.forEach((o) => byId.set(o.id, o));
+        const merged = Array.from(byId.values());
+        saveWebsiteOrders(merged);
+        return merged;
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const parsedPricelistItems = useMemo<WebsitePricelistItem[]>(() => {
+    if (productRows.length > 0) {
+      return productRows.map((r) => ({
+        app: r.name,
+        variant: r.typeDuration,
+        price: r.price,
+        modal: r.cost || '',
+      }));
+    }
+    if (!productList.trim()) return [];
+    return productList
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l && l.includes('|'))
+      .map((l) => {
+        const parts = l.replace(/^[•\-\*]\s*/, '').split('|').map((s) => s.trim());
+        return {
+          app: parts[0] || '',
+          variant: parts[1] || '-',
+          price: parts[2] || '-',
+          modal: parts[3] || '',
+        };
+      })
+      .filter((item) => item.app);
+  }, [productRows, productList]);
+
+  const draftInvoiceId = useMemo(
+    () => lastSavedOrderId || `WEB-${String(websiteOrders.length + 1).padStart(3, '0')}`,
+    [lastSavedOrderId, websiteOrders.length]
+  );
+
+  const handleUploadImageAsset = async (
+    folder: 'logo' | 'banner' | 'proof',
+    file?: File
+  ) => {
+    if (!file) return;
+    setUploadingField(folder);
+    const res = await uploadWebsiteAssetToSupabase(draftInvoiceId, folder, file);
+    if (res.url) {
+      if (folder === 'logo') {
+        setLogoUrl(res.url);
+        setLogoNote(`Terlampir di invoice (${file.name})`);
+      } else if (folder === 'banner') {
+        setBannerUrl(res.url);
+        setBannerNote(`Terlampir di invoice (${file.name})`);
+      } else {
+        setPaymentProofUrl(res.url);
+      }
+    }
+    setUploadingField('');
+  };
+
+  const handleUploadPricelistFiles = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
+    setUploadingField('pricelist');
+    const uploaded: WebsitePricelistFile[] = [];
+    for (const file of files) {
+      const res = await uploadWebsiteAssetToSupabase(draftInvoiceId, 'pricelist', file);
+      if (res.url) {
+        uploaded.push({
+          name: file.name,
+          url: res.url,
+          size: file.size,
+          type: file.type,
+        });
+      }
+    }
+    if (uploaded.length > 0) {
+      setPricelistFiles((prev) => [...prev, ...uploaded]);
+    }
+    setUploadingField('');
+  };
+
   const saveCurrentOrderToWeb = (): string => {
-    const newId = `WEB-${String(websiteOrders.length + 1).padStart(3, '0')}`;
+    const newId = lastSavedOrderId || `WEB-${String(websiteOrders.length + 1).padStart(3, '0')}`;
     const resolvedName =
       webType === 'store'
         ? storeName.trim() || 'Custom Store'
@@ -730,6 +837,12 @@ export default function OrderWebsitePage() {
       onlineHours: onlineHours.trim() || '-',
       logoNote: logoNote.trim() || '-',
       bannerNote: bannerNote.trim() || '-',
+      logoUrl: logoUrl || undefined,
+      bannerUrl: bannerUrl || undefined,
+      paymentProofUrl: paymentProofUrl || undefined,
+      price: selectedWebPrice,
+      pricelistFiles: pricelistFiles.length > 0 ? pricelistFiles : undefined,
+      pricelistItems: parsedPricelistItems.length > 0 ? parsedPricelistItems : undefined,
       colors: `${primaryColor}, ${accentColor}, ${extraColor}`,
       style: viewStyle,
       specialRequest: specialRequest.trim() || '-',
@@ -757,10 +870,13 @@ export default function OrderWebsitePage() {
       rawForm: formattedForm,
     };
 
-    const updated = [newOrder, ...websiteOrders];
+    const updated = websiteOrders.some((o) => o.id === newId)
+      ? websiteOrders.map((o) => (o.id === newId ? newOrder : o))
+      : [newOrder, ...websiteOrders];
     setWebsiteOrders(updated);
     saveWebsiteOrders(updated);
     setLastSavedOrderId(newId);
+    upsertSupabaseWebsiteOrder(newOrder);
     return newId;
   };
 
@@ -780,8 +896,13 @@ export default function OrderWebsitePage() {
 
   const handleSendWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
-    saveCurrentOrderToWeb();
-    const url = `https://wa.me/6285175312601?text=${encodeURIComponent(formattedForm)}`;
+    const savedId = saveCurrentOrderToWeb();
+    const invoiceUrl =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}/order-website/${savedId}`
+        : `https://aiyselle.my.id/order-website/${savedId}`;
+    const msg = `${formattedForm}\n\n💳 *INVOICE #${savedId}* · Paket Rp ${selectedWebPrice.toLocaleString('id-ID')}\n🔗 *Link Invoice (Logo/Pricelist/Bukti):* ${invoiceUrl}`;
+    const url = `https://wa.me/6285175312601?text=${encodeURIComponent(msg)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
@@ -1450,34 +1571,73 @@ export default function OrderWebsitePage() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                    Logo Profil (Link / Info Kirim Gambar)
+                <div className="space-y-1.5">
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                    Logo / Foto Profil (Upload Gambar atau Link)
                   </label>
-                  <input
-                    type="text"
-                    value={logoNote}
-                    onChange={(e) => setLogoNote(e.target.value)}
-                    placeholder="Kirim gambar via chat WA / link"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
-                  />
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={logoNote}
+                      onChange={(e) => setLogoNote(e.target.value)}
+                      placeholder="Link gambar / catatan"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                    <label className="px-3 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-300 text-[#FF6B95] text-[11px] font-black cursor-pointer shrink-0 inline-flex items-center gap-1">
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>{uploadingField === 'logo' ? '...' : 'Upload'}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => handleUploadImageAsset('logo', e.target.files?.[0])}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+                  {logoUrl && (
+                    <div className="flex items-center gap-2 p-2 rounded-xl bg-emerald-50 border border-emerald-200">
+                      <img src={logoUrl} alt="Logo preview" className="w-9 h-9 rounded-lg object-cover border border-slate-300 bg-white" />
+                      <span className="text-[10.5px] font-bold text-emerald-800 flex-1">Logo tersimpan di invoice ✓</span>
+                      <button type="button" onClick={() => setLogoUrl('')} className="text-[10px] font-bold text-rose-500 cursor-pointer">Hapus</button>
+                    </div>
+                  )}
                 </div>
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                    Banner Toko (Link / Info Kirim Gambar)
+
+                <div className="space-y-1.5">
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                    Banner Toko (Upload Gambar atau Link)
                   </label>
-                  <input
-                    type="text"
-                    value={bannerNote}
-                    onChange={(e) => setBannerNote(e.target.value)}
-                    placeholder="Kirim gambar via chat WA / link"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
-                  />
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={bannerNote}
+                      onChange={(e) => setBannerNote(e.target.value)}
+                      placeholder="Link banner / catatan"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                    <label className="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-[#2D6A4F] text-[11px] font-black cursor-pointer shrink-0 inline-flex items-center gap-1">
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>{uploadingField === 'banner' ? '...' : 'Upload'}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => handleUploadImageAsset('banner', e.target.files?.[0])}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+                  {bannerUrl && (
+                    <div className="flex items-center gap-2 p-2 rounded-xl bg-emerald-50 border border-emerald-200">
+                      <img src={bannerUrl} alt="Banner preview" className="w-14 h-9 rounded-lg object-cover border border-slate-300 bg-white" />
+                      <span className="text-[10.5px] font-bold text-emerald-800 flex-1">Banner tersimpan di invoice ✓</span>
+                      <button type="button" onClick={() => setBannerUrl('')} className="text-[10px] font-bold text-rose-500 cursor-pointer">Hapus</button>
+                    </div>
+                  )}
                 </div>
               </div>
               <p className="text-[10.5px] text-slate-500 flex items-center gap-1">
                 <ImageIcon className="w-3.5 h-3.5 text-[#FF6B95]" />
-                <span>File gambar logo &amp; banner bisa langsung kamu lampirkan di chat WhatsApp setelah klik kirim.</span>
+                <span>Upload foto profile/logo &amp; banner langsung di sini agar otomatis muncul di Link Invoice kamu.</span>
               </p>
             </section>
             )}
@@ -1829,8 +1989,80 @@ export default function OrderWebsitePage() {
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono font-medium outline-none focus:border-[#FF6B95]"
                 />
                 <p className="text-[10.5px] text-slate-500 mt-1">
-                  Format: <span className="font-mono font-semibold">nama app | jenis &amp; durasi | harga jual | modal</span> — atau boleh kirim terpisah di chat WA / cantumkan link pricelist.
+                  Format: <span className="font-mono font-semibold">nama app | jenis &amp; durasi | harga jual | modal</span> — paste banyak baris sekaligus akan otomatis jadi tabel rapi di invoice!
                 </p>
+
+                {/* Live Parsed Table Preview for Bulk Pricelist */}
+                {parsedPricelistItems.length > 0 && (
+                  <div className="mt-2 rounded-2xl border border-pink-200 dark:border-slate-700 overflow-hidden bg-white dark:bg-slate-900">
+                    <div className="px-3 py-1.5 bg-pink-50 dark:bg-slate-800 text-[10.5px] font-black text-[#FF6B95] flex items-center justify-between">
+                      <span>📋 Preview Tabel Pricelist ({parsedPricelistItems.length} Produk)</span>
+                    </div>
+                    <div className="max-h-40 overflow-y-auto overflow-x-auto">
+                      <table className="w-full text-left text-[11px]">
+                        <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 font-bold">
+                          <tr>
+                            <th className="py-1.5 px-2.5">App</th>
+                            <th className="py-1.5 px-2.5">Jenis &amp; Durasi</th>
+                            <th className="py-1.5 px-2.5">Harga</th>
+                            <th className="py-1.5 px-2.5">Modal</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                          {parsedPricelistItems.map((it, idx) => (
+                            <tr key={`${it.app}-${idx}`}>
+                              <td className="py-1 px-2.5 font-bold">{it.app}</td>
+                              <td className="py-1 px-2.5">{it.variant}</td>
+                              <td className="py-1 px-2.5 font-mono font-bold text-[#E11D48]">{it.price}</td>
+                              <td className="py-1 px-2.5 font-mono text-slate-400">{it.modal || '-'}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+
+                {/* Upload File Pricelist (PDF / Word / Excel / Gambar) */}
+                <div className="mt-3 p-3 rounded-2xl bg-emerald-50/60 dark:bg-slate-800/60 border border-dashed border-emerald-300 dark:border-slate-700 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="text-[11px] font-bold text-[#2D6A4F] dark:text-emerald-300 flex items-center gap-1.5">
+                      <FileText className="w-3.5 h-3.5" />
+                      <span>Punya file pricelist? Upload PDF / Word / Excel / Gambar</span>
+                    </div>
+                    <label className="px-3 py-1.5 rounded-xl bg-[#74B483] hover:bg-[#62a371] text-white text-[11px] font-black cursor-pointer inline-flex items-center gap-1">
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>{uploadingField === 'pricelist' ? 'Mengunggah...' : '+ Upload File'}</span>
+                      <input
+                        type="file"
+                        multiple
+                        accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,image/*"
+                        onChange={handleUploadPricelistFiles}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+                  {pricelistFiles.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {pricelistFiles.map((f, idx) => (
+                        <div
+                          key={`${f.name}-${idx}`}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 text-[11px] font-bold"
+                        >
+                          <FileText className="w-3 h-3 text-[#FF6B95]" />
+                          <span className="max-w-[160px] truncate">{f.name}</span>
+                          <button
+                            type="button"
+                            onClick={() => setPricelistFiles((prev) => prev.filter((_, i) => i !== idx))}
+                            className="text-rose-500 hover:text-rose-700 cursor-pointer ml-1"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2212,6 +2444,54 @@ export default function OrderWebsitePage() {
                     </div>
                   </div>
 
+                  {/* Upload Bukti Transfer & Link Invoice */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-950 border border-pink-200 dark:border-slate-700 text-[11px]">
+                      <span className="font-mono font-bold text-[#FF6B95] truncate">
+                        /order-website/{lastSavedOrderId || draftInvoiceId}
+                      </span>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const id = lastSavedOrderId || saveCurrentOrderToWeb();
+                            const url = `${window.location.origin}/order-website/${id}`;
+                            navigator.clipboard.writeText(url);
+                            setCopiedInvoiceLink(true);
+                            setTimeout(() => setCopiedInvoiceLink(false), 2000);
+                          }}
+                          className="px-2 py-1 rounded-lg bg-pink-50 border border-pink-300 text-[#FF6B95] font-black cursor-pointer"
+                        >
+                          {copiedInvoiceLink ? 'Tersalin ✓' : 'Salin Link'}
+                        </button>
+                        <Link
+                          href={`/order-website/${lastSavedOrderId || draftInvoiceId}`}
+                          className="px-2 py-1 rounded-lg bg-[#74B483] text-white font-black inline-flex items-center gap-1"
+                        >
+                          <span>Buka</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </Link>
+                      </div>
+                    </div>
+
+                    <label className="w-full py-2 px-3 rounded-xl bg-white dark:bg-slate-950 hover:bg-pink-50 border-2 border-dashed border-pink-300 text-[#0F172A] dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+                      <Upload className="w-3.5 h-3.5 text-[#FF6B95]" />
+                      <span>
+                        {uploadingField === 'proof'
+                          ? 'Mengunggah Bukti...'
+                          : paymentProofUrl
+                          ? '✅ Bukti Transfer Terlampir (Klik untuk Ganti)'
+                          : 'Upload Bukti Transfer QRIS / DANA'}
+                      </span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => handleUploadImageAsset('proof', e.target.files?.[0])}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+
                   <motion.button
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.97 }}
@@ -2219,7 +2499,7 @@ export default function OrderWebsitePage() {
                     className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#25D366] to-[#1fb857] hover:brightness-105 text-white font-fun font-bold text-xs sm:text-sm border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
-                    <span>Kirim Format &amp; Bukti Bayar ke WA Admin 💌</span>
+                    <span>Kirim Link Invoice &amp; Konfirmasi ke WA 💌</span>
                   </motion.button>
                 </div>
               )}
@@ -2341,17 +2621,27 @@ export default function OrderWebsitePage() {
                           </span>
                         )}
 
-                        {order.status === 'live' && order.targetUrl.startsWith('http') && (
-                          <a
-                            href={order.targetUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#74B483] hover:bg-[#62a371] text-white font-black text-[10.5px] border border-[#1E293B] shadow-[1.5px_1.5px_0px_#1E293B] transition-transform hover:-translate-y-0.5"
+                        <div className="flex items-center gap-1.5">
+                          <Link
+                            href={`/order-website/${order.id}`}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-pink-50 hover:bg-pink-100 text-[#FF6B95] font-black text-[10.5px] border border-pink-300"
                           >
-                            <span>Buka Web</span>
+                            <span>Invoice</span>
                             <ExternalLink className="w-3 h-3" />
-                          </a>
-                        )}
+                          </Link>
+
+                          {order.status === 'live' && order.targetUrl.startsWith('http') && (
+                            <a
+                              href={order.targetUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#74B483] hover:bg-[#62a371] text-white font-black text-[10.5px] border border-[#1E293B] shadow-[1.5px_1.5px_0px_#1E293B] transition-transform hover:-translate-y-0.5"
+                            >
+                              <span>Buka Web</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>
