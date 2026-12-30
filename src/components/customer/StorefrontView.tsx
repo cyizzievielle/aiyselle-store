@@ -822,11 +822,11 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           )}
         </div>
 
-        {/* Product Cards Grid (2 columns compact on mobile, 4 on desktop, staggered scroll reveal) */}
+        {/* Product Cards Grid (compact 2 cols mobile, 3 tablet, 5 desktop) */}
         {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3">
             {filteredProducts.map((product, idx) => (
-              <ScrollReveal key={product.id} delayMs={(idx % 4) * 55} className="h-full">
+              <ScrollReveal key={product.id} delayMs={(idx % 5) * 40} className="h-full">
                 <ProductCard product={product} />
               </ScrollReveal>
             ))}
