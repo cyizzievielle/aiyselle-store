@@ -243,8 +243,8 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
     targetUrl: 'https://chaacake.pages.dev',
     domainAddon: 'Chaacakee.id (.id)',
     testiLink: '-',
-    status: 'queued',
-    progressNote: 'Dalam antrean pengerjaan 🍰',
+    status: 'live',
+    progressNote: 'Sudah live di chaacake.pages.dev ✨',
     createdAt: '2026-12-30T10:00:00.000Z',
     rawForm: `˚₊‧꒰ა (๑'ᵕ'๑)⸝* 𝐅𝐎𝐑𝐌 𝐃𝐀𝐓𝐀 𝐂𝐔𝐒𝐓𝐎𝐌 𝐖𝐄𝐁𝐒𝐈𝐓𝐄 𝐒𝐓𝐎𝐑𝐄 ໒꒱‧₊˚ 🎀🕊️
 • nama toko   : Chaa🍰
