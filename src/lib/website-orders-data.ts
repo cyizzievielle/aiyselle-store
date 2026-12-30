@@ -16,6 +16,7 @@ export interface WebsitePricelistItem {
 
 export interface WebsiteOrder {
   id: string;
+  accessKey?: string;
   webType: 'store' | 'birthday' | 'undangan' | 'custom';
   storeName: string;
   tagline: string;

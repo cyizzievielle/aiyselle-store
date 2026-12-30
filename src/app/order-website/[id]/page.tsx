@@ -2,9 +2,11 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
 import Navbar from '@/components/ui/Navbar';
 import InfoNoticeModal from '@/components/customer/InfoNoticeModal';
+import AdminPasswordModal from '@/components/admin/AdminPasswordModal';
+import { useAppStore } from '@/lib/store';
 import {
   DEFAULT_WEBSITE_ORDERS,
   getInitialWebsiteOrders,
@@ -30,6 +32,7 @@ import {
   Send,
   Sparkles,
   Upload,
+  Lock,
 } from 'lucide-react';
 
 const STATUS_STYLE: Record<
@@ -44,7 +47,10 @@ const STATUS_STYLE: Record<
 
 export default function WebsiteOrderInvoicePage() {
   const params = useParams<{ id: string }>();
+  const searchParams = useSearchParams();
   const rawId = decodeURIComponent(params?.id || '').toUpperCase();
+  const keyParam = searchParams.get('key') || '';
+  const { isAdminAuthenticated, openAdminAuthModal } = useAppStore();
 
   const [order, setOrder] = useState<WebsiteOrder | null>(null);
   const [loading, setLoading] = useState(true);
@@ -53,6 +59,45 @@ export default function WebsiteOrderInvoicePage() {
   const [copiedForm, setCopiedForm] = useState(false);
   const [uploadingProof, setUploadingProof] = useState(false);
   const [proofMessage, setProofMessage] = useState('');
+  const [waVerifyInput, setWaVerifyInput] = useState('');
+  const [waVerified, setWaVerified] = useState(false);
+  const [waVerifyError, setWaVerifyError] = useState('');
+  const [isLocalOwner, setIsLocalOwner] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('aiyselle_my_website_invoices');
+      if (saved) {
+        const ids: string[] = JSON.parse(saved);
+        setIsLocalOwner(ids.includes(rawId));
+      }
+    } catch {
+      // ignore
+    }
+  }, [rawId]);
+
+  const hasAccess =
+    Boolean(isAdminAuthenticated) ||
+    isLocalOwner ||
+    waVerified ||
+    Boolean(order?.accessKey && keyParam && keyParam === order.accessKey);
+
+  const handleVerifyBuyerWa = (e: React.FormEvent) => {
+    e.preventDefault();
+    setWaVerifyError('');
+    if (!order) return;
+    const cleanInput = waVerifyInput.replace(/\D/g, '');
+    const cleanOrderWa = (order.whatsapp || '').replace(/\D/g, '');
+    if (
+      cleanInput.length >= 6 &&
+      cleanOrderWa &&
+      (cleanOrderWa.endsWith(cleanInput.slice(-6)) || cleanInput.endsWith(cleanOrderWa.slice(-6)))
+    ) {
+      setWaVerified(true);
+    } else {
+      setWaVerifyError('Nomor WhatsApp tidak cocok dengan data order ini.');
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -185,6 +230,50 @@ export default function WebsiteOrderInvoicePage() {
             >
               Buat Order Website Baru
             </Link>
+          </div>
+        ) : !hasAccess ? (
+          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] shadow-[4px_4px_0px_#FF6B95] max-w-md mx-auto space-y-4 text-center">
+            <div className="w-12 h-12 rounded-2xl bg-pink-100 border-2 border-[#1E293B] flex items-center justify-center mx-auto text-[#FF6B95]">
+              <Lock className="w-5 h-5" />
+            </div>
+            <div className="space-y-1">
+              <h1 className="font-fun font-bold text-lg">Invoice Privat #{order.id}</h1>
+              <p className="text-xs text-slate-500">
+                Halaman invoice ini hanya dapat diakses oleh <strong>Buyer</strong> dan <strong>Admin</strong>.
+              </p>
+            </div>
+
+            <form onSubmit={handleVerifyBuyerWa} className="space-y-2.5 text-left">
+              <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                Masuk sebagai Buyer (No. WhatsApp saat order)
+              </label>
+              <input
+                type="tel"
+                value={waVerifyInput}
+                onChange={(e) => setWaVerifyInput(e.target.value)}
+                placeholder="cth: 081234567890"
+                className="w-full px-3 py-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono font-bold outline-none focus:border-[#FF6B95]"
+              />
+              {waVerifyError && (
+                <p className="text-[11px] font-bold text-rose-600">{waVerifyError}</p>
+              )}
+              <button
+                type="submit"
+                className="w-full py-2.5 rounded-xl bg-[#FF6B95] text-white text-xs font-fun font-bold border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] cursor-pointer"
+              >
+                Buka Invoice Buyer
+              </button>
+            </form>
+
+            <div className="pt-2 border-t border-slate-200 dark:border-slate-700">
+              <button
+                type="button"
+                onClick={() => openAdminAuthModal()}
+                className="text-xs font-black text-[#74B483] hover:underline cursor-pointer"
+              >
+                ⚡ Login Admin untuk Buka Semua Invoice
+              </button>
+            </div>
           </div>
         ) : (
           <>
@@ -508,6 +597,7 @@ export default function WebsiteOrderInvoicePage() {
       </main>
 
       <InfoNoticeModal isOpen={noticeOpen} onClose={() => setNoticeOpen(false)} />
+      <AdminPasswordModal />
     </div>
   );
 }

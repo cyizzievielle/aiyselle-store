@@ -213,11 +213,14 @@ const STATUS_META: Record<
 };
 
 export default function OrderWebsitePage() {
+  const { isAdminAuthenticated } = useAppStore();
   const [noticeOpen, setNoticeOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [pageTab, setPageTab] = useState<'form' | 'track'>('form');
   const [websiteOrders, setWebsiteOrders] = useState<WebsiteOrder[]>(DEFAULT_WEBSITE_ORDERS);
   const [lastSavedOrderId, setLastSavedOrderId] = useState<string | null>(null);
+  const [lastSavedAccessKey, setLastSavedAccessKey] = useState<string>('');
+  const [myInvoiceIds, setMyInvoiceIds] = useState<string[]>([]);
   const [trackQuery, setTrackQuery] = useState('');
   const [webType, setWebType] = useState<WebOrderType>('store');
 
@@ -714,6 +717,12 @@ export default function OrderWebsitePage() {
   };
 
   useEffect(() => {
+    try {
+      const saved = localStorage.getItem('aiyselle_my_website_invoices');
+      if (saved) setMyInvoiceIds(JSON.parse(saved));
+    } catch {
+      // ignore
+    }
     let active = true;
     fetchSupabaseWebsiteOrders().then((remote) => {
       if (!active || remote.length === 0) return;
@@ -805,8 +814,13 @@ export default function OrderWebsitePage() {
     setUploadingField('');
   };
 
-  const saveCurrentOrderToWeb = (): string => {
+  const saveCurrentOrderToWeb = (): { id: string; key: string } => {
     const newId = lastSavedOrderId || `WEB-${String(websiteOrders.length + 1).padStart(3, '0')}`;
+    const existingOrder = websiteOrders.find((o) => o.id === newId);
+    const accessKey =
+      lastSavedAccessKey ||
+      existingOrder?.accessKey ||
+      Math.random().toString(36).slice(2, 10);
     const resolvedName =
       webType === 'store'
         ? storeName.trim() || 'Custom Store'
@@ -824,6 +838,7 @@ export default function OrderWebsitePage() {
 
     const newOrder: WebsiteOrder = {
       id: newId,
+      accessKey,
       webType,
       storeName: resolvedName,
       tagline:
@@ -876,8 +891,18 @@ export default function OrderWebsitePage() {
     setWebsiteOrders(updated);
     saveWebsiteOrders(updated);
     setLastSavedOrderId(newId);
+    setLastSavedAccessKey(accessKey);
+    setMyInvoiceIds((prev) => {
+      const next = prev.includes(newId) ? prev : [newId, ...prev];
+      try {
+        localStorage.setItem('aiyselle_my_website_invoices', JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
     upsertSupabaseWebsiteOrder(newOrder);
-    return newId;
+    return { id: newId, key: accessKey };
   };
 
   const handleUpdateOrderStatus = (id: string, nextStatus: WebsiteOrderStatus) => {
@@ -896,12 +921,12 @@ export default function OrderWebsitePage() {
 
   const handleSendWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
-    const savedId = saveCurrentOrderToWeb();
+    const saved = saveCurrentOrderToWeb();
     const invoiceUrl =
       typeof window !== 'undefined'
-        ? `${window.location.origin}/order-website/${savedId}`
-        : `https://aiyselle.my.id/order-website/${savedId}`;
-    const msg = `${formattedForm}\n\n💳 *INVOICE #${savedId}* · Paket Rp ${selectedWebPrice.toLocaleString('id-ID')}\n🔗 *Link Invoice (Logo/Pricelist/Bukti):* ${invoiceUrl}`;
+        ? `${window.location.origin}/order-website/${saved.id}?key=${saved.key}`
+        : `https://aiyselle.my.id/order-website/${saved.id}?key=${saved.key}`;
+    const msg = `${formattedForm}\n\n💳 *INVOICE #${saved.id}* · Paket Rp ${selectedWebPrice.toLocaleString('id-ID')}\n🔒 *Link Invoice Privat (Admin & Buyer):* ${invoiceUrl}`;
     const url = `https://wa.me/6285175312601?text=${encodeURIComponent(msg)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
@@ -2454,8 +2479,10 @@ export default function OrderWebsitePage() {
                         <button
                           type="button"
                           onClick={() => {
-                            const id = lastSavedOrderId || saveCurrentOrderToWeb();
-                            const url = `${window.location.origin}/order-website/${id}`;
+                            const saved = lastSavedOrderId
+                              ? { id: lastSavedOrderId, key: lastSavedAccessKey }
+                              : saveCurrentOrderToWeb();
+                            const url = `${window.location.origin}/order-website/${saved.id}${saved.key ? `?key=${saved.key}` : ''}`;
                             navigator.clipboard.writeText(url);
                             setCopiedInvoiceLink(true);
                             setTimeout(() => setCopiedInvoiceLink(false), 2000);
@@ -2465,7 +2492,7 @@ export default function OrderWebsitePage() {
                           {copiedInvoiceLink ? 'Tersalin ✓' : 'Salin Link'}
                         </button>
                         <Link
-                          href={`/order-website/${lastSavedOrderId || draftInvoiceId}`}
+                          href={`/order-website/${lastSavedOrderId || draftInvoiceId}${lastSavedAccessKey ? `?key=${lastSavedAccessKey}` : ''}`}
                           className="px-2 py-1 rounded-lg bg-[#74B483] text-white font-black inline-flex items-center gap-1"
                         >
                           <span>Buka</span>
@@ -2622,13 +2649,15 @@ export default function OrderWebsitePage() {
                         )}
 
                         <div className="flex items-center gap-1.5">
-                          <Link
-                            href={`/order-website/${order.id}`}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-pink-50 hover:bg-pink-100 text-[#FF6B95] font-black text-[10.5px] border border-pink-300"
-                          >
-                            <span>Invoice</span>
-                            <ExternalLink className="w-3 h-3" />
-                          </Link>
+                          {(isAdminAuthenticated || myInvoiceIds.includes(order.id)) && (
+                            <Link
+                              href={`/order-website/${order.id}${order.accessKey ? `?key=${order.accessKey}` : ''}`}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-pink-50 hover:bg-pink-100 text-[#FF6B95] font-black text-[10.5px] border border-pink-300"
+                            >
+                              <span>Invoice</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </Link>
+                          )}
 
                           {order.status === 'live' && order.targetUrl.startsWith('http') && (
                             <a
