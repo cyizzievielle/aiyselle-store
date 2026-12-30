@@ -1231,7 +1231,7 @@ export const PRODUCTS: Product[] = [
       {
         name: 'Custom Desain + Admin',
         options: [
-          { duration: 'Custom + Panel Admin', price: 125000 },
+          { duration: 'Custom + Panel Admin', price: 120000 },
           { duration: 'Full Custom + Setup Domain', price: 150000 },
         ],
       },
@@ -1239,7 +1239,7 @@ export const PRODUCTS: Product[] = [
     prices: [
       { duration: 'Basic (1-2 Hari)', price: 90000, variant: 'Template Siap Pakai' },
       { duration: 'Plus Katalog & Keranjang', price: 105000, variant: 'Template Siap Pakai' },
-      { duration: 'Custom + Panel Admin', price: 125000, variant: 'Custom Desain + Admin' },
+      { duration: 'Custom + Panel Admin', price: 120000, variant: 'Custom Desain + Admin' },
       { duration: 'Full Custom + Setup Domain', price: 150000, variant: 'Custom Desain + Admin' },
     ],
   },

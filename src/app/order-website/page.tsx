@@ -103,7 +103,9 @@ const WEB_PRICE_TIERS = [
   { price: 100000, label: '100k', desc: 'Standard' },
   { price: 105000, label: '105k', desc: 'Plus' },
   { price: 110000, label: '110k', desc: 'Pro' },
+  { price: 120000, label: '120k', desc: 'Populer' },
   { price: 125000, label: '125k', desc: 'Custom' },
+  { price: 135000, label: '135k', desc: 'Complete' },
   { price: 150000, label: '150k', desc: 'Full Custom' },
 ] as const;
 
