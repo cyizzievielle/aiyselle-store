@@ -256,6 +256,36 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
 • metode bayar: DANA, QRIS (Chaa cake)
 • link        : chaacake.pages.dev | domain: Chaacakee.id (.id)`,
   },
+  {
+    id: 'WEB-007',
+    webType: 'store',
+    storeName: 'Webstore Emily',
+    tagline: 'Menunggu kelengkapan bahan & data toko',
+    onlineHours: '-',
+    logoNote: 'Belum dikirim',
+    bannerNote: 'Belum dikirim',
+    colors: 'Belum ditentukan',
+    style: '-',
+    specialRequest: 'Baru payment, masih kurang bahan/form data toko',
+    whatsapp: '-',
+    telegram: '-',
+    twitter: '-',
+    instagram: '-',
+    categories: '-',
+    productList: '-',
+    promoCode: '-',
+    warrantyTerms: '-',
+    paymentMethods: 'Sudah Payment ✓',
+    adminPassword: '-',
+    targetUrl: '-',
+    domainAddon: '-',
+    testiLink: '-',
+    status: 'queued',
+    progressNote: 'Sudah payment ✓ — masih kurang bahan, belum bisa diproses ⏳',
+    createdAt: '2026-12-30T16:15:00.000Z',
+    rawForm: `• nama toko   : Webstore Emily
+• status      : Sudah payment, masih kurang bahan (menunggu form data & aset toko)`,
+  },
 ];
 
 const STORAGE_KEY = 'aiyselle_website_orders';
