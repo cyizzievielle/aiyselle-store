@@ -439,253 +439,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         )}
       </section>
 
-      {/* SECTION 2: INTERACTIVE BUDGET FILTER & SMART FINDER WIDGET */}
-      <ScrollReveal>
-      <section className="p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border-[2.5px] border-[#1E293B] shadow-[3px_3px_0px_#1E293B] sm:shadow-[4px_4px_0px_#1E293B] space-y-2.5 sm:space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="w-7 h-7 rounded-xl bg-pink-100 border border-[#1E293B] flex items-center justify-center shadow-[1.5px_1.5px_0px_#74B483]">
-                <Target className="w-4 h-4 text-[#FF6B95]" />
-              </span>
-              <span className="text-sm sm:text-lg font-fun font-bold text-[#0F172A]">
-                Filter Budget
-              </span>
-              <span className="text-[11px] sm:text-xs px-2 sm:px-2.5 py-0.5 rounded-full bg-rose-100 text-[#FF6B95] font-black border border-rose-300">
-                {filteredProducts.length} akun cocok
-              </span>
-            </div>
-            <p className="hidden sm:block text-xs text-slate-500 font-medium">
-              Pilih kisaran harga untuk menemukan paket akun yang paling pas dengan kantongmu
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setQuizModalOpen(true)}
-            className="hidden sm:inline-flex neo-btn bg-amber-200 hover:bg-amber-300 text-xs py-2 px-4 shadow-[2px_2px_0px_#1E293B] shrink-0"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-amber-700" />
-            <span>Bingung Sharing / Private? Cek Kuis</span>
-          </button>
-        </div>
-
-        {/* Budget Pills Selector */}
-        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 sm:gap-2 pt-0.5">
-          {BUDGET_RANGES.map((b) => {
-            const isSelected = selectedBudget === b.id;
-            return (
-              <button
-                key={b.id}
-                type="button"
-                onClick={() => setSelectedBudget(b.id)}
-                className={`px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-black transition-all cursor-pointer shrink-0 ${isSelected
-                  ? 'bg-[#1E293B] text-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#FF6B95]'
-                  : 'bg-slate-50 text-slate-700 border-2 border-slate-200 hover:border-slate-400'
-                  }`}
-              >
-                {b.label}
-              </button>
-            );
-          })}
-        </div>
-      </section>
-      </ScrollReveal>
-
-      {/* SECTION 3: TOP 4 SPOTLIGHT BESTSELLERS (INTERACTIVE 3D TILT) */}
-      <ScrollReveal delayMs={60}>
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="w-7 h-7 rounded-xl bg-[#FF6B95] text-white border border-[#1E293B] flex items-center justify-center shadow-[1.5px_1.5px_0px_#1E293B]">
-              <Flame className="w-4 h-4 fill-white" />
-            </span>
-            <span className="font-fun font-bold text-lg sm:text-xl text-[#0F172A]">
-              Top 4 Paling Diburu Custie
-            </span>
-            <span className="text-xs text-slate-500 font-semibold hidden sm:inline">
-              • Tap akun buat langsung checkout
-            </span>
-          </div>
-
-          <span className="text-xs font-black text-[#FF6B95] inline-flex items-center gap-1">
-            <span>Diupdate Setiap Hari</span>
-            <SparkleIcon className="w-3.5 h-3.5" />
-          </span>
-        </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
-          {topBestsellers.map((item, bIdx) => (
-            <Tilt3D key={item.product.id} maxTilt={6} className="rounded-[26px] h-full">
-            <div
-              onClick={() => openAppDetail(item.product)}
-              className="neo-card p-4 flex flex-col justify-between bg-gradient-to-br from-white via-white to-pink-50/40 cursor-pointer group hover:border-[#FF6B95] transition-all h-full"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <MedalRankBadge rank={bIdx + 1} />
-                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-rose-100 text-[#FF6B95] border border-rose-300">
-                    {item.tag}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-3 mb-2">
-                  <AppLogo
-                    product={item.product}
-                    className="w-10 h-10 rounded-2xl shadow-[2px_2px_0px_#1E293B] group-hover:scale-105 transition-transform"
-                    textClassName="text-lg"
-                  />
-                  <div>
-                    <h4 className="font-fun font-bold text-base text-[#0F172A] leading-tight">
-                      {item.product.name}
-                    </h4>
-                    <span className="text-[11px] font-extrabold text-[#FF6B95]">
-                      Mulai Rp {(item.product.startingPrice / 1000).toFixed(0)}rb
-                    </span>
-                  </div>
-                </div>
-
-                <p className="text-[11px] text-slate-500 line-clamp-2 font-medium">
-                  {item.product.description}
-                </p>
-              </div>
-
-              <div className="pt-3 border-t border-slate-100 mt-2 flex items-center justify-between">
-                <span className="text-[10px] font-extrabold text-slate-400 line-through">
-                  Rp {item.product.originalPrice.toLocaleString('id-ID')}
-                </span>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    openAppDetail(item.product);
-                  }}
-                  className="inline-flex items-center gap-1 bg-[#FF6B95] hover:bg-[#E11D48] text-white font-black text-[10px] py-1 px-2.5 rounded-xl border-1.5 border-[#1E293B] shadow-[2px_2px_0px_#74B483] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer"
-                >
-                  <span>Detail &amp; Paket</span>
-                  <ArrowRight className="w-2.5 h-2.5" />
-                </button>
-              </div>
-            </div>
-            </Tilt3D>
-          ))}
-        </div>
-      </section>
-      </ScrollReveal>
-
-      {/* SECTION: HOW'S TO SHOP IN AIYSELLE STORE */}
-      <ScrollReveal delayMs={80}>
-      <section className="bg-gradient-to-br from-pink-50 via-white to-emerald-50 rounded-3xl border-3 border-[#1E293B] p-5 sm:p-6 shadow-[5px_5px_0px_#1E293B]">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 border-b-2 border-slate-200 pb-4">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF6B95] text-white border-2 border-[#1E293B] text-[11px] font-black tracking-wider uppercase mb-1 shadow-[2px_2px_0px_#1E293B]">
-              <ShoppingBag className="w-3.5 h-3.5" />
-              <span>PANDUAN BELANJA</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#0F172A] tracking-tight flex items-center gap-2">
-              <span>How&apos;s to Shop in Aiyselle Store</span>
-              <StrawberryIcon className="w-5 h-5 shrink-0" />
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 font-medium">
-              Ikuti 5 langkah simpel ini biar transaksi kilat &amp; garansi akunmu tetap aman terjaga yaa ♡
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => setNoticeModalOpen(true)}
-            className="px-4 py-2 bg-white text-[#0F172A] hover:bg-[#FFE5EC] border-2 border-[#1E293B] rounded-2xl text-xs font-black shadow-[3px_3px_0px_#1E293B] transition-transform active:translate-x-0.5 active:translate-y-0.5 cursor-pointer self-start sm:self-auto shrink-0 flex items-center gap-1.5"
-          >
-            <FileText className="w-3.5 h-3.5 text-[#FF6B95]" />
-            <span>Baca Ketentuan Garansi</span>
-          </button>
-        </div>
-
-        {/* 5 Steps Grid (Horizontal swipe on mobile, grid on desktop) */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 no-scrollbar sm:grid sm:grid-cols-2 lg:grid-cols-5 sm:overflow-visible sm:pb-0">
-          {/* Step 1 */}
-          <div className="min-w-[220px] sm:min-w-0 snap-start bg-white rounded-2xl border-2 border-[#1E293B] p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="w-8 h-8 rounded-xl bg-pink-100 border border-[#1E293B] flex items-center justify-center shadow-[1px_1px_0px_#1E293B]">
-                  <StrawberryIcon className="w-4 h-4" />
-                </span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-100 border border-slate-300 text-slate-700">Langkah 1</span>
-              </div>
-              <h4 className="font-black text-xs text-[#0F172A] mb-1">choose ur app + duration</h4>
-              <p className="text-[11px] text-slate-600 leading-relaxed font-medium">
-                pilih aplikasi &amp; durasi yang kamu mau, harga langsung kelihatan di web yaa ♡
-              </p>
-            </div>
-          </div>
-
-          {/* Step 2 */}
-          <div className="min-w-[220px] sm:min-w-0 snap-start bg-white rounded-2xl border-2 border-[#1E293B] p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="w-8 h-8 rounded-xl bg-emerald-100 border border-[#1E293B] flex items-center justify-center shadow-[1px_1px_0px_#1E293B]">
-                  <Smartphone className="w-4 h-4 text-[#74B483]" />
-                </span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800">Langkah 2</span>
-              </div>
-              <h4 className="font-black text-xs text-[#0F172A] mb-1">isi data device + lokasi</h4>
-              <p className="text-[11px] text-slate-600 leading-relaxed font-medium">
-                wajib diisi buat kebutuhan garansi &amp; bantu menghindari akun ke-logout admin
-              </p>
-            </div>
-          </div>
-
-          {/* Step 3 */}
-          <div className="min-w-[220px] sm:min-w-0 snap-start bg-white rounded-2xl border-2 border-[#1E293B] p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="w-8 h-8 rounded-xl bg-amber-100 border border-[#1E293B] flex items-center justify-center shadow-[1px_1px_0px_#1E293B]">
-                  <CreditCard className="w-4 h-4 text-amber-700" />
-                </span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-800">Langkah 3</span>
-              </div>
-              <h4 className="font-black text-xs text-[#0F172A] mb-1">payment time!</h4>
-              <p className="text-[11px] text-slate-600 leading-relaxed font-medium">
-                transfer sesuai total → kirim bukti pembayaran ke WhatsApp Aiyselle Store yang tersedia di web
-              </p>
-            </div>
-          </div>
-
-          {/* Step 4 */}
-          <div className="min-w-[220px] sm:min-w-0 snap-start bg-white rounded-2xl border-2 border-[#1E293B] p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="w-8 h-8 rounded-xl bg-purple-100 border border-[#1E293B] flex items-center justify-center shadow-[1px_1px_0px_#1E293B]">
-                  <Clock className="w-4 h-4 text-purple-700" />
-                </span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-purple-100 border border-purple-300 text-purple-800">Langkah 4</span>
-              </div>
-              <h4 className="font-black text-xs text-[#0F172A] mb-1">kindly wait 5–10 mins</h4>
-              <p className="text-[11px] text-slate-600 leading-relaxed font-medium">
-                pesanan biasanya diproses dalam 5–10 menit. kalau lewat dari itu belum ada kabar, boleh chat ulang yaa!
-              </p>
-            </div>
-          </div>
-
-          {/* Step 5 */}
-          <div className="min-w-[220px] sm:min-w-0 snap-start bg-rose-50 rounded-2xl border-2 border-rose-300 p-3.5 shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between hover:-translate-y-0.5 transition-transform sm:col-span-2 lg:col-span-1">
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="w-8 h-8 rounded-xl bg-rose-200 border border-[#1E293B] flex items-center justify-center shadow-[1px_1px_0px_#1E293B]">
-                  <RibbonHeartIcon className="w-4 h-4" />
-                </span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-200 border border-rose-400 text-rose-900">Garansi ♡</span>
-              </div>
-              <h4 className="font-black text-xs text-[#E11D48] mb-1">ada kendala login?</h4>
-              <p className="text-[11px] text-rose-900 leading-relaxed font-medium">
-                jangan langsung panik atau claim penipu yaa, beberapa kendala memang bisa terjadi. chat Aiyselle Store baik-baik &amp; ikuti SNK supaya bisa dibantu / claim garansi ♡
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      </ScrollReveal>
-
-      {/* SECTION 4: SEARCH, CATEGORY TABS & SORT CONTROLS */}
+      {/* SECTION 2: SEARCH, CATEGORY TABS, INLINE BUDGET & SORT */}
       <section id="katalog-produk" className="space-y-3 scroll-mt-24">
         {/* Search Input */}
         <div className="relative w-full flex items-center">
@@ -766,6 +520,28 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
               <option value="name">Nama A–Z</option>
             </select>
           </div>
+        </div>
+
+        {/* Compact Inline Budget Filter Pills */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <span className="text-[11px] font-black text-slate-500 shrink-0 mr-1">Budget:</span>
+          {BUDGET_RANGES.map((b) => {
+            const isSelected = selectedBudget === b.id;
+            return (
+              <button
+                key={b.id}
+                type="button"
+                onClick={() => setSelectedBudget(b.id)}
+                className={`px-3 py-1 rounded-full text-[11px] font-black transition-all cursor-pointer shrink-0 ${
+                  isSelected
+                    ? 'bg-[#1E293B] text-white border border-[#1E293B]'
+                    : 'bg-white text-slate-600 border border-slate-300 hover:border-[#FF6B95]'
+                }`}
+              >
+                {b.label}
+              </button>
+            );
+          })}
         </div>
 
         {selectedCategory === 'Website' && (
@@ -851,92 +627,51 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         )}
       </section>
 
-      {/* SECTION 6: PAYMENT METHODS BANNER */}
-      <section className="p-6 rounded-3xl bg-gradient-to-r from-pink-100/90 via-[#FCFAF7] to-emerald-100/80 border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#74B483] text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#1E293B] text-xs font-black text-[#0F172A] shadow-xs">
-          <CreditCard className="w-3.5 h-3.5 text-[#FF6B95]" />
-          <span>Metode Pembayaran Resmi</span>
+      {/* SECTION 4: COMPACT CARA ORDER & PEMBAYARAN */}
+      <section className="p-4 sm:p-5 rounded-3xl bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-fun font-bold text-sm sm:text-base text-[#0F172A]">
+            ✨ Cara Order Singkat &amp; Pembayaran
+          </h3>
+          <button
+            type="button"
+            onClick={() => setNoticeModalOpen(true)}
+            className="px-3 py-1 rounded-full bg-[#FEF08A] hover:bg-[#fde047] border border-[#1E293B] text-[11px] font-black text-[#0F172A] cursor-pointer"
+          >
+            S&amp;K Garansi
+          </button>
         </div>
-        <h3 className="font-fun font-bold text-xl sm:text-2xl text-[#0F172A]">
-          Payment : QRIS Aiyselle Store &amp; DANA
-        </h3>
-        <p className="text-xs text-slate-600 font-semibold max-w-lg mx-auto">
-          Mendukung Scan QRIS Aiyselle Store serta Transfer DANA (081368819354 an. Cisa Lxx Vxx).
-          Setelah transfer, kirim bukti pembayaran tanpa crop/edit ke WhatsApp Admin untuk proses kilat 5–10 menit!
-        </p>
 
-        {/* Bank & E-Wallet Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-          {['QRIS Aiyselle Store', 'DANA : 081368819354 (an. Cisa Lxx Vxx)', 'Bukti ke WA (Tanpa Crop/Edit)', 'Akun Dikirim via WhatsApp'].map((method) => (
-            <span
-              key={method}
-              className="px-3.5 py-1.5 rounded-full bg-white border-2 border-[#1E293B] text-[11px] font-black text-[#0F172A] shadow-[2px_2px_0px_#74B483]"
-            >
-              ✓ {method}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION 6.5: LEADERBOARD PEMBELIAN (TOP BUYERS) */}
-      <ScrollReveal delayMs={60}>
-      <section className="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-amber-50/70 via-white to-pink-50/70 border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#1E293B] space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="w-8 h-8 rounded-xl bg-amber-100 border border-[#1E293B] flex items-center justify-center shadow-[1.5px_1.5px_0px_#FF6B95]">
-                <CrownBadgeIcon className="w-4 h-4" />
-              </span>
-              <h2 className="font-fun font-bold text-lg sm:text-xl text-[#0F172A]">
-                Leaderboard Pembeli Terbaik
-              </h2>
-              <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 inline-flex items-center gap-1">
-                <span>Top Sultans</span>
-                <SparkleIcon className="w-3 h-3" />
-              </span>
-            </div>
-            <p className="text-xs text-slate-500 font-medium mt-0.5">
-              Peringkat pelanggan paling aktif di Aiyselle Store (nama disensor sebagian demi privasi).
-            </p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-bold">
+          <div className="p-2.5 rounded-2xl bg-pink-50/70 border border-pink-200">
+            <span className="text-[#FF6B95] block">1. Pilih Produk</span>
+            <span className="text-slate-600 font-semibold">Klik paket &amp; durasi</span>
+          </div>
+          <div className="p-2.5 rounded-2xl bg-yellow-50/70 border border-yellow-200">
+            <span className="text-amber-700 block">2. Isi Data</span>
+            <span className="text-slate-600 font-semibold">Nama &amp; No. WhatsApp</span>
+          </div>
+          <div className="p-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+            <span className="text-[#4E8C5E] block">3. Bayar QRIS/DANA</span>
+            <span className="text-slate-600 font-semibold">Upload bukti / kirim WA</span>
+          </div>
+          <div className="p-2.5 rounded-2xl bg-sky-50/70 border border-sky-200">
+            <span className="text-sky-700 block">4. Akun Dikirim</span>
+            <span className="text-slate-600 font-semibold">Proses kilat 5–10 mnt</span>
           </div>
         </div>
 
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 no-scrollbar sm:grid sm:grid-cols-2 lg:grid-cols-5 sm:overflow-visible sm:pb-0">
-          {topBuyers.map((buyer, idx) => {
-            return (
-              <div
-                key={`${buyer.name}-${idx}`}
-                className={`min-w-[165px] sm:min-w-0 snap-start p-3.5 rounded-2xl border-2 border-[#1E293B] flex flex-col justify-between gap-2 ${idx === 0
-                  ? 'bg-gradient-to-br from-amber-100/80 to-white shadow-[3px_3px_0px_#FF6B95]'
-                  : 'bg-white shadow-[2.5px_2.5px_0px_#74B483]'
-                  }`}
-              >
-                <div className="flex items-center justify-between">
-                  <MedalRankBadge rank={idx + 1} />
-                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-[#2D6A4F] border border-emerald-200">
-                    {buyer.count}x Order
-                  </span>
-                </div>
-
-                <div>
-                  <p className="font-fun font-bold text-sm text-[#0F172A] truncate">
-                    {maskBuyerName(buyer.name)}
-                  </p>
-                  <p className="text-[11px] font-extrabold text-[#FF6B95]">
-                    Rp {buyer.totalSpend.toLocaleString('id-ID')}
-                  </p>
-                  <p className="text-[10px] text-slate-400 font-medium truncate mt-0.5">
-                    Favorit: {buyer.lastProduct}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+        <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[10.5px] font-black text-[#0F172A]">
+          <span className="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-300">
+            💳 QRIS Aiyselle Store
+          </span>
+          <span className="px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200">
+            💙 DANA: 081368819354 (Cisa Lxx Vxx)
+          </span>
         </div>
       </section>
-      </ScrollReveal>
 
-      {/* SECTION 7: LIVE CUSTIE REVIEWS TICKER */}
+      {/* SECTION 5: LIVE CUSTIE REVIEWS TICKER */}
       <ScrollReveal delayMs={80}>
       <section className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
