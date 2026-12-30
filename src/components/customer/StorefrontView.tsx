@@ -366,32 +366,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             </p>
           </motion.button>
 
-          {/* 3. Robux Coming Soon */}
-          <motion.button
-            type="button"
-            whileHover={{ y: -2, scale: 1.01 }}
-            whileTap={{ scale: 0.96 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-            onClick={() => setComingSoonHub((prev) => (prev === 'robux' ? null : 'robux'))}
-            className="text-left p-3.5 sm:p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 hover:border-amber-400 transition-colors cursor-pointer relative overflow-hidden"
-          >
-            <div className="flex items-center justify-between mb-2">
-              <span className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 border border-amber-300 flex items-center justify-center">
-                <Gamepad2 className="w-4 h-4" />
-              </span>
-              <span className="text-[9.5px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 uppercase">
-                Coming Soon
-              </span>
-            </div>
-            <h3 className="font-fun font-bold text-sm sm:text-base text-slate-700">
-              Robux Murah
-            </h3>
-            <p className="text-[11px] text-slate-400 font-medium line-clamp-1">
-              Gamepass &amp; Via Login • Segera Hadir
-            </p>
-          </motion.button>
-
-          {/* 4. Katalog Website */}
+          {/* 3. Katalog Website */}
           <motion.button
             type="button"
             whileHover={{ y: -3, scale: 1.015 }}
@@ -418,6 +393,31 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             </h3>
             <p className="text-[11px] text-slate-600 font-medium line-clamp-1">
               Webstore, Birthday, Undangan &amp; Custom
+            </p>
+          </motion.button>
+
+          {/* 4. Robux Coming Soon */}
+          <motion.button
+            type="button"
+            whileHover={{ y: -2, scale: 1.01 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+            onClick={() => setComingSoonHub((prev) => (prev === 'robux' ? null : 'robux'))}
+            className="text-left p-3.5 sm:p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 hover:border-amber-400 transition-colors cursor-pointer relative overflow-hidden"
+          >
+            <div className="flex items-center justify-between mb-2">
+              <span className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 border border-amber-300 flex items-center justify-center">
+                <Gamepad2 className="w-4 h-4" />
+              </span>
+              <span className="text-[9.5px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 uppercase">
+                Coming Soon
+              </span>
+            </div>
+            <h3 className="font-fun font-bold text-sm sm:text-base text-slate-700">
+              Robux Murah
+            </h3>
+            <p className="text-[11px] text-slate-400 font-medium line-clamp-1">
+              Gamepass &amp; Via Login • Segera Hadir
             </p>
           </motion.button>
         </div>
