@@ -58,6 +58,12 @@ export default function CartModal() {
 
   if (!cartModalOpen) return null;
 
+  const isWebsiteOnlyCart =
+    cart.length > 0 &&
+    cart.every(
+      (item) => item.product.category === 'Website' || item.product.id.startsWith('web-')
+    );
+
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const discountAmount = appliedVoucher
     ? Math.round((subtotal * appliedVoucher.discount) / 100)
@@ -96,8 +102,8 @@ export default function CartModal() {
       const order = createCartOrder({
         customerName: inputName.trim(),
         customerWa: fullWa,
-        device: inputDevice.trim() || 'Semua Device',
-        location: inputLocation.trim() || 'Indonesia',
+        device: isWebsiteOnlyCart ? '-' : inputDevice.trim() || 'Semua Device',
+        location: isWebsiteOnlyCart ? '-' : inputLocation.trim() || 'Indonesia',
         paymentMethod: 'QRIS',
       });
 
@@ -277,37 +283,41 @@ export default function CartModal() {
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                    Device Dipakai
-                  </label>
-                  <div className="flex items-center rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5">
-                    <Smartphone className="w-3.5 h-3.5 text-slate-400 mr-2 shrink-0" />
-                    <input
-                      type="text"
-                      value={inputDevice}
-                      onChange={(e) => setInputDevice(e.target.value)}
-                      placeholder="cth: iPhone 14 / Windows"
-                      className="w-full py-2 text-xs font-semibold outline-none bg-transparent"
-                    />
-                  </div>
-                </div>
+                {!isWebsiteOnlyCart && (
+                  <>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                        Device Dipakai
+                      </label>
+                      <div className="flex items-center rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5">
+                        <Smartphone className="w-3.5 h-3.5 text-slate-400 mr-2 shrink-0" />
+                        <input
+                          type="text"
+                          value={inputDevice}
+                          onChange={(e) => setInputDevice(e.target.value)}
+                          placeholder="cth: iPhone 14 / Windows"
+                          className="w-full py-2 text-xs font-semibold outline-none bg-transparent"
+                        />
+                      </div>
+                    </div>
 
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                    Kota / Lokasi
-                  </label>
-                  <div className="flex items-center rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5">
-                    <MapPin className="w-3.5 h-3.5 text-slate-400 mr-2 shrink-0" />
-                    <input
-                      type="text"
-                      value={inputLocation}
-                      onChange={(e) => setInputLocation(e.target.value)}
-                      placeholder="cth: Jakarta / Bandung"
-                      className="w-full py-2 text-xs font-semibold outline-none bg-transparent"
-                    />
-                  </div>
-                </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                        Kota / Lokasi
+                      </label>
+                      <div className="flex items-center rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5">
+                        <MapPin className="w-3.5 h-3.5 text-slate-400 mr-2 shrink-0" />
+                        <input
+                          type="text"
+                          value={inputLocation}
+                          onChange={(e) => setInputLocation(e.target.value)}
+                          placeholder="cth: Jakarta / Bandung"
+                          className="w-full py-2 text-xs font-semibold outline-none bg-transparent"
+                        />
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
 
               {/* Voucher */}

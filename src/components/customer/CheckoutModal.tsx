@@ -87,6 +87,8 @@ export default function CheckoutModal() {
 
   if (!checkoutModalOpen || !selectedProduct) return null;
 
+  const isWebsiteOrder = selectedProduct.category === 'Website';
+
   // Find options based on selected variant
   const activeVariantObj = variants.find((v) => v.name === currentVariant);
   const availableOptions = activeVariantObj
@@ -141,8 +143,8 @@ export default function CheckoutModal() {
           customerWa: fullWa,
           customerEmail:
             inputEmail.trim() || `${inputName.toLowerCase().replace(/\s+/g, '')}@gmail.com`,
-          device: inputDevice.trim() || 'Semua Device',
-          location: inputLocation.trim() || 'Indonesia',
+          device: isWebsiteOrder ? '-' : inputDevice.trim() || 'Semua Device',
+          location: isWebsiteOrder ? '-' : inputLocation.trim() || 'Indonesia',
           paymentMethod: 'QRIS',
         }),
       });
@@ -158,8 +160,8 @@ export default function CheckoutModal() {
         customerWa: fullWa,
         customerEmail:
           inputEmail.trim() || `${inputName.toLowerCase().replace(/\s+/g, '')}@gmail.com`,
-        device: inputDevice.trim() || 'Semua Device',
-        location: inputLocation.trim() || 'Indonesia',
+        device: isWebsiteOrder ? '-' : inputDevice.trim() || 'Semua Device',
+        location: isWebsiteOrder ? '-' : inputLocation.trim() || 'Indonesia',
         paymentMethod: 'QRIS',
       });
     } catch {
@@ -414,72 +416,76 @@ export default function CheckoutModal() {
                     </div>
                   </div>
 
-                  {/* Step 2 Rule: Data Device & Lokasi */}
-                  <div className="pt-2 border-t border-emerald-200/60 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <label className="text-[10px] font-black text-[#0F172A] uppercase tracking-wider flex items-center gap-1">
-                        <span>📱 Data Device &amp; Lokasi</span>
-                        <span className="text-[#E11D48]">*</span>
-                      </label>
-                      <span className="text-[9px] font-bold text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded border border-rose-200">
-                        Wajib Garansi
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2">
-                      {/* Tipe Device */}
-                      <div>
-                        <label className="block text-[9px] font-bold text-slate-500 mb-0.5">
-                          Tipe Device
+                  {/* Step 2 Rule: Data Device & Lokasi (Hanya untuk akun digital, order website tidak pakai) */}
+                  {!isWebsiteOrder && (
+                    <div className="pt-2 border-t border-emerald-200/60 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <label className="text-[10px] font-black text-[#0F172A] uppercase tracking-wider flex items-center gap-1">
+                          <span>📱 Data Device &amp; Lokasi</span>
+                          <span className="text-[#E11D48]">*</span>
                         </label>
-                        <div className="flex items-center rounded-xl border-2 border-slate-200 bg-white focus-within:border-[#FF6B95] transition-all overflow-hidden">
-                          <span className="pl-2.5 pr-1.5 text-slate-400 shrink-0">
-                            <Smartphone className="w-3.5 h-3.5" />
-                          </span>
-                          <input
-                            type="text"
-                            value={inputDevice}
-                            onChange={(e) => setInputDevice(e.target.value)}
-                            placeholder="iPhone / Laptop"
-                            className="w-full min-w-0 flex-1 py-1.5 pr-2 text-xs font-bold text-[#0F172A] outline-none bg-transparent"
-                            required
-                          />
+                        <span className="text-[9px] font-bold text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded border border-rose-200">
+                          Wajib Garansi
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2">
+                        {/* Tipe Device */}
+                        <div>
+                          <label className="block text-[9px] font-bold text-slate-500 mb-0.5">
+                            Tipe Device
+                          </label>
+                          <div className="flex items-center rounded-xl border-2 border-slate-200 bg-white focus-within:border-[#FF6B95] transition-all overflow-hidden">
+                            <span className="pl-2.5 pr-1.5 text-slate-400 shrink-0">
+                              <Smartphone className="w-3.5 h-3.5" />
+                            </span>
+                            <input
+                              type="text"
+                              value={inputDevice}
+                              onChange={(e) => setInputDevice(e.target.value)}
+                              placeholder="iPhone / Laptop"
+                              className="w-full min-w-0 flex-1 py-1.5 pr-2 text-xs font-bold text-[#0F172A] outline-none bg-transparent"
+                              required
+                            />
+                          </div>
+                        </div>
+
+                        {/* Lokasi / Kota */}
+                        <div>
+                          <label className="block text-[9px] font-bold text-slate-500 mb-0.5">
+                            Lokasi / Kota
+                          </label>
+                          <div className="flex items-center rounded-xl border-2 border-slate-200 bg-white focus-within:border-[#FF6B95] transition-all overflow-hidden">
+                            <span className="pl-2.5 pr-1.5 text-slate-400 shrink-0">
+                              <MapPin className="w-3.5 h-3.5" />
+                            </span>
+                            <input
+                              type="text"
+                              value={inputLocation}
+                              onChange={(e) => setInputLocation(e.target.value)}
+                              placeholder="Jakarta Selatan"
+                              className="w-full min-w-0 flex-1 py-1.5 pr-2 text-xs font-bold text-[#0F172A] outline-none bg-transparent"
+                              required
+                            />
+                          </div>
                         </div>
                       </div>
 
-                      {/* Lokasi / Kota */}
-                      <div>
-                        <label className="block text-[9px] font-bold text-slate-500 mb-0.5">
-                          Lokasi / Kota
-                        </label>
-                        <div className="flex items-center rounded-xl border-2 border-slate-200 bg-white focus-within:border-[#FF6B95] transition-all overflow-hidden">
-                          <span className="pl-2.5 pr-1.5 text-slate-400 shrink-0">
-                            <MapPin className="w-3.5 h-3.5" />
-                          </span>
-                          <input
-                            type="text"
-                            value={inputLocation}
-                            onChange={(e) => setInputLocation(e.target.value)}
-                            placeholder="Jakarta Selatan"
-                            className="w-full min-w-0 flex-1 py-1.5 pr-2 text-xs font-bold text-[#0F172A] outline-none bg-transparent"
-                            required
-                          />
-                        </div>
+                      {/* Cute notice from user's rules */}
+                      <div className="p-2 rounded-xl bg-pink-50/70 border border-pink-200 text-[10px] text-slate-700 font-semibold leading-tight flex items-start gap-1.5">
+                        <span className="shrink-0 text-xs">‼️</span>
+                        <span>
+                          <strong>wajib diisi</strong> buat kebutuhan garansi &amp; bantu menghindari akun ke-logout admin yaa ♡
+                        </span>
                       </div>
                     </div>
-
-                    {/* Cute notice from user's rules */}
-                    <div className="p-2 rounded-xl bg-pink-50/70 border border-pink-200 text-[10px] text-slate-700 font-semibold leading-tight flex items-start gap-1.5">
-                      <span className="shrink-0 text-xs">‼️</span>
-                      <span>
-                        <strong>wajib diisi</strong> buat kebutuhan garansi &amp; bantu menghindari akun ke-logout admin yaa ♡
-                      </span>
-                    </div>
-                  </div>
+                  )}
                 </div>
 
                 <p className="text-[10px] text-slate-500 font-semibold leading-relaxed">
-                  ⚡ Kredensial akun digital (email, password &amp; PIN) akan dikirimkan langsung oleh admin melalui WhatsApp di atas setelah bukti transfer diverifikasi (5–10 menit).
+                  {isWebsiteOrder
+                    ? '🌐 Setelah pembayaran terverifikasi, silakan isi Form Data Website atau kirim detail request langsung ke WhatsApp Admin (pengerjaan sesuai antrean).'
+                    : '⚡ Kredensial akun digital (email, password & PIN) akan dikirimkan langsung oleh admin melalui WhatsApp di atas setelah bukti transfer diverifikasi (5–10 menit).'}
                 </p>
               </div>
             </div>
