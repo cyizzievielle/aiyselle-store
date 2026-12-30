@@ -211,79 +211,49 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
     <div className="space-y-4 sm:space-y-8 pb-16 sm:pb-20 animate-fade-up">
       <ScrollProgressBar />
 
-      {/* SECTION 1: KIDCORE PASTEL HERO + OFFICIAL BANNER */}
+      {/* SECTION 1: COMPACT KIDCORE HERO */}
       <GsapHero3D>
-      <section className="relative overflow-hidden rounded-[28px] border-2 border-[#1E293B] dark:border-slate-700 shadow-[5px_5px_0px_#1E293B] bg-gradient-to-br from-[#FFF1F5] via-[#FFFDF7] to-[#FEF9C3]/70 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 p-4 sm:p-6 lg:p-7">
-        {/* Soft Kidcore Pastel Blobs */}
-        <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-sky-200/35 blur-3xl pointer-events-none -mr-16 -mt-16" />
-        <div className="absolute bottom-0 left-0 w-56 h-56 rounded-full bg-yellow-200/35 blur-3xl pointer-events-none -ml-16 -mb-16" />
-
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
-          {/* Left: Punchy Headline & CTA */}
-          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-3">
-            {/* Kidcore Sticker Status Pill */}
-            <div className="gsap-hero-stagger inline-flex flex-wrap items-center justify-center lg:justify-start gap-1.5 text-[10.5px] font-black">
-              <span className="px-2.5 py-0.5 rounded-full bg-[#FEF08A] text-[#0F172A] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
-                ⭐ Toko Resmi
+      <section className="relative overflow-hidden rounded-3xl border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#1E293B] bg-gradient-to-br from-[#FFF1F5] via-[#FFFDF7] to-[#FEF9C3]/70 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 p-4 sm:p-5">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          {/* Left: Clean Headline & Quick Actions */}
+          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-2.5">
+            <div className="gsap-hero-stagger inline-flex flex-wrap items-center justify-center lg:justify-start gap-1.5 text-[10px] font-black">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#FEF08A] text-[#0F172A] border border-[#1E293B]">
+                ⭐ Resmi • 08.00–23.00
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#BBF7D0] text-[#0F172A] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#BBF7D0] text-[#0F172A] border border-[#1E293B]">
                 🛡️ Garansi 100%
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#BAE6FD] text-[#0F172A] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
-                ⏰ 08.00–23.00
+              <span className="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-[#1E293B] inline-flex items-center gap-1">
+                <Zap className="w-3 h-3 text-[#FF6B95] fill-[#FF6B95]" />
+                <CountUp target={1240} suffix="+" /> Order • <CountUp target={4.9} decimals={1} suffix="/5" /> ★
               </span>
             </div>
 
-            {/* Main Title */}
-            <h1 className="gsap-hero-stagger font-fun font-bold text-2xl sm:text-3xl lg:text-[2.35rem] text-[#0F172A] dark:text-white tracking-tight leading-snug">
+            <h1 className="gsap-hero-stagger font-fun font-bold text-xl sm:text-2xl lg:text-[2rem] text-[#0F172A] dark:text-white tracking-tight leading-snug">
               Jajan Akun Gemes,{' '}
-              <span className="text-[#FF6B95]">Full Garansi Manis</span>{' '}
+              <span className="text-[#FF6B95]">Full Garansi</span>{' '}
               Mulai <span className="text-[#74B483]">1k Aja ♡</span>
             </h1>
 
-            <p className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 max-w-md">
-              Streaming, Musik, Editing, AI &amp; Discord. Proses kilat 5–10 mnt!
+            <p className="text-[11px] sm:text-xs font-bold text-slate-600 dark:text-slate-300">
+              Streaming, Musik, Editing, AI, Discord &amp; Custom Website • Proses 5–10 mnt!
             </p>
 
-            {/* Compact Trust Strip */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-[10.5px] sm:text-xs font-black text-[#0F172A] dark:text-slate-200">
-              <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800 border-2 border-[#1E293B] shadow-[1.5px_1.5px_0px_#FF6B95] inline-flex items-center gap-1">
-                <Zap className="w-3 h-3 text-[#FF6B95] fill-[#FF6B95]" />
-                <CountUp target={1240} suffix="+" /> Order
-              </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800 border-2 border-[#1E293B] shadow-[1.5px_1.5px_0px_#FACC15] inline-flex items-center gap-1">
-                <Star className="w-3 h-3 text-amber-500 fill-amber-400" />
-                <CountUp target={4.9} decimals={1} suffix="/5" /> Rating
-              </span>
-            </div>
-
-            {/* Clean Primary Action Buttons */}
             <div className="gsap-hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-0.5">
               <button
                 type="button"
-                onClick={() => {
-                  document.getElementById('katalog-produk')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="px-5 py-2.5 rounded-2xl bg-[#FF6B95] hover:bg-[#ff5583] text-white text-xs sm:text-sm font-fun font-bold border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer transition-all"
-              >
-                <Flame className="w-4 h-4 fill-white" />
-                <span>Lihat Katalog</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <button
-                type="button"
                 onClick={() => setPricelistModalOpen(true)}
-                className="px-4 py-2.5 rounded-2xl bg-[#FEF08A] hover:bg-[#fde047] border-2 border-[#1E293B] text-[#0F172A] text-xs sm:text-sm font-fun font-bold shadow-[3px_3px_0px_#1E293B] hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer transition-all"
+                className="px-4 py-2 rounded-xl bg-[#FEF08A] hover:bg-[#fde047] border-2 border-[#1E293B] text-[#0F172A] text-xs font-fun font-bold shadow-[2.5px_2.5px_0px_#1E293B] hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer transition-all"
               >
-                <Zap className="w-4 h-4 text-[#0F172A]" />
-                <span>Pricelist</span>
+                <Zap className="w-3.5 h-3.5 text-[#0F172A]" />
+                <span>Cek Pricelist</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setQuizModalOpen(true)}
-                className="px-3.5 py-2.5 rounded-2xl bg-[#BAE6FD] hover:bg-[#7dd3fc] border-2 border-[#1E293B] text-[#0F172A] text-xs font-fun font-bold shadow-[3px_3px_0px_#1E293B] hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer transition-all"
+                className="px-3.5 py-2 rounded-xl bg-[#BAE6FD] hover:bg-[#7dd3fc] border-2 border-[#1E293B] text-[#0F172A] text-xs font-fun font-bold shadow-[2.5px_2.5px_0px_#1E293B] hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer transition-all"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Kuis Paket</span>
@@ -291,14 +261,14 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             </div>
           </div>
 
-          {/* Right: Official Brand Visual Banner Card */}
-          <div className="lg:col-span-5">
+          {/* Right: Compact Visual Banner (Desktop/Tablet) */}
+          <div className="hidden sm:block lg:col-span-5">
             <Tilt3D maxTilt={4} className="rounded-2xl">
-              <div className="relative overflow-hidden rounded-2xl border-2 border-[#1E293B] shadow-[4px_4px_0px_#FF6B95] bg-[#FFF5F8]">
+              <div className="relative overflow-hidden rounded-2xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#FF6B95] bg-[#FFF5F8] max-h-48">
                 <img
                   src="/images/aiyselle-banner.jpg"
                   alt="Aiyselle Store — @fairyiellea"
-                  className="w-full h-auto block"
+                  className="w-full h-full object-cover block"
                 />
               </div>
             </Tilt3D>
@@ -307,131 +277,86 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
       </section>
       </GsapHero3D>
 
-      {/* SECTION 1B: 4 STORE HUBS (APP PREMIUM, DISCORD NEED, ROBUX, TOP UP) */}
-      <section className="space-y-3">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
-          {/* 1. App Premium */}
-          <motion.button
+      {/* SECTION 1B: COMPACT 1-ROW QUICK HUB STRIP */}
+      <section className="space-y-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button
             type="button"
-            whileHover={{ y: -3, scale: 1.015 }}
-            whileTap={{ scale: 0.96 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 22 }}
             onClick={() => {
               setComingSoonHub(null);
+              setSelectedCategory('Semua');
               document.getElementById('katalog-produk')?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="text-left p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-pink-50 via-white to-emerald-50 border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] transition-colors cursor-pointer group"
+            className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-gradient-to-r from-pink-50 to-emerald-50 border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] hover:-translate-y-0.5 transition-all cursor-pointer text-left"
           >
-            <div className="flex items-center justify-between mb-2">
-              <span className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#FF6B95] to-[#74B483] text-white border border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center">
-                <Sparkles className="w-4 h-4" />
-              </span>
-              <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
-                35 Apps Ready
-              </span>
+            <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#FF6B95] to-[#74B483] text-white border border-[#1E293B] flex items-center justify-center shrink-0">
+              <Sparkles className="w-4 h-4" />
+            </span>
+            <div className="min-w-0">
+              <div className="font-fun font-bold text-xs text-[#0F172A] truncate">App Premium</div>
+              <div className="text-[10px] font-bold text-emerald-700 truncate">35 Apps Ready</div>
             </div>
-            <h3 className="font-fun font-bold text-sm sm:text-base text-[#0F172A] group-hover:text-[#FF6B95] transition-colors">
-              App Premium
-            </h3>
-            <p className="text-[11px] text-slate-500 font-medium line-clamp-1">
-              Netflix, Spotify, Canva, ChatGPT, dll.
-            </p>
-          </motion.button>
+          </button>
 
-          {/* 2. Discord Need */}
-          <motion.button
+          <button
             type="button"
-            whileHover={{ y: -3, scale: 1.015 }}
-            whileTap={{ scale: 0.96 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 22 }}
             onClick={() => {
               if (discordProduct) openAppDetail(discordProduct);
             }}
-            className="text-left p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-pink-100/90 via-[#FFFDF9] to-emerald-100/90 text-[#0F172A] border-2 border-[#1E293B] shadow-[3px_3px_0px_#FF6B95] transition-colors cursor-pointer group"
+            className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-gradient-to-r from-indigo-50 to-pink-50 border-2 border-[#1E293B] shadow-[2px_2px_0px_#FF6B95] hover:-translate-y-0.5 transition-all cursor-pointer text-left"
           >
-            <div className="flex items-center justify-between mb-2">
-              <span className="w-9 h-9 rounded-xl bg-[#5865F2] border border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center p-1.5">
-                <img src="/images/apps/discord.svg" alt="Discord" className="w-full h-full object-contain" />
-              </span>
-              <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] border border-pink-300">
-                Nitro &amp; Boost
-              </span>
+            <span className="w-8 h-8 rounded-xl bg-[#5865F2] border border-[#1E293B] flex items-center justify-center p-1.5 shrink-0">
+              <img src="/images/apps/discord.svg" alt="Discord" className="w-full h-full object-contain" />
+            </span>
+            <div className="min-w-0">
+              <div className="font-fun font-bold text-xs text-[#0F172A] truncate">Discord Need</div>
+              <div className="text-[10px] font-bold text-[#FF6B95] truncate">Nitro &amp; Boost</div>
             </div>
-            <h3 className="font-fun font-bold text-sm sm:text-base text-[#0F172A] group-hover:text-[#FF6B95] transition-colors flex items-center gap-1.5">
-              <span>Discord Need</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </h3>
-            <p className="text-[11px] text-slate-600 font-medium line-clamp-1">
-              Nitro Vilog, Server Boost, Shop Deco
-            </p>
-          </motion.button>
+          </button>
 
-          {/* 3. Katalog Website */}
-          <motion.button
+          <button
             type="button"
-            whileHover={{ y: -3, scale: 1.015 }}
-            whileTap={{ scale: 0.96 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 22 }}
             onClick={() => {
               setComingSoonHub(null);
               setSelectedCategory('Website');
               document.getElementById('katalog-produk')?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="text-left p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-[#FEF08A]/70 via-[#FFFDF9] to-[#BAE6FD]/60 text-[#0F172A] border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] transition-colors cursor-pointer group"
+            className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-gradient-to-r from-[#FEF08A]/70 to-[#BAE6FD]/60 border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] hover:-translate-y-0.5 transition-all cursor-pointer text-left"
           >
-            <div className="flex items-center justify-between mb-2">
-              <span className="w-9 h-9 rounded-xl bg-[#74B483] text-white border border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center">
-                <Globe className="w-4 h-4" />
-              </span>
-              <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#FEF08A] text-[#0F172A] border border-[#1E293B]">
-                Start 90k
-              </span>
+            <span className="w-8 h-8 rounded-xl bg-[#74B483] text-white border border-[#1E293B] flex items-center justify-center shrink-0">
+              <Globe className="w-4 h-4" />
+            </span>
+            <div className="min-w-0">
+              <div className="font-fun font-bold text-xs text-[#0F172A] truncate">Katalog Web</div>
+              <div className="text-[10px] font-bold text-slate-700 truncate">Start 90k</div>
             </div>
-            <h3 className="font-fun font-bold text-sm sm:text-base text-[#0F172A] group-hover:text-[#FF6B95] transition-colors flex items-center gap-1.5">
-              <span>Katalog Website</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </h3>
-            <p className="text-[11px] text-slate-600 font-medium line-clamp-1">
-              Webstore, Birthday, Undangan &amp; Custom
-            </p>
-          </motion.button>
+          </button>
 
-          {/* 4. Robux Coming Soon */}
-          <motion.button
+          <button
             type="button"
-            whileHover={{ y: -2, scale: 1.01 }}
-            whileTap={{ scale: 0.96 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 22 }}
             onClick={() => setComingSoonHub((prev) => (prev === 'robux' ? null : 'robux'))}
-            className="text-left p-3.5 sm:p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 hover:border-amber-400 transition-colors cursor-pointer relative overflow-hidden"
+            className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 hover:border-amber-400 transition-all cursor-pointer text-left"
           >
-            <div className="flex items-center justify-between mb-2">
-              <span className="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 border border-amber-300 flex items-center justify-center">
-                <Gamepad2 className="w-4 h-4" />
-              </span>
-              <span className="text-[9.5px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 uppercase">
-                Coming Soon
-              </span>
+            <span className="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 border border-amber-300 flex items-center justify-center shrink-0">
+              <Gamepad2 className="w-4 h-4" />
+            </span>
+            <div className="min-w-0">
+              <div className="font-fun font-bold text-xs text-slate-700 truncate">Robux Murah</div>
+              <div className="text-[10px] font-bold text-amber-700 truncate">Coming Soon</div>
             </div>
-            <h3 className="font-fun font-bold text-sm sm:text-base text-slate-700">
-              Robux Murah
-            </h3>
-            <p className="text-[11px] text-slate-400 font-medium line-clamp-1">
-              Gamepass &amp; Via Login • Segera Hadir
-            </p>
-          </motion.button>
+          </button>
         </div>
 
         {comingSoonHub === 'robux' && (
-          <div className="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs animate-in fade-in duration-200">
+          <div className="p-3 rounded-2xl bg-amber-50/90 border border-amber-300 flex items-center justify-between gap-2 text-xs">
             <div className="font-semibold text-amber-900 flex items-center gap-2">
               <Gamepad2 className="w-4 h-4 text-amber-600 shrink-0" />
-              <span>Layanan Robux Rate Murah (Gamepass &amp; Via Login) sedang disiapkan dan segera dibuka di Aiyselle Store!</span>
+              <span>Layanan Robux Rate Murah segera dibuka di Aiyselle Store!</span>
             </div>
             <button
               type="button"
               onClick={() => setComingSoonHub(null)}
-              className="text-[11px] font-bold text-amber-700 dark:text-amber-300 hover:underline self-end sm:self-auto cursor-pointer shrink-0"
+              className="text-[11px] font-bold text-amber-700 hover:underline cursor-pointer shrink-0"
             >
               Tutup ✕
             </button>
@@ -771,10 +696,10 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         href="https://wa.me/6285175312601"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-30 flex items-center gap-2.5 p-2 sm:pr-4 rounded-full bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] hover:scale-105 transition-transform group cursor-pointer"
+        className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-30 flex items-center gap-2.5 p-1.5 sm:p-2 sm:pr-4 rounded-full bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] sm:shadow-[4px_4px_0px_#74B483] hover:scale-105 transition-transform group cursor-pointer"
       >
-        <div className="w-10 h-10 rounded-full bg-[#74B483] border-2 border-[#1E293B] flex items-center justify-center text-white text-base shadow-xs shrink-0 group-hover:rotate-6 transition-transform">
-          <MessageCircle className="w-5 h-5 text-white" />
+        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#74B483] border-2 border-[#1E293B] flex items-center justify-center text-white text-base shadow-xs shrink-0 group-hover:rotate-6 transition-transform">
+          <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
         </div>
         <div className="hidden sm:block text-left pr-1">
           <span className="text-[11px] font-black text-slate-800 block leading-tight">

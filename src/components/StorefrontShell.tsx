@@ -166,7 +166,7 @@ export default function StorefrontShell({ initialProductSlug, initialCategory }:
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Kembali ke atas"
-          className="fixed bottom-20 sm:bottom-24 right-4 sm:right-6 z-40 w-10 h-10 rounded-full bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] flex items-center justify-center text-[#0F172A] hover:bg-pink-50 hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer animate-in fade-in"
+          className="fixed bottom-[136px] sm:bottom-24 right-4 sm:right-6 z-40 w-10 h-10 rounded-full bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] flex items-center justify-center text-[#0F172A] hover:bg-pink-50 hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer animate-in fade-in"
         >
           <ArrowUp className="w-4 h-4 stroke-[2.5]" />
         </button>
@@ -186,7 +186,7 @@ export default function StorefrontShell({ initialProductSlug, initialCategory }:
       <AdminPasswordModal />
 
       {/* Footer & Official Profile */}
-      <footer className="mt-10 sm:mt-16 border-t-2 border-[#1E293B] bg-white py-6 sm:py-8 px-4 text-xs text-[#0F172A] space-y-6">
+      <footer className="mt-10 sm:mt-16 border-t-2 border-[#1E293B] bg-white pt-6 pb-24 sm:py-8 px-4 text-xs text-[#0F172A] space-y-6">
         <div className="max-w-7xl mx-auto space-y-5">
           {/* Official Profile Badge Card */}
           <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-pink-50 via-white to-emerald-50 border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
