@@ -72,17 +72,7 @@ const FREE_HOST_OPTIONS = [
   '.vercel.app',
   '.netlify.app',
   '.pages.dev',
-  '.workers.dev',
   '.github.io',
-  '.web.app',
-  '.firebaseapp.com',
-  '.onrender.com',
-  '.up.railway.app',
-  '.surge.sh',
-  '.fly.dev',
-  '.glitch.me',
-  '.replit.app',
-  '.carrd.co',
 ] as const;
 const DOMAIN_ADDON_OPTIONS = [
   'Tidak pakai dulu',
