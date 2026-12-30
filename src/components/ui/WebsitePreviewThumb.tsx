@@ -4,11 +4,23 @@ import React, { useState } from 'react';
 import { Globe, Sparkles } from 'lucide-react';
 import type { WebsiteOrder } from '@/lib/website-orders-data';
 
+const LOCAL_PREVIEW_IDS = new Set([
+  'web-001',
+  'web-002',
+  'web-003',
+  'web-004',
+  'web-005',
+  'web-006',
+]);
+
 export default function WebsitePreviewThumb({ order }: { order: WebsiteOrder }) {
   const [imgError, setImgError] = useState(false);
   const hasLiveUrl = order.status === 'live' && order.targetUrl.startsWith('http');
-  const thumbUrl = hasLiveUrl
-    ? `https://image.thum.io/get/width/640/crop/360/noanimate/${order.targetUrl}`
+  const lowerId = order.id.toLowerCase();
+  const thumbUrl = LOCAL_PREVIEW_IDS.has(lowerId)
+    ? `/images/previews/${lowerId}.png`
+    : hasLiveUrl
+    ? `https://s0.wp.com/mshots/v1/${encodeURIComponent(order.targetUrl)}?w=640`
     : '';
 
   return (
@@ -21,18 +33,19 @@ export default function WebsitePreviewThumb({ order }: { order: WebsiteOrder }) 
           <span className="w-2 h-2 rounded-full bg-[#74B483]" />
         </div>
         <span className="text-[9.5px] font-mono font-bold text-slate-600 dark:text-slate-300 truncate">
-          {order.targetUrl !== '-' ? order.targetUrl.replace('https://', '') : `${order.storeName.toLowerCase().replace(/\s+/g, '-')}.pages.dev`}
+          {order.targetUrl !== '-'
+            ? order.targetUrl.replace('https://', '')
+            : `${order.storeName.toLowerCase().replace(/\s+/g, '-')}.pages.dev`}
         </span>
         <Globe className="w-3 h-3 text-[#74B483] shrink-0" />
       </div>
 
       {/* Preview body */}
-      {hasLiveUrl && !imgError ? (
-        <div className="relative h-36 sm:h-40 w-full bg-pink-50/50 dark:bg-slate-900 overflow-hidden">
+      {hasLiveUrl && thumbUrl && !imgError ? (
+        <div className="relative h-40 sm:h-44 w-full bg-pink-50/50 dark:bg-slate-900 overflow-hidden">
           <img
             src={thumbUrl}
             alt={`Preview ${order.storeName}`}
-            loading="lazy"
             onError={() => setImgError(true)}
             className="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-105"
           />
