@@ -52,7 +52,14 @@ const FREE_HOST_OPTIONS = [
   '.surge.sh',
   '.fly.dev',
 ] as const;
-const DOMAIN_ADDON_OPTIONS = ['Tidak pakai dulu', '.my.id', '.web.id', '.biz.id', 'Custom lain'] as const;
+const DOMAIN_ADDON_OPTIONS = [
+  'Tidak pakai dulu',
+  'Pakai domain sendiri (sudah punya)',
+  '.my.id',
+  '.web.id',
+  '.biz.id',
+  'Custom lain',
+] as const;
 
 export default function OrderWebsitePage() {
   const [noticeOpen, setNoticeOpen] = useState(false);
@@ -204,7 +211,13 @@ export default function OrderWebsitePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFDF9] dark:bg-slate-950 text-[#0F172A] dark:text-slate-100">
+    <div
+      className="min-h-screen flex flex-col bg-[#FFFDF9] dark:bg-slate-950 text-[#0F172A] dark:text-slate-100"
+      style={{
+        backgroundImage: 'radial-gradient(rgba(255, 107, 149, 0.14) 1.25px, transparent 1.25px)',
+        backgroundSize: '22px 22px',
+      }}
+    >
       <Navbar onOpenNotice={() => setNoticeOpen(true)} />
 
       <main className="max-w-5xl mx-auto w-full px-3 sm:px-6 py-5 sm:py-8 space-y-6 flex-1 pb-24">
@@ -212,30 +225,43 @@ export default function OrderWebsitePage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/website"
-            className="px-4 py-2 rounded-2xl bg-white dark:bg-slate-900 hover:bg-pink-50 border-2 border-[#1E293B] dark:border-slate-700 shadow-[2.5px_2.5px_0px_#4E7C59] text-xs sm:text-sm font-bold flex items-center gap-2 transition-transform hover:-translate-x-0.5"
+            className="px-4 py-2 rounded-2xl bg-white/95 dark:bg-slate-900 hover:bg-pink-50 border-2 border-[#1E293B] dark:border-slate-700 shadow-[3px_3px_0px_#4E7C59] text-xs sm:text-sm font-bold flex items-center gap-2 transition-all hover:-translate-y-0.5 active:scale-95"
           >
             <ArrowLeft className="w-4 h-4 text-[#FF6B95]" />
             <span>Kembali ke Katalog Website</span>
           </Link>
 
-          <span className="px-3 py-1 rounded-full bg-pink-100 dark:bg-pink-950/50 border border-pink-300 dark:border-pink-800 text-[11px] font-black text-[#E11D48] dark:text-pink-300">
-            🎀 Form Order Custom Website Store
+          <span className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-100 to-rose-100 dark:from-pink-950/60 dark:to-rose-950/60 border-2 border-[#1E293B] dark:border-pink-800 shadow-[2px_2px_0px_#FF6B95] text-[11px] font-black text-[#E11D48] dark:text-pink-300">
+            🎀 Form Order Custom Website Store 🕊️
           </span>
         </div>
 
         {/* Hero Banner */}
-        <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-pink-100/90 via-[#FCFAF7] to-emerald-100/85 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 border-2 border-[#1E293B] dark:border-slate-700 shadow-[5px_5px_0px_#1E293B] p-6 sm:p-8">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-pink-300 dark:border-pink-700 text-[11px] font-black text-[#FF6B95]">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>created with love, aiyselle 🌷🤍✨</span>
+        <section className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-pink-100/95 via-[#FFF9FB] to-emerald-100/90 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 border-2 border-[#1E293B] dark:border-slate-700 shadow-[6px_6px_0px_#1E293B] p-6 sm:p-8">
+          <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-pink-200/40 blur-2xl pointer-events-none" />
+          <div className="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-emerald-200/40 blur-2xl pointer-events-none" />
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-2.5 max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/95 dark:bg-slate-800 border border-pink-300 dark:border-pink-700 text-[11px] font-black text-[#FF6B95] shadow-xs">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>˚₊‧꒰ა (๑&apos;ᵕ&apos;๑)⸝* created with love, aiyselle 🌷🤍✨</span>
+              </div>
+              <h1 className="font-fun font-bold text-2xl sm:text-3xl text-[#0F172A] dark:text-white leading-snug">
+                Form Data Custom Website Store 🎀🕊️
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+                isi data toko impian kamu di bawah ini yaa! nanti formatnya otomatis lucu &amp; rapi, tinggal salin atau langsung kirim ke WhatsApp admin ♡
+              </p>
             </div>
-            <h1 className="font-fun font-bold text-2xl sm:text-3xl text-[#0F172A] dark:text-white">
-              Form Data Custom Website Store 🎀🕊️
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
-              isi data toko impian kamu di bawah ini yaa! nanti formatnya otomatis rapi dan bisa langsung dikirim ke WhatsApp admin atau disalin ♡
-            </p>
+
+            <div className="flex flex-wrap md:flex-col gap-1.5 shrink-0 text-[11px] font-bold">
+              <span className="px-3 py-1 rounded-full bg-white/90 dark:bg-slate-800 border border-pink-200 text-[#FF6B95] shadow-xs">
+                🧁 100% Custom Sesuai Request
+              </span>
+              <span className="px-3 py-1 rounded-full bg-white/90 dark:bg-slate-800 border border-emerald-200 text-[#4E7C59] shadow-xs">
+                🌷 Preview Format Otomatis
+              </span>
+            </div>
           </div>
         </section>
 
@@ -244,9 +270,11 @@ export default function OrderWebsitePage() {
           {/* Left Column: Form Inputs */}
           <div className="lg:col-span-7 space-y-5">
             {/* 1. IDENTITAS TOKO */}
-            <section className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-3.5">
-              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                <Store className="w-4 h-4 text-[#FF6B95]" />
+            <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFFDFE] to-pink-50/40 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-3.5">
+              <div className="flex items-center gap-2.5 pb-2.5 border-b border-pink-100 dark:border-slate-800">
+                <span className="w-8 h-8 rounded-2xl bg-pink-100 dark:bg-pink-950/60 border border-pink-300 dark:border-pink-800 flex items-center justify-center shrink-0">
+                  <Store className="w-4 h-4 text-[#FF6B95]" />
+                </span>
                 <h2 className="font-fun font-bold text-base">♡ identitas toko 🧁</h2>
               </div>
 
@@ -324,10 +352,19 @@ export default function OrderWebsitePage() {
             </section>
 
             {/* 2. TEMA & DESAIN */}
-            <section className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#4E7C59] space-y-3.5">
-              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                <Palette className="w-4 h-4 text-[#4E7C59]" />
-                <h2 className="font-fun font-bold text-base">♡ tema &amp; desain 🎨</h2>
+            <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FCFFFD] to-emerald-50/40 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#4E7C59] space-y-3.5">
+              <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-emerald-100 dark:border-slate-800">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-8 h-8 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 flex items-center justify-center shrink-0">
+                    <Palette className="w-4 h-4 text-[#4E7C59]" />
+                  </span>
+                  <h2 className="font-fun font-bold text-base">♡ tema &amp; desain 🎨</h2>
+                </div>
+                <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xs" title="Preview Palet Warna">
+                  <span className="w-3.5 h-3.5 rounded-full border border-slate-300" style={{ backgroundColor: primaryColor }} />
+                  <span className="w-3.5 h-3.5 rounded-full border border-slate-300" style={{ backgroundColor: accentColor }} />
+                  <span className="w-3.5 h-3.5 rounded-full border border-slate-300" style={{ backgroundColor: extraColor }} />
+                </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
@@ -746,31 +783,36 @@ export default function OrderWebsitePage() {
 
           {/* Right Column: Live Formatted Preview & Submit */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
-            <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[5px_5px_0px_#4E7C59] space-y-3.5">
-              <div className="flex items-center justify-between">
-                <h3 className="font-fun font-bold text-sm text-[#0F172A] dark:text-white">
-                  ✨ Preview Format Form
-                </h3>
+            <div className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFFDFE] to-pink-50/50 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[5px_5px_0px_#4E7C59] space-y-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h3 className="font-fun font-bold text-sm text-[#0F172A] dark:text-white">
+                    ✨ Preview Format Form
+                  </h3>
+                  <p className="text-[10.5px] text-slate-500 font-semibold">
+                    ૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა otomatis rapi &amp; siap kirim!
+                  </p>
+                </div>
                 <button
                   type="button"
                   onClick={handleCopyForm}
-                  className="px-3 py-1 rounded-xl bg-pink-50 dark:bg-slate-800 hover:bg-pink-100 border border-pink-300 dark:border-slate-600 text-[11px] font-black text-[#FF6B95] flex items-center gap-1 cursor-pointer transition-colors"
+                  className="px-3 py-1.5 rounded-xl bg-pink-50 dark:bg-slate-800 hover:bg-pink-100 border border-pink-300 dark:border-slate-600 text-[11px] font-black text-[#FF6B95] flex items-center gap-1 cursor-pointer transition-all hover:scale-105 active:scale-95"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? 'Tersalin ✓' : 'Salin Teks'}</span>
                 </button>
               </div>
 
-              <pre className="p-3.5 rounded-2xl bg-[#FFFDF9] dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11px] font-sans whitespace-pre-wrap leading-relaxed text-slate-700 dark:text-slate-200 max-h-[420px] overflow-y-auto">
+              <pre className="p-3.5 rounded-2xl bg-[#FFFDF9] dark:bg-slate-950 border-2 border-pink-100 dark:border-slate-800 text-[11px] font-sans whitespace-pre-wrap leading-relaxed text-slate-700 dark:text-slate-200 max-h-[420px] overflow-y-auto shadow-inner">
                 {formattedForm}
               </pre>
 
               <button
                 type="submit"
-                className="w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-fun font-bold text-xs sm:text-sm border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] hover:-translate-y-0.5 active:translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer transition-all"
+                className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#25D366] to-[#1fb857] hover:brightness-105 text-white font-fun font-bold text-xs sm:text-sm border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] hover:-translate-y-0.5 active:translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer transition-all"
               >
                 <Send className="w-4 h-4" />
-                <span>Kirim Form ke WhatsApp Admin</span>
+                <span>Kirim Form ke WhatsApp Admin 💌</span>
               </button>
             </div>
           </div>
