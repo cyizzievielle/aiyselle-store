@@ -166,8 +166,8 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
     targetUrl: 'https://kedai-biyu.pages.dev',
     domainAddon: '-',
     testiLink: '-',
-    status: 'building',
-    progressNote: 'Sedang proses desain tema Cooking Mama 🍳🎀',
+    status: 'live',
+    progressNote: 'Sudah live di kedai-biyu.pages.dev ✨',
     createdAt: '2026-12-30T08:00:00.000Z',
     rawForm: `˚₊‧꒰ა (๑'ᵕ'๑)⸝* 𝐅𝐎𝐑𝐌 𝐃𝐀𝐓𝐀 𝐂𝐔𝐒𝐓𝐎𝐌 𝐖𝐄𝐁𝐒𝐈𝐓𝐄 𝐒𝐓𝐎𝐑𝐄 ໒꒱‧₊˚ 🎀🕊️
 • nama toko   : Kedai Biyu
@@ -285,6 +285,36 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
     createdAt: '2026-12-30T16:15:00.000Z',
     rawForm: `• nama toko   : Webstore Emily
 • status      : Sudah payment, masih kurang bahan (menunggu form data & aset toko)`,
+  },
+  {
+    id: 'WEB-008',
+    webType: 'store',
+    storeName: 'Webstore Audrey',
+    tagline: 'Custom Website Store',
+    onlineHours: '-',
+    logoNote: '-',
+    bannerNote: '-',
+    colors: '-',
+    style: 'Custom',
+    specialRequest: 'Sedang dalam proses pengerjaan',
+    whatsapp: '-',
+    telegram: '-',
+    twitter: '-',
+    instagram: '-',
+    categories: '-',
+    productList: '-',
+    promoCode: '-',
+    warrantyTerms: '-',
+    paymentMethods: 'Sudah Payment ✓',
+    adminPassword: '-',
+    targetUrl: '-',
+    domainAddon: '-',
+    testiLink: '-',
+    status: 'building',
+    progressNote: 'Sedang proses pengerjaan 🛠️✨',
+    createdAt: '2026-12-30T20:40:00.000Z',
+    rawForm: `• nama toko   : Webstore Audrey
+• status      : Sedang dalam proses pengerjaan 🛠️`,
   },
 ];
 
