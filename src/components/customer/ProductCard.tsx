@@ -82,7 +82,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             {product.variants?.length ? `${product.variants.length} varian` : `${product.prices.length} paket`}
           </span>
 
-          <span className="inline-flex items-center gap-1 bg-[#FF6B95] group-hover:bg-[#E11D48] text-white font-black text-[10px] py-1 px-2.5 rounded-xl border border-[#1E293B] shadow-[1.5px_1.5px_0px_#4E7C59] transition-all shrink-0">
+          <span className="inline-flex items-center gap-1 bg-[#FF6B95] group-hover:bg-[#E11D48] text-white font-black text-[10px] py-1 px-2.5 rounded-xl border border-[#1E293B] shadow-[1.5px_1.5px_0px_#74B483] transition-all shrink-0">
             <span>Detail</span>
             <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" />
           </span>

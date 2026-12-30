@@ -67,7 +67,7 @@ export default function MobileBottomNav() {
         onClick={goCatalog}
         className="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-slate-600 dark:text-slate-300 cursor-pointer"
       >
-        <LayoutGrid className="w-4 h-4 mb-0.5 text-[#4E7C59]" />
+        <LayoutGrid className="w-4 h-4 mb-0.5 text-[#74B483]" />
         <span>Katalog</span>
       </motion.button>
 
@@ -80,7 +80,7 @@ export default function MobileBottomNav() {
         <div className="relative">
           <ShoppingCart className="w-4 h-4 mb-0.5 text-[#FF6B95]" />
           {cartCount > 0 && (
-            <span className="absolute -top-1.5 -right-2 min-w-[15px] h-[15px] px-1 rounded-full bg-[#4E7C59] text-white text-[8.5px] font-black flex items-center justify-center">
+            <span className="absolute -top-1.5 -right-2 min-w-[15px] h-[15px] px-1 rounded-full bg-[#74B483] text-white text-[8.5px] font-black flex items-center justify-center">
               {cartCount}
             </span>
           )}
@@ -93,7 +93,7 @@ export default function MobileBottomNav() {
         whileTap={{ scale: 0.9 }}
         onClick={() => setViewMode('warranty')}
         className={`relative flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold cursor-pointer ${
-          viewMode === 'warranty' ? 'text-[#4E7C59]' : 'text-slate-500 dark:text-slate-400'
+          viewMode === 'warranty' ? 'text-[#74B483]' : 'text-slate-500 dark:text-slate-400'
         }`}
       >
         {viewMode === 'warranty' && (

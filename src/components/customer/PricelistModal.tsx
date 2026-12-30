@@ -66,7 +66,7 @@ export default function PricelistModal({ isOpen, onClose }: PricelistModalProps)
         {/* Modal Header */}
         <div className="px-5 sm:px-6 py-4 bg-gradient-to-r from-pink-50/90 via-white to-emerald-50/90 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] flex items-center justify-center text-white shadow-sm shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#74B483] flex items-center justify-center text-white shadow-sm shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -78,7 +78,7 @@ export default function PricelistModal({ isOpen, onClose }: PricelistModalProps)
                   {products.length} Produk
                 </span>
               </div>
-              <p className="text-[11.5px] text-[#4E7C59] dark:text-emerald-400 font-semibold truncate">
+              <p className="text-[11.5px] text-[#74B483] dark:text-emerald-400 font-semibold truncate">
                 klik aja paketnya buat langsung co ya custie ♡
               </p>
             </div>
@@ -182,7 +182,7 @@ export default function PricelistModal({ isOpen, onClose }: PricelistModalProps)
                         </div>
                       </div>
 
-                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-[#4E7C59] dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">
+                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-[#74B483] dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">
                         Mulai Rp {product.startingPrice.toLocaleString('id-ID')}
                       </span>
                     </div>
@@ -281,14 +281,14 @@ export default function PricelistModal({ isOpen, onClose }: PricelistModalProps)
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="hidden md:inline-flex items-center gap-1 text-[11px] font-bold text-[#4E7C59] dark:text-emerald-400">
+            <span className="hidden md:inline-flex items-center gap-1 text-[11px] font-bold text-[#74B483] dark:text-emerald-400">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Garansi Replace 100%</span>
             </span>
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2 rounded-xl bg-[#4E7C59] hover:bg-[#3d6946] text-white text-xs font-bold cursor-pointer transition-colors"
+              className="px-5 py-2 rounded-xl bg-[#74B483] hover:bg-[#5FA06F] text-white text-xs font-bold cursor-pointer transition-colors"
             >
               Tutup
             </button>

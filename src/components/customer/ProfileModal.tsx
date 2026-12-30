@@ -32,7 +32,7 @@ const BANNER_PRESETS: { id: string; label: string; gradient: string }[] = [
   {
     id: 'strawberry-matcha',
     label: 'Strawberry Matcha',
-    gradient: 'linear-gradient(135deg, #FF6B95 0%, #FF8FAB 48%, #4E7C59 100%)',
+    gradient: 'linear-gradient(135deg, #FF6B95 0%, #FF8FAB 48%, #74B483 100%)',
   },
   {
     id: 'sakura-sunset',
@@ -42,7 +42,7 @@ const BANNER_PRESETS: { id: string; label: string; gradient: string }[] = [
   {
     id: 'matcha-latte',
     label: 'Matcha Latte',
-    gradient: 'linear-gradient(135deg, #2D6A4F 0%, #4E7C59 55%, #A7F3D0 100%)',
+    gradient: 'linear-gradient(135deg, #2D6A4F 0%, #74B483 55%, #A7F3D0 100%)',
   },
   {
     id: 'midnight-aurora',
@@ -541,7 +541,7 @@ export default function ProfileModal() {
                   <span className="text-[11px] font-semibold text-slate-500 block">
                     💎 Total Belanja
                   </span>
-                  <span className="font-fun font-bold text-lg text-[#4E7C59]">
+                  <span className="font-fun font-bold text-lg text-[#74B483]">
                     Rp {totalSpend.toLocaleString('id-ID')}
                   </span>
                 </div>
@@ -551,7 +551,7 @@ export default function ProfileModal() {
               <div className="rounded-2xl border border-slate-200/80 bg-slate-50/60 divide-y divide-slate-200/70 text-xs">
                 <div className="px-4 py-3 flex items-center justify-between gap-2">
                   <span className="text-slate-500 font-semibold flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-[#4E7C59]" />
+                    <Phone className="w-3.5 h-3.5 text-[#74B483]" />
                     <span>WhatsApp</span>
                   </span>
                   <span className="font-mono font-bold text-[#0F172A]">
@@ -1065,10 +1065,10 @@ export default function ProfileModal() {
               {/* Compact Order Counter */}
               <div className="px-3.5 py-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between text-xs text-[#0F172A]">
                 <div className="flex items-center gap-2 text-emerald-900">
-                  <ShoppingBag className="w-4 h-4 text-[#4E7C59]" />
+                  <ShoppingBag className="w-4 h-4 text-[#74B483]" />
                   <span className="font-semibold">Riwayat Pesanan Terhubung</span>
                 </div>
-                <span className="font-black bg-white px-2.5 py-0.5 rounded-lg border border-emerald-200 text-[#4E7C59]">
+                <span className="font-black bg-white px-2.5 py-0.5 rounded-lg border border-emerald-200 text-[#74B483]">
                   {matchedOrders.length} Pesanan
                 </span>
               </div>
@@ -1251,7 +1251,7 @@ export default function ProfileModal() {
                     type="button"
                     onClick={handleRequestWaOtp}
                     disabled={isSendingOtp}
-                    className="w-full py-2.5 px-4 rounded-2xl bg-[#4E7C59] hover:bg-[#3d6946] text-white text-xs font-fun font-bold flex items-center justify-center gap-2 cursor-pointer shadow-md active:scale-[0.98] transition-all disabled:opacity-50"
+                    className="w-full py-2.5 px-4 rounded-2xl bg-[#74B483] hover:bg-[#5FA06F] text-white text-xs font-fun font-bold flex items-center justify-center gap-2 cursor-pointer shadow-md active:scale-[0.98] transition-all disabled:opacity-50"
                   >
                     <ShieldCheck className="w-4 h-4" />
                     <span>{isSendingOtp ? 'Menghubungi Bot WhatsApp...' : '📲 Kirim Kode Verifikasi via Bot WhatsApp'}</span>

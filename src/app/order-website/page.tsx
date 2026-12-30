@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from '@/components/ui/Navbar';
+import WebsitePreviewThumb from '@/components/ui/WebsitePreviewThumb';
 import AuthModal from '@/components/customer/AuthModal';
 import ProfileModal from '@/components/customer/ProfileModal';
 import CartModal from '@/components/customer/CartModal';
@@ -45,8 +46,8 @@ const STYLE_OPTIONS = [
 ] as const;
 
 const COLOR_PRESETS = [
-  { label: '🌸 Strawberry Milk', primary: '#FF6B95', accent: '#4E7C59', extra: '#FFFDF9' },
-  { label: '🍵 Matcha Cream', primary: '#4E7C59', accent: '#FF8FAB', extra: '#F7FAF7' },
+  { label: '🌸 Strawberry Milk', primary: '#FF6B95', accent: '#74B483', extra: '#FFFDF9' },
+  { label: '🍵 Matcha Cream', primary: '#74B483', accent: '#FF8FAB', extra: '#F7FAF7' },
   { label: '🎀 Coquette Pink', primary: '#EC4899', accent: '#F472B6', extra: '#FFF5F8' },
   { label: '🌙 Midnight Cute', primary: '#A855F7', accent: '#EC4899', extra: '#0F172A' },
 ] as const;
@@ -267,7 +268,7 @@ export default function OrderWebsitePage() {
 
   // Tema & Desain
   const [primaryColor, setPrimaryColor] = useState('#FF6B95');
-  const [accentColor, setAccentColor] = useState('#4E7C59');
+  const [accentColor, setAccentColor] = useState('#74B483');
   const [extraColor, setExtraColor] = useState('#FFFDF9');
   const [viewStyle, setViewStyle] = useState<string>('Pastel Lucu');
   const [specialRequest, setSpecialRequest] = useState('');
@@ -864,7 +865,7 @@ export default function OrderWebsitePage() {
             onClick={() => setPageTab('track')}
             className={`px-4 py-2 rounded-xl text-xs font-fun font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
               pageTab === 'track'
-                ? 'bg-[#4E7C59] text-white shadow-xs'
+                ? 'bg-[#74B483] text-white shadow-xs'
                 : 'text-slate-600 dark:text-slate-300 hover:bg-emerald-50'
             }`}
           >
@@ -877,7 +878,7 @@ export default function OrderWebsitePage() {
         </section>
 
         {lastSavedOrderId && pageTab === 'form' && (
-          <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border-2 border-[#4E7C59] flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border-2 border-[#74B483] flex flex-wrap items-center justify-between gap-3">
             <div className="text-xs font-bold text-emerald-900 dark:text-emerald-200">
               ✅ Form berhasil masuk ke web dengan ID <span className="font-mono font-black">{lastSavedOrderId}</span>! Kamu bisa pantau progresnya di Track Order.
             </div>
@@ -887,7 +888,7 @@ export default function OrderWebsitePage() {
                 setTrackQuery(lastSavedOrderId);
                 setPageTab('track');
               }}
-              className="px-3.5 py-1.5 rounded-xl bg-[#4E7C59] text-white text-xs font-bold cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl bg-[#74B483] text-white text-xs font-bold cursor-pointer"
             >
               Lacak {lastSavedOrderId} →
             </button>
@@ -910,7 +911,7 @@ export default function OrderWebsitePage() {
                 className={`p-3.5 rounded-2xl border-2 text-left cursor-pointer transition-all ${
                   active
                     ? 'bg-gradient-to-br from-[#FF6B95] to-[#FB7185] text-white border-[#1E293B] shadow-[3.5px_3.5px_0px_#1E293B]'
-                    : 'bg-white/95 dark:bg-slate-900 text-[#0F172A] dark:text-white border-[#1E293B] dark:border-slate-700 hover:bg-pink-50 shadow-[2px_2px_0px_#4E7C59]'
+                    : 'bg-white/95 dark:bg-slate-900 text-[#0F172A] dark:text-white border-[#1E293B] dark:border-slate-700 hover:bg-pink-50 shadow-[2px_2px_0px_#74B483]'
                 }`}
               >
                 <div className="text-lg mb-1">{tab.emoji}</div>
@@ -1280,7 +1281,7 @@ export default function OrderWebsitePage() {
                       <button
                         type="button"
                         onClick={() => setCustomWebContent('Kirim detail konten terpisah via chat WA')}
-                        className="px-2 py-0.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[10px] font-bold text-[#4E7C59] cursor-pointer"
+                        className="px-2 py-0.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[10px] font-bold text-[#74B483] cursor-pointer"
                       >
                         Kirim via WA
                       </button>
@@ -1373,7 +1374,7 @@ export default function OrderWebsitePage() {
                           onClick={() => toggleCustomFeature(feat)}
                           className={`px-3 py-1.5 rounded-full text-[11px] font-bold border cursor-pointer transition-all ${
                             active
-                              ? 'bg-[#4E7C59] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
+                              ? 'bg-[#74B483] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
                               : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700'
                           }`}
                         >
@@ -1478,11 +1479,11 @@ export default function OrderWebsitePage() {
             )}
 
             {/* 2. TEMA & DESAIN */}
-            <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FCFFFD] to-emerald-50/40 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#4E7C59] space-y-3.5">
+            <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FCFFFD] to-emerald-50/40 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#74B483] space-y-3.5">
               <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-emerald-100 dark:border-slate-800">
                 <div className="flex items-center gap-2.5">
                   <span className="w-8 h-8 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 flex items-center justify-center shrink-0">
-                    <Palette className="w-4 h-4 text-[#4E7C59]" />
+                    <Palette className="w-4 h-4 text-[#74B483]" />
                   </span>
                   <h2 className="font-fun font-bold text-base">♡ tema &amp; desain 🎨</h2>
                 </div>
@@ -1732,7 +1733,7 @@ export default function OrderWebsitePage() {
                       whileTap={{ scale: 0.95 }}
                       type="button"
                       onClick={() => setProductList('Link pricelist: https://')}
-                      className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-slate-800 hover:bg-emerald-100 border border-emerald-200 dark:border-slate-700 text-[10px] font-bold text-[#4E7C59] cursor-pointer"
+                      className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-slate-800 hover:bg-emerald-100 border border-emerald-200 dark:border-slate-700 text-[10px] font-bold text-[#74B483] cursor-pointer"
                     >
                       + Link pricelist
                     </motion.button>
@@ -1799,7 +1800,7 @@ export default function OrderWebsitePage() {
                           >
                             <span className="font-semibold truncate">
                               <strong className="text-[#FF6B95]">{row.name}</strong> • {row.typeDuration} •{' '}
-                              <span className="text-[#4E7C59] font-bold">{row.price}</span>
+                              <span className="text-[#74B483] font-bold">{row.price}</span>
                               {row.cost && <span className="text-slate-400"> (modal {row.cost})</span>}
                             </span>
                             <button
@@ -1857,9 +1858,9 @@ export default function OrderWebsitePage() {
             </section>
 
             {/* 5. PEMBAYARAN & ADMIN (STORE ONLY) */}
-            <section className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#4E7C59] space-y-3.5">
+            <section className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#74B483] space-y-3.5">
               <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                <CreditCard className="w-4 h-4 text-[#4E7C59]" />
+                <CreditCard className="w-4 h-4 text-[#74B483]" />
                 <h2 className="font-fun font-bold text-base">♡ pembayaran &amp; admin 💳</h2>
               </div>
 
@@ -1877,7 +1878,7 @@ export default function OrderWebsitePage() {
                         onClick={() => togglePayment(m)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition-all ${
                           active
-                            ? 'bg-[#4E7C59] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
+                            ? 'bg-[#74B483] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
                             : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700'
                         }`}
                       >
@@ -2087,7 +2088,7 @@ export default function OrderWebsitePage() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
-              className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFFDFE] to-pink-50/50 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[5px_5px_0px_#4E7C59] space-y-3.5"
+              className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFFDFE] to-pink-50/50 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[5px_5px_0px_#74B483] space-y-3.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <div>
@@ -2122,7 +2123,7 @@ export default function OrderWebsitePage() {
                 </div>
                 <div className="h-2 w-full rounded-full bg-pink-100 dark:bg-slate-800 overflow-hidden border border-pink-200 dark:border-slate-700">
                   <motion.div
-                    className="h-full rounded-full bg-gradient-to-r from-[#FF6B95] to-[#4E7C59]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#FF6B95] to-[#74B483]"
                     initial={{ width: 0 }}
                     animate={{ width: `${completionPercent}%` }}
                     transition={{ type: 'spring', stiffness: 120, damping: 18 }}
@@ -2160,7 +2161,7 @@ export default function OrderWebsitePage() {
         {/* TAB 2: TRACK ORDER WEBSITE */}
         {pageTab === 'track' && (
           <section className="space-y-5">
-            <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#4E7C59] space-y-3">
+            <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#74B483] space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h2 className="font-fun font-bold text-lg text-[#0F172A] dark:text-white">
@@ -2178,7 +2179,7 @@ export default function OrderWebsitePage() {
                   value={trackQuery}
                   onChange={(e) => setTrackQuery(e.target.value)}
                   placeholder="cari Cicii Store, Kedai Biyu, Anemart, Bebeeew, WEB-001..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#4E7C59]"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#74B483]"
                 />
               </div>
             </div>
@@ -2210,6 +2211,8 @@ export default function OrderWebsitePage() {
                       </span>
                     </div>
 
+                    <WebsitePreviewThumb order={order} />
+
                     {/* 4-Step Progress Bar */}
                     <div className="grid grid-cols-4 gap-1.5 pt-1">
                       {(['queued', 'building', 'preview', 'live'] as WebsiteOrderStatus[]).map((st, i) => {
@@ -2218,7 +2221,7 @@ export default function OrderWebsitePage() {
                           <div key={st} className="space-y-1">
                             <div
                               className={`h-2 rounded-full transition-all ${
-                                active ? 'bg-gradient-to-r from-[#FF6B95] to-[#4E7C59]' : 'bg-slate-200 dark:bg-slate-800'
+                                active ? 'bg-gradient-to-r from-[#FF6B95] to-[#74B483]' : 'bg-slate-200 dark:bg-slate-800'
                               }`}
                             />
                             <span
@@ -2238,7 +2241,7 @@ export default function OrderWebsitePage() {
                         📌 {order.progressNote}
                       </p>
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
-                        <span className="font-mono font-bold text-[#4E7C59] truncate">
+                        <span className="font-mono font-bold text-[#74B483] truncate">
                           {order.targetUrl !== '-' ? order.targetUrl : 'Menunggu domain'}
                         </span>
                         {order.status === 'live' && order.targetUrl.startsWith('http') && (
@@ -2246,7 +2249,7 @@ export default function OrderWebsitePage() {
                             href={order.targetUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#4E7C59] text-white font-bold text-[10px]"
+                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#74B483] text-white font-bold text-[10px]"
                           >
                             <span>Buka Web</span>
                             <ExternalLink className="w-3 h-3" />

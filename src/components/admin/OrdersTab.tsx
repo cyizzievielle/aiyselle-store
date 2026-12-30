@@ -294,7 +294,7 @@ export default function OrdersTab() {
   return (
     <div className="space-y-4 text-[#0F172A]">
       {/* Top Filter and Actions Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3.5 sm:p-4 rounded-3xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59]">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3.5 sm:p-4 rounded-3xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483]">
         {/* Status Filter Tabs */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
           {[
@@ -343,7 +343,7 @@ export default function OrdersTab() {
           <button
             type="button"
             onClick={handleOpenAddOrder}
-            className="neo-btn text-xs py-2 px-3.5 bg-[#4E7C59] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition-transform hover:-translate-y-0.5"
+            className="neo-btn text-xs py-2 px-3.5 bg-[#74B483] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition-transform hover:-translate-y-0.5"
           >
             <PlusCircle className="w-3.5 h-3.5" />
             <span>+ Order Manual</span>
@@ -406,7 +406,7 @@ export default function OrdersTab() {
             {filteredOrders.map((o) => (
               <div
                 key={o.id}
-                className="bg-white p-4 rounded-3xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] space-y-3"
+                className="bg-white p-4 rounded-3xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] space-y-3"
               >
                 {/* Header: ID, Date, Status */}
                 <div className="flex items-center justify-between pb-2 border-b border-slate-100">
@@ -542,7 +542,7 @@ export default function OrdersTab() {
                   <button
                     type="button"
                     onClick={() => handleOpenAccountModal(o)}
-                    className="py-2 px-3 rounded-xl bg-[#4E7C59] hover:bg-[#3D6E4A] text-white text-xs font-black border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center gap-1.5 cursor-pointer"
+                    className="py-2 px-3 rounded-xl bg-[#74B483] hover:bg-[#3D6E4A] text-white text-xs font-black border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center gap-1.5 cursor-pointer"
                   >
                     <KeyRound className="w-3.5 h-3.5" />
                     <span>{o.accountUsername ? 'Edit Akun' : 'Kirim Akun'}</span>
@@ -555,7 +555,7 @@ export default function OrdersTab() {
           {/* ============================================================ */}
           {/* DESKTOP TABLE VIEW (hidden sm:block) */}
           {/* ============================================================ */}
-          <div className="hidden sm:block bg-white rounded-3xl border-2 border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] overflow-hidden">
+          <div className="hidden sm:block bg-white rounded-3xl border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="bg-slate-50 text-slate-600 font-black uppercase text-[10px] border-b-2 border-slate-100">
@@ -695,7 +695,7 @@ export default function OrdersTab() {
                           <button
                             type="button"
                             onClick={() => handleOpenAccountModal(o)}
-                            className="py-1.5 px-3 rounded-xl bg-[#4E7C59] hover:bg-[#3D6E4A] text-white text-[11px] font-black border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] cursor-pointer inline-flex items-center gap-1.5 transition-transform hover:-translate-y-0.5"
+                            className="py-1.5 px-3 rounded-xl bg-[#74B483] hover:bg-[#3D6E4A] text-white text-[11px] font-black border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] cursor-pointer inline-flex items-center gap-1.5 transition-transform hover:-translate-y-0.5"
                           >
                             <KeyRound className="w-3 h-3" />
                             <span>{o.accountUsername ? 'Akun' : 'Kirim'}</span>
@@ -938,7 +938,7 @@ export default function OrdersTab() {
               <div className="flex items-center gap-2 pt-2">
                 <button
                   type="submit"
-                  className="neo-btn flex-1 py-2.5 px-4 bg-[#4E7C59] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center gap-1.5 cursor-pointer font-bold text-xs"
+                  className="neo-btn flex-1 py-2.5 px-4 bg-[#74B483] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center gap-1.5 cursor-pointer font-bold text-xs"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>Simpan Perubahan Order</span>
@@ -1132,7 +1132,7 @@ export default function OrdersTab() {
               <div className="flex items-center gap-2 pt-2">
                 <button
                   type="submit"
-                  className="neo-btn flex-1 py-2.5 px-4 bg-[#4E7C59] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center gap-1.5 cursor-pointer font-bold text-xs"
+                  className="neo-btn flex-1 py-2.5 px-4 bg-[#74B483] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center gap-1.5 cursor-pointer font-bold text-xs"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>Simpan Pesanan</span>
@@ -1167,7 +1167,7 @@ export default function OrdersTab() {
             >
               <div className="flex items-center justify-between pb-3 border-b-2 border-[#1E293B]">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] border-2 border-[#1E293B] text-white flex items-center justify-center font-bold text-lg shadow-[2px_2px_0px_#1E293B]">
+                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#74B483] border-2 border-[#1E293B] text-white flex items-center justify-center font-bold text-lg shadow-[2px_2px_0px_#1E293B]">
                     🔑
                   </div>
                   <div>
@@ -1349,7 +1349,7 @@ export default function OrdersTab() {
                   setPreviewReceiptOrder(null);
                   handleOpenAccountModal(o);
                 }}
-                className="flex-1 py-2 rounded-xl bg-[#4E7C59] hover:bg-[#3D6E4A] text-white font-bold text-xs border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] cursor-pointer"
+                className="flex-1 py-2 rounded-xl bg-[#74B483] hover:bg-[#3D6E4A] text-white font-bold text-xs border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] cursor-pointer"
               >
                 Verifikasi &amp; Kirim Akun
               </button>

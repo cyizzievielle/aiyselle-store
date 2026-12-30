@@ -181,7 +181,7 @@ export default function CheckoutModal() {
             {/* Squircle product official icon */}
             <AppLogo
               product={selectedProduct}
-              className="w-10 h-10 rounded-2xl shadow-[2px_2px_0px_#4E7C59]"
+              className="w-10 h-10 rounded-2xl shadow-[2px_2px_0px_#74B483]"
               textClassName="text-lg"
             />
 
@@ -202,7 +202,7 @@ export default function CheckoutModal() {
               </div>
               <div className="flex items-center gap-2 text-[10.5px] font-bold text-slate-500 mt-0.5">
                 <span className="flex items-center gap-1 text-[#2D6A4F]">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#4E7C59]" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#74B483]" />
                   <span>Garansi Replace 100%</span>
                 </span>
                 <span>•</span>
@@ -258,7 +258,7 @@ export default function CheckoutModal() {
                           }}
                           className={`px-3 py-1.5 rounded-xl text-xs font-black border-2 transition-all cursor-pointer flex items-center gap-1.5 ${
                             isSelected
-                              ? 'bg-pink-50 border-[#FF6B95] text-[#FF6B95] shadow-[2px_2px_0px_#4E7C59]'
+                              ? 'bg-pink-50 border-[#FF6B95] text-[#FF6B95] shadow-[2px_2px_0px_#74B483]'
                               : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
                           }`}
                         >
@@ -327,7 +327,7 @@ export default function CheckoutModal() {
                         onClick={() => setSelectedDuration(opt.duration)}
                         className={`p-2.5 rounded-xl border-2 text-left transition-all relative cursor-pointer min-w-0 ${
                           isSelected
-                            ? 'border-[#FF6B95] bg-pink-50/80 shadow-[2px_2px_0px_#4E7C59]'
+                            ? 'border-[#FF6B95] bg-pink-50/80 shadow-[2px_2px_0px_#74B483]'
                             : 'border-slate-200 bg-white hover:border-slate-300'
                         }`}
                       >
@@ -352,7 +352,7 @@ export default function CheckoutModal() {
               <div className="p-3.5 rounded-2xl bg-emerald-50/40 border-2 border-emerald-200/80 space-y-2.5 min-w-0">
                 <div className="flex items-center justify-between">
                   <label className="text-[11px] font-black text-[#0F172A] uppercase tracking-wider flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-[#4E7C59]" />
+                    <Phone className="w-3.5 h-3.5 text-[#74B483]" />
                     <span>{variants.length > 1 ? '3.' : '2.'} Data Pengiriman Akun</span>
                   </label>
                   <span className="text-[9px] font-bold text-[#2D6A4F] bg-emerald-100/80 px-2 py-0.5 rounded-full border border-emerald-300">
@@ -502,7 +502,7 @@ export default function CheckoutModal() {
                   <div className="p-3.5 rounded-2xl border-2 border-[#1E293B] bg-white shadow-[2px_2px_0px_#1E293B] space-y-2.5 min-w-0">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] text-white flex items-center justify-center font-black shadow-xs shrink-0">
+                        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#FF6B95] to-[#74B483] text-white flex items-center justify-center font-black shadow-xs shrink-0">
                           <QrCode className="w-4 h-4" />
                         </div>
                         <div className="min-w-0 flex-1">
@@ -519,7 +519,7 @@ export default function CheckoutModal() {
                           </span>
                         </div>
                       </div>
-                      <CheckCircle2 className="w-4 h-4 text-[#4E7C59] shrink-0 ml-1.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#74B483] shrink-0 ml-1.5" />
                     </div>
 
                     {/* Supported Apps Chips: QRIS & DANA Only */}
@@ -549,7 +549,7 @@ export default function CheckoutModal() {
                     <button
                       type="button"
                       onClick={handleApplyVoucher}
-                      className="px-3.5 py-1.5 rounded-xl bg-[#4E7C59] hover:bg-[#3D6E4A] text-white text-xs font-black cursor-pointer shadow-xs transition-colors shrink-0"
+                      className="px-3.5 py-1.5 rounded-xl bg-[#74B483] hover:bg-[#3D6E4A] text-white text-xs font-black cursor-pointer shadow-xs transition-colors shrink-0"
                     >
                       Pakai
                     </button>

@@ -216,7 +216,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
           <button
             type="button"
             onClick={onBack}
-            className="px-4 py-2 rounded-2xl bg-white hover:bg-pink-50 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#4E7C59] text-xs sm:text-sm font-bold text-[#0F172A] flex items-center gap-2 cursor-pointer transition-all"
+            className="px-4 py-2 rounded-2xl bg-white hover:bg-pink-50 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#74B483] text-xs sm:text-sm font-bold text-[#0F172A] flex items-center gap-2 cursor-pointer transition-all"
           >
             <ArrowLeft className="w-4 h-4 text-[#FF6B95]" />
             <span>Kembali ke Beranda</span>
@@ -229,8 +229,8 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
           >
             {linkCopied ? (
               <>
-                <Check className="w-3.5 h-3.5 text-[#4E7C59]" />
-                <span className="text-[#4E7C59]">Link Tersalin!</span>
+                <Check className="w-3.5 h-3.5 text-[#74B483]" />
+                <span className="text-[#74B483]">Link Tersalin!</span>
               </>
             ) : (
               <>
@@ -249,7 +249,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
             <div className="flex items-start sm:items-center gap-4">
               <AppLogo
                 product={product}
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59]"
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483]"
                 textClassName="text-3xl"
               />
               <div className="space-y-1.5">
@@ -258,7 +258,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                     <Sparkles className="w-3 h-3" />
                     <span>Discord Need Center</span>
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#4E7C59] border border-emerald-300 text-[10px] font-bold inline-flex items-center gap-1">
+                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#74B483] border border-emerald-300 text-[10px] font-bold inline-flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3" />
                     <span>Aman • Anti Revoke</span>
                   </span>
@@ -276,7 +276,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
               href={waConsultUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2.5 rounded-2xl bg-[#4E7C59] hover:bg-[#3d6946] text-white text-xs font-extrabold flex items-center justify-center gap-2 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B] shrink-0 transition-transform active:scale-95"
+              className="px-4 py-2.5 rounded-2xl bg-[#74B483] hover:bg-[#5FA06F] text-white text-xs font-extrabold flex items-center justify-center gap-2 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B] shrink-0 transition-transform active:scale-95"
             >
               <MessageCircle className="w-4 h-4" />
               <span>chat Min-Aiy dulu</span>
@@ -327,14 +327,14 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
               {nitroVariant.options.map((opt) => (
                 <div
                   key={opt.duration}
-                  className="p-5 rounded-3xl bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#FF6B95] hover:shadow-[5px_5px_0px_#4E7C59] transition-all flex flex-col justify-between gap-4"
+                  className="p-5 rounded-3xl bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#FF6B95] hover:shadow-[5px_5px_0px_#74B483] transition-all flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="px-3 py-1 rounded-full bg-pink-50 text-[#FF6B95] border border-pink-200 text-xs font-extrabold">
                         {opt.duration}
                       </span>
-                      <span className="text-[11px] font-bold text-[#4E7C59]">
+                      <span className="text-[11px] font-bold text-[#74B483]">
                         ● All User Eligible
                       </span>
                     </div>
@@ -343,15 +343,15 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                     </div>
                     <ul className="space-y-1.5 text-xs text-slate-600 font-medium">
                       <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#4E7C59] shrink-0" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#74B483] shrink-0" />
                         <span>Bonus 2x Free Server Boost selama aktif</span>
                       </li>
                       <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#4E7C59] shrink-0" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#74B483] shrink-0" />
                         <span>Streaming 4K 60fps + Upload file s/d 500MB</span>
                       </li>
                       <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#4E7C59] shrink-0" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#74B483] shrink-0" />
                         <span>Custom Emoji, Sticker &amp; Animated Profile Banner</span>
                       </li>
                     </ul>
@@ -363,7 +363,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                       onClick={() => handleAddToCart(nitroVariant.name, opt.duration)}
                       className={`px-3 py-2.5 rounded-2xl border-2 border-[#1E293B] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all shrink-0 ${
                         addedKey === `${nitroVariant.name}::${opt.duration}`
-                          ? 'bg-[#4E7C59] text-white'
+                          ? 'bg-[#74B483] text-white'
                           : 'bg-pink-50 hover:bg-pink-100 text-[#FF6B95]'
                       }`}
                     >
@@ -383,7 +383,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                     <button
                       type="button"
                       onClick={() => openCheckout(product, nitroVariant.name, opt.duration)}
-                      className="flex-1 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs sm:text-sm font-fun font-bold cursor-pointer flex items-center justify-center gap-2 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#4E7C59] active:scale-[0.98] transition-all"
+                      className="flex-1 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs sm:text-sm font-fun font-bold cursor-pointer flex items-center justify-center gap-2 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#74B483] active:scale-[0.98] transition-all"
                     >
                       <Zap className="w-4 h-4 fill-white" />
                       <span>gass order Nitro</span>
@@ -401,7 +401,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
           <section className="space-y-3">
             <div>
               <h2 className="font-fun font-bold text-lg text-[#0F172A] flex items-center gap-2">
-                <span className="w-7 h-7 rounded-xl bg-emerald-100 text-[#4E7C59] border border-emerald-300 inline-flex items-center justify-center">
+                <span className="w-7 h-7 rounded-xl bg-emerald-100 text-[#74B483] border border-emerald-300 inline-flex items-center justify-center">
                   <Rocket className="w-4 h-4" />
                 </span>
                 <span>Server Boost Discord (1 &amp; 3 Bulan)</span>
@@ -413,7 +413,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {[
-                { title: 'Paket 1 Bulan', icon: <Clock className="w-4 h-4 text-[#4E7C59]" />, badge: 'Fleksibel', items: boost1M },
+                { title: 'Paket 1 Bulan', icon: <Clock className="w-4 h-4 text-[#74B483]" />, badge: 'Fleksibel', items: boost1M },
                 { title: 'Paket 3 Bulan', icon: <Flame className="w-4 h-4 text-[#FF6B95]" />, badge: 'Lebih Hemat', items: boost3M },
               ].map((group) => (
                 <div
@@ -425,7 +425,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                       {group.icon}
                       <span>{group.title}</span>
                     </h3>
-                    <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#4E7C59] border border-emerald-200">
+                    <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#74B483] border border-emerald-200">
                       {group.badge}
                     </span>
                   </div>
@@ -444,7 +444,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                             <p className="text-xs sm:text-sm font-bold text-[#0F172A] truncate">
                               {opt.duration}
                             </p>
-                            <span className="text-[10px] font-semibold text-[#4E7C59]">
+                            <span className="text-[10px] font-semibold text-[#74B483]">
                               {levelBadge} • Garansi Full Durasi
                             </span>
                           </div>
@@ -458,7 +458,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                               title="Tambah ke Keranjang"
                               className={`p-1.5 rounded-xl border border-slate-300 cursor-pointer transition-colors ${
                                 addedKey === `${boostVariant.name}::${opt.duration}`
-                                  ? 'bg-[#4E7C59] text-white border-[#4E7C59]'
+                                  ? 'bg-[#74B483] text-white border-[#74B483]'
                                   : 'bg-white hover:bg-pink-50 text-[#FF6B95]'
                               }`}
                             >
@@ -471,7 +471,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                             <button
                               type="button"
                               onClick={() => openCheckout(product, boostVariant.name, opt.duration)}
-                              className="px-3 py-1.5 rounded-xl bg-[#4E7C59] hover:bg-[#3d6946] text-white text-[11px] font-bold cursor-pointer active:scale-95 transition-all"
+                              className="px-3 py-1.5 rounded-xl bg-[#74B483] hover:bg-[#5FA06F] text-white text-[11px] font-bold cursor-pointer active:scale-95 transition-all"
                             >
                               Beli
                             </button>
@@ -518,7 +518,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                         <span className="text-[11px] line-through text-slate-400 font-semibold">
                           Rp {origPrice.toLocaleString('id-ID')}
                         </span>
-                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-50 text-[#4E7C59] border border-emerald-200">
+                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-50 text-[#74B483] border border-emerald-200">
                           Hemat Rp {saved.toLocaleString('id-ID')}
                         </span>
                       </div>
@@ -533,7 +533,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                         title="Tambah ke Keranjang"
                         className={`p-2 rounded-xl border border-slate-300 cursor-pointer transition-colors ${
                           addedKey === `${decoVariant.name}::${opt.duration}`
-                            ? 'bg-[#4E7C59] text-white border-[#4E7C59]'
+                            ? 'bg-[#74B483] text-white border-[#74B483]'
                             : 'bg-pink-50 hover:bg-pink-100 text-[#FF6B95]'
                         }`}
                       >
@@ -568,7 +568,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
         <button
           type="button"
           onClick={onBack}
-          className="neo-btn text-xs sm:text-sm py-2 px-3.5 sm:px-4 bg-white hover:bg-rose-50/50 flex items-center gap-1.5 sm:gap-2 shadow-[2.5px_2.5px_0px_#4E7C59] cursor-pointer transition-transform hover:-translate-x-0.5"
+          className="neo-btn text-xs sm:text-sm py-2 px-3.5 sm:px-4 bg-white hover:bg-rose-50/50 flex items-center gap-1.5 sm:gap-2 shadow-[2.5px_2.5px_0px_#74B483] cursor-pointer transition-transform hover:-translate-x-0.5"
         >
           <ArrowLeft className="w-4 h-4 text-[#FF6B95]" />
           <span className="sm:hidden">Kembali</span>
@@ -620,7 +620,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
             {/* App Logo Squircle */}
             <AppLogo
               product={product}
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl shadow-[3px_3px_0px_#4E7C59]"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl shadow-[3px_3px_0px_#74B483]"
               textClassName="text-3xl sm:text-4xl"
             />
 
@@ -651,7 +651,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                   <span>{allFlattenedOptions.length} Paket Pilihan</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-300 text-[#2D6A4F] shadow-xs">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#4E7C59]" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#74B483]" />
                   <span>Garansi Replace 100%</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 shadow-xs">
@@ -663,7 +663,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
           </div>
 
           {/* Quick Starting Price Badge */}
-          <div className="shrink-0 p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] self-stretch lg:self-auto flex lg:flex-col justify-between items-center lg:items-end gap-2">
+          <div className="shrink-0 p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] self-stretch lg:self-auto flex lg:flex-col justify-between items-center lg:items-end gap-2">
             <div>
               <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">
                 Mulai Dari
@@ -673,7 +673,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
               </span>
             </div>
             <div className="flex items-center gap-1 text-[11px] font-black text-[#2D6A4F] bg-emerald-100/70 px-2.5 py-1 rounded-xl border border-emerald-300">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#4E7C59]" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#74B483]" />
               <span>Blackmarket (BM) • Bergaransi</span>
             </div>
           </div>
@@ -681,7 +681,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
       </div>
 
       {/* 3. HOUSE RULES & GARANSI ACCORDION */}
-      <div className="rounded-2xl border-2 border-[#1E293B] bg-gradient-to-r from-pink-50/90 via-[#FCFAF7] to-rose-50/70 shadow-[3px_3px_0px_#4E7C59] overflow-hidden transition-all">
+      <div className="rounded-2xl border-2 border-[#1E293B] bg-gradient-to-r from-pink-50/90 via-[#FCFAF7] to-rose-50/70 shadow-[3px_3px_0px_#74B483] overflow-hidden transition-all">
         <button
           type="button"
           onClick={() => setHouseRulesOpen(!houseRulesOpen)}
@@ -700,7 +700,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                   Wajib Baca
                 </span>
               </div>
-              <span className="text-[11px] text-[#4E7C59] font-semibold block mt-0.5">
+              <span className="text-[11px] text-[#74B483] font-semibold block mt-0.5">
                 Klik untuk {houseRulesOpen ? 'menutup' : 'melihat'} syarat garansi &amp; tata cara pemakaian akun digital
               </span>
             </div>
@@ -787,7 +787,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
       {isNetflix && (
         <div className="p-5 sm:p-6 rounded-2xl border-2 border-[#1E293B] bg-gradient-to-br from-pink-50/80 via-[#FCFAF7] to-emerald-50/80 shadow-[4px_4px_0px_#1E293B] space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] text-white flex items-center justify-center font-bold text-sm shadow-xs">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#FF6B95] to-[#74B483] text-white flex items-center justify-center font-bold text-sm shadow-xs">
               💡
             </div>
             <div>
@@ -845,15 +845,15 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                 </div>
                 <ul className="space-y-1.5 text-slate-600 font-semibold text-[11px]">
                   <li className="flex items-start gap-1.5">
-                    <Check className="w-3.5 h-3.5 text-[#4E7C59] shrink-0 mt-0.5" />
+                    <Check className="w-3.5 h-3.5 text-[#74B483] shrink-0 mt-0.5" />
                     <span>Full 1 akun milik kamu sendiri tanpa sharing orang lain</span>
                   </li>
                   <li className="flex items-start gap-1.5">
-                    <Check className="w-3.5 h-3.5 text-[#4E7C59] shrink-0 mt-0.5" />
+                    <Check className="w-3.5 h-3.5 text-[#74B483] shrink-0 mt-0.5" />
                     <span>Bebas buat hingga 5 profil &amp; bisa ganti password</span>
                   </li>
                   <li className="flex items-start gap-1.5">
-                    <Check className="w-3.5 h-3.5 text-[#4E7C59] shrink-0 mt-0.5" />
+                    <Check className="w-3.5 h-3.5 text-[#74B483] shrink-0 mt-0.5" />
                     <span>Bisa login di TV, laptop, HP bersama keluarga atau sahabat</span>
                   </li>
                 </ul>
@@ -874,7 +874,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
               href={waConsultUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="neo-btn text-xs py-2 px-4 bg-[#4E7C59] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B] flex items-center gap-2 shrink-0 cursor-pointer transition-transform hover:scale-102"
+              className="neo-btn text-xs py-2 px-4 bg-[#74B483] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B] flex items-center gap-2 shrink-0 cursor-pointer transition-transform hover:scale-102"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Tanya Admin di WhatsApp ➔</span>
@@ -908,7 +908,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
             onClick={() => setSelectedFilter('all')}
             className={`neo-pill-tag text-xs py-2 px-4 transition-all cursor-pointer ${
               selectedFilter === 'all'
-                ? 'bg-[#FF6B95] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#4E7C59]'
+                ? 'bg-[#FF6B95] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#74B483]'
                 : 'bg-white hover:bg-pink-50 text-slate-700'
             }`}
           >
@@ -921,7 +921,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
               onClick={() => setSelectedFilter('daily')}
               className={`neo-pill-tag text-xs py-2 px-4 transition-all cursor-pointer ${
                 selectedFilter === 'daily'
-                  ? 'bg-[#4E7C59] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#FF6B95]'
+                  ? 'bg-[#74B483] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#FF6B95]'
                   : 'bg-white hover:bg-emerald-50 text-slate-700'
               }`}
             >
@@ -935,7 +935,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
               onClick={() => setSelectedFilter('monthly')}
               className={`neo-pill-tag text-xs py-2 px-4 transition-all cursor-pointer ${
                 selectedFilter === 'monthly'
-                  ? 'bg-[#4E7C59] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#FF6B95]'
+                  ? 'bg-[#74B483] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#FF6B95]'
                   : 'bg-white hover:bg-emerald-50 text-slate-700'
               }`}
             >
@@ -952,7 +952,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                 onClick={() => setSelectedFilter(v.name)}
                 className={`neo-pill-tag text-xs py-2 px-4 transition-all cursor-pointer ${
                   selectedFilter === v.name
-                    ? 'bg-[#FF6B95] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#4E7C59]'
+                    ? 'bg-[#FF6B95] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#74B483]'
                     : 'bg-white hover:bg-pink-50 text-slate-700'
                 }`}
               >
@@ -974,7 +974,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
           </div>
           <a
             href="/order-website"
-            className="px-4 py-2 rounded-xl bg-[#FF6B95] hover:bg-[#ff5583] text-white text-xs font-fun font-bold border-2 border-[#1E293B] shadow-[2px_2px_0px_#4E7C59] inline-flex items-center justify-center gap-1.5 shrink-0"
+            className="px-4 py-2 rounded-xl bg-[#FF6B95] hover:bg-[#ff5583] text-white text-xs font-fun font-bold border-2 border-[#1E293B] shadow-[2px_2px_0px_#74B483] inline-flex items-center justify-center gap-1.5 shrink-0"
           >
             <span>Buka Form Order Website</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -1001,7 +1001,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                 </span>
               </div>
               <span className="text-[10.5px] font-semibold text-[#2D6A4F] flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#4E7C59]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#74B483]" />
                 Ready Stock • Auto-Verify QRIS
               </span>
             </div>
@@ -1011,7 +1011,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
               <div className="rounded-xl bg-emerald-50/60 border border-emerald-200/70 px-3 py-2 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] text-slate-700 font-medium">
                 {groupFeatures.slice(0, 4).map((feat, fIdx) => (
                   <span key={fIdx} className="inline-flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-[#4E7C59] shrink-0" />
+                    <CheckCircle2 className="w-3 h-3 text-[#74B483] shrink-0" />
                     <span>{feat}</span>
                   </span>
                 ))}
@@ -1045,7 +1045,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                       aria-label="Tambah ke Keranjang"
                       className={`w-8 h-8 rounded-xl border border-slate-300 flex items-center justify-center cursor-pointer transition-all shrink-0 ${
                         addedKey === `${item.variantName}::${item.duration}`
-                          ? 'bg-[#4E7C59] border-[#4E7C59] text-white'
+                          ? 'bg-[#74B483] border-[#74B483] text-white'
                           : 'bg-pink-50 hover:bg-pink-100 text-[#FF6B95] border-pink-200'
                       }`}
                     >
@@ -1074,7 +1074,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
       </div>
 
       {/* 7. BOTTOM PAYMENT NOTICE BANNER */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-pink-50/70 via-[#FCFAF7] to-emerald-50/70 border-2 border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] text-center space-y-2">
+      <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-pink-50/70 via-[#FCFAF7] to-emerald-50/70 border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] text-center space-y-2">
         <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-black text-[#0F172A]">
           <span>💳 Metode Pembayaran Resmi:</span>
           <span className="px-2.5 py-1 rounded-xl bg-pink-50 text-[#BE123C] border border-pink-300">

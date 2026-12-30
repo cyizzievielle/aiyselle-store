@@ -56,7 +56,7 @@ export default function WaBotModal({ isOpen, onClose }: WaBotModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
       <div
-        className="relative w-full max-w-xl bg-white rounded-3xl border-3 border-[#1E293B] shadow-[6px_6px_0px_#4E7C59] p-5 sm:p-6 space-y-4 max-h-[92vh] overflow-y-auto"
+        className="relative w-full max-w-xl bg-white rounded-3xl border-3 border-[#1E293B] shadow-[6px_6px_0px_#74B483] p-5 sm:p-6 space-y-4 max-h-[92vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -100,7 +100,7 @@ export default function WaBotModal({ isOpen, onClose }: WaBotModalProps) {
         <div className="p-4 rounded-2xl border-2 border-[#1E293B] bg-slate-50 space-y-3">
           <div className="flex items-center justify-between">
             <h4 className="font-fun font-bold text-xs text-[#0F172A] flex items-center gap-1.5">
-              <Send className="w-3.5 h-3.5 text-[#4E7C59]" />
+              <Send className="w-3.5 h-3.5 text-[#74B483]" />
               <span>Uji Coba Kirim OTP WhatsApp dari Bot</span>
             </h4>
             <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white border border-slate-300 text-slate-600 font-bold">
@@ -146,7 +146,7 @@ export default function WaBotModal({ isOpen, onClose }: WaBotModalProps) {
             <button
               type="submit"
               disabled={isSending || !testPhone.trim()}
-              className="neo-btn bg-[#4E7C59] text-white hover:bg-[#3b6645] text-xs py-2 px-4 font-fun font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[2px_2px_0px_#1E293B] w-full disabled:opacity-50"
+              className="neo-btn bg-[#74B483] text-white hover:bg-[#3b6645] text-xs py-2 px-4 font-fun font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[2px_2px_0px_#1E293B] w-full disabled:opacity-50"
             >
               <Send className="w-3.5 h-3.5" />
               <span>{isSending ? 'Mengirim pesan dari bot...' : 'Kirim Kode Verifikasi ke WhatsApp Sekarang'}</span>
@@ -207,7 +207,7 @@ export default function WaBotModal({ isOpen, onClose }: WaBotModalProps) {
                     href="https://wablas.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-bold text-[#4E7C59] underline inline-flex items-center gap-0.5"
+                    className="font-bold text-[#74B483] underline inline-flex items-center gap-0.5"
                   >
                     wablas.com <ExternalLink className="w-2.5 h-2.5" />
                   </a>.
@@ -248,7 +248,7 @@ export default function WaBotModal({ isOpen, onClose }: WaBotModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="neo-btn text-xs py-2 px-4 bg-[#1E293B] text-white border-[#1E293B] shadow-[2px_2px_0px_#4E7C59] cursor-pointer"
+            className="neo-btn text-xs py-2 px-4 bg-[#1E293B] text-white border-[#1E293B] shadow-[2px_2px_0px_#74B483] cursor-pointer"
           >
             Tutup
           </button>

@@ -65,10 +65,10 @@ export default function AdminSidebar() {
   ];
 
   return (
-    <div className="bg-white p-3.5 sm:p-4 rounded-3xl border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] space-y-4">
+    <div className="bg-white p-3.5 sm:p-4 rounded-3xl border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#74B483] space-y-4">
       {/* Sidebar Header Brand (Desktop) */}
       <div className="hidden md:flex items-center gap-3 pb-3 border-b-2 border-slate-100">
-        <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] border-2 border-[#1E293B] text-white flex items-center justify-center text-lg shadow-[2px_2px_0px_#1E293B] shrink-0">
+        <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#74B483] border-2 border-[#1E293B] text-white flex items-center justify-center text-lg shadow-[2px_2px_0px_#1E293B] shrink-0">
           ⚡
         </div>
         <div className="min-w-0">
@@ -96,14 +96,14 @@ export default function AdminSidebar() {
               onClick={() => setAdminTab(item.id)}
               className={`flex items-center justify-between gap-2.5 py-2.5 px-3.5 rounded-2xl text-xs font-fun font-bold transition-all cursor-pointer shrink-0 md:shrink md:w-full text-left ${
                 isActive
-                  ? 'bg-[#FF6B95] text-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#4E7C59] md:translate-x-1'
+                  ? 'bg-[#FF6B95] text-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#74B483] md:translate-x-1'
                   : 'bg-slate-50/80 md:bg-white hover:bg-pink-50/60 text-[#0F172A] border-2 border-transparent hover:border-[#1E293B] shadow-2xs'
               }`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <Icon
                   className={`w-4 h-4 shrink-0 ${
-                    isActive ? 'text-white' : item.id === 'x-leads' ? 'text-[#FF6B95]' : 'text-[#4E7C59]'
+                    isActive ? 'text-white' : item.id === 'x-leads' ? 'text-[#FF6B95]' : 'text-[#74B483]'
                   }`}
                 />
                 <span className="truncate whitespace-nowrap">{item.label}</span>
@@ -251,7 +251,7 @@ export default function AdminSidebar() {
                       }, 800);
                     }
                   }}
-                  className="neo-btn flex-1 py-2 px-3 bg-[#4E7C59] hover:bg-[#3D6E4A] text-white border-[#1E293B] text-xs font-bold cursor-pointer"
+                  className="neo-btn flex-1 py-2 px-3 bg-[#74B483] hover:bg-[#3D6E4A] text-white border-[#1E293B] text-xs font-bold cursor-pointer"
                 >
                   Simpan Password
                 </button>

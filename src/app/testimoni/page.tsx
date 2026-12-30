@@ -90,7 +90,7 @@ export default function TestimoniPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/"
-            className="px-4 py-2 rounded-2xl bg-white dark:bg-slate-900 hover:bg-pink-50 border-2 border-[#1E293B] dark:border-slate-700 shadow-[2.5px_2.5px_0px_#4E7C59] text-xs sm:text-sm font-bold flex items-center gap-2 transition-transform hover:-translate-x-0.5"
+            className="px-4 py-2 rounded-2xl bg-white dark:bg-slate-900 hover:bg-pink-50 border-2 border-[#1E293B] dark:border-slate-700 shadow-[2.5px_2.5px_0px_#74B483] text-xs sm:text-sm font-bold flex items-center gap-2 transition-transform hover:-translate-x-0.5"
           >
             <ArrowLeft className="w-4 h-4 text-[#FF6B95]" />
             <span>Kembali ke Katalog</span>
@@ -126,7 +126,7 @@ export default function TestimoniPage() {
             <button
               type="button"
               onClick={() => setFormOpen((v) => !v)}
-              className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs sm:text-sm font-fun font-bold border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] flex items-center justify-center gap-2 cursor-pointer shrink-0 active:scale-95 transition-all"
+              className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs sm:text-sm font-fun font-bold border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] flex items-center justify-center gap-2 cursor-pointer shrink-0 active:scale-95 transition-all"
             >
               <Star className="w-4 h-4 fill-white" />
               <span>{formOpen ? 'Tutup Form' : 'Tulis Testimoni'}</span>
@@ -164,7 +164,7 @@ export default function TestimoniPage() {
                 onClick={() => setViewStyle('cards')}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
                   viewStyle === 'cards'
-                    ? 'bg-[#4E7C59] text-white shadow-xs'
+                    ? 'bg-[#74B483] text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
@@ -266,7 +266,7 @@ export default function TestimoniPage() {
 
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-[#4E7C59] hover:bg-[#3d6946] text-white text-xs font-bold flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#74B483] hover:bg-[#5FA06F] text-white text-xs font-bold flex items-center gap-2 cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Kirim Testimoni</span>
@@ -286,19 +286,19 @@ export default function TestimoniPage() {
               return (
                 <div
                   key={rev.id}
-                  className="p-4 rounded-3xl bg-[#F5F7F4] dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[3px_3px_0px_#4E7C59] space-y-3 flex flex-col justify-between"
+                  className="p-4 rounded-3xl bg-[#F5F7F4] dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[3px_3px_0px_#74B483] space-y-3 flex flex-col justify-between"
                 >
                   {/* Chat Window Header */}
                   <div className="flex items-center justify-between pb-2 border-b border-slate-200/80 dark:border-slate-800">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] text-white text-xs font-black flex items-center justify-center">
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#FF6B95] to-[#74B483] text-white text-xs font-black flex items-center justify-center">
                         {rev.customerName.charAt(0).toUpperCase()}
                       </div>
                       <div>
                         <p className="text-xs font-black text-[#0F172A] dark:text-white">
                           {rev.customerName}
                         </p>
-                        <p className="text-[10px] font-bold text-[#4E7C59] dark:text-emerald-400">
+                        <p className="text-[10px] font-bold text-[#74B483] dark:text-emerald-400">
                           Order #{rev.orderId} • {rev.product}
                         </p>
                       </div>
@@ -330,7 +330,7 @@ export default function TestimoniPage() {
                         <p className="font-semibold leading-snug">{replyText}</p>
                         <div className="flex items-center justify-end gap-1 text-[9.5px] text-[#FF6B95] font-mono">
                           <span>Min-Aiy</span>
-                          <CheckCheck className="w-3 h-3 text-[#4E7C59]" />
+                          <CheckCheck className="w-3 h-3 text-[#74B483]" />
                         </div>
                       </div>
                     </div>

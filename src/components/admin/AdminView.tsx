@@ -125,7 +125,7 @@ export default function AdminView() {
         {/* Right Main Content Area */}
         <div className="flex-1 w-full min-w-0 space-y-4">
           {/* Admin Title Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-3xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-3xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483]">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl sm:text-2xl font-fun font-bold text-[#0F172A] tracking-tight">
@@ -340,7 +340,7 @@ export default function AdminView() {
               <button
                 type="button"
                 onClick={() => setShowDbModal(false)}
-                className="neo-btn text-xs py-2 px-4 bg-[#1E293B] text-white border-[#1E293B] shadow-[2px_2px_0px_#4E7C59] cursor-pointer"
+                className="neo-btn text-xs py-2 px-4 bg-[#1E293B] text-white border-[#1E293B] shadow-[2px_2px_0px_#74B483] cursor-pointer"
               >
                 Tutup Panduan
               </button>

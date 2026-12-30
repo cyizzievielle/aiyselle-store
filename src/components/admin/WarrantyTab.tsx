@@ -115,7 +115,7 @@ export default function WarrantyTab() {
   return (
     <div className="space-y-4 text-[#0F172A]">
       {/* Header Info */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-3xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-3xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483]">
         <div>
           <div className="flex items-center gap-2">
             <h3 className="font-fun font-bold text-base text-[#0F172A]">
@@ -148,7 +148,7 @@ export default function WarrantyTab() {
       {/* Empty State */}
       {warranties.length === 0 ? (
         <div className="bg-white p-8 sm:p-12 rounded-3xl border-2 border-dashed border-slate-300 text-center space-y-4">
-          <div className="w-16 h-16 rounded-3xl bg-emerald-100 border-2 border-[#1E293B] text-3xl flex items-center justify-center mx-auto shadow-[3px_3px_0px_#4E7C59]">
+          <div className="w-16 h-16 rounded-3xl bg-emerald-100 border-2 border-[#1E293B] text-3xl flex items-center justify-center mx-auto shadow-[3px_3px_0px_#74B483]">
             🌸
           </div>
           <div className="max-w-md mx-auto space-y-1">
@@ -170,7 +170,7 @@ export default function WarrantyTab() {
             return (
               <div
                 key={w.id}
-                className={`bg-white p-4 sm:p-5 rounded-3xl border-2 border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] space-y-3 transition-all ${
+                className={`bg-white p-4 sm:p-5 rounded-3xl border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] space-y-3 transition-all ${
                   isResolved ? 'opacity-75 bg-slate-50/80' : 'bg-white'
                 }`}
               >
@@ -316,7 +316,7 @@ export default function WarrantyTab() {
                     <button
                       type="button"
                       onClick={() => handleOpenReplace(w)}
-                      className="neo-btn py-2 px-3.5 text-xs bg-[#4E7C59] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center gap-1.5 cursor-pointer font-bold transition-transform hover:-translate-y-0.5"
+                      className="neo-btn py-2 px-3.5 text-xs bg-[#74B483] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center gap-1.5 cursor-pointer font-bold transition-transform hover:-translate-y-0.5"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>Ganti Akun Baru</span>

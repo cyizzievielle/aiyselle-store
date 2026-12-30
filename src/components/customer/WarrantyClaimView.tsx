@@ -203,8 +203,8 @@ export default function WarrantyClaimView() {
       {/* 1. HERO BANNER: PUSAT GARANSI & REFUND */}
       <section className="relative overflow-hidden rounded-[32px] border-[2.5px] border-[#1E293B] shadow-[6px_6px_0px_#1E293B] bg-gradient-to-br from-pink-100/90 via-[#FCFAF7] to-emerald-100/90 px-6 py-8 sm:px-10 sm:py-10">
         <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border-2 border-[#1E293B] shadow-[2px_2px_0px_#4E7C59] text-xs font-black text-[#0F172A]">
-            <ShieldCheck className="w-4 h-4 text-[#4E7C59]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border-2 border-[#1E293B] shadow-[2px_2px_0px_#74B483] text-xs font-black text-[#0F172A]">
+            <ShieldCheck className="w-4 h-4 text-[#74B483]" />
             <span>Pusat Klaim &amp; Perlindungan Akun (Maksimal 3 Hari)</span>
           </div>
 
@@ -222,7 +222,7 @@ export default function WarrantyClaimView() {
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
               href="#form-klaim"
-              className="neo-btn-primary py-2.5 px-5 text-xs font-fun font-bold shadow-[3px_3px_0px_#4E7C59]"
+              className="neo-btn-primary py-2.5 px-5 text-xs font-fun font-bold shadow-[3px_3px_0px_#74B483]"
             >
               ⚡ Ajukan Klaim Sekarang
             </a>
@@ -239,7 +239,7 @@ export default function WarrantyClaimView() {
 
       {/* 2. THREE KEY PILLARS */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="neo-card p-5 bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] space-y-2">
+        <div className="neo-card p-5 bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] space-y-2">
           <div className="w-10 h-10 rounded-2xl bg-pink-100 border-2 border-[#1E293B] flex items-center justify-center text-xl shadow-[2px_2px_0px_#1E293B]">
             ⚡
           </div>
@@ -251,7 +251,7 @@ export default function WarrantyClaimView() {
           </p>
         </div>
 
-        <div className="neo-card p-5 bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] space-y-2">
+        <div className="neo-card p-5 bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] space-y-2">
           <div className="w-10 h-10 rounded-2xl bg-emerald-100 border-2 border-[#1E293B] flex items-center justify-center text-xl shadow-[2px_2px_0px_#1E293B]">
             ⏱️
           </div>
@@ -263,7 +263,7 @@ export default function WarrantyClaimView() {
           </p>
         </div>
 
-        <div className="neo-card p-5 bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] space-y-2">
+        <div className="neo-card p-5 bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] space-y-2">
           <div className="w-10 h-10 rounded-2xl bg-amber-100 border-2 border-[#1E293B] flex items-center justify-center text-xl shadow-[2px_2px_0px_#1E293B]">
             💸
           </div>
@@ -327,9 +327,9 @@ export default function WarrantyClaimView() {
 
         {submittedClaim ? (
           /* SUCCESS STATE */
-          <div className="p-6 rounded-3xl bg-gradient-to-r from-emerald-50 via-[#FCFAF7] to-pink-50 border-2 border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] space-y-4 animate-in fade-in zoom-in-95 duration-200">
+          <div className="p-6 rounded-3xl bg-gradient-to-r from-emerald-50 via-[#FCFAF7] to-pink-50 border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] space-y-4 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-[#4E7C59] border-2 border-[#1E293B] text-white flex items-center justify-center text-2xl shadow-[2px_2px_0px_#1E293B] shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-[#74B483] border-2 border-[#1E293B] text-white flex items-center justify-center text-2xl shadow-[2px_2px_0px_#1E293B] shrink-0">
                 ✓
               </div>
               <div>
@@ -376,7 +376,7 @@ export default function WarrantyClaimView() {
                 href={waClaimUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="neo-btn text-xs py-3 px-5 bg-[#4E7C59] hover:bg-[#3D6E4A] text-white border-[#1E293B] flex items-center justify-center gap-2 cursor-pointer shadow-[3px_3px_0px_#1E293B] transition-transform hover:scale-102 flex-1"
+                className="neo-btn text-xs py-3 px-5 bg-[#74B483] hover:bg-[#3D6E4A] text-white border-[#1E293B] flex items-center justify-center gap-2 cursor-pointer shadow-[3px_3px_0px_#1E293B] transition-transform hover:scale-102 flex-1"
               >
                 <Send className="w-4 h-4" />
                 <span>Kirim Tiket ke CS WhatsApp (Proses Cepat)</span>
@@ -526,7 +526,7 @@ export default function WarrantyClaimView() {
                   onClick={() => setPreferredAction('replace')}
                   className={`p-3.5 rounded-2xl border-2 text-left cursor-pointer transition-all flex items-start gap-3 ${
                     preferredAction === 'replace'
-                      ? 'bg-rose-50 border-[#FF6B95] shadow-[2.5px_2.5px_0px_#4E7C59]'
+                      ? 'bg-rose-50 border-[#FF6B95] shadow-[2.5px_2.5px_0px_#74B483]'
                       : 'bg-white border-slate-300 hover:border-slate-400'
                   }`}
                 >
@@ -554,14 +554,14 @@ export default function WarrantyClaimView() {
                   onClick={() => setPreferredAction('refund')}
                   className={`p-3.5 rounded-2xl border-2 text-left cursor-pointer transition-all flex items-start gap-3 ${
                     preferredAction === 'refund'
-                      ? 'bg-emerald-50 border-[#4E7C59] shadow-[2.5px_2.5px_0px_#1E293B]'
+                      ? 'bg-emerald-50 border-[#74B483] shadow-[2.5px_2.5px_0px_#1E293B]'
                       : 'bg-white border-slate-300 hover:border-slate-400'
                   }`}
                 >
                   <div
                     className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 ${
                       preferredAction === 'refund'
-                        ? 'border-[#4E7C59] bg-[#4E7C59] text-white'
+                        ? 'border-[#74B483] bg-[#74B483] text-white'
                         : 'border-slate-400 bg-white'
                     }`}
                   >
@@ -637,7 +637,7 @@ export default function WarrantyClaimView() {
                       onClick={() => setReplaceAttempted('yes')}
                       className={`p-3 rounded-2xl border-2 text-left cursor-pointer transition-all flex items-start gap-2.5 ${
                         replaceAttempted === 'yes'
-                          ? 'bg-emerald-100 border-[#4E7C59] text-emerald-950 shadow-[2px_2px_0px_#4E7C59]'
+                          ? 'bg-emerald-100 border-[#74B483] text-emerald-950 shadow-[2px_2px_0px_#74B483]'
                           : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
                       }`}
                     >
@@ -664,7 +664,7 @@ export default function WarrantyClaimView() {
                       onClick={() => setSellerFaultOption('yes')}
                       className={`p-3 rounded-2xl border-2 text-left cursor-pointer transition-all flex items-start gap-2.5 ${
                         sellerFaultOption === 'yes'
-                          ? 'bg-emerald-100 border-[#4E7C59] text-emerald-950 shadow-[2px_2px_0px_#4E7C59]'
+                          ? 'bg-emerald-100 border-[#74B483] text-emerald-950 shadow-[2px_2px_0px_#74B483]'
                           : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
                       }`}
                     >
@@ -733,7 +733,7 @@ export default function WarrantyClaimView() {
                         <select
                           value={refundMethod}
                           onChange={(e) => setRefundMethod(e.target.value)}
-                          className="w-full px-3 py-2.5 rounded-xl border-2 border-[#1E293B] text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-[#4E7C59]"
+                          className="w-full px-3 py-2.5 rounded-xl border-2 border-[#1E293B] text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-[#74B483]"
                         >
                       <option value="DANA">DANA</option>
                       <option value="GoPay">GoPay</option>
@@ -758,7 +758,7 @@ export default function WarrantyClaimView() {
                       placeholder="Contoh: 081234567890 / 87201928"
                       value={refundAccount}
                       onChange={(e) => setRefundAccount(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl border-2 border-[#1E293B] text-xs font-mono font-bold bg-white focus:outline-none focus:ring-2 focus:ring-[#4E7C59]"
+                      className="w-full px-3 py-2.5 rounded-xl border-2 border-[#1E293B] text-xs font-mono font-bold bg-white focus:outline-none focus:ring-2 focus:ring-[#74B483]"
                     />
                   </div>
 
@@ -772,7 +772,7 @@ export default function WarrantyClaimView() {
                       placeholder="Sesuai buku tabungan / e-wallet"
                       value={refundAccountName}
                       onChange={(e) => setRefundAccountName(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl border-2 border-[#1E293B] text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-[#4E7C59]"
+                      className="w-full px-3 py-2.5 rounded-xl border-2 border-[#1E293B] text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-[#74B483]"
                     />
                   </div>
                 </div>
@@ -870,7 +870,7 @@ export default function WarrantyClaimView() {
             <button
               type="submit"
               disabled={isSubmitting || isNonWarrantyIssue || isRefundBlocked}
-              className="neo-btn-primary w-full py-3 text-xs sm:text-sm cursor-pointer shadow-[3px_3px_0px_#4E7C59] hover:shadow-[4px_4px_0px_#4E7C59] disabled:opacity-50 disabled:cursor-not-allowed transition-all font-fun font-bold mt-2"
+              className="neo-btn-primary w-full py-3 text-xs sm:text-sm cursor-pointer shadow-[3px_3px_0px_#74B483] hover:shadow-[4px_4px_0px_#74B483] disabled:opacity-50 disabled:cursor-not-allowed transition-all font-fun font-bold mt-2"
             >
               {isSubmitting ? (
                 <div className="flex items-center justify-center gap-2">
@@ -907,7 +907,7 @@ export default function WarrantyClaimView() {
           />
           <button
             type="submit"
-            className="neo-btn bg-[#FF6B95] text-white border-2 border-[#1E293B] px-5 py-2.5 text-xs font-bold cursor-pointer shadow-[2px_2px_0px_#4E7C59]"
+            className="neo-btn bg-[#FF6B95] text-white border-2 border-[#1E293B] px-5 py-2.5 text-xs font-bold cursor-pointer shadow-[2px_2px_0px_#74B483]"
           >
             Lacak
           </button>
@@ -964,7 +964,7 @@ export default function WarrantyClaimView() {
       </section>
 
       {/* 5. ATURAN GARANSI & FAQ (KHUSUS AKUN SHARING & BM) */}
-      <section className="p-6 sm:p-7 rounded-3xl bg-pink-50/70 border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] space-y-4">
+      <section className="p-6 sm:p-7 rounded-3xl bg-pink-50/70 border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#74B483] space-y-4">
         <div className="flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-[#FF6B95]" />
           <h2 className="font-fun font-bold text-lg text-[#0F172A]">

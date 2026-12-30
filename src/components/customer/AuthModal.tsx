@@ -335,7 +335,7 @@ export default function AuthModal() {
         {/* Header */}
         <div className="px-5 py-4 bg-gradient-to-r from-pink-50/80 via-white to-emerald-50/70 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] flex items-center justify-center text-lg shadow-sm text-white shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#74B483] flex items-center justify-center text-lg shadow-sm text-white shrink-0">
               {mode === 'login' ? '🔐' : mode === 'forgot' ? '🔑' : '✨'}
             </div>
             <div>
@@ -398,7 +398,7 @@ export default function AuthModal() {
                   : 'text-slate-500 hover:text-[#0F172A]'
               }`}
             >
-              <UserPlus className="w-3.5 h-3.5 text-[#4E7C59]" />
+              <UserPlus className="w-3.5 h-3.5 text-[#74B483]" />
               <span>Daftar Baru</span>
             </button>
           </div>
@@ -469,7 +469,7 @@ export default function AuthModal() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="neo-btn-primary w-full py-2.5 text-xs sm:text-sm font-fun font-bold cursor-pointer flex items-center justify-center gap-2 shadow-[2px_2px_0px_#4E7C59]"
+                className="neo-btn-primary w-full py-2.5 text-xs sm:text-sm font-fun font-bold cursor-pointer flex items-center justify-center gap-2 shadow-[2px_2px_0px_#74B483]"
               >
                 {isSubmitting ? (
                   <span>Memeriksa Akun...</span>
@@ -627,7 +627,7 @@ export default function AuthModal() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#4E7C59] to-[#3d6946] hover:brightness-105 text-white text-xs sm:text-sm font-fun font-bold cursor-pointer shadow-md disabled:opacity-50"
+                    className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#74B483] to-[#5FA06F] hover:brightness-105 text-white text-xs sm:text-sm font-fun font-bold cursor-pointer shadow-md disabled:opacity-50"
                   >
                     {isSubmitting ? 'Menyimpan...' : 'Simpan Password Baru ✓'}
                   </button>
@@ -761,7 +761,7 @@ export default function AuthModal() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="neo-btn-primary w-full py-2.5 text-xs sm:text-sm font-fun font-bold cursor-pointer flex items-center justify-center gap-2 shadow-[2px_2px_0px_#4E7C59]"
+                className="neo-btn-primary w-full py-2.5 text-xs sm:text-sm font-fun font-bold cursor-pointer flex items-center justify-center gap-2 shadow-[2px_2px_0px_#74B483]"
               >
                 {isSubmitting ? (
                   <>
@@ -839,7 +839,7 @@ export default function AuthModal() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="neo-btn-primary flex-1 py-2.5 text-xs font-fun font-bold cursor-pointer flex items-center justify-center gap-1.5 shadow-[2px_2px_0px_#4E7C59]"
+                  className="neo-btn-primary flex-1 py-2.5 text-xs font-fun font-bold cursor-pointer flex items-center justify-center gap-1.5 shadow-[2px_2px_0px_#74B483]"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>{isSubmitting ? 'Memverifikasi...' : 'Verifikasi & Buat Akun'}</span>

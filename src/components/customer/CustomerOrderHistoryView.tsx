@@ -107,7 +107,7 @@ export default function CustomerOrderHistoryView() {
       {/* 1. HERO BANNER: RIWAYAT PESANAN */}
       <section className="relative overflow-hidden rounded-[32px] border-[2.5px] border-[#1E293B] shadow-[6px_6px_0px_#1E293B] bg-gradient-to-br from-pink-100/90 via-[#FCFAF7] to-emerald-100/90 px-6 py-8 sm:px-10 sm:py-10">
         <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border-2 border-[#1E293B] shadow-[2px_2px_0px_#4E7C59] text-xs font-black text-[#0F172A]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border-2 border-[#1E293B] shadow-[2px_2px_0px_#74B483] text-xs font-black text-[#0F172A]">
             <span>📜 Riwayat Pembelian &amp; Kredensial Akun</span>
           </div>
 
@@ -133,7 +133,7 @@ export default function CustomerOrderHistoryView() {
             <button
               type="button"
               onClick={() => setViewMode('storefront')}
-              className="neo-btn-primary py-2.5 px-5 text-xs font-fun font-bold shadow-[3px_3px_0px_#4E7C59]"
+              className="neo-btn-primary py-2.5 px-5 text-xs font-fun font-bold shadow-[3px_3px_0px_#74B483]"
             >
               🛍️ Beli Akun Baru di Katalog
             </button>
@@ -146,7 +146,7 @@ export default function CustomerOrderHistoryView() {
         <section className="p-4 sm:p-5 rounded-3xl bg-white border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#FF6B95] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3.5 w-full sm:w-auto">
             <div className="relative shrink-0">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center overflow-hidden">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#74B483] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center overflow-hidden">
                 {customerAvatar && (customerAvatar.startsWith('data:image') || customerAvatar.startsWith('http')) ? (
                   <img src={customerAvatar} alt="Foto Profil" className="w-full h-full object-cover" />
                 ) : (
@@ -208,7 +208,7 @@ export default function CustomerOrderHistoryView() {
           <button
             type="button"
             onClick={() => openOtpModal()}
-            className="neo-btn-primary py-2 px-4 text-xs font-fun font-bold cursor-pointer shrink-0 shadow-[2px_2px_0px_#4E7C59]"
+            className="neo-btn-primary py-2 px-4 text-xs font-fun font-bold cursor-pointer shrink-0 shadow-[2px_2px_0px_#74B483]"
           >
             <span>Masuk Akun Pelanggan</span>
           </button>
@@ -327,7 +327,7 @@ export default function CustomerOrderHistoryView() {
               {filterCategory === 'website' && (
                 <a
                   href="/website"
-                  className="neo-btn-primary py-2 px-4 text-xs font-fun font-bold shadow-[2px_2px_0px_#4E7C59] inline-flex items-center gap-1.5"
+                  className="neo-btn-primary py-2 px-4 text-xs font-fun font-bold shadow-[2px_2px_0px_#74B483] inline-flex items-center gap-1.5"
                 >
                   <ShoppingBag className="w-3.5 h-3.5" />
                   <span>Lihat Katalog Website</span>
@@ -368,7 +368,7 @@ export default function CustomerOrderHistoryView() {
                   {/* Top Row: Order ID, Product, Status */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b-2 border-slate-100 gap-2">
                     <div className="flex items-center gap-3">
-                      <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] border-2 border-[#1E293B] text-white flex items-center justify-center font-fun font-bold text-lg shadow-[2px_2px_0px_#1E293B] shrink-0">
+                      <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#74B483] border-2 border-[#1E293B] text-white flex items-center justify-center font-fun font-bold text-lg shadow-[2px_2px_0px_#1E293B] shrink-0">
                         {order.product.charAt(0)}
                       </div>
 
@@ -493,7 +493,7 @@ export default function CustomerOrderHistoryView() {
                     return (
                       <div className="space-y-3">
                         {/* Box Kredensial */}
-                        <div className="p-4 rounded-2xl bg-gradient-to-r from-pink-50/40 via-white to-emerald-50/40 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#4E7C59] space-y-2.5">
+                        <div className="p-4 rounded-2xl bg-gradient-to-r from-pink-50/40 via-white to-emerald-50/40 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#74B483] space-y-2.5">
                           <div className="flex items-center justify-between pb-1.5 border-b border-slate-200">
                             <span className="text-xs font-black text-[#0F172A] flex items-center gap-1.5">
                               <Sparkles className="w-3.5 h-3.5 text-[#FF6B95]" />
@@ -744,7 +744,7 @@ export default function CustomerOrderHistoryView() {
                               setReviewComment('');
                               setReviewRating(5);
                             }}
-                            className="neo-btn-primary py-2 px-4 text-xs font-fun font-bold cursor-pointer shadow-[2px_2px_0px_#4E7C59]"
+                            className="neo-btn-primary py-2 px-4 text-xs font-fun font-bold cursor-pointer shadow-[2px_2px_0px_#74B483]"
                           >
                             ✨ Kirim Testimoni ke Beranda
                           </button>
@@ -777,7 +777,7 @@ export default function CustomerOrderHistoryView() {
                     <button
                       type="button"
                       onClick={() => handleClaimWarranty(order)}
-                      className="neo-btn text-xs py-2 px-3.5 bg-rose-50 hover:bg-rose-100 border-[#1E293B] text-[#BE123C] font-black flex items-center gap-1.5 cursor-pointer shadow-[2px_2px_0px_#4E7C59]"
+                      className="neo-btn text-xs py-2 px-3.5 bg-rose-50 hover:bg-rose-100 border-[#1E293B] text-[#BE123C] font-black flex items-center gap-1.5 cursor-pointer shadow-[2px_2px_0px_#74B483]"
                     >
                       <ShieldCheck className="w-3.5 h-3.5" />
                       <span>Ajukan Klaim / Ganti Akun Baru</span>
@@ -797,7 +797,7 @@ export default function CustomerOrderHistoryView() {
                         href={waIssueUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="neo-btn text-xs py-2 px-3 bg-[#4E7C59] hover:bg-[#3D6E4A] text-white border-[#1E293B] flex items-center gap-1 cursor-pointer shadow-[2px_2px_0px_#1E293B]"
+                        className="neo-btn text-xs py-2 px-3 bg-[#74B483] hover:bg-[#3D6E4A] text-white border-[#1E293B] flex items-center gap-1 cursor-pointer shadow-[2px_2px_0px_#1E293B]"
                       >
                         <Send className="w-3.5 h-3.5" />
                         <span>Chat CS</span>

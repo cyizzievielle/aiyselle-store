@@ -104,7 +104,7 @@ export default function CustomersTab() {
   return (
     <div className="space-y-4 text-[#0F172A]">
       {/* Header and Actions Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-3xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-3xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483]">
         <div>
           <div className="flex items-center gap-2">
             <h3 className="font-fun font-bold text-base text-[#0F172A]">
@@ -136,7 +136,7 @@ export default function CustomersTab() {
           <button
             type="button"
             onClick={handleOpenAdd}
-            className="neo-btn text-xs py-2 px-3.5 bg-[#4E7C59] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition-transform hover:-translate-y-0.5"
+            className="neo-btn text-xs py-2 px-3.5 bg-[#74B483] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition-transform hover:-translate-y-0.5"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>+ Pelanggan Manual</span>
@@ -185,7 +185,7 @@ export default function CustomersTab() {
             {filteredCustomers.map((c) => (
               <div
                 key={c.id}
-                className="bg-white p-4 rounded-3xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] space-y-3"
+                className="bg-white p-4 rounded-3xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] space-y-3"
               >
                 <div className="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
                   <div>
@@ -283,7 +283,7 @@ export default function CustomersTab() {
           </div>
 
           {/* Desktop Table View (hidden sm:block) */}
-          <div className="hidden sm:block bg-white rounded-3xl border-2 border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] overflow-hidden">
+          <div className="hidden sm:block bg-white rounded-3xl border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="bg-slate-50 text-slate-600 font-black uppercase text-[10px] border-b-2 border-slate-100">
@@ -489,7 +489,7 @@ export default function CustomersTab() {
               <div className="flex items-center gap-2 pt-2">
                 <button
                   type="submit"
-                  className="neo-btn flex-1 py-2.5 px-4 bg-[#4E7C59] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center gap-1.5 cursor-pointer font-bold text-xs"
+                  className="neo-btn flex-1 py-2.5 px-4 bg-[#74B483] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center gap-1.5 cursor-pointer font-bold text-xs"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>Simpan Perubahan</span>
@@ -600,7 +600,7 @@ export default function CustomersTab() {
               <div className="flex items-center gap-2 pt-2">
                 <button
                   type="submit"
-                  className="neo-btn flex-1 py-2.5 px-4 bg-[#4E7C59] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center gap-1.5 cursor-pointer font-bold text-xs"
+                  className="neo-btn flex-1 py-2.5 px-4 bg-[#74B483] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center gap-1.5 cursor-pointer font-bold text-xs"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>Tambah ke Database</span>

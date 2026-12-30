@@ -17,12 +17,12 @@
   --strawberry-rose: #FB7185;
   --strawberry-deep: #E11D48;
 
-  /* Matcha Tones */
-  --matcha-green: #4E7C59;
-  --matcha-green-light: #65A30D;
+  /* Matcha Pastel Tones */
+  --matcha-green: #74B483;
+  --matcha-green-light: #86EFAC;
   --matcha-green-soft: #F0FDF4;
   --matcha-green-cream: #DCFCE7;
-  --matcha-forest: #2D6A4F;
+  --matcha-forest: #4E8C5E;
 
   /* Tactile Modern Neo-Pop Shadows */
   --shadow-card: 4px 4px 0px #1E293B;
@@ -200,7 +200,7 @@ body {
 
 /* Matcha Green Button */
 .neo-btn-matcha {
-  background: #4E7C59;
+  background: #74B483;
   color: #FFFFFF;
   border: 2.5px solid var(--color-border);
   border-radius: 9999px;
@@ -217,7 +217,7 @@ body {
 }
 
 .neo-btn-matcha:hover {
-  background: #3D6647;
+  background: #5FA06F;
   transform: translate(-2px, -2px);
   box-shadow: var(--shadow-btn-hover);
 }
@@ -302,7 +302,7 @@ body {
 
 .neo-input:focus {
   border-color: #FF6B95;
-  box-shadow: 4px 4px 0px #4E7C59;
+  box-shadow: 4px 4px 0px #74B483;
   background: #FFFFFF;
 }
 
@@ -359,7 +359,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #4E7C59;
+  background: #74B483;
 }
 
 .no-scrollbar::-webkit-scrollbar {

@@ -17,6 +17,7 @@ import {
   Globe,
   Search,
 } from 'lucide-react';
+import WebsitePreviewThumb from '@/components/ui/WebsitePreviewThumb';
 
 const STATUS_META: Record<
   WebsiteOrderStatus,
@@ -123,7 +124,7 @@ export default function WebsiteOrdersTab() {
             onClick={() => setSubTab('track')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
               subTab === 'track'
-                ? 'bg-[#4E7C59] text-white shadow-xs'
+                ? 'bg-[#74B483] text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -172,7 +173,7 @@ export default function WebsiteOrdersTab() {
             return (
               <div
                 key={order.id}
-                className="p-5 rounded-3xl bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] space-y-3"
+                className="p-5 rounded-3xl bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -192,6 +193,8 @@ export default function WebsiteOrdersTab() {
                   </select>
                 </div>
 
+                <WebsitePreviewThumb order={order} />
+
                 <div className="grid grid-cols-4 gap-1.5">
                   {(['queued', 'building', 'preview', 'live'] as WebsiteOrderStatus[]).map((st, i) => {
                     const active = meta.step >= i + 1;
@@ -199,7 +202,7 @@ export default function WebsiteOrdersTab() {
                       <div key={st} className="space-y-1">
                         <div
                           className={`h-2 rounded-full ${
-                            active ? 'bg-gradient-to-r from-[#FF6B95] to-[#4E7C59]' : 'bg-slate-200'
+                            active ? 'bg-gradient-to-r from-[#FF6B95] to-[#74B483]' : 'bg-slate-200'
                           }`}
                         />
                         <span
@@ -221,7 +224,7 @@ export default function WebsiteOrdersTab() {
                       href={order.targetUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#4E7C59] text-white font-bold text-[10px] shrink-0"
+                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#74B483] text-white font-bold text-[10px] shrink-0"
                     >
                       <span>Buka</span>
                       <ExternalLink className="w-3 h-3" />
@@ -268,7 +271,7 @@ export default function WebsiteOrdersTab() {
                         <p className="font-semibold text-[#0F172A] line-clamp-1">{order.colors}</p>
                         <p className="text-[10.5px] text-slate-500 line-clamp-1">{order.style}</p>
                         {order.specialRequest && order.specialRequest !== '-' && (
-                          <p className="text-[10.5px] text-[#4E7C59] font-medium line-clamp-1 mt-0.5">
+                          <p className="text-[10.5px] text-[#74B483] font-medium line-clamp-1 mt-0.5">
                             Req: {order.specialRequest}
                           </p>
                         )}
@@ -298,7 +301,7 @@ export default function WebsiteOrdersTab() {
                             href={order.targetUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-mono font-bold text-[11px] text-[#4E7C59] hover:underline"
+                            className="inline-flex items-center gap-1 font-mono font-bold text-[11px] text-[#74B483] hover:underline"
                           >
                             <span>{order.targetUrl.replace('https://', '')}</span>
                             <ExternalLink className="w-3 h-3 shrink-0" />

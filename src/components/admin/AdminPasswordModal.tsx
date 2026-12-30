@@ -75,7 +75,7 @@ export default function AdminPasswordModal() {
 
         {/* Lock Icon Header */}
         <div className="text-center space-y-2 pt-1">
-          <div className="w-14 h-14 rounded-3xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] text-white flex items-center justify-center text-2xl mx-auto shadow-md">
+          <div className="w-14 h-14 rounded-3xl bg-gradient-to-tr from-[#FF6B95] to-[#74B483] text-white flex items-center justify-center text-2xl mx-auto shadow-md">
             🔐
           </div>
           <div>
@@ -132,7 +132,7 @@ export default function AdminPasswordModal() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="neo-btn w-full py-2.5 px-4 bg-[#4E7C59] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B] flex items-center justify-center gap-2 cursor-pointer font-bold text-xs transition-transform hover:-translate-y-0.5"
+              className="neo-btn w-full py-2.5 px-4 bg-[#74B483] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B] flex items-center justify-center gap-2 cursor-pointer font-bold text-xs transition-transform hover:-translate-y-0.5"
             >
               <KeyRound className="w-3.5 h-3.5" />
               <span>{isSubmitting ? 'Memverifikasi...' : 'Buka Panel Admin'}</span>

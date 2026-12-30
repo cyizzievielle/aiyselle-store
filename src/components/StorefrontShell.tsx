@@ -189,7 +189,7 @@ export default function StorefrontShell({ initialProductSlug, initialCategory }:
       <footer className="mt-10 sm:mt-16 border-t-2 border-[#1E293B] bg-white py-6 sm:py-8 px-4 text-xs text-[#0F172A] space-y-6">
         <div className="max-w-7xl mx-auto space-y-5">
           {/* Official Profile Badge Card */}
-          <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-pink-50 via-white to-emerald-50 border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+          <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-pink-50 via-white to-emerald-50 border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
             <div className="flex items-center gap-3">
               <img
                 src="/images/aiyselle-logo.svg"

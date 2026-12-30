@@ -11,7 +11,7 @@ export function StrawberryIcon({ className = 'w-4 h-4' }: IconProps) {
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
       <path
         d="M8.5 6.5C6.5 4.2 9 2.5 12 4.5C15 2.5 17.5 4.2 15.5 6.5"
-        fill="#4E7C59"
+        fill="#74B483"
         stroke="#1E293B"
         strokeWidth="1.6"
         strokeLinecap="round"
@@ -67,7 +67,7 @@ export function MatchaLeafIcon({ className = 'w-4 h-4' }: IconProps) {
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
       <path
         d="M19.5 4.5C12.5 4.5 6.5 8.5 5.5 16.5C13.5 17.5 19.5 12 19.5 4.5Z"
-        fill="#4E7C59"
+        fill="#74B483"
         stroke="#1E293B"
         strokeWidth="1.7"
         strokeLinejoin="round"
@@ -96,7 +96,7 @@ export function MedalRankBadge({ rank }: { rank: number }) {
   const styles: Record<number, { bg: string; label: string }> = {
     1: { bg: 'bg-gradient-to-br from-amber-300 to-amber-500 text-[#1E293B]', label: '#1' },
     2: { bg: 'bg-gradient-to-br from-pink-200 to-[#FF6B95] text-white', label: '#2' },
-    3: { bg: 'bg-gradient-to-br from-emerald-200 to-[#4E7C59] text-white', label: '#3' },
+    3: { bg: 'bg-gradient-to-br from-emerald-200 to-[#74B483] text-white', label: '#3' },
   };
   const current = styles[rank] || { bg: 'bg-slate-100 text-slate-700', label: `#${rank}` };
 

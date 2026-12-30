@@ -83,7 +83,7 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
   return (
     <div className="w-full sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-[2.5px] border-[#1E293B] shadow-[0_4px_0px_#1E293B]">
       {/* Top Announcement Marquee Ticker in Pink & Green Gradient */}
-      <div className="bg-gradient-to-r from-[#FF5E8E] via-[#FB7185] to-[#4E7C59] text-white text-[11px] sm:text-xs font-bold py-1.5 px-4 overflow-hidden border-b-2 border-[#1E293B] flex items-center justify-between">
+      <div className="bg-gradient-to-r from-[#FF5E8E] via-[#FB7185] to-[#74B483] text-white text-[11px] sm:text-xs font-bold py-1.5 px-4 overflow-hidden border-b-2 border-[#1E293B] flex items-center justify-between">
         <div className="marquee-container flex-1 overflow-hidden">
           <div className="marquee-content flex items-center gap-6">
             <span className="inline-flex items-center gap-1.5"><SparkleIcon className="w-3.5 h-3.5 shrink-0" /> Aiyselle (@aiyselle) • Toko Akun Digital Premium &amp; Terpercaya</span>
@@ -153,7 +153,7 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
               <span className="font-fun font-bold text-base sm:text-2xl text-[#0F172A] tracking-tight truncate">
                 Aiyselle&apos;s <span className="text-[#FF6B95]">Store</span>
               </span>
-              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-pink-100 border border-pink-300 text-[#FF6B95] font-black shadow-[1.5px_1.5px_0px_#4E7C59] hidden lg:inline-flex items-center gap-1">
+              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-pink-100 border border-pink-300 text-[#FF6B95] font-black shadow-[1.5px_1.5px_0px_#74B483] hidden lg:inline-flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#FF6B95]" />
                 <span>Full Garansi Replace 100% Anti-Macet</span>
               </span>
@@ -214,7 +214,7 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
                 onClick={() => setViewMode(viewMode === 'admin' ? 'storefront' : 'admin')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer ${
                   viewMode === 'admin'
-                    ? 'bg-[#4E7C59] text-white shadow-xs'
+                    ? 'bg-[#74B483] text-white shadow-xs'
                     : 'bg-emerald-100 text-[#2D6A4F] hover:bg-emerald-200'
                 }`}
               >
@@ -234,7 +234,7 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
             >
               <ShoppingCart className="w-4 h-4" />
               {cartCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#4E7C59] text-white border border-[#1E293B] text-[9px] font-black flex items-center justify-center shadow-xs">
+                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#74B483] text-white border border-[#1E293B] text-[9px] font-black flex items-center justify-center shadow-xs">
                   {cartCount}
                 </span>
               )}
@@ -260,7 +260,7 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenNotice}
-            className="sm:hidden w-8 h-8 rounded-full bg-emerald-100 border-2 border-[#1E293B] shadow-[1.5px_1.5px_0px_#1E293B] flex items-center justify-center text-[#4E7C59] shrink-0"
+            className="sm:hidden w-8 h-8 rounded-full bg-emerald-100 border-2 border-[#1E293B] shadow-[1.5px_1.5px_0px_#1E293B] flex items-center justify-center text-[#74B483] shrink-0"
             title="S&K & Panduan"
           >
             <FileText className="w-4 h-4" />
@@ -378,7 +378,7 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
               onClick={() => setViewMode(viewMode === 'admin' ? 'storefront' : 'admin')}
               className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl text-[11px] font-black transition-all cursor-pointer whitespace-nowrap ${
                 viewMode === 'admin'
-                  ? 'bg-[#4E7C59] text-white shadow-xs'
+                  ? 'bg-[#74B483] text-white shadow-xs'
                   : 'bg-emerald-100 text-[#2D6A4F]'
               }`}
             >

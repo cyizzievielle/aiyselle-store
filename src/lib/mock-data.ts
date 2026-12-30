@@ -1254,7 +1254,7 @@ export const PRODUCTS: Product[] = [
     originalPrice: 150000,
     startingPrice: 90000,
     badge: 'Hemat',
-    color: '#4E7C59',
+    color: '#74B483',
     gradient: 'from-emerald-500 to-teal-500',
     variants: [
       {

@@ -238,7 +238,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             <h1 className="gsap-hero-stagger font-fun font-bold text-2xl sm:text-3xl lg:text-[2.35rem] text-[#0F172A] dark:text-white tracking-tight leading-snug">
               Jajan Akun Gemes,{' '}
               <span className="text-[#FF6B95]">Full Garansi Manis</span>{' '}
-              Mulai <span className="text-[#4E7C59]">1k Aja ♡</span>
+              Mulai <span className="text-[#74B483]">1k Aja ♡</span>
             </h1>
 
             <p className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 max-w-md">
@@ -323,7 +323,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             className="text-left p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-pink-50 via-white to-emerald-50 border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] transition-colors cursor-pointer group"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] text-white border border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center">
+              <span className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#FF6B95] to-[#74B483] text-white border border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center">
                 <Sparkles className="w-4 h-4" />
               </span>
               <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
@@ -405,7 +405,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             className="text-left p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-[#FEF08A]/70 via-[#FFFDF9] to-[#BAE6FD]/60 text-[#0F172A] border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] transition-colors cursor-pointer group"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="w-9 h-9 rounded-xl bg-[#4E7C59] text-white border border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center">
+              <span className="w-9 h-9 rounded-xl bg-[#74B483] text-white border border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center">
                 <Globe className="w-4 h-4" />
               </span>
               <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#FEF08A] text-[#0F172A] border border-[#1E293B]">
@@ -445,7 +445,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <span className="w-7 h-7 rounded-xl bg-pink-100 border border-[#1E293B] flex items-center justify-center shadow-[1.5px_1.5px_0px_#4E7C59]">
+              <span className="w-7 h-7 rounded-xl bg-pink-100 border border-[#1E293B] flex items-center justify-center shadow-[1.5px_1.5px_0px_#74B483]">
                 <Target className="w-4 h-4 text-[#FF6B95]" />
               </span>
               <span className="text-sm sm:text-lg font-fun font-bold text-[#0F172A]">
@@ -560,7 +560,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
                     e.stopPropagation();
                     openAppDetail(item.product);
                   }}
-                  className="inline-flex items-center gap-1 bg-[#FF6B95] hover:bg-[#E11D48] text-white font-black text-[10px] py-1 px-2.5 rounded-xl border-1.5 border-[#1E293B] shadow-[2px_2px_0px_#4E7C59] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1 bg-[#FF6B95] hover:bg-[#E11D48] text-white font-black text-[10px] py-1 px-2.5 rounded-xl border-1.5 border-[#1E293B] shadow-[2px_2px_0px_#74B483] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer"
                 >
                   <span>Detail &amp; Paket</span>
                   <ArrowRight className="w-2.5 h-2.5" />
@@ -623,7 +623,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="w-8 h-8 rounded-xl bg-emerald-100 border border-[#1E293B] flex items-center justify-center shadow-[1px_1px_0px_#1E293B]">
-                  <Smartphone className="w-4 h-4 text-[#4E7C59]" />
+                  <Smartphone className="w-4 h-4 text-[#74B483]" />
                 </span>
                 <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800">Langkah 2</span>
               </div>
@@ -780,7 +780,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             </div>
             <Link
               href="/order-website"
-              className="px-4 py-2 rounded-xl bg-[#FF6B95] hover:bg-[#ff5583] text-white text-xs font-fun font-bold border-2 border-[#1E293B] shadow-[2px_2px_0px_#4E7C59] inline-flex items-center justify-center gap-1.5 shrink-0"
+              className="px-4 py-2 rounded-xl bg-[#FF6B95] hover:bg-[#ff5583] text-white text-xs font-fun font-bold border-2 border-[#1E293B] shadow-[2px_2px_0px_#74B483] inline-flex items-center justify-center gap-1.5 shrink-0"
             >
               <span>Isi Form Order Website</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -852,7 +852,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
       </section>
 
       {/* SECTION 6: PAYMENT METHODS BANNER */}
-      <section className="p-6 rounded-3xl bg-gradient-to-r from-pink-100/90 via-[#FCFAF7] to-emerald-100/80 border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] text-center space-y-3">
+      <section className="p-6 rounded-3xl bg-gradient-to-r from-pink-100/90 via-[#FCFAF7] to-emerald-100/80 border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#74B483] text-center space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#1E293B] text-xs font-black text-[#0F172A] shadow-xs">
           <CreditCard className="w-3.5 h-3.5 text-[#FF6B95]" />
           <span>Metode Pembayaran Resmi</span>
@@ -870,7 +870,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           {['QRIS Aiyselle Store', 'DANA : 081368819354 (an. Cisa Lxx Vxx)', 'Bukti ke WA (Tanpa Crop/Edit)', 'Akun Dikirim via WhatsApp'].map((method) => (
             <span
               key={method}
-              className="px-3.5 py-1.5 rounded-full bg-white border-2 border-[#1E293B] text-[11px] font-black text-[#0F172A] shadow-[2px_2px_0px_#4E7C59]"
+              className="px-3.5 py-1.5 rounded-full bg-white border-2 border-[#1E293B] text-[11px] font-black text-[#0F172A] shadow-[2px_2px_0px_#74B483]"
             >
               ✓ {method}
             </span>
@@ -908,7 +908,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
                 key={`${buyer.name}-${idx}`}
                 className={`min-w-[165px] sm:min-w-0 snap-start p-3.5 rounded-2xl border-2 border-[#1E293B] flex flex-col justify-between gap-2 ${idx === 0
                   ? 'bg-gradient-to-br from-amber-100/80 to-white shadow-[3px_3px_0px_#FF6B95]'
-                  : 'bg-white shadow-[2.5px_2.5px_0px_#4E7C59]'
+                  : 'bg-white shadow-[2.5px_2.5px_0px_#74B483]'
                   }`}
               >
                 <div className="flex items-center justify-between">
@@ -941,7 +941,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
       <section className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="w-7 h-7 rounded-xl bg-pink-100 border border-[#1E293B] flex items-center justify-center shadow-[1.5px_1.5px_0px_#4E7C59]">
+            <span className="w-7 h-7 rounded-xl bg-pink-100 border border-[#1E293B] flex items-center justify-center shadow-[1.5px_1.5px_0px_#74B483]">
               <RibbonHeartIcon className="w-4 h-4" />
             </span>
             <span className="font-fun font-bold text-lg text-[#0F172A]">
@@ -955,7 +955,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           <div className="flex items-center gap-2 flex-wrap">
             <Link
               href="/testimoni"
-              className="px-3.5 py-1.5 rounded-full bg-[#4E7C59] hover:bg-[#3d6946] text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs"
+              className="px-3.5 py-1.5 rounded-full bg-[#74B483] hover:bg-[#5FA06F] text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs"
             >
               <span>Lihat Semua (/testimoni)</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -976,7 +976,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           {testimonials.slice(0, 16).map((rev) => (
             <div
               key={rev.id}
-              className="min-w-[260px] max-w-[280px] shrink-0 snap-start p-3.5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] space-y-1.5 flex flex-col justify-between"
+              className="min-w-[260px] max-w-[280px] shrink-0 snap-start p-3.5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] space-y-1.5 flex flex-col justify-between"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
@@ -997,7 +997,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         </div>
 
         {/* Telegram Proofs Channel Banner */}
-        <div className="p-4 rounded-3xl bg-gradient-to-r from-sky-50 via-white to-pink-50 border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="p-4 rounded-3xl bg-gradient-to-r from-sky-50 via-white to-pink-50 border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-[#0088cc] border border-[#1E293B] text-white flex items-center justify-center shadow-xs shrink-0">
               <TelegramCustomIcon className="w-5 h-5" />
@@ -1036,9 +1036,9 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         href="https://wa.me/6285175312601"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-30 flex items-center gap-2.5 p-2 sm:pr-4 rounded-full bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] hover:scale-105 transition-transform group cursor-pointer"
+        className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-30 flex items-center gap-2.5 p-2 sm:pr-4 rounded-full bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] hover:scale-105 transition-transform group cursor-pointer"
       >
-        <div className="w-10 h-10 rounded-full bg-[#4E7C59] border-2 border-[#1E293B] flex items-center justify-center text-white text-base shadow-xs shrink-0 group-hover:rotate-6 transition-transform">
+        <div className="w-10 h-10 rounded-full bg-[#74B483] border-2 border-[#1E293B] flex items-center justify-center text-white text-base shadow-xs shrink-0 group-hover:rotate-6 transition-transform">
           <MessageCircle className="w-5 h-5 text-white" />
         </div>
         <div className="hidden sm:block text-left pr-1">

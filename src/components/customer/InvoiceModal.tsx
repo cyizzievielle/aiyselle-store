@@ -224,7 +224,7 @@ export default function InvoiceModal() {
         {/* Header */}
         <div className="flex items-center justify-between pb-3.5 border-b-2 border-[#1E293B]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF6B95] via-rose-200 to-[#4E7C59] border-2 border-[#1E293B] text-white flex items-center justify-center text-lg shadow-[2px_2px_0px_#4E7C59] shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF6B95] via-rose-200 to-[#74B483] border-2 border-[#1E293B] text-white flex items-center justify-center text-lg shadow-[2px_2px_0px_#74B483] shrink-0">
               {isDone ? '🎉' : '💸'}
             </div>
             <div>
@@ -285,7 +285,7 @@ export default function InvoiceModal() {
           {isDone ? (
             <div className="space-y-4">
               {/* Box Kredensial Akun Digital */}
-              <div className="p-4 sm:p-5 rounded-3xl bg-emerald-50/70 border-2 border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] space-y-3.5">
+              <div className="p-4 sm:p-5 rounded-3xl bg-emerald-50/70 border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] space-y-3.5">
                 <div className="flex items-center justify-between pb-2 border-b-2 border-emerald-200">
                   <div className="flex items-center gap-2">
                     <span className="text-xl">✨</span>
@@ -539,8 +539,8 @@ export default function InvoiceModal() {
             // SECTION 1.5: KONFIRMASI PEMBAYARAN SUDAH DILAKUKAN (MENUNGGU ADMIN)
             // ============================================================
             <div className="space-y-4">
-              <div className="p-5 rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-pink-50 border-2 border-[#1E293B] shadow-[4px_4px_0px_#4E7C59] text-center space-y-3">
-                <div className="w-14 h-14 rounded-2xl bg-[#4E7C59] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center text-white mx-auto">
+              <div className="p-5 rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-pink-50 border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] text-center space-y-3">
+                <div className="w-14 h-14 rounded-2xl bg-[#74B483] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center text-white mx-auto">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
 
@@ -594,7 +594,7 @@ export default function InvoiceModal() {
                       closeInvoice();
                       setViewMode('history');
                     }}
-                    className="w-full py-3 px-4 rounded-2xl bg-[#FF6B95] hover:bg-[#ff5583] text-white font-fun font-bold text-xs sm:text-sm border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] flex items-center justify-center gap-2 cursor-pointer transition-all"
+                    className="w-full py-3 px-4 rounded-2xl bg-[#FF6B95] hover:bg-[#ff5583] text-white font-fun font-bold text-xs sm:text-sm border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] flex items-center justify-center gap-2 cursor-pointer transition-all"
                   >
                     <FileCheck className="w-4 h-4" />
                     <span>Lihat Status di Riwayat Order</span>
@@ -626,7 +626,7 @@ export default function InvoiceModal() {
             // ============================================================
             <div className="space-y-4">
               {/* Countdown Banner */}
-              <div className="p-3 rounded-2xl bg-pink-50/80 border-2 border-[#1E293B] flex items-center justify-between shadow-[2px_2px_0px_#4E7C59]">
+              <div className="p-3 rounded-2xl bg-pink-50/80 border-2 border-[#1E293B] flex items-center justify-between shadow-[2px_2px_0px_#74B483]">
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-[#FF6B95]" />
                   <div className="text-left">
@@ -645,7 +645,7 @@ export default function InvoiceModal() {
               </div>
 
               {/* QRIS & Transfer Card */}
-              <div className="p-4 rounded-3xl bg-white border-[2.5px] border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] text-center space-y-3.5">
+              <div className="p-4 rounded-3xl bg-white border-[2.5px] border-[#1E293B] shadow-[3px_3px_0px_#74B483] text-center space-y-3.5">
                 <div className="flex items-center justify-between px-1 pb-1.5 border-b border-slate-200">
                   <div className="flex items-center gap-2 font-fun font-bold text-[11px] tracking-wider text-[#0F172A]">
                     <span className="px-2 py-0.5 rounded-md bg-[#FF6B95] text-white text-[9.5px] font-black">
@@ -807,7 +807,7 @@ export default function InvoiceModal() {
               {/* ============================================================ */}
               {/* OPSI 2: KIRIM BUKTI PEMBAYARAN KE WHATSAPP */}
               {/* ============================================================ */}
-              <div className="p-4 rounded-3xl bg-gradient-to-r from-emerald-50 via-teal-50 to-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#4E7C59] space-y-2.5">
+              <div className="p-4 rounded-3xl bg-gradient-to-r from-emerald-50 via-teal-50 to-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] space-y-2.5">
                 <div className="flex items-center gap-2">
                   <span className="text-base">📲</span>
                   <div>

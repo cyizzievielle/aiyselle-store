@@ -120,7 +120,7 @@ export default function CartModal() {
         {/* Header */}
         <div className="px-5 py-4 bg-gradient-to-r from-pink-50/90 via-white to-emerald-50/90 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#4E7C59] text-white flex items-center justify-center shadow-sm">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#74B483] text-white flex items-center justify-center shadow-sm">
               <ShoppingCart className="w-5 h-5" />
             </div>
             <div>
@@ -324,7 +324,7 @@ export default function CartModal() {
                   <button
                     type="button"
                     onClick={handleApplyVoucher}
-                    className="px-3 py-1.5 rounded-lg bg-[#4E7C59] hover:bg-[#3d6946] text-white text-[11px] font-bold cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-[#74B483] hover:bg-[#5FA06F] text-white text-[11px] font-bold cursor-pointer"
                   >
                     Pakai
                   </button>

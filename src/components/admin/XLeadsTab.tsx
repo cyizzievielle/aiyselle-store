@@ -260,7 +260,7 @@ export default function XLeadsTab() {
           <button
             type="submit"
             disabled={isScraping}
-            className="neo-btn bg-[#4E7C59] text-white hover:bg-[#3d6946] py-2 px-4 text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-[2px_2px_0px_#1E293B] shrink-0"
+            className="neo-btn bg-[#74B483] text-white hover:bg-[#5FA06F] py-2 px-4 text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-[2px_2px_0px_#1E293B] shrink-0"
           >
             <Zap className="w-3.5 h-3.5" />
             <span>Cari Peluang di X</span>
@@ -808,7 +808,7 @@ export default function XLeadsTab() {
                   type="button"
                   onClick={handleTestToken}
                   disabled={isTestingToken || !tokenInput.trim()}
-                  className="neo-btn bg-[#4E7C59] text-white hover:bg-[#3d6946] py-2 px-4 text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-[2px_2px_0px_#1E293B] disabled:opacity-50"
+                  className="neo-btn bg-[#74B483] text-white hover:bg-[#5FA06F] py-2 px-4 text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-[2px_2px_0px_#1E293B] disabled:opacity-50"
                 >
                   <Zap className={`w-3.5 h-3.5 ${isTestingToken ? 'animate-spin' : ''}`} />
                   <span>{isTestingToken ? 'Menguji Token...' : 'Test Koneksi X API Resmi'}</span>
