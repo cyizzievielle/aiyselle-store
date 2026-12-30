@@ -204,8 +204,8 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
     targetUrl: 'https://kedaimiwa.vercel.app',
     domainAddon: '-',
     testiLink: 't.me/miwaproofz',
-    status: 'queued',
-    progressNote: 'Dalam antrean pengerjaan, aset GDrive sudah diterima 🌸',
+    status: 'live',
+    progressNote: 'Sudah live di kedaimiwa.vercel.app ✨',
     createdAt: '2026-12-30T09:00:00.000Z',
     rawForm: `˚₊‧꒰ა (๑'ᵕ'๑)⸝* 𝐅𝐎𝐑𝐌 𝐃𝐀𝐓𝐀 𝐂𝐔𝐒𝐓𝐎𝐌 𝐖𝐄𝐁𝐒𝐈𝐓𝐄 𝐒𝐓𝐎𝐑𝐄 ໒꒱‧₊˚ 🎀🕊️
 • nama toko   : Kedai Miwaa
