@@ -53,6 +53,7 @@ export default function WebsiteOrdersTab() {
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | WebsiteOrderStatus>('all');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [detailOrder, setDetailOrder] = useState<WebsiteOrder | null>(null);
 
   useEffect(() => {
     setWebsiteOrders(getInitialWebsiteOrders());
@@ -230,63 +231,192 @@ export default function WebsiteOrdersTab() {
           })}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filtered.map((order) => {
-            const meta = STATUS_META[order.status];
-            return (
-              <div
-                key={order.id}
-                className="p-5 rounded-3xl bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#FF6B95] space-y-3 flex flex-col justify-between"
-              >
-                <div className="space-y-2.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <span className="text-[10px] font-mono font-black text-[#FF6B95]">
-                        {order.id} • {order.targetUrl.replace('https://', '')}
-                      </span>
-                      <h3 className="font-fun font-bold text-base text-[#0F172A]">{order.storeName}</h3>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        navigator.clipboard.writeText(order.rawForm);
-                        setCopiedId(order.id);
-                        setTimeout(() => setCopiedId(null), 1800);
-                      }}
-                      className="px-2.5 py-1 rounded-xl bg-pink-50 border border-pink-200 text-[10.5px] font-bold text-[#FF6B95] flex items-center gap-1 cursor-pointer shrink-0"
-                    >
-                      {copiedId === order.id ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
-                      <span>{copiedId === order.id ? 'Tersalin' : 'Salin'}</span>
-                    </button>
-                  </div>
+        <div className="rounded-3xl bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#FF6B95] overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="bg-pink-50 border-b-2 border-[#1E293B] text-[11px] font-black uppercase tracking-wider text-[#0F172A]">
+                  <th className="py-3 px-3.5 whitespace-nowrap">ID &amp; Toko</th>
+                  <th className="py-3 px-3.5 whitespace-nowrap">Tema &amp; Request</th>
+                  <th className="py-3 px-3.5 whitespace-nowrap">Kontak</th>
+                  <th className="py-3 px-3.5 whitespace-nowrap">Promo &amp; Bayar</th>
+                  <th className="py-3 px-3.5 whitespace-nowrap">Link</th>
+                  <th className="py-3 px-3.5 whitespace-nowrap">Status</th>
+                  <th className="py-3 px-3.5 text-right whitespace-nowrap">Aksi</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                {filtered.map((order) => {
+                  const meta = STATUS_META[order.status];
+                  return (
+                    <tr key={order.id} className="hover:bg-pink-50/30 transition-colors align-top">
+                      <td className="py-3 px-3.5 min-w-[160px]">
+                        <span className="text-[10px] font-mono font-black text-[#FF6B95] block">
+                          {order.id}
+                        </span>
+                        <span className="font-fun font-bold text-sm text-[#0F172A] block">
+                          {order.storeName}
+                        </span>
+                        <span className="text-[10.5px] text-slate-500 line-clamp-1">
+                          {order.onlineHours}
+                        </span>
+                      </td>
 
-                  <div className="text-[11px] space-y-1 text-slate-600 bg-slate-50 p-3 rounded-2xl border border-slate-200">
-                    <p><strong>Warna &amp; Gaya:</strong> {order.colors} ({order.style})</p>
-                    <p><strong>Kontak:</strong> WA {order.whatsapp} • Tele {order.telegram} • X {order.twitter}</p>
-                    <p><strong>Promo &amp; Bayar:</strong> {order.promoCode} • {order.paymentMethods}</p>
-                    <p><strong>Request:</strong> {order.specialRequest}</p>
-                  </div>
-                </div>
+                      <td className="py-3 px-3.5 min-w-[200px] max-w-[240px]">
+                        <p className="font-semibold text-[#0F172A] line-clamp-1">{order.colors}</p>
+                        <p className="text-[10.5px] text-slate-500 line-clamp-1">{order.style}</p>
+                        {order.specialRequest && order.specialRequest !== '-' && (
+                          <p className="text-[10.5px] text-[#4E7C59] font-medium line-clamp-1 mt-0.5">
+                            Req: {order.specialRequest}
+                          </p>
+                        )}
+                      </td>
 
-                <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-                  <span className={`text-[10.5px] font-black px-2.5 py-0.5 rounded-full border ${meta.badgeClass}`}>
-                    {meta.emoji} {meta.label}
-                  </span>
+                      <td className="py-3 px-3.5 min-w-[155px] text-[11px] text-slate-600 space-y-0.5">
+                        <p className="font-mono font-bold text-[#0F172A] truncate max-w-[160px]">
+                          WA: {order.whatsapp}
+                        </p>
+                        <p className="truncate max-w-[160px]">Tele: {order.telegram}</p>
+                        <p className="truncate max-w-[160px]">X: {order.twitter}</p>
+                      </td>
 
-                  <select
-                    value={order.status}
-                    onChange={(e) => handleUpdateOrderStatus(order.id, e.target.value as WebsiteOrderStatus)}
-                    className="text-[11px] font-bold px-2.5 py-1 rounded-xl border border-slate-300 bg-white cursor-pointer"
-                  >
-                    <option value="queued">Antrean</option>
-                    <option value="building">Dikerjakan</option>
-                    <option value="preview">Preview</option>
-                    <option value="live">Live! 🚀</option>
-                  </select>
-                </div>
+                      <td className="py-3 px-3.5 min-w-[155px] text-[11px] text-slate-600 space-y-0.5">
+                        <p>
+                          Promo:{' '}
+                          <span className="font-mono font-bold text-[#FF6B95]">
+                            {order.promoCode}
+                          </span>
+                        </p>
+                        <p className="line-clamp-1">{order.paymentMethods}</p>
+                      </td>
+
+                      <td className="py-3 px-3.5 min-w-[140px]">
+                        {order.targetUrl.startsWith('http') ? (
+                          <a
+                            href={order.targetUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-mono font-bold text-[11px] text-[#4E7C59] hover:underline"
+                          >
+                            <span>{order.targetUrl.replace('https://', '')}</span>
+                            <ExternalLink className="w-3 h-3 shrink-0" />
+                          </a>
+                        ) : (
+                          <span className="text-[11px] text-slate-400">-</span>
+                        )}
+                        {order.domainAddon && order.domainAddon !== '-' && (
+                          <span className="block text-[10px] text-slate-500 mt-0.5">
+                            Add-on: {order.domainAddon}
+                          </span>
+                        )}
+                      </td>
+
+                      <td className="py-3 px-3.5 whitespace-nowrap">
+                        <select
+                          value={order.status}
+                          onChange={(e) =>
+                            handleUpdateOrderStatus(order.id, e.target.value as WebsiteOrderStatus)
+                          }
+                          className={`text-[11px] font-black px-2.5 py-1 rounded-full border cursor-pointer outline-none ${meta.badgeClass}`}
+                        >
+                          <option value="queued">⏳ Antrean</option>
+                          <option value="building">🛠️ Dikerjakan</option>
+                          <option value="preview">👀 Preview</option>
+                          <option value="live">✨ Live! 🚀</option>
+                        </select>
+                      </td>
+
+                      <td className="py-3 px-3.5 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => setDetailOrder(order)}
+                            className="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[10.5px] font-bold text-[#0F172A] cursor-pointer"
+                          >
+                            Detail
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigator.clipboard.writeText(order.rawForm);
+                              setCopiedId(order.id);
+                              setTimeout(() => setCopiedId(null), 1800);
+                            }}
+                            className="px-2.5 py-1 rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-[10.5px] font-bold text-[#FF6B95] inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            {copiedId === order.id ? (
+                              <Check className="w-3 h-3 text-emerald-600" />
+                            ) : (
+                              <Copy className="w-3 h-3" />
+                            )}
+                            <span>{copiedId === order.id ? 'Tersalin' : 'Salin'}</span>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* Detail Modal for Full Format */}
+      {detailOrder && (
+        <div
+          className="modal-overlay p-4 z-50 flex items-center justify-center"
+          onClick={() => setDetailOrder(null)}
+        >
+          <div
+            className="bg-white border-2 border-[#1E293B] rounded-3xl shadow-[6px_6px_0px_#1E293B] max-w-lg w-full p-5 space-y-3 max-h-[85vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+              <div>
+                <span className="text-[10px] font-mono font-black text-[#FF6B95]">
+                  {detailOrder.id}
+                </span>
+                <h3 className="font-fun font-bold text-base text-[#0F172A]">
+                  {detailOrder.storeName}
+                </h3>
               </div>
-            );
-          })}
+              <button
+                type="button"
+                onClick={() => setDetailOrder(null)}
+                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 border border-[#1E293B] text-xs font-bold cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="text-xs space-y-1 text-slate-700 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+              <p><strong>Tagline:</strong> {detailOrder.tagline}</p>
+              <p><strong>Kategori:</strong> {detailOrder.categories}</p>
+              <p><strong>List Produk:</strong> {detailOrder.productList}</p>
+              <p><strong>Garansi:</strong> {detailOrder.warrantyTerms}</p>
+              <p><strong>Logo/Banner:</strong> {detailOrder.logoNote} | {detailOrder.bannerNote}</p>
+            </div>
+
+            <pre className="p-3 rounded-2xl bg-[#FFFDF9] border border-pink-200 text-[11px] font-sans whitespace-pre-wrap leading-relaxed text-slate-700 max-h-60 overflow-y-auto">
+              {detailOrder.rawForm}
+            </pre>
+
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard.writeText(detailOrder.rawForm);
+                  setCopiedId(detailOrder.id);
+                  setTimeout(() => setCopiedId(null), 1800);
+                }}
+                className="px-4 py-2 rounded-xl bg-[#FF6B95] text-white text-xs font-bold border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] cursor-pointer inline-flex items-center gap-1.5"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                <span>Salin Format Lengkap</span>
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>
