@@ -19,6 +19,7 @@ import {
   KeyRound,
   Check,
   X,
+  Globe,
 } from 'lucide-react';
 
 interface TabItem {
@@ -58,6 +59,7 @@ export default function AdminSidebar() {
     { id: 'warranty', label: 'Garansi', icon: ShieldAlert, badge: openWarrantyCount || undefined, badgeColor: 'amber' },
     { id: 'renew', label: 'Perpanjangan', icon: CalendarClock, badge: urgentRenewCount || undefined, badgeColor: 'emerald' },
     { id: 'vouchers', label: 'Voucher Promo', icon: TicketPercent },
+    { id: 'website-orders', label: 'Order Website', icon: Globe },
     { id: 'customers', label: 'Data Pelanggan', icon: Users },
     { id: 'x-leads', label: 'Radar X (Leads)', icon: Radio, badge: newTweetsCount ? `${newTweetsCount} Baru` : 'Live', badgeColor: 'pink' },
   ];

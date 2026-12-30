@@ -190,7 +190,8 @@ export type AdminTab =
   | 'renew'
   | 'vouchers'
   | 'customers'
-  | 'x-leads';
+  | 'x-leads'
+  | 'website-orders';
 
 export interface AppStoreState {
   viewMode: ViewMode;

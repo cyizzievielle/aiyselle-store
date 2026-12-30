@@ -32,9 +32,7 @@ import {
   Plus,
   Trash2,
   Search,
-  ClipboardList,
   ExternalLink,
-  Lock,
 } from 'lucide-react';
 
 const STYLE_OPTIONS = [
@@ -183,22 +181,19 @@ const STATUS_META: Record<
 };
 
 export default function OrderWebsitePage() {
-  const { isAdminAuthenticated } = useAppStore();
   const [noticeOpen, setNoticeOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [pageTab, setPageTab] = useState<'form' | 'track' | 'recap'>('form');
+  const [pageTab, setPageTab] = useState<'form' | 'track'>('form');
   const [websiteOrders, setWebsiteOrders] = useState<WebsiteOrder[]>(DEFAULT_WEBSITE_ORDERS);
   const [lastSavedOrderId, setLastSavedOrderId] = useState<string | null>(null);
   const [trackQuery, setTrackQuery] = useState('');
-  const [recapFilter, setRecapFilter] = useState<'all' | WebsiteOrderStatus>('all');
-  const [copiedRecapId, setCopiedRecapId] = useState<string | null>(null);
   const [webType, setWebType] = useState<WebOrderType>('store');
 
   useEffect(() => {
     setWebsiteOrders(getInitialWebsiteOrders());
     if (typeof window !== 'undefined') {
       const tab = new URLSearchParams(window.location.search).get('tab');
-      if (tab === 'track' || tab === 'recap' || tab === 'form') {
+      if (tab === 'track' || tab === 'form') {
         setPageTab(tab);
       }
     }
@@ -752,11 +747,6 @@ export default function OrderWebsitePage() {
     );
   }, [websiteOrders, trackQuery]);
 
-  const filteredRecapOrders = useMemo(() => {
-    if (recapFilter === 'all') return websiteOrders;
-    return websiteOrders.filter((o) => o.status === recapFilter);
-  }, [websiteOrders, recapFilter]);
-
   return (
     <div
       className="min-h-screen flex flex-col bg-[#FFFDF9] dark:bg-slate-950 text-[#0F172A] dark:text-slate-100"
@@ -812,7 +802,7 @@ export default function OrderWebsitePage() {
           </div>
         </section>
 
-        {/* Page Mode Switcher: Form / Track Order / Rekapan Format */}
+        {/* Page Mode Switcher: Form / Track Order */}
         <section className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white/90 dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[3px_3px_0px_#1E293B] w-fit">
           <button
             type="button"
@@ -838,22 +828,6 @@ export default function OrderWebsitePage() {
           >
             <Search className="w-3.5 h-3.5" />
             <span>Track Order Website</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/15 font-black">
-              {websiteOrders.length}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setPageTab('recap')}
-            className={`px-4 py-2 rounded-xl text-xs font-fun font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
-              pageTab === 'recap'
-                ? 'bg-[#1E293B] text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100'
-            }`}
-          >
-            <ClipboardList className="w-3.5 h-3.5" />
-            <span>Rekapan Format</span>
             <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/15 font-black">
               {websiteOrders.length}
             </span>
@@ -2170,110 +2144,6 @@ export default function OrderWebsitePage() {
                           </a>
                         )}
                       </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
-        {/* TAB 3: REKAPAN FORMAT */}
-        {pageTab === 'recap' && (
-          <section className="space-y-4">
-            <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h2 className="font-fun font-bold text-lg text-[#0F172A] dark:text-white">
-                  📋 Rekapan Format Order Website ({filteredRecapOrders.length})
-                </h2>
-                <p className="text-xs text-slate-500 font-medium">
-                  Semua data form custom website yang masuk tersimpan rapi untuk rekapan &amp; pengerjaan.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-1.5">
-                {(['all', 'queued', 'building', 'preview', 'live'] as const).map((f) => (
-                  <button
-                    key={f}
-                    type="button"
-                    onClick={() => setRecapFilter(f)}
-                    className={`px-3 py-1 rounded-full text-[11px] font-bold border cursor-pointer ${
-                      recapFilter === f
-                        ? 'bg-[#1E293B] text-white border-[#1E293B]'
-                        : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700'
-                    }`}
-                  >
-                    {f === 'all' ? 'Semua' : STATUS_META[f].label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {filteredRecapOrders.map((order) => {
-                const meta = STATUS_META[order.status];
-                return (
-                  <div
-                    key={order.id}
-                    className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#4E7C59] space-y-3 flex flex-col justify-between"
-                  >
-                    <div className="space-y-2.5">
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <span className="text-[10px] font-mono font-black text-[#FF6B95]">
-                            {order.id} • {order.targetUrl.replace('https://', '')}
-                          </span>
-                          <h3 className="font-fun font-bold text-base text-[#0F172A] dark:text-white">
-                            {order.storeName}
-                          </h3>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            navigator.clipboard.writeText(order.rawForm);
-                            setCopiedRecapId(order.id);
-                            setTimeout(() => setCopiedRecapId(null), 1800);
-                          }}
-                          className="px-2.5 py-1 rounded-xl bg-pink-50 dark:bg-slate-800 border border-pink-200 dark:border-slate-700 text-[10.5px] font-bold text-[#FF6B95] flex items-center gap-1 cursor-pointer shrink-0"
-                        >
-                          {copiedRecapId === order.id ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
-                          <span>{copiedRecapId === order.id ? 'Tersalin' : 'Salin'}</span>
-                        </button>
-                      </div>
-
-                      <div className="text-[11px] space-y-1 text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-950 p-3 rounded-2xl border border-slate-200 dark:border-slate-800">
-                        <p><strong>Warna &amp; Gaya:</strong> {order.colors} ({order.style})</p>
-                        <p><strong>Kontak:</strong> WA {order.whatsapp} • Tele {order.telegram} • X {order.twitter}</p>
-                        <p><strong>Promo &amp; Bayar:</strong> {order.promoCode} • {order.paymentMethods}</p>
-                        <p><strong>Request:</strong> {order.specialRequest}</p>
-                      </div>
-                    </div>
-
-                    <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-                      <span className={`text-[10.5px] font-black px-2.5 py-0.5 rounded-full border ${meta.badgeClass}`}>
-                        {meta.emoji} {meta.label}
-                      </span>
-
-                      {isAdminAuthenticated ? (
-                        <select
-                          value={order.status}
-                          onChange={(e) => handleUpdateOrderStatus(order.id, e.target.value as WebsiteOrderStatus)}
-                          className="text-[11px] font-bold px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer"
-                        >
-                          <option value="queued">Antrean</option>
-                          <option value="building">Dikerjakan</option>
-                          <option value="preview">Preview</option>
-                          <option value="live">Live! 🚀</option>
-                        </select>
-                      ) : (
-                        <Link
-                          href="/cyiz"
-                          className="text-[10px] font-bold text-slate-400 hover:text-[#FF6B95] inline-flex items-center gap-1"
-                        >
-                          <Lock className="w-3 h-3" />
-                          <span>Admin untuk ubah status</span>
-                        </Link>
-                      )}
                     </div>
                   </div>
                 );

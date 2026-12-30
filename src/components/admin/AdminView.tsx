@@ -10,6 +10,7 @@ import RenewTab from './RenewTab';
 import VouchersTab from './VouchersTab';
 import CustomersTab from './CustomersTab';
 import XLeadsTab from './XLeadsTab';
+import WebsiteOrdersTab from './WebsiteOrdersTab';
 import QuickReplyModal from './QuickReplyModal';
 import WaBotModal from './WaBotModal';
 import { ShoppingBag, Database, CheckCircle2, Sparkles, X, Lock } from 'lucide-react';
@@ -106,6 +107,8 @@ export default function AdminView() {
         return <CustomersTab />;
       case 'x-leads':
         return <XLeadsTab />;
+      case 'website-orders':
+        return <WebsiteOrdersTab />;
       default:
         return <OverviewTab />;
     }
