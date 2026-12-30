@@ -199,80 +199,84 @@ export default function WarrantyClaimView() {
   const waClaimUrl = `https://wa.me/6285175312601?text=${waClaimMessage}`;
 
   return (
-    <div className="space-y-8 pb-20 max-w-5xl mx-auto">
+    <div className="space-y-4 sm:space-y-6 pb-24 sm:pb-20 max-w-5xl mx-auto">
       {/* 1. HERO BANNER: PUSAT GARANSI & REFUND */}
-      <section className="relative overflow-hidden rounded-[32px] border-[2.5px] border-[#1E293B] shadow-[6px_6px_0px_#1E293B] bg-gradient-to-br from-pink-100/90 via-[#FCFAF7] to-emerald-100/90 px-6 py-8 sm:px-10 sm:py-10">
-        <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border-2 border-[#1E293B] shadow-[2px_2px_0px_#74B483] text-xs font-black text-[#0F172A]">
-            <ShieldCheck className="w-4 h-4 text-[#74B483]" />
-            <span>Pusat Klaim &amp; Perlindungan Akun (Maksimal 3 Hari)</span>
+      <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#1E293B] shadow-[4px_4px_0px_#1E293B] bg-gradient-to-br from-pink-100/90 via-[#FCFAF7] to-emerald-100/90 p-4 sm:p-6">
+        <div className="relative z-10 max-w-3xl space-y-2.5">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-2 border-[#1E293B] shadow-[2px_2px_0px_#74B483] text-[10.5px] sm:text-xs font-black text-[#0F172A]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#74B483]" />
+            <span>Garansi &amp; Perlindungan Akun (Maks. 3 Hari)</span>
           </div>
 
-          <h1 className="font-fun font-bold text-3xl sm:text-4xl text-[#0F172A] leading-tight">
+          <h1 className="font-fun font-bold text-xl sm:text-2xl text-[#0F172A] leading-snug">
             Garansi Replace 100% &amp;{' '}
-            <span className="text-[#FF6B95] underline decoration-wavy decoration-pink-300 decoration-2">
-              Refund Maksimal 3 Hari
-            </span>
+            <span className="text-[#FF6B95]">Refund Maks. 3 Hari</span>
           </h1>
 
-          <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
-            Akun mengalami <strong>screen limit</strong>, <strong>password berubah</strong>, atau <strong>terkena logout</strong>? Tenang! Setiap pembelian di Aiyselle Store diproteksi <strong>Garansi Maksimal 3 Hari</strong>. Tim kami siap mengganti akun baru (SLA fixing 1–3 hari) atau refund saldo penuh jika kendala murni merupakan <strong>kesalahan dari pihak seller</strong>.
+          <p className="text-[11px] sm:text-xs text-slate-700 font-medium leading-relaxed">
+            Kendala login, screen limit, atau logout? Klaim garansi replace (1–3 hari) atau refund penuh khusus kesalahan seller.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-2 pt-0.5">
             <a
               href="#form-klaim"
-              className="neo-btn-primary py-2.5 px-5 text-xs font-fun font-bold shadow-[3px_3px_0px_#74B483]"
+              className="neo-btn-primary py-2 px-4 text-xs font-fun font-bold shadow-[2.5px_2.5px_0px_#74B483]"
             >
-              ⚡ Ajukan Klaim Sekarang
+              ⚡ Ajukan Klaim
             </a>
             <button
               type="button"
               onClick={() => setViewMode('history')}
-              className="neo-btn bg-white hover:bg-slate-50 py-2.5 px-5 text-xs text-[#0F172A] shadow-[2px_2px_0px_#1E293B]"
+              className="neo-btn bg-white hover:bg-slate-50 py-2 px-4 text-xs text-[#0F172A] shadow-[2px_2px_0px_#1E293B]"
             >
-              📜 Cek Riwayat Pesanan Saya
+              📜 Riwayat Pesanan
             </button>
           </div>
         </div>
       </section>
 
-      {/* 2. THREE KEY PILLARS */}
-      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="neo-card p-5 bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] space-y-2">
-          <div className="w-10 h-10 rounded-2xl bg-pink-100 border-2 border-[#1E293B] flex items-center justify-center text-xl shadow-[2px_2px_0px_#1E293B]">
+      {/* 2. THREE KEY PILLARS (COMPACT MOBILE STRIP) */}
+      <section className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+        <div className="p-3 sm:p-3.5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#74B483] flex items-start gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-pink-100 border border-[#1E293B] flex items-center justify-center text-sm shrink-0">
             ⚡
           </div>
-          <h3 className="font-fun font-bold text-base text-[#0F172A]">
-            Ganti Baru Kilat (Replace)
-          </h3>
-          <p className="text-xs text-slate-600 leading-relaxed font-medium">
-            Begitu klaim terverifikasi, akun baru langsung dikirimkan ke WhatsApp kamu (estimasi penanganan fixing 1–3 hari).
-          </p>
+          <div className="min-w-0">
+            <h3 className="font-fun font-bold text-xs sm:text-sm text-[#0F172A]">
+              Ganti Baru (Replace)
+            </h3>
+            <p className="text-[11px] text-slate-600 leading-snug font-medium mt-0.5">
+              Akun pengganti dikirim ke WA setelah klaim diverifikasi (1–3 hari).
+            </p>
+          </div>
         </div>
 
-        <div className="neo-card p-5 bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] space-y-2">
-          <div className="w-10 h-10 rounded-2xl bg-emerald-100 border-2 border-[#1E293B] flex items-center justify-center text-xl shadow-[2px_2px_0px_#1E293B]">
+        <div className="p-3 sm:p-3.5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#74B483] flex items-start gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-emerald-100 border border-[#1E293B] flex items-center justify-center text-sm shrink-0">
             ⏱️
           </div>
-          <h3 className="font-fun font-bold text-base text-[#0F172A]">
-            Maksimal Klaim 3 Hari
-          </h3>
-          <p className="text-xs text-slate-600 leading-relaxed font-medium">
-            Batas pengajuan klaim garansi &amp; refund adalah maksimal 3 hari sejak pesanan / kendala terjadi.
-          </p>
+          <div className="min-w-0">
+            <h3 className="font-fun font-bold text-xs sm:text-sm text-[#0F172A]">
+              Maksimal Klaim 3 Hari
+            </h3>
+            <p className="text-[11px] text-slate-600 leading-snug font-medium mt-0.5">
+              Batas pengajuan klaim garansi &amp; refund maks. 3 hari sejak kendala.
+            </p>
+          </div>
         </div>
 
-        <div className="neo-card p-5 bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] space-y-2">
-          <div className="w-10 h-10 rounded-2xl bg-amber-100 border-2 border-[#1E293B] flex items-center justify-center text-xl shadow-[2px_2px_0px_#1E293B]">
+        <div className="p-3 sm:p-3.5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#74B483] flex items-start gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-amber-100 border border-[#1E293B] flex items-center justify-center text-sm shrink-0">
             💸
           </div>
-          <h3 className="font-fun font-bold text-base text-[#0F172A]">
-            Refund (Khusus Kesalahan Seller)
-          </h3>
-          <p className="text-xs text-slate-600 leading-relaxed font-medium">
-            Pengembalian dana hanya berlaku jika kesalahan dari seller (stok habis / gagal fixing). Jika bukan kesalahan seller, berlaku Replace Akun.
-          </p>
+          <div className="min-w-0">
+            <h3 className="font-fun font-bold text-xs sm:text-sm text-[#0F172A]">
+              Refund (Kesalahan Seller)
+            </h3>
+            <p className="text-[11px] text-slate-600 leading-snug font-medium mt-0.5">
+              Hanya jika stok habis / gagal fixing. Selain itu berlaku Replace.
+            </p>
+          </div>
         </div>
       </section>
 
