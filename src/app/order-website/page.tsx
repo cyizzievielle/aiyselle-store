@@ -86,6 +86,24 @@ const DOMAIN_ADDON_OPTIONS = [
   'Custom lain',
 ] as const;
 
+type WebOrderType = 'store' | 'birthday' | 'undangan' | 'custom';
+
+const WEB_TYPE_TABS: { id: WebOrderType; emoji: string; label: string; desc: string }[] = [
+  { id: 'store', emoji: '🛍️', label: 'Website Store', desc: 'Toko online / app prem' },
+  { id: 'birthday', emoji: '🎂', label: 'Web Birthday', desc: 'Ucapan ultah interaktif' },
+  { id: 'undangan', emoji: '💌', label: 'Web Undangan', desc: 'Nikah / event / RSVP' },
+  { id: 'custom', emoji: '✨', label: 'Web Lainnya', desc: 'Bio link / portfolio / custom' },
+];
+
+const BIRTHDAY_FEATURES = [
+  'Tiup Lilin Interaktif 🎂',
+  'Amplop Surat Ucapan 💌',
+  'Efek Kembang Api / Confetti 🎆',
+  'Galeri Foto Kenangan 📸',
+  'Musik Latar Otomatis 🎶',
+  'Mini Quiz / Game Lucu 🎮',
+] as const;
+
 interface ProductRowItem {
   id: string;
   name: string;
@@ -97,6 +115,36 @@ interface ProductRowItem {
 export default function OrderWebsitePage() {
   const [noticeOpen, setNoticeOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [webType, setWebType] = useState<WebOrderType>('store');
+
+  // Birthday fields
+  const [bdayRecipient, setBdayRecipient] = useState('');
+  const [bdayAge, setBdayAge] = useState('');
+  const [bdayDate, setBdayDate] = useState('');
+  const [bdaySender, setBdaySender] = useState('');
+  const [bdayMessage, setBdayMessage] = useState('');
+  const [bdayMusic, setBdayMusic] = useState('');
+  const [bdayPhotos, setBdayPhotos] = useState('Kirim foto via chat WA');
+  const [bdayFeatures, setBdayFeatures] = useState<string[]>([
+    'Tiup Lilin Interaktif 🎂',
+    'Amplop Surat Ucapan 💌',
+    'Musik Latar Otomatis 🎶',
+  ]);
+
+  // Undangan fields
+  const [eventTitle, setEventTitle] = useState('');
+  const [eventDateTime, setEventDateTime] = useState('');
+  const [eventLocation, setEventLocation] = useState('');
+  const [eventMusic, setEventMusic] = useState('');
+  const [eventRsvpWa, setEventRsvpWa] = useState('');
+  const [eventGiftAccount, setEventGiftAccount] = useState('');
+  const [eventGalleryNote, setEventGalleryNote] = useState('Kirim foto via chat WA');
+
+  // Custom / Web Lainnya fields
+  const [customWebName, setCustomWebName] = useState('');
+  const [customWebPurpose, setCustomWebPurpose] = useState('Bio Link / Portfolio');
+  const [customWebContent, setCustomWebContent] = useState('');
+  const [customWebFeatures, setCustomWebFeatures] = useState('');
 
   // Identitas Toko
   const [storeName, setStoreName] = useState('');
@@ -148,6 +196,12 @@ export default function OrderWebsitePage() {
     );
   };
 
+  const toggleBdayFeature = (feat: string) => {
+    setBdayFeatures((prev) =>
+      prev.includes(feat) ? prev.filter((f) => f !== feat) : [...prev, feat]
+    );
+  };
+
   const handleAddProductRow = () => {
     if (!draftAppName.trim() || !draftPrice.trim()) return;
     setProductRows((prev) => [
@@ -171,6 +225,35 @@ export default function OrderWebsitePage() {
   };
 
   const completionPercent = useMemo(() => {
+    if (webType === 'birthday') {
+      const checks = [
+        Boolean(bdayRecipient.trim()),
+        Boolean(bdaySender.trim()),
+        Boolean(bdayMessage.trim()),
+        Boolean(whatsapp.trim()),
+        Boolean(freeSubdomainName.trim() || customDomainName.trim()),
+      ];
+      return Math.round((checks.filter(Boolean).length / checks.length) * 100);
+    }
+    if (webType === 'undangan') {
+      const checks = [
+        Boolean(eventTitle.trim()),
+        Boolean(eventDateTime.trim()),
+        Boolean(eventLocation.trim()),
+        Boolean(whatsapp.trim()),
+        Boolean(freeSubdomainName.trim() || customDomainName.trim()),
+      ];
+      return Math.round((checks.filter(Boolean).length / checks.length) * 100);
+    }
+    if (webType === 'custom') {
+      const checks = [
+        Boolean(customWebName.trim()),
+        Boolean(customWebContent.trim()),
+        Boolean(whatsapp.trim()),
+        Boolean(freeSubdomainName.trim() || customDomainName.trim()),
+      ];
+      return Math.round((checks.filter(Boolean).length / checks.length) * 100);
+    }
     const checks = [
       Boolean(storeName.trim()),
       Boolean(tagline.trim()),
@@ -183,6 +266,15 @@ export default function OrderWebsitePage() {
     const doneCount = checks.filter(Boolean).length;
     return Math.round((doneCount / checks.length) * 100);
   }, [
+    webType,
+    bdayRecipient,
+    bdaySender,
+    bdayMessage,
+    eventTitle,
+    eventDateTime,
+    eventLocation,
+    customWebName,
+    customWebContent,
     storeName,
     tagline,
     whatsapp,
@@ -222,6 +314,95 @@ export default function OrderWebsitePage() {
       : [];
     const combinedProducts = [...rowLines, ...textLines];
     const productSectionText = combinedProducts.length > 0 ? combinedProducts.join('\n') : '    -';
+
+    if (webType === 'birthday') {
+      return [
+        '˚₊‧꒰ა (๑\'ᵕ\'๑)⸝* 𝐅𝐎𝐑𝐌 𝐃𝐀𝐓𝐀 𝐂𝐔𝐒𝐓𝐎𝐌 𝐖𝐄𝐁 𝐁𝐈𝐑𝐓𝐇𝐃𝐀𝐘 ໒꒱‧₊˚ 🎂🎀',
+        '',
+        '  ♡ 𝗱𝗮𝘁𝗮 𝘆𝗮𝗻𝗴 𝘂𝗹𝘁𝗮𝗵 🍰',
+        `  ⊹ nama penerima : ${bdayRecipient.trim() || '-'}`,
+        `  ⊹ ultah ke-     : ${bdayAge.trim() || '-'}`,
+        `  ⊹ tanggal ultah : ${bdayDate.trim() || '-'}`,
+        `  ⊹ dari siapa    : ${bdaySender.trim() || '-'}`,
+        `  ⊹ pesan / surat : ${bdayMessage.trim() || '-'}`,
+        '',
+        '  ♡ 𝗳𝗶𝘁𝘂𝗿, 𝗺𝘂𝘀𝗶𝗸 & 𝗳𝗼𝘁𝗼 🎶',
+        `  ⊹ fitur dipilih : ${bdayFeatures.length > 0 ? bdayFeatures.join(', ') : '-'}`,
+        `  ⊹ lagu / musik  : ${bdayMusic.trim() || '-'}`,
+        `  ⊹ foto / galeri : ${bdayPhotos.trim() || '(kirim via chat WA)'}`,
+        '',
+        '  ♡ 𝘁𝗲𝗺𝗮 & 𝗱𝗲𝘀𝗮𝗶𝗻 🎨',
+        `  ⊹ warna utama     : ${primaryColor}`,
+        `  ⊹ warna aksen     : ${accentColor}`,
+        `  ⊹ warna tambahan  : ${extraColor}`,
+        `  ⊹ gaya tampilan   : ${viewStyle}`,
+        `  ⊹ request khusus  : ${specialRequest.trim() || '-'}`,
+        '',
+        '  ♡ 𝗸𝗼𝗻𝘁𝗮𝗸 & 𝗹𝗶𝗻𝗸 🌐',
+        `  ⊹ whatsapp       : ${whatsapp.trim() || '-'}`,
+        `  ⊹ free (pilih 1) : ${freeLink}`,
+        `  ⊹ domain (add-on): ${domainText}`,
+        '',
+        '૮₍˶ •. • ⑅₎ა created with love, aiyselle 🌷🤍✨',
+      ].join('\n');
+    }
+
+    if (webType === 'undangan') {
+      return [
+        '˚₊‧꒰ა (๑\'ᵕ\'๑)⸝* 𝐅𝐎𝐑𝐌 𝐃𝐀𝐓𝐀 𝐖𝐄𝐁 𝐔𝐍𝐃𝐀𝐍𝐆𝐀𝐍 / 𝐄𝐕𝐄𝐍𝐓 ໒꒱‧₊˚ 💌🕊️',
+        '',
+        '  ♡ 𝗱𝗲𝘁𝗮𝗶𝗹 𝗮𝗰𝗮𝗿𝗮 💐',
+        `  ⊹ judul / mempelai : ${eventTitle.trim() || '-'}`,
+        `  ⊹ tanggal & waktu  : ${eventDateTime.trim() || '-'}`,
+        `  ⊹ lokasi / gmaps   : ${eventLocation.trim() || '-'}`,
+        `  ⊹ galeri foto      : ${eventGalleryNote.trim() || '(kirim via chat WA)'}`,
+        `  ⊹ musik latar      : ${eventMusic.trim() || '-'}`,
+        `  ⊹ rsvp whatsapp    : ${eventRsvpWa.trim() || whatsapp.trim() || '-'}`,
+        `  ⊹ amplop digital   : ${eventGiftAccount.trim() || '-'}`,
+        '',
+        '  ♡ 𝘁𝗲𝗺𝗮 & 𝗱𝗲𝘀𝗮𝗶𝗻 🎨',
+        `  ⊹ warna utama     : ${primaryColor}`,
+        `  ⊹ warna aksen     : ${accentColor}`,
+        `  ⊹ warna tambahan  : ${extraColor}`,
+        `  ⊹ gaya tampilan   : ${viewStyle}`,
+        `  ⊹ request khusus  : ${specialRequest.trim() || '-'}`,
+        '',
+        '  ♡ 𝗸𝗼𝗻𝘁𝗮𝗸 & 𝗹𝗶𝗻𝗸 🌐',
+        `  ⊹ whatsapp       : ${whatsapp.trim() || '-'}`,
+        `  ⊹ free (pilih 1) : ${freeLink}`,
+        `  ⊹ domain (add-on): ${domainText}`,
+        '',
+        '૮₍˶ •. • ⑅₎ა created with love, aiyselle 🌷🤍✨',
+      ].join('\n');
+    }
+
+    if (webType === 'custom') {
+      return [
+        '˚₊‧꒰ა (๑\'ᵕ\'๑)⸝* 𝐅𝐎𝐑𝐌 𝐃𝐀𝐓𝐀 𝐂𝐔𝐒𝐓𝐎𝐌 𝐖𝐄𝐁𝐒𝐈𝐓𝐄 𝐋𝐀𝐈𝐍𝐍𝐘𝐀 ໒꒱‧₊˚ ✨🌷',
+        '',
+        '  ♡ 𝗶𝗱𝗲𝗻𝘁𝗶𝘁𝗮𝘀 & 𝘁𝘂𝗷𝘂𝗮𝗻 𝘄𝗲𝗯 🌐',
+        `  ⊹ nama web / brand : ${customWebName.trim() || '-'}`,
+        `  ⊹ jenis / tujuan   : ${customWebPurpose.trim() || '-'}`,
+        `  ⊹ isi / konten     : ${customWebContent.trim() || '-'}`,
+        `  ⊹ fitur diinginkan : ${customWebFeatures.trim() || '-'}`,
+        '',
+        '  ♡ 𝘁𝗲𝗺𝗮 & 𝗱𝗲𝘀𝗮𝗶𝗻 🎨',
+        `  ⊹ warna utama     : ${primaryColor}`,
+        `  ⊹ warna aksen     : ${accentColor}`,
+        `  ⊹ warna tambahan  : ${extraColor}`,
+        `  ⊹ gaya tampilan   : ${viewStyle}`,
+        `  ⊹ request khusus  : ${specialRequest.trim() || '-'}`,
+        '',
+        '  ♡ 𝗸𝗼𝗻𝘁𝗮𝗸 & 𝗹𝗶𝗻𝗸 💌',
+        `  ⊹ whatsapp       : ${whatsapp.trim() || '-'}`,
+        `  ⊹ instagram / x  : ${instagram.trim() || twitterX.trim() || '-'}`,
+        `  ⊹ free (pilih 1) : ${freeLink}`,
+        `  ⊹ domain (add-on): ${domainText}`,
+        `  ⊹ link tambahan  : ${extraLink.trim() || '-'}`,
+        '',
+        '૮₍˶ •. • ⑅₎ა created with love, aiyselle 🌷🤍✨',
+      ].join('\n');
+    }
 
     return [
       '˚₊‧꒰ა (๑\'ᵕ\'๑)⸝* 𝐅𝐎𝐑𝐌 𝐃𝐀𝐓𝐀 𝐂𝐔𝐒𝐓𝐎𝐌 𝐖𝐄𝐁𝐒𝐈𝐓𝐄 𝐒𝐓𝐎𝐑𝐄 ໒꒱‧₊˚ 🎀🕊️',
@@ -293,6 +474,26 @@ export default function OrderWebsitePage() {
     customDomainName,
     testiLink,
     extraLink,
+    webType,
+    bdayRecipient,
+    bdayAge,
+    bdayDate,
+    bdaySender,
+    bdayMessage,
+    bdayMusic,
+    bdayPhotos,
+    bdayFeatures,
+    eventTitle,
+    eventDateTime,
+    eventLocation,
+    eventMusic,
+    eventRsvpWa,
+    eventGiftAccount,
+    eventGalleryNote,
+    customWebName,
+    customWebPurpose,
+    customWebContent,
+    customWebFeatures,
   ]);
 
   const handleCopyForm = () => {
@@ -362,11 +563,340 @@ export default function OrderWebsitePage() {
           </div>
         </section>
 
+        {/* Web Type Selector */}
+        <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          {WEB_TYPE_TABS.map((tab) => {
+            const active = webType === tab.id;
+            return (
+              <motion.button
+                key={tab.id}
+                type="button"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                onClick={() => setWebType(tab.id)}
+                className={`p-3.5 rounded-2xl border-2 text-left cursor-pointer transition-all ${
+                  active
+                    ? 'bg-gradient-to-br from-[#FF6B95] to-[#FB7185] text-white border-[#1E293B] shadow-[3.5px_3.5px_0px_#1E293B]'
+                    : 'bg-white/95 dark:bg-slate-900 text-[#0F172A] dark:text-white border-[#1E293B] dark:border-slate-700 hover:bg-pink-50 shadow-[2px_2px_0px_#4E7C59]'
+                }`}
+              >
+                <div className="text-lg mb-1">{tab.emoji}</div>
+                <div className="font-fun font-bold text-xs sm:text-sm leading-tight">{tab.label}</div>
+                <div className={`text-[10px] font-semibold mt-0.5 ${active ? 'text-white/90' : 'text-slate-500'}`}>
+                  {tab.desc}
+                </div>
+              </motion.button>
+            );
+          })}
+        </section>
+
         {/* Form + Live Preview Grid */}
         <form onSubmit={handleSendWhatsApp} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Form Inputs */}
           <div className="lg:col-span-7 space-y-5">
-            {/* 1. IDENTITAS TOKO */}
+            {/* 1A. BIRTHDAY FORM */}
+            {webType === 'birthday' && (
+              <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFFDFE] to-pink-50/40 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-3.5">
+                <div className="flex items-center gap-2.5 pb-2.5 border-b border-pink-100 dark:border-slate-800">
+                  <span className="w-8 h-8 rounded-2xl bg-pink-100 border border-pink-300 flex items-center justify-center text-base shrink-0">
+                    🎂
+                  </span>
+                  <h2 className="font-fun font-bold text-base">♡ data yang ultah 🍰</h2>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      Nama Penerima / Yang Ultah *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={bdayRecipient}
+                      onChange={(e) => setBdayRecipient(e.target.value)}
+                      placeholder="cth: Keysha / Sayang"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      Ultah Ke- &amp; Tanggal
+                    </label>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      <input
+                        type="text"
+                        value={bdayAge}
+                        onChange={(e) => setBdayAge(e.target.value)}
+                        placeholder="ke-20"
+                        className="w-full px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                      />
+                      <input
+                        type="text"
+                        value={bdayDate}
+                        onChange={(e) => setBdayDate(e.target.value)}
+                        placeholder="30 Des"
+                        className="w-full px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      Dari Siapa
+                    </label>
+                    <input
+                      type="text"
+                      value={bdaySender}
+                      onChange={(e) => setBdaySender(e.target.value)}
+                      placeholder="cth: Dari pacarmu / sahabat"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      Lagu / Musik Latar
+                    </label>
+                    <input
+                      type="text"
+                      value={bdayMusic}
+                      onChange={(e) => setBdayMusic(e.target.value)}
+                      placeholder="cth: Happy Birthday / Niki - Lowkey"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Pesan / Surat Ucapan
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={bdayMessage}
+                    onChange={(e) => setBdayMessage(e.target.value)}
+                    placeholder="tulis ucapan manis buat dia (atau tulis: kirim terpisah via WA)"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1.5">
+                    Pilih Fitur Interaktif Lucu
+                  </label>
+                  <div className="flex flex-wrap gap-1.5">
+                    {BIRTHDAY_FEATURES.map((feat) => {
+                      const active = bdayFeatures.includes(feat);
+                      return (
+                        <button
+                          key={feat}
+                          type="button"
+                          onClick={() => toggleBdayFeature(feat)}
+                          className={`px-3 py-1.5 rounded-full text-[11px] font-bold border cursor-pointer transition-all ${
+                            active
+                              ? 'bg-[#FF6B95] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
+                              : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700'
+                          }`}
+                        >
+                          {active ? '✓ ' : ''}{feat}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Foto / Galeri Kenangan
+                  </label>
+                  <input
+                    type="text"
+                    value={bdayPhotos}
+                    onChange={(e) => setBdayPhotos(e.target.value)}
+                    placeholder="Kirim foto via chat WA / link Google Drive"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+              </section>
+            )}
+
+            {/* 1B. UNDANGAN / EVENT FORM */}
+            {webType === 'undangan' && (
+              <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFFDFE] to-pink-50/40 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-3.5">
+                <div className="flex items-center gap-2.5 pb-2.5 border-b border-pink-100 dark:border-slate-800">
+                  <span className="w-8 h-8 rounded-2xl bg-pink-100 border border-pink-300 flex items-center justify-center text-base shrink-0">
+                    💌
+                  </span>
+                  <h2 className="font-fun font-bold text-base">♡ detail acara &amp; undangan 💐</h2>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      Judul Acara / Nama Mempelai *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={eventTitle}
+                      onChange={(e) => setEventTitle(e.target.value)}
+                      placeholder="cth: Sweet 17th Keysha / Raka & Ayla"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      Tanggal &amp; Waktu
+                    </label>
+                    <input
+                      type="text"
+                      value={eventDateTime}
+                      onChange={(e) => setEventDateTime(e.target.value)}
+                      placeholder="cth: Minggu, 12 Jan • 10.00 WIB"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Lokasi / Link Google Maps
+                  </label>
+                  <input
+                    type="text"
+                    value={eventLocation}
+                    onChange={(e) => setEventLocation(e.target.value)}
+                    placeholder="cth: Hotel Aston / https://maps.app.goo.gl/..."
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      Musik Latar
+                    </label>
+                    <input
+                      type="text"
+                      value={eventMusic}
+                      onChange={(e) => setEventMusic(e.target.value)}
+                      placeholder="Judul lagu / link"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      No. WA RSVP
+                    </label>
+                    <input
+                      type="text"
+                      value={eventRsvpWa}
+                      onChange={(e) => setEventRsvpWa(e.target.value)}
+                      placeholder="628..."
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      Amplop Digital / Rekening (opsional)
+                    </label>
+                    <input
+                      type="text"
+                      value={eventGiftAccount}
+                      onChange={(e) => setEventGiftAccount(e.target.value)}
+                      placeholder="BCA 123xxx an. Nama / Tidak pakai"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      Galeri Foto
+                    </label>
+                    <input
+                      type="text"
+                      value={eventGalleryNote}
+                      onChange={(e) => setEventGalleryNote(e.target.value)}
+                      placeholder="Kirim foto via chat WA"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {/* 1C. CUSTOM / WEB LAINNYA FORM */}
+            {webType === 'custom' && (
+              <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFFDFE] to-pink-50/40 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-3.5">
+                <div className="flex items-center gap-2.5 pb-2.5 border-b border-pink-100 dark:border-slate-800">
+                  <span className="w-8 h-8 rounded-2xl bg-pink-100 border border-pink-300 flex items-center justify-center text-base shrink-0">
+                    ✨
+                  </span>
+                  <h2 className="font-fun font-bold text-base">♡ identitas &amp; konsep web 🌐</h2>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      Nama Web / Brand / Kamu *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={customWebName}
+                      onChange={(e) => setCustomWebName(e.target.value)}
+                      placeholder="cth: Cyizzie Portfolio / Bio Link"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      Jenis / Tujuan Website
+                    </label>
+                    <input
+                      type="text"
+                      value={customWebPurpose}
+                      onChange={(e) => setCustomWebPurpose(e.target.value)}
+                      placeholder="Bio Link / Portfolio / Company / Komunitas"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Daftar Link / Konten yang Mau Ditampilkan *
+                  </label>
+                  <textarea
+                    rows={3}
+                    required
+                    value={customWebContent}
+                    onChange={(e) => setCustomWebContent(e.target.value)}
+                    placeholder="cth: Bio singkat, link Shopee/TikTok/IG, galeri karya, kontak WA..."
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Fitur Tambahan yang Diinginkan
+                  </label>
+                  <input
+                    type="text"
+                    value={customWebFeatures}
+                    onChange={(e) => setCustomWebFeatures(e.target.value)}
+                    placeholder="cth: musik player, animasi 3D, dark mode, form kontak..."
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+              </section>
+            )}
+
+            {/* 1. IDENTITAS TOKO (STORE ONLY) */}
+            {webType === 'store' && (
             <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFFDFE] to-pink-50/40 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-3.5">
               <div className="flex items-center gap-2.5 pb-2.5 border-b border-pink-100 dark:border-slate-800">
                 <span className="w-8 h-8 rounded-2xl bg-pink-100 dark:bg-pink-950/60 border border-pink-300 dark:border-pink-800 flex items-center justify-center shrink-0">
@@ -447,6 +977,7 @@ export default function OrderWebsitePage() {
                 <span>File gambar logo &amp; banner bisa langsung kamu lampirkan di chat WhatsApp setelah klik kirim.</span>
               </p>
             </section>
+            )}
 
             {/* 2. TEMA & DESAIN */}
             <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FCFFFD] to-emerald-50/40 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#4E7C59] space-y-3.5">
@@ -643,7 +1174,9 @@ export default function OrderWebsitePage() {
               </div>
             </section>
 
-            {/* 4. PRODUK & PRICELIST */}
+            {/* 4. PRODUK & PRICELIST (STORE ONLY) */}
+            {webType === 'store' && (
+            <>
             <section className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-3.5">
               <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                 <ShoppingBag className="w-4 h-4 text-[#FF6B95]" />
@@ -825,7 +1358,7 @@ export default function OrderWebsitePage() {
               </div>
             </section>
 
-            {/* 5. PEMBAYARAN & ADMIN */}
+            {/* 5. PEMBAYARAN & ADMIN (STORE ONLY) */}
             <section className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#4E7C59] space-y-3.5">
               <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                 <CreditCard className="w-4 h-4 text-[#4E7C59]" />
@@ -884,6 +1417,8 @@ export default function OrderWebsitePage() {
                 </div>
               </div>
             </section>
+            </>
+            )}
 
             {/* 6. LINK & TESTI */}
             <section className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#1E293B] space-y-3.5">
