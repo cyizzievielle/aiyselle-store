@@ -104,6 +104,34 @@ const BIRTHDAY_FEATURES = [
   'Mini Quiz / Game Lucu 🎮',
 ] as const;
 
+const CUSTOM_WEB_PURPOSES = [
+  '🎀 Bio Link / Linktree Lucu',
+  '💼 Portfolio & CV Kreatif',
+  '🏢 Company / UMKM Profile',
+  '🎮 Server / Komunitas Discord',
+  '📸 Galeri / Fanbase / Carrd',
+  '📝 Katalog Jasa / Pricelist',
+  '🚀 Landing Page Produk',
+  '🌷 Custom Bebas',
+] as const;
+
+const CUSTOM_WEB_FEATURE_OPTIONS = [
+  'Musik Player Otomatis 🎶',
+  'Animasi Lucu & 3D Tilt ✨',
+  'Dark / Light Mode Toggle 🌙',
+  'Galeri Foto / Video 📸',
+  'Form Kontak / Order ke WA 💌',
+  'Efek Kursor / Sparkle 🌸',
+  'Custom Font Aesthetic 🖋️',
+  'Badge Status / Counter 👀',
+] as const;
+
+interface CustomLinkRowItem {
+  id: string;
+  label: string;
+  value: string;
+}
+
 interface ProductRowItem {
   id: string;
   name: string;
@@ -142,9 +170,19 @@ export default function OrderWebsitePage() {
 
   // Custom / Web Lainnya fields
   const [customWebName, setCustomWebName] = useState('');
-  const [customWebPurpose, setCustomWebPurpose] = useState('Bio Link / Portfolio');
+  const [customWebPurpose, setCustomWebPurpose] = useState('🎀 Bio Link / Linktree Lucu');
+  const [customWebTagline, setCustomWebTagline] = useState('');
   const [customWebContent, setCustomWebContent] = useState('');
-  const [customWebFeatures, setCustomWebFeatures] = useState('');
+  const [customWebFeaturesList, setCustomWebFeaturesList] = useState<string[]>([
+    'Animasi Lucu & 3D Tilt ✨',
+    'Form Kontak / Order ke WA 💌',
+  ]);
+  const [customWebExtraFeature, setCustomWebExtraFeature] = useState('');
+  const [customLinkRows, setCustomLinkRows] = useState<CustomLinkRowItem[]>([]);
+  const [draftLinkLabel, setDraftLinkLabel] = useState('');
+  const [draftLinkValue, setDraftLinkValue] = useState('');
+  const [customMusicNote, setCustomMusicNote] = useState('');
+  const [customPhotoNote, setCustomPhotoNote] = useState('Kirim foto/logo via chat WA');
 
   // Identitas Toko
   const [storeName, setStoreName] = useState('');
@@ -202,6 +240,30 @@ export default function OrderWebsitePage() {
     );
   };
 
+  const toggleCustomFeature = (feat: string) => {
+    setCustomWebFeaturesList((prev) =>
+      prev.includes(feat) ? prev.filter((f) => f !== feat) : [...prev, feat]
+    );
+  };
+
+  const handleAddCustomLinkRow = () => {
+    if (!draftLinkLabel.trim()) return;
+    setCustomLinkRows((prev) => [
+      ...prev,
+      {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        label: draftLinkLabel.trim(),
+        value: draftLinkValue.trim() || '-',
+      },
+    ]);
+    setDraftLinkLabel('');
+    setDraftLinkValue('');
+  };
+
+  const handleRemoveCustomLinkRow = (id: string) => {
+    setCustomLinkRows((prev) => prev.filter((r) => r.id !== id));
+  };
+
   const handleAddProductRow = () => {
     if (!draftAppName.trim() || !draftPrice.trim()) return;
     setProductRows((prev) => [
@@ -248,7 +310,7 @@ export default function OrderWebsitePage() {
     if (webType === 'custom') {
       const checks = [
         Boolean(customWebName.trim()),
-        Boolean(customWebContent.trim()),
+        Boolean(customLinkRows.length > 0 || customWebContent.trim()),
         Boolean(whatsapp.trim()),
         Boolean(freeSubdomainName.trim() || customDomainName.trim()),
       ];
@@ -274,6 +336,7 @@ export default function OrderWebsitePage() {
     eventDateTime,
     eventLocation,
     customWebName,
+    customLinkRows.length,
     customWebContent,
     storeName,
     tagline,
@@ -377,14 +440,37 @@ export default function OrderWebsitePage() {
     }
 
     if (webType === 'custom') {
+      const customLinkLines = customLinkRows.map((r) => `    • ${r.label} : ${r.value}`);
+      const customTextLines = customWebContent.trim()
+        ? customWebContent
+            .trim()
+            .split('\n')
+            .map((l) => `    • ${l}`)
+        : [];
+      const combinedCustomContent = [...customLinkLines, ...customTextLines];
+      const customContentText =
+        combinedCustomContent.length > 0 ? combinedCustomContent.join('\n') : '    -';
+
+      const allFeatures = [
+        ...customWebFeaturesList,
+        ...(customWebExtraFeature.trim() ? [customWebExtraFeature.trim()] : []),
+      ];
+
       return [
         '˚₊‧꒰ა (๑\'ᵕ\'๑)⸝* 𝐅𝐎𝐑𝐌 𝐃𝐀𝐓𝐀 𝐂𝐔𝐒𝐓𝐎𝐌 𝐖𝐄𝐁𝐒𝐈𝐓𝐄 𝐋𝐀𝐈𝐍𝐍𝐘𝐀 ໒꒱‧₊˚ ✨🌷',
         '',
         '  ♡ 𝗶𝗱𝗲𝗻𝘁𝗶𝘁𝗮𝘀 & 𝘁𝘂𝗷𝘂𝗮𝗻 𝘄𝗲𝗯 🌐',
         `  ⊹ nama web / brand : ${customWebName.trim() || '-'}`,
         `  ⊹ jenis / tujuan   : ${customWebPurpose.trim() || '-'}`,
-        `  ⊹ isi / konten     : ${customWebContent.trim() || '-'}`,
-        `  ⊹ fitur diinginkan : ${customWebFeatures.trim() || '-'}`,
+        `  ⊹ tagline / bio    : ${customWebTagline.trim() || '-'}`,
+        `  ⊹ foto / logo      : ${customPhotoNote.trim() || '(kirim via chat WA)'}`,
+        `  ⊹ musik latar      : ${customMusicNote.trim() || '-'}`,
+        '',
+        '  ♡ 𝗱𝗮𝗳𝘁𝗮𝗿 𝗹𝗶𝗻𝗸 & 𝘀𝗲𝗰𝘁𝗶𝗼𝗻 📌',
+        `${customContentText}`,
+        '',
+        '  ♡ 𝗳𝗶𝘁𝘂𝗿 𝗶𝗻𝘁𝗲𝗿𝗮𝗸𝘁𝗶𝗳 ✨',
+        `  ⊹ fitur dipilih    : ${allFeatures.length > 0 ? allFeatures.join(', ') : '-'}`,
         '',
         '  ♡ 𝘁𝗲𝗺𝗮 & 𝗱𝗲𝘀𝗮𝗶𝗻 🎨',
         `  ⊹ warna utama     : ${primaryColor}`,
@@ -492,8 +578,13 @@ export default function OrderWebsitePage() {
     eventGalleryNote,
     customWebName,
     customWebPurpose,
+    customWebTagline,
     customWebContent,
-    customWebFeatures,
+    customWebFeaturesList,
+    customWebExtraFeature,
+    customLinkRows,
+    customMusicNote,
+    customPhotoNote,
   ]);
 
   const handleCopyForm = () => {
@@ -830,12 +921,45 @@ export default function OrderWebsitePage() {
 
             {/* 1C. CUSTOM / WEB LAINNYA FORM */}
             {webType === 'custom' && (
-              <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFFDFE] to-pink-50/40 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-3.5">
+              <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFF9FE] to-pink-50/50 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-4">
                 <div className="flex items-center gap-2.5 pb-2.5 border-b border-pink-100 dark:border-slate-800">
                   <span className="w-8 h-8 rounded-2xl bg-pink-100 border border-pink-300 flex items-center justify-center text-base shrink-0">
                     ✨
                   </span>
-                  <h2 className="font-fun font-bold text-base">♡ identitas &amp; konsep web 🌐</h2>
+                  <div>
+                    <h2 className="font-fun font-bold text-base">♡ identitas &amp; konsep web 🌐</h2>
+                    <p className="text-[10.5px] text-slate-500 font-semibold">
+                      cocok untuk bio link, portfolio, company profile, fanbase, atau custom bebas!
+                    </p>
+                  </div>
+                </div>
+
+                {/* Pilihan Jenis Web */}
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1.5">
+                    Pilih Jenis Website
+                  </label>
+                  <div className="flex flex-wrap gap-1.5">
+                    {CUSTOM_WEB_PURPOSES.map((purpose) => {
+                      const active = customWebPurpose === purpose;
+                      return (
+                        <motion.button
+                          key={purpose}
+                          type="button"
+                          whileHover={{ y: -1 }}
+                          whileTap={{ scale: 0.95 }}
+                          onClick={() => setCustomWebPurpose(purpose)}
+                          className={`px-3 py-1.5 rounded-full text-[11px] font-bold border cursor-pointer transition-all ${
+                            active
+                              ? 'bg-[#FF6B95] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
+                              : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-pink-200 dark:border-slate-700 hover:bg-pink-50'
+                          }`}
+                        >
+                          {purpose}
+                        </motion.button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -848,47 +972,179 @@ export default function OrderWebsitePage() {
                       required
                       value={customWebName}
                       onChange={(e) => setCustomWebName(e.target.value)}
-                      placeholder="cth: Cyizzie Portfolio / Bio Link"
+                      placeholder="cth: Cyizzie Space / Studio"
                       className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
                     />
                   </div>
                   <div>
                     <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                      Jenis / Tujuan Website
+                      Tagline / Bio Singkat
                     </label>
                     <input
                       type="text"
-                      value={customWebPurpose}
-                      onChange={(e) => setCustomWebPurpose(e.target.value)}
-                      placeholder="Bio Link / Portfolio / Company / Komunitas"
+                      value={customWebTagline}
+                      onChange={(e) => setCustomWebTagline(e.target.value)}
+                      placeholder="cth: Digital Creator & Designer ♡"
                       className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
                     />
                   </div>
                 </div>
 
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      Foto / Logo Profil
+                    </label>
+                    <input
+                      type="text"
+                      value={customPhotoNote}
+                      onChange={(e) => setCustomPhotoNote(e.target.value)}
+                      placeholder="Kirim foto/logo via chat WA"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      Musik Latar (opsional)
+                    </label>
+                    <input
+                      type="text"
+                      value={customMusicNote}
+                      onChange={(e) => setCustomMusicNote(e.target.value)}
+                      placeholder="Judul lagu / Tidak pakai"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                  </div>
+                </div>
+
+                {/* Daftar Link / Section Builder */}
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                    Daftar Link / Konten yang Mau Ditampilkan *
-                  </label>
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                      Daftar Link &amp; Section Konten
+                    </label>
+                    <div className="flex flex-wrap items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setCustomWebContent(
+                            'Tentang Aku / Bio\nPortofolio Karya\nPricelist & Cara Order\nTestimoni Pelanggan'
+                          )
+                        }
+                        className="px-2 py-0.5 rounded-full bg-pink-50 hover:bg-pink-100 border border-pink-200 text-[10px] font-bold text-[#FF6B95] cursor-pointer"
+                      >
+                        + Contoh Section
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCustomWebContent('Kirim detail konten terpisah via chat WA')}
+                        className="px-2 py-0.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[10px] font-bold text-[#4E7C59] cursor-pointer"
+                      >
+                        Kirim via WA
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="p-3 rounded-2xl bg-pink-50/60 dark:bg-slate-800/70 border border-pink-200 dark:border-slate-700 space-y-2 mb-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-1.5">
+                      <input
+                        type="text"
+                        value={draftLinkLabel}
+                        onChange={(e) => setDraftLinkLabel(e.target.value)}
+                        placeholder="Judul (cth: Shopee / Portofolio)"
+                        className="sm:col-span-5 px-2.5 py-1.5 rounded-xl border border-pink-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-[11px] font-semibold outline-none focus:border-[#FF6B95]"
+                      />
+                      <div className="sm:col-span-7 flex items-center gap-1.5">
+                        <input
+                          type="text"
+                          value={draftLinkValue}
+                          onChange={(e) => setDraftLinkValue(e.target.value)}
+                          placeholder="URL atau isi singkat (cth: https://...)"
+                          className="w-full px-2.5 py-1.5 rounded-xl border border-pink-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-[11px] font-semibold outline-none focus:border-[#FF6B95]"
+                        />
+                        <motion.button
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.92 }}
+                          type="button"
+                          onClick={handleAddCustomLinkRow}
+                          className="px-2.5 py-1.5 rounded-xl bg-[#FF6B95] hover:bg-[#ff5583] text-white text-[11px] font-black flex items-center gap-0.5 cursor-pointer shrink-0 shadow-xs"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                          <span>Add</span>
+                        </motion.button>
+                      </div>
+                    </div>
+
+                    <AnimatePresence initial={false}>
+                      {customLinkRows.length > 0 && (
+                        <div className="space-y-1 pt-1">
+                          {customLinkRows.map((row) => (
+                            <motion.div
+                              key={row.id}
+                              initial={{ opacity: 0, y: -6, scale: 0.97 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, x: 12, scale: 0.95 }}
+                              transition={{ duration: 0.18 }}
+                              className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-pink-200 dark:border-slate-700 text-[11px]"
+                            >
+                              <span className="font-semibold truncate">
+                                <strong className="text-[#FF6B95]">{row.label}</strong> →{' '}
+                                <span className="text-slate-600 dark:text-slate-300">{row.value}</span>
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => handleRemoveCustomLinkRow(row.id)}
+                                className="text-rose-500 hover:text-rose-700 cursor-pointer shrink-0 p-0.5"
+                                aria-label="Hapus link"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </motion.div>
+                          ))}
+                        </div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+
                   <textarea
                     rows={3}
-                    required
                     value={customWebContent}
                     onChange={(e) => setCustomWebContent(e.target.value)}
-                    placeholder="cth: Bio singkat, link Shopee/TikTok/IG, galeri karya, kontak WA..."
+                    placeholder="Catatan tambahan isi web / daftar halaman yang kamu mau..."
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
                   />
                 </div>
 
+                {/* Fitur Interaktif */}
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                    Fitur Tambahan yang Diinginkan
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1.5">
+                    Pilih Fitur Interaktif &amp; Estetik
                   </label>
+                  <div className="flex flex-wrap gap-1.5 mb-2">
+                    {CUSTOM_WEB_FEATURE_OPTIONS.map((feat) => {
+                      const active = customWebFeaturesList.includes(feat);
+                      return (
+                        <motion.button
+                          key={feat}
+                          type="button"
+                          whileTap={{ scale: 0.95 }}
+                          onClick={() => toggleCustomFeature(feat)}
+                          className={`px-3 py-1.5 rounded-full text-[11px] font-bold border cursor-pointer transition-all ${
+                            active
+                              ? 'bg-[#4E7C59] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
+                              : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700'
+                          }`}
+                        >
+                          {active ? '✓ ' : ''}{feat}
+                        </motion.button>
+                      );
+                    })}
+                  </div>
                   <input
                     type="text"
-                    value={customWebFeatures}
-                    onChange={(e) => setCustomWebFeatures(e.target.value)}
-                    placeholder="cth: musik player, animasi 3D, dark mode, form kontak..."
+                    value={customWebExtraFeature}
+                    onChange={(e) => setCustomWebExtraFeature(e.target.value)}
+                    placeholder="Fitur custom lainnya (opsional)..."
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
                   />
                 </div>
