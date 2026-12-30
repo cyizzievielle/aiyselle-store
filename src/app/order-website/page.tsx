@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from '@/components/ui/Navbar';
@@ -8,6 +8,14 @@ import AuthModal from '@/components/customer/AuthModal';
 import ProfileModal from '@/components/customer/ProfileModal';
 import CartModal from '@/components/customer/CartModal';
 import InfoNoticeModal from '@/components/customer/InfoNoticeModal';
+import { useAppStore } from '@/lib/store';
+import {
+  DEFAULT_WEBSITE_ORDERS,
+  getInitialWebsiteOrders,
+  saveWebsiteOrders,
+  WebsiteOrder,
+  WebsiteOrderStatus,
+} from '@/lib/website-orders-data';
 import {
   ArrowLeft,
   Check,
@@ -23,6 +31,10 @@ import {
   Image as ImageIcon,
   Plus,
   Trash2,
+  Search,
+  ClipboardList,
+  ExternalLink,
+  Lock,
 } from 'lucide-react';
 
 const STYLE_OPTIONS = [
@@ -140,10 +152,57 @@ interface ProductRowItem {
   cost: string;
 }
 
+const STATUS_META: Record<
+  WebsiteOrderStatus,
+  { label: string; step: number; badgeClass: string; emoji: string }
+> = {
+  queued: {
+    label: 'Antrean',
+    step: 1,
+    badgeClass: 'bg-slate-100 text-slate-700 border-slate-300',
+    emoji: '⏳',
+  },
+  building: {
+    label: 'Dikerjakan',
+    step: 2,
+    badgeClass: 'bg-amber-100 text-amber-800 border-amber-300',
+    emoji: '🛠️',
+  },
+  preview: {
+    label: 'Preview',
+    step: 3,
+    badgeClass: 'bg-sky-100 text-sky-800 border-sky-300',
+    emoji: '👀',
+  },
+  live: {
+    label: 'Live! 🚀',
+    step: 4,
+    badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+    emoji: '✨',
+  },
+};
+
 export default function OrderWebsitePage() {
+  const { isAdminAuthenticated } = useAppStore();
   const [noticeOpen, setNoticeOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [pageTab, setPageTab] = useState<'form' | 'track' | 'recap'>('form');
+  const [websiteOrders, setWebsiteOrders] = useState<WebsiteOrder[]>(DEFAULT_WEBSITE_ORDERS);
+  const [lastSavedOrderId, setLastSavedOrderId] = useState<string | null>(null);
+  const [trackQuery, setTrackQuery] = useState('');
+  const [recapFilter, setRecapFilter] = useState<'all' | WebsiteOrderStatus>('all');
+  const [copiedRecapId, setCopiedRecapId] = useState<string | null>(null);
   const [webType, setWebType] = useState<WebOrderType>('store');
+
+  useEffect(() => {
+    setWebsiteOrders(getInitialWebsiteOrders());
+    if (typeof window !== 'undefined') {
+      const tab = new URLSearchParams(window.location.search).get('tab');
+      if (tab === 'track' || tab === 'recap' || tab === 'form') {
+        setPageTab(tab);
+      }
+    }
+  }, []);
 
   // Birthday fields
   const [bdayRecipient, setBdayRecipient] = useState('');
@@ -593,11 +652,110 @@ export default function OrderWebsitePage() {
     setTimeout(() => setCopied(false), 2200);
   };
 
+  const saveCurrentOrderToWeb = (): string => {
+    const newId = `WEB-${String(websiteOrders.length + 1).padStart(3, '0')}`;
+    const resolvedName =
+      webType === 'store'
+        ? storeName.trim() || 'Custom Store'
+        : webType === 'birthday'
+        ? `Birthday: ${bdayRecipient.trim() || 'Special'}`
+        : webType === 'undangan'
+        ? eventTitle.trim() || 'Undangan Event'
+        : customWebName.trim() || 'Custom Website';
+
+    const resolvedTarget = freeSubdomainName.trim()
+      ? `https://${freeSubdomainName.trim().toLowerCase().replace(/[^a-z0-9-]/g, '')}${freeHostSuffix}`
+      : customDomainName.trim()
+      ? `https://${customDomainName.trim()}`
+      : '-';
+
+    const newOrder: WebsiteOrder = {
+      id: newId,
+      webType,
+      storeName: resolvedName,
+      tagline:
+        webType === 'store'
+          ? tagline.trim() || '-'
+          : webType === 'birthday'
+          ? bdaySender.trim() || '-'
+          : webType === 'undangan'
+          ? eventDateTime.trim() || '-'
+          : customWebTagline.trim() || '-',
+      onlineHours: onlineHours.trim() || '-',
+      logoNote: logoNote.trim() || '-',
+      bannerNote: bannerNote.trim() || '-',
+      colors: `${primaryColor}, ${accentColor}, ${extraColor}`,
+      style: viewStyle,
+      specialRequest: specialRequest.trim() || '-',
+      whatsapp: whatsapp.trim() || '-',
+      telegram: telegram.trim() || '-',
+      twitter: twitterX.trim() || '-',
+      instagram: instagram.trim() || '-',
+      categories: categories.trim() || '-',
+      productList: productList.trim() || '-',
+      promoCode: promoCode.trim() || '-',
+      warrantyTerms: warrantyTerms.trim() || '-',
+      paymentMethods: selectedPayments.join(', ') || '-',
+      adminPassword: adminPassword.trim() ? '••••••••' : '-',
+      targetUrl: resolvedTarget,
+      domainAddon:
+        domainAddon === 'Tidak pakai dulu'
+          ? '-'
+          : customDomainName.trim()
+          ? `${customDomainName.trim()} (${domainAddon})`
+          : domainAddon,
+      testiLink: testiLink.trim() || '-',
+      status: 'queued',
+      progressNote: 'Form baru masuk dari website, menunggu konfirmasi admin ✨',
+      createdAt: new Date().toISOString(),
+      rawForm: formattedForm,
+    };
+
+    const updated = [newOrder, ...websiteOrders];
+    setWebsiteOrders(updated);
+    saveWebsiteOrders(updated);
+    setLastSavedOrderId(newId);
+    return newId;
+  };
+
+  const handleUpdateOrderStatus = (id: string, nextStatus: WebsiteOrderStatus) => {
+    const noteMap: Record<WebsiteOrderStatus, string> = {
+      queued: 'Dalam antrean pengerjaan ⏳',
+      building: 'Sedang proses desain & setup website 🛠️',
+      preview: 'Preview siap dicek! 👀',
+      live: 'Website sudah live! 🚀✨',
+    };
+    const updated = websiteOrders.map((o) =>
+      o.id === id ? { ...o, status: nextStatus, progressNote: noteMap[nextStatus] } : o
+    );
+    setWebsiteOrders(updated);
+    saveWebsiteOrders(updated);
+  };
+
   const handleSendWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
+    saveCurrentOrderToWeb();
     const url = `https://wa.me/6285175312601?text=${encodeURIComponent(formattedForm)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
+
+  const filteredTrackOrders = useMemo(() => {
+    const q = trackQuery.trim().toLowerCase();
+    if (!q) return websiteOrders;
+    return websiteOrders.filter(
+      (o) =>
+        o.id.toLowerCase().includes(q) ||
+        o.storeName.toLowerCase().includes(q) ||
+        o.whatsapp.toLowerCase().includes(q) ||
+        o.targetUrl.toLowerCase().includes(q) ||
+        o.domainAddon.toLowerCase().includes(q)
+    );
+  }, [websiteOrders, trackQuery]);
+
+  const filteredRecapOrders = useMemo(() => {
+    if (recapFilter === 'all') return websiteOrders;
+    return websiteOrders.filter((o) => o.status === recapFilter);
+  }, [websiteOrders, recapFilter]);
 
   return (
     <div
@@ -654,6 +812,74 @@ export default function OrderWebsitePage() {
           </div>
         </section>
 
+        {/* Page Mode Switcher: Form / Track Order / Rekapan Format */}
+        <section className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white/90 dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[3px_3px_0px_#1E293B] w-fit">
+          <button
+            type="button"
+            onClick={() => setPageTab('form')}
+            className={`px-4 py-2 rounded-xl text-xs font-fun font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+              pageTab === 'form'
+                ? 'bg-[#FF6B95] text-white shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-pink-50'
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Isi Form Order</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setPageTab('track')}
+            className={`px-4 py-2 rounded-xl text-xs font-fun font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+              pageTab === 'track'
+                ? 'bg-[#4E7C59] text-white shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-emerald-50'
+            }`}
+          >
+            <Search className="w-3.5 h-3.5" />
+            <span>Track Order Website</span>
+            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/15 font-black">
+              {websiteOrders.length}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setPageTab('recap')}
+            className={`px-4 py-2 rounded-xl text-xs font-fun font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+              pageTab === 'recap'
+                ? 'bg-[#1E293B] text-white shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100'
+            }`}
+          >
+            <ClipboardList className="w-3.5 h-3.5" />
+            <span>Rekapan Format</span>
+            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/15 font-black">
+              {websiteOrders.length}
+            </span>
+          </button>
+        </section>
+
+        {lastSavedOrderId && pageTab === 'form' && (
+          <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border-2 border-[#4E7C59] flex flex-wrap items-center justify-between gap-3">
+            <div className="text-xs font-bold text-emerald-900 dark:text-emerald-200">
+              ✅ Form berhasil masuk ke web dengan ID <span className="font-mono font-black">{lastSavedOrderId}</span>! Kamu bisa pantau progresnya di Track Order.
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setTrackQuery(lastSavedOrderId);
+                setPageTab('track');
+              }}
+              className="px-3.5 py-1.5 rounded-xl bg-[#4E7C59] text-white text-xs font-bold cursor-pointer"
+            >
+              Lacak {lastSavedOrderId} →
+            </button>
+          </div>
+        )}
+
+        {pageTab === 'form' && (
+        <>
         {/* Web Type Selector */}
         <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {WEB_TYPE_TABS.map((tab) => {
@@ -1832,11 +2058,229 @@ export default function OrderWebsitePage() {
                 className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#25D366] to-[#1fb857] hover:brightness-105 text-white font-fun font-bold text-xs sm:text-sm border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
-                <span>Kirim Form ke WhatsApp Admin 💌</span>
+                <span>Simpan &amp; Kirim ke WhatsApp Admin 💌</span>
               </motion.button>
+
+              <button
+                type="button"
+                onClick={() => saveCurrentOrderToWeb()}
+                className="w-full py-2.5 px-4 rounded-2xl bg-pink-50 dark:bg-slate-800 hover:bg-pink-100 text-[#E11D48] dark:text-pink-300 font-bold text-xs border border-pink-300 dark:border-slate-700 cursor-pointer transition-colors"
+              >
+                💾 Simpan ke Web Saja (Tanpa Buka WA)
+              </button>
             </motion.div>
           </div>
         </form>
+        </>
+        )}
+
+        {/* TAB 2: TRACK ORDER WEBSITE */}
+        {pageTab === 'track' && (
+          <section className="space-y-5">
+            <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#4E7C59] space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h2 className="font-fun font-bold text-lg text-[#0F172A] dark:text-white">
+                    🔍 Track Progress Order Website
+                  </h2>
+                  <p className="text-xs text-slate-500 font-medium">
+                    Cari berdasarkan Nama Toko, ID Order (cth: WEB-001), No. WA, atau Link Website.
+                  </p>
+                </div>
+              </div>
+              <div className="relative">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={trackQuery}
+                  onChange={(e) => setTrackQuery(e.target.value)}
+                  placeholder="cari Cicii Store, Kedai Biyu, Anemart, Bebeeew, WEB-001..."
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#4E7C59]"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {filteredTrackOrders.map((order) => {
+                const meta = STATUS_META[order.status];
+                return (
+                  <div
+                    key={order.id}
+                    className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#1E293B] space-y-3.5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <span className="text-[10px] font-mono font-black text-slate-400">
+                          {order.id}
+                        </span>
+                        <h3 className="font-fun font-bold text-base text-[#0F172A] dark:text-white">
+                          {order.storeName}
+                        </h3>
+                        <p className="text-[11px] text-slate-500 font-medium line-clamp-1">
+                          {order.tagline}
+                        </p>
+                      </div>
+                      <span
+                        className={`text-[10.5px] font-black px-2.5 py-1 rounded-full border shrink-0 ${meta.badgeClass}`}
+                      >
+                        {meta.emoji} {meta.label}
+                      </span>
+                    </div>
+
+                    {/* 4-Step Progress Bar */}
+                    <div className="grid grid-cols-4 gap-1.5 pt-1">
+                      {(['queued', 'building', 'preview', 'live'] as WebsiteOrderStatus[]).map((st, i) => {
+                        const active = meta.step >= i + 1;
+                        return (
+                          <div key={st} className="space-y-1">
+                            <div
+                              className={`h-2 rounded-full transition-all ${
+                                active ? 'bg-gradient-to-r from-[#FF6B95] to-[#4E7C59]' : 'bg-slate-200 dark:bg-slate-800'
+                              }`}
+                            />
+                            <span
+                              className={`block text-[9.5px] font-bold text-center ${
+                                active ? 'text-[#0F172A] dark:text-white' : 'text-slate-400'
+                              }`}
+                            >
+                              {STATUS_META[st].label}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div className="p-3 rounded-2xl bg-pink-50/60 dark:bg-slate-800/70 border border-pink-200 dark:border-slate-700 text-xs space-y-1">
+                      <p className="font-semibold text-slate-700 dark:text-slate-200">
+                        📌 {order.progressNote}
+                      </p>
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+                        <span className="font-mono font-bold text-[#4E7C59] truncate">
+                          {order.targetUrl !== '-' ? order.targetUrl : 'Menunggu domain'}
+                        </span>
+                        {order.status === 'live' && order.targetUrl.startsWith('http') && (
+                          <a
+                            href={order.targetUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#4E7C59] text-white font-bold text-[10px]"
+                          >
+                            <span>Buka Web</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* TAB 3: REKAPAN FORMAT */}
+        {pageTab === 'recap' && (
+          <section className="space-y-4">
+            <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="font-fun font-bold text-lg text-[#0F172A] dark:text-white">
+                  📋 Rekapan Format Order Website ({filteredRecapOrders.length})
+                </h2>
+                <p className="text-xs text-slate-500 font-medium">
+                  Semua data form custom website yang masuk tersimpan rapi untuk rekapan &amp; pengerjaan.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(['all', 'queued', 'building', 'preview', 'live'] as const).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => setRecapFilter(f)}
+                    className={`px-3 py-1 rounded-full text-[11px] font-bold border cursor-pointer ${
+                      recapFilter === f
+                        ? 'bg-[#1E293B] text-white border-[#1E293B]'
+                        : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700'
+                    }`}
+                  >
+                    {f === 'all' ? 'Semua' : STATUS_META[f].label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {filteredRecapOrders.map((order) => {
+                const meta = STATUS_META[order.status];
+                return (
+                  <div
+                    key={order.id}
+                    className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#4E7C59] space-y-3 flex flex-col justify-between"
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <span className="text-[10px] font-mono font-black text-[#FF6B95]">
+                            {order.id} • {order.targetUrl.replace('https://', '')}
+                          </span>
+                          <h3 className="font-fun font-bold text-base text-[#0F172A] dark:text-white">
+                            {order.storeName}
+                          </h3>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard.writeText(order.rawForm);
+                            setCopiedRecapId(order.id);
+                            setTimeout(() => setCopiedRecapId(null), 1800);
+                          }}
+                          className="px-2.5 py-1 rounded-xl bg-pink-50 dark:bg-slate-800 border border-pink-200 dark:border-slate-700 text-[10.5px] font-bold text-[#FF6B95] flex items-center gap-1 cursor-pointer shrink-0"
+                        >
+                          {copiedRecapId === order.id ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+                          <span>{copiedRecapId === order.id ? 'Tersalin' : 'Salin'}</span>
+                        </button>
+                      </div>
+
+                      <div className="text-[11px] space-y-1 text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-950 p-3 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <p><strong>Warna &amp; Gaya:</strong> {order.colors} ({order.style})</p>
+                        <p><strong>Kontak:</strong> WA {order.whatsapp} • Tele {order.telegram} • X {order.twitter}</p>
+                        <p><strong>Promo &amp; Bayar:</strong> {order.promoCode} • {order.paymentMethods}</p>
+                        <p><strong>Request:</strong> {order.specialRequest}</p>
+                      </div>
+                    </div>
+
+                    <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                      <span className={`text-[10.5px] font-black px-2.5 py-0.5 rounded-full border ${meta.badgeClass}`}>
+                        {meta.emoji} {meta.label}
+                      </span>
+
+                      {isAdminAuthenticated ? (
+                        <select
+                          value={order.status}
+                          onChange={(e) => handleUpdateOrderStatus(order.id, e.target.value as WebsiteOrderStatus)}
+                          className="text-[11px] font-bold px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 cursor-pointer"
+                        >
+                          <option value="queued">Antrean</option>
+                          <option value="building">Dikerjakan</option>
+                          <option value="preview">Preview</option>
+                          <option value="live">Live! 🚀</option>
+                        </select>
+                      ) : (
+                        <Link
+                          href="/cyiz"
+                          className="text-[10px] font-bold text-slate-400 hover:text-[#FF6B95] inline-flex items-center gap-1"
+                        >
+                          <Lock className="w-3 h-3" />
+                          <span>Admin untuk ubah status</span>
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
       </main>
 
       <AuthModal />
