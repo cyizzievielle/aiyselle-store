@@ -2317,20 +2317,34 @@ export default function OrderWebsitePage() {
                       })}
                     </div>
 
-                    <div className="p-3 rounded-2xl bg-pink-50/60 dark:bg-slate-800/70 border border-pink-200 dark:border-slate-700 text-xs space-y-1">
-                      <p className="font-semibold text-slate-700 dark:text-slate-200">
-                        📌 {order.progressNote}
-                      </p>
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
-                        <span className="font-mono font-bold text-[#74B483] truncate">
-                          {order.targetUrl !== '-' ? order.targetUrl : 'Menunggu domain'}
+                    <div className="p-3.5 rounded-2xl bg-gradient-to-r from-pink-50/90 via-white to-emerald-50/80 dark:from-slate-800/80 dark:to-slate-900 border-2 border-pink-200/80 dark:border-slate-700 text-xs space-y-2.5">
+                      <div className="flex items-start gap-2.5">
+                        <span className="w-7 h-7 rounded-xl bg-white dark:bg-slate-800 border border-pink-200 dark:border-slate-600 shadow-2xs flex items-center justify-center text-xs shrink-0">
+                          {order.status === 'live' ? '🚀' : order.status === 'preview' ? '👀' : order.status === 'building' ? '🛠️' : '⏳'}
                         </span>
+                        <p className="font-bold text-slate-700 dark:text-slate-200 leading-snug pt-0.5">
+                          {order.progressNote}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-dashed border-pink-200/80 dark:border-slate-700 text-[11px]">
+                        {order.targetUrl !== '-' ? (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 font-mono font-bold text-[#2D6A4F] dark:text-emerald-300 truncate max-w-full">
+                            <Globe className="w-3 h-3 shrink-0 text-[#74B483]" />
+                            <span className="truncate">{order.targetUrl}</span>
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 font-bold text-amber-800 dark:text-amber-300 text-[10.5px]">
+                            <span>⏳ Domain sedang disiapkan</span>
+                          </span>
+                        )}
+
                         {order.status === 'live' && order.targetUrl.startsWith('http') && (
                           <a
                             href={order.targetUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#74B483] text-white font-bold text-[10px]"
+                            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#74B483] hover:bg-[#62a371] text-white font-black text-[10.5px] border border-[#1E293B] shadow-[1.5px_1.5px_0px_#1E293B] transition-transform hover:-translate-y-0.5"
                           >
                             <span>Buka Web</span>
                             <ExternalLink className="w-3 h-3" />

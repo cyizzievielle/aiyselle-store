@@ -680,7 +680,8 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
         </div>
       </div>
 
-      {/* 3. HOUSE RULES & GARANSI ACCORDION */}
+      {/* 3. HOUSE RULES & GARANSI ACCORDION (Hanya untuk App Premium, bukan Website) */}
+      {product.category !== 'Website' && (
       <div className="rounded-2xl border-2 border-[#1E293B] bg-gradient-to-r from-pink-50/90 via-[#FCFAF7] to-rose-50/70 shadow-[3px_3px_0px_#74B483] overflow-hidden transition-all">
         <button
           type="button"
@@ -782,6 +783,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
           </div>
         )}
       </div>
+      )}
 
       {/* 4. SMART GUIDE: SHARING VS PRIVATE (KHUSUS NETFLIX SAJA) */}
       {isNetflix && (
