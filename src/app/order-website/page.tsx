@@ -13,6 +13,7 @@ import {
   DEFAULT_WEBSITE_ORDERS,
   getInitialWebsiteOrders,
   saveWebsiteOrders,
+  sortWebsiteOrders,
   WebsiteOrder,
   WebsiteOrderStatus,
 } from '@/lib/website-orders-data';
@@ -781,15 +782,17 @@ export default function OrderWebsitePage() {
 
   const filteredTrackOrders = useMemo(() => {
     const q = trackQuery.trim().toLowerCase();
-    if (!q) return websiteOrders;
-    return websiteOrders.filter(
-      (o) =>
-        o.id.toLowerCase().includes(q) ||
-        o.storeName.toLowerCase().includes(q) ||
-        o.whatsapp.toLowerCase().includes(q) ||
-        o.targetUrl.toLowerCase().includes(q) ||
-        o.domainAddon.toLowerCase().includes(q)
-    );
+    const list = !q
+      ? websiteOrders
+      : websiteOrders.filter(
+          (o) =>
+            o.id.toLowerCase().includes(q) ||
+            o.storeName.toLowerCase().includes(q) ||
+            o.whatsapp.toLowerCase().includes(q) ||
+            o.targetUrl.toLowerCase().includes(q) ||
+            o.domainAddon.toLowerCase().includes(q)
+        );
+    return sortWebsiteOrders(list);
   }, [websiteOrders, trackQuery]);
 
   return (

@@ -290,8 +290,21 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
 
 const STORAGE_KEY = 'aiyselle_website_orders';
 
+const STATUS_SORT_ORDER: Record<WebsiteOrderStatus, number> = {
+  building: 0,
+  preview: 1,
+  queued: 2,
+  live: 3,
+};
+
+export function sortWebsiteOrders(orders: WebsiteOrder[]): WebsiteOrder[] {
+  return [...orders].sort(
+    (a, b) => (STATUS_SORT_ORDER[a.status] ?? 9) - (STATUS_SORT_ORDER[b.status] ?? 9)
+  );
+}
+
 export function getInitialWebsiteOrders(): WebsiteOrder[] {
-  if (typeof window === 'undefined') return DEFAULT_WEBSITE_ORDERS;
+  if (typeof window === 'undefined') return sortWebsiteOrders(DEFAULT_WEBSITE_ORDERS);
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
@@ -303,13 +316,13 @@ export function getInitialWebsiteOrders(): WebsiteOrder[] {
           return saved ? { ...def, status: saved.status, progressNote: saved.progressNote } : def;
         });
         const customSubmitted = parsed.filter((p) => !defaultMap.has(p.id));
-        return [...customSubmitted, ...mergedDefaults];
+        return sortWebsiteOrders([...customSubmitted, ...mergedDefaults]);
       }
     }
   } catch {
     // ignore storage errors
   }
-  return DEFAULT_WEBSITE_ORDERS;
+  return sortWebsiteOrders(DEFAULT_WEBSITE_ORDERS);
 }
 
 export function saveWebsiteOrders(orders: WebsiteOrder[]): void {

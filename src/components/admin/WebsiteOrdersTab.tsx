@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   getInitialWebsiteOrders,
   saveWebsiteOrders,
+  sortWebsiteOrders,
   WebsiteOrder,
   WebsiteOrderStatus,
   DEFAULT_WEBSITE_ORDERS,
@@ -75,7 +76,7 @@ export default function WebsiteOrdersTab() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return websiteOrders.filter((o) => {
+    const list = websiteOrders.filter((o) => {
       const matchStatus = statusFilter === 'all' || o.status === statusFilter;
       const matchQuery =
         !q ||
@@ -85,6 +86,7 @@ export default function WebsiteOrdersTab() {
         o.targetUrl.toLowerCase().includes(q);
       return matchStatus && matchQuery;
     });
+    return sortWebsiteOrders(list);
   }, [websiteOrders, query, statusFilter]);
 
   return (
