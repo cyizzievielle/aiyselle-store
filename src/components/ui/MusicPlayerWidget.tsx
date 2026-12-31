@@ -113,7 +113,7 @@ export default function MusicPlayerWidget() {
         <div className="flex items-center justify-between pb-1.5 border-b border-pink-100 dark:border-slate-700">
           <span className="font-fun font-bold text-xs text-[#0F172A] dark:text-white flex items-center gap-1.5">
             <Music className="w-3.5 h-3.5 text-[#FF6B95]" />
-            <span>Aiyselle BGM ({tracks.length})</span>
+            <span>Aiyselle Radio ♡ ({tracks.length})</span>
           </span>
           <div className="flex items-center gap-2">
             <a
@@ -190,7 +190,7 @@ export default function MusicPlayerWidget() {
             {current.title}
           </span>
           <span className="block text-[9px] font-bold text-[#5CA984] truncate">
-            {isPlaying ? '♪ Playing' : 'BGM Tap Play'}
+            {isPlaying ? '♪ Playing' : 'Tap untuk putar ♡'}
           </span>
         </button>
 

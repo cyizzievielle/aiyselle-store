@@ -317,7 +317,7 @@ export default function AdminView() {
                 { id: 'renew' as const, label: 'Perpanjangan', icon: CalendarClock },
                 { id: 'vouchers' as const, label: 'Voucher', icon: TicketPercent },
                 { id: 'customers' as const, label: 'Pelanggan', icon: Users },
-                { id: 'music' as const, label: 'Musik BGM', icon: Music },
+                { id: 'music' as const, label: 'Musik Toko', icon: Music },
               ].map((item) => {
                 const Icon = item.icon;
                 const active = adminTab === item.id;

@@ -470,6 +470,46 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
 • domain      : .pages.dev / wynniecorner.my.id (.my.id)
 • link testi  : padlet.com/stillwynnie/testiewynnie | proof: t.me/punyawynnie`,
   },
+  {
+    id: 'WEB-013',
+    accessKey: 'i0te5cko',
+    webType: 'store',
+    storeName: 'Moy Store',
+    tagline: '୨୧ your daily dose of robux !',
+    onlineHours: '11.00 AM - 12.00 AM',
+    logoNote: 'Terlampir di invoice (9e85d5ac-77d7-46bb-aad4-950afaff95b4.jpeg)',
+    bannerNote: 'Kirim gambar via chat WA',
+    colors: '#74a7ff, #f4a4c0, #FFFDF9',
+    style: 'Pastel Lucu',
+    specialRequest: 'Channel WA: https://whatsapp.com/channel/0029VbClpFDHbFUzHh32Va1d | Fitur: Admin Panel, Garansi, Rekap, Cart, Invoice, Voucher, Riwayat, Testimoni, Track, Notif WA, Floating WA, Cloud DB, Export Excel/PDF',
+    whatsapp: '+60189421545',
+    telegram: '@maydiyu',
+    twitter: '-',
+    instagram: '-',
+    categories: 'Robux',
+    productList: 'Kirim terpisah via chat WA',
+    promoCode: 'HNY5',
+    warrantyTerms: '♡ Refund hanya untuk kesalahan seller, tiada refund selepas order berjaya diproses.',
+    paymentMethods: 'QRIS (NURUL SHAZLIN BT ABDUL RAHIM)',
+    adminPassword: '••••••••',
+    price: 90000,
+    targetUrl: '-',
+    domainAddon: 'moystore.netlify.app',
+    testiLink: '-',
+    status: 'queued',
+    progressNote: 'Dalam antrean pengerjaan — Form lengkap diterima ⏳✨',
+    createdAt: '2026-12-31T11:30:00.000Z',
+    rawForm: `• nama toko   : Moy Store
+• tagline     : ୨୧ your daily dose of robux !
+• jam online  : 11.00 AM - 12.00 AM
+• logo profil : Terlampir di invoice (9e85d5ac-77d7-46bb-aad4-950afaff95b4.jpeg)
+• warna       : #74a7ff, #f4a4c0, #FFFDF9 (Pastel Lucu)
+• whatsapp    : +60189421545 | tele: @maydiyu
+• kategori    : Robux | promo: HNY5
+• garansi     : Refund hanya untuk kesalahan seller, tiada refund selepas order berjaya diproses.
+• metode bayar: QRIS (NURUL SHAZLIN BT ABDUL RAHIM) | sandi admin: 140105
+• link        : moystore.netlify.app | ch wa: https://whatsapp.com/channel/0029VbClpFDHbFUzHh32Va1d`,
+  },
 ];
 
 const STORAGE_KEY = 'aiyselle_website_orders';

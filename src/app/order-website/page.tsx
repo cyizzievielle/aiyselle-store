@@ -153,7 +153,7 @@ const CUSTOM_WEB_FEATURE_OPTIONS = [
 
 const STORE_FEATURES = [
   '🔐 Akses Admin Panel',
-  '🎵 Musik BGM / YouTube Player',
+  '🎧 Backsound Musik Estetik',
   '✨ Loading Splash & Popup S&K',
   '🎪 Ornamen Tenda Pastel / Custom Theme',
   '🎂 Efek 3D & Animasi Interaktif',

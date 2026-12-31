@@ -11,6 +11,10 @@ import {
   DEFAULT_WEBSITE_ORDERS,
 } from '@/lib/website-orders-data';
 import {
+  fetchSupabaseWebsiteOrders,
+  upsertSupabaseWebsiteOrder,
+} from '@/lib/supabase';
+import {
   Check,
   ClipboardList,
   Copy,
@@ -83,6 +87,21 @@ export default function WebsiteOrdersTab() {
 
   useEffect(() => {
     setWebsiteOrders(getInitialWebsiteOrders());
+    let active = true;
+    fetchSupabaseWebsiteOrders().then((remote) => {
+      if (!active || remote.length === 0) return;
+      setWebsiteOrders((prev) => {
+        const byId = new Map<string, WebsiteOrder>();
+        prev.forEach((o) => byId.set(o.id, o));
+        remote.forEach((o) => byId.set(o.id, o));
+        const merged = sortWebsiteOrders(Array.from(byId.values()));
+        saveWebsiteOrders(merged);
+        return merged;
+      });
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleUpdateOrderStatus = (id: string, nextStatus: WebsiteOrderStatus) => {
@@ -92,9 +111,12 @@ export default function WebsiteOrdersTab() {
       preview: 'Preview siap dicek! 👀',
       live: 'Website sudah live! 🚀✨',
     };
-    const updated = websiteOrders.map((o) =>
-      o.id === id ? { ...o, status: nextStatus, progressNote: noteMap[nextStatus] } : o
-    );
+    const updated = websiteOrders.map((o) => {
+      if (o.id !== id) return o;
+      const nextOrder = { ...o, status: nextStatus, progressNote: noteMap[nextStatus] };
+      upsertSupabaseWebsiteOrder(nextOrder);
+      return nextOrder;
+    });
     setWebsiteOrders(updated);
     saveWebsiteOrders(updated);
   };

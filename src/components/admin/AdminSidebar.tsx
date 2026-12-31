@@ -59,7 +59,7 @@ export default function AdminSidebar() {
     { id: 'vouchers', label: 'Voucher Promo', icon: TicketPercent },
     { id: 'website-orders', label: 'Order Website', icon: Globe },
     { id: 'customers', label: 'Data Pelanggan', icon: Users },
-    { id: 'music', label: 'Musik BGM', icon: Music },
+    { id: 'music', label: 'Musik Toko', icon: Music },
   ];
 
   return (

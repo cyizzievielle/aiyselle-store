@@ -79,7 +79,7 @@ export default function MusicTab() {
           </span>
           <div>
             <h2 className="font-fun font-bold text-sm sm:text-base text-[#0F172A]">
-              Tambah Musik BGM dari Link YouTube 🎵
+              🎧 Tambah Lagu Estetik Toko (Link YouTube)
             </h2>
             <p className="text-[11px] text-slate-500 font-medium">
               Tempel link YouTube (youtu.be, watch?v=, atau shorts), otomatis diputar di widget musik storefront!
