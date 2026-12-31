@@ -1038,27 +1038,64 @@ export default function OrderWebsitePage() {
 
         {pageTab === 'form' && (
         <>
-        {/* Web Type Selector */}
-        <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        {/* Web Type Selector (Custom Pastel SVG Icons) */}
+        <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
           {WEB_TYPE_TABS.map((tab) => {
             const active = webType === tab.id;
             return (
               <motion.button
                 key={tab.id}
                 type="button"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.96 }}
+                whileHover={{ y: -2, scale: 1.01 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => setWebType(tab.id)}
-                className={`p-3.5 rounded-2xl border-2 text-left cursor-pointer transition-all ${
+                className={`group p-3.5 rounded-3xl border-2 text-left cursor-pointer transition-all flex items-start gap-3 ${
                   active
-                    ? 'bg-gradient-to-br from-[#FF6B95] to-[#FB7185] text-white border-[#1E293B] shadow-[3.5px_3.5px_0px_#1E293B]'
-                    : 'bg-white/95 dark:bg-slate-900 text-[#0F172A] dark:text-white border-[#1E293B] dark:border-slate-700 hover:bg-pink-50 shadow-[2px_2px_0px_#74B483]'
+                    ? 'bg-gradient-to-br from-[#FF7AA2] via-[#FF6B95] to-[#FB7185] text-white border-[#FF5E8E] shadow-[0_8px_20px_rgba(255,107,149,0.28)]'
+                    : 'bg-white/95 dark:bg-slate-900 text-[#0F172A] dark:text-white border-pink-200 dark:border-slate-700 hover:border-[#FF85A9] hover:bg-pink-50/40 shadow-[0_4px_14px_rgba(15,23,42,0.05)]'
                 }`}
               >
-                <div className="text-lg mb-1">{tab.emoji}</div>
-                <div className="font-fun font-bold text-xs sm:text-sm leading-tight">{tab.label}</div>
-                <div className={`text-[10px] font-semibold mt-0.5 ${active ? 'text-white/90' : 'text-slate-500'}`}>
-                  {tab.desc}
+                <div
+                  className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 border transition-transform group-hover:scale-105 ${
+                    active
+                      ? 'bg-white/25 border-white/40'
+                      : 'bg-gradient-to-br from-pink-50 to-emerald-50 border-pink-200'
+                  }`}
+                >
+                  {tab.id === 'store' && (
+                    <svg viewBox="0 0 32 32" className="w-6 h-6" fill="none">
+                      <path d="M7 11h18l-1.5 14a2 2 0 0 1-2 1.8h-11a2 2 0 0 1-2-1.8L7 11Z" fill={active ? '#FFFDF9' : '#FF85A9'} stroke="#1E293B" strokeWidth="1.8" />
+                      <path d="M12 11V8.5a4 4 0 0 1 8 0V11" stroke={active ? '#FFFDF9' : '#1E293B'} strokeWidth="1.8" strokeLinecap="round" />
+                      <path d="M13.5 18c0-1.2 1-2 2.5-.8 1.5-1.2 2.5-.4 2.5.8 0 1.6-2.5 3-2.5 3s-2.5-1.4-2.5-3Z" fill={active ? '#FF6B95' : '#FFFDF9'} />
+                    </svg>
+                  )}
+                  {tab.id === 'birthday' && (
+                    <svg viewBox="0 0 32 32" className="w-6 h-6" fill="none">
+                      <rect x="6" y="15" width="20" height="11" rx="3" fill={active ? '#FFFDF9' : '#FFC2D9'} stroke="#1E293B" strokeWidth="1.8" />
+                      <path d="M6 19c2.5 2 5 2 7.5 0s5-2 7.5 0 3.5 1.5 5 0" stroke={active ? '#FF6B95' : '#FFFDF9'} strokeWidth="2" strokeLinecap="round" />
+                      <path d="M16 9v6" stroke="#1E293B" strokeWidth="2" strokeLinecap="round" />
+                      <path d="M16 5c1.4 1.5 1.4 3.2 0 4-1.4-.8-1.4-2.5 0-4Z" fill="#FEF08A" stroke="#1E293B" strokeWidth="1.2" />
+                    </svg>
+                  )}
+                  {tab.id === 'undangan' && (
+                    <svg viewBox="0 0 32 32" className="w-6 h-6" fill="none">
+                      <rect x="5" y="8" width="22" height="16" rx="3.5" fill={active ? '#FFFDF9' : '#DCFCE7'} stroke="#1E293B" strokeWidth="1.8" />
+                      <path d="M6 10l10 7 10-7" stroke="#1E293B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M14 16.5c0-.9.8-1.5 2-.6 1.2-.9 2-.3 2 .6 0 1.3-2 2.4-2 2.4s-2-1.1-2-2.4Z" fill="#FF6B95" />
+                    </svg>
+                  )}
+                  {tab.id === 'custom' && (
+                    <svg viewBox="0 0 32 32" className="w-6 h-6" fill="none">
+                      <path d="M16 5l2.4 6.6L25 14l-6.6 2.4L16 23l-2.4-6.6L7 14l6.6-2.4L16 5Z" fill={active ? '#FEF08A' : '#FF85A9'} stroke="#1E293B" strokeWidth="1.6" strokeLinejoin="round" />
+                      <circle cx="24.5" cy="8.5" r="2" fill={active ? '#FFFDF9' : '#9BE0BE'} stroke="#1E293B" strokeWidth="1.2" />
+                    </svg>
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <div className="font-fun font-bold text-xs sm:text-sm leading-tight truncate">{tab.label}</div>
+                  <div className={`text-[10px] font-semibold mt-0.5 line-clamp-1 ${active ? 'text-white/90' : 'text-slate-500'}`}>
+                    {tab.desc}
+                  </div>
                 </div>
               </motion.button>
             );
