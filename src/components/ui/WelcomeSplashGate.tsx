@@ -41,7 +41,13 @@ export default function WelcomeSplashGate() {
   if (phase === 'hidden') return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#FFFDF9]/95 dark:bg-slate-950/95 backdrop-blur-md">
+    <div
+      className={`fixed inset-0 z-[100] flex items-center justify-center p-4 transition-colors duration-300 ${
+        phase === 'loading'
+          ? 'bg-[#FFFDF9]/98 dark:bg-slate-950/98 backdrop-blur-md'
+          : 'bg-black/45 backdrop-blur-xs'
+      }`}
+    >
       {phase === 'loading' ? (
         <div className="w-full max-w-xs p-6 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] shadow-[5px_5px_0px_#9BE0BE] text-center space-y-3.5 animate-in fade-in zoom-in-95 duration-200">
           <div className="relative w-16 h-16 mx-auto">
