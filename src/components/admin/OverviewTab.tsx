@@ -36,135 +36,164 @@ export default function OverviewTab() {
   const recentOrders = orders.slice(0, 6);
 
   return (
-    <div className="space-y-6 text-[#1B365D]">
+    <div className="space-y-5 text-[#0F172A] dark:text-slate-100">
       {/* Bento Grid Metrics */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {/* Metric 1: Total Revenue */}
-        <div className="neo-card-flat p-5 bg-yellow-50">
+        <button
+          type="button"
+          onClick={() => setAdminTab('finance')}
+          className="text-left p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-amber-50/90 via-white to-yellow-50/70 dark:from-slate-900 dark:to-slate-800 border border-amber-200 dark:border-slate-700 shadow-[0_6px_18px_rgba(251,191,36,0.1)] hover:-translate-y-0.5 transition-all cursor-pointer"
+        >
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-black text-slate-500 lowercase-aesthetic">
-              total omzet toko
-            </span>
-            <div className="w-8 h-8 rounded-xl bg-white border-2 border-[#1B365D] shadow-[2px_2px_0px_#1B365D] text-[#E11D48] flex items-center justify-center font-bold">
-              💰
-            </div>
+            <span className="text-[11px] font-bold text-slate-500">Omzet Toko</span>
+            <span className="w-8 h-8 rounded-xl bg-amber-100 flex items-center justify-center text-sm">💰</span>
           </div>
-          <div className="text-2xl font-black text-[#1B365D] tracking-tight">
+          <div className="text-xl sm:text-2xl font-black text-[#0F172A] dark:text-white tracking-tight">
             Rp {totalRevenue.toLocaleString('id-ID')}
           </div>
-          <div className="flex items-center gap-1.5 mt-2 text-[11px] font-black text-emerald-700">
-            <ArrowUpRight className="w-3.5 h-3.5 stroke-[3]" />
-            <span>+18.4% bulan ini</span>
+          <div className="flex items-center gap-1 mt-1.5 text-[11px] font-bold text-emerald-600">
+            <ArrowUpRight className="w-3.5 h-3.5" />
+            <span>Lihat laporan →</span>
           </div>
-        </div>
+        </button>
 
         {/* Metric 2: Pesanan Aktif */}
-        <div className="neo-card-flat p-5 bg-rose-50">
+        <button
+          type="button"
+          onClick={() => setAdminTab('orders')}
+          className="text-left p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-pink-50/90 via-white to-rose-50/70 dark:from-slate-900 dark:to-slate-800 border border-pink-200 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.1)] hover:-translate-y-0.5 transition-all cursor-pointer"
+        >
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-black text-slate-500 lowercase-aesthetic">
-              pesanan aktif
-            </span>
-            <div className="w-8 h-8 rounded-xl bg-white border-2 border-[#1B365D] shadow-[2px_2px_0px_#1B365D] text-[#1B365D] flex items-center justify-center font-bold">
-              📦
-            </div>
+            <span className="text-[11px] font-bold text-slate-500">Pesanan Aktif</span>
+            <span className="w-8 h-8 rounded-xl bg-pink-100 flex items-center justify-center text-sm">📦</span>
           </div>
-          <div className="text-2xl font-black text-[#E11D48] tracking-tight">
-            {activeOrdersCount} Pesanan
+          <div className="text-xl sm:text-2xl font-black text-[#FF6B95] tracking-tight">
+            {activeOrdersCount} Order
           </div>
-          <div className="flex items-center gap-1.5 mt-2 text-[11px] font-black text-[#1B365D]">
-            <span>Perlu dikirim akun</span>
+          <div className="mt-1.5 text-[11px] font-bold text-slate-500">
+            {activeOrdersCount > 0 ? 'Perlu diproses →' : 'Semua terkirim ✓'}
           </div>
-        </div>
+        </button>
 
         {/* Metric 3: Tiket Garansi */}
-        <div className="neo-card-flat p-5 bg-amber-50">
+        <button
+          type="button"
+          onClick={() => setAdminTab('warranty')}
+          className="text-left p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/70 dark:from-slate-900 dark:to-slate-800 border border-emerald-200 dark:border-slate-700 shadow-[0_6px_18px_rgba(116,180,131,0.1)] hover:-translate-y-0.5 transition-all cursor-pointer"
+        >
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-black text-slate-500 lowercase-aesthetic">
-              tiket garansi
-            </span>
-            <div className="w-8 h-8 rounded-xl bg-white border-2 border-[#1B365D] shadow-[2px_2px_0px_#1B365D] text-amber-600 flex items-center justify-center font-bold">
-              🛡️
-            </div>
+            <span className="text-[11px] font-bold text-slate-500">Klaim Garansi</span>
+            <span className="w-8 h-8 rounded-xl bg-emerald-100 flex items-center justify-center text-sm">🛡️</span>
           </div>
-          <div className="text-2xl font-black text-[#1B365D] tracking-tight">
+          <div className="text-xl sm:text-2xl font-black text-[#0F172A] dark:text-white tracking-tight">
             {openWarrantiesCount} Klaim
           </div>
-          <div className="flex items-center gap-1.5 mt-2 text-[11px] font-black text-amber-700">
-            <span>{openWarrantiesCount > 0 ? 'Menunggu tindakan' : 'Semua beres ✓'}</span>
+          <div className="mt-1.5 text-[11px] font-bold text-[#5CA984]">
+            {openWarrantiesCount > 0 ? 'Cek klaim →' : 'Semua aman ✓'}
           </div>
-        </div>
+        </button>
+      </div>
+
+      {/* Quick Actions Bar */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button
+          type="button"
+          onClick={() => setAdminTab('orders')}
+          className="p-3 rounded-2xl bg-white/95 dark:bg-slate-900 border border-pink-200/80 dark:border-slate-700 hover:border-[#FF6B95] text-xs font-fun font-bold flex items-center gap-2 cursor-pointer transition-all"
+        >
+          <span>🛒</span><span>Kelola Pesanan</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setAdminTab('website-orders')}
+          className="p-3 rounded-2xl bg-white/95 dark:bg-slate-900 border border-emerald-200/80 dark:border-slate-700 hover:border-[#5CA984] text-xs font-fun font-bold flex items-center gap-2 cursor-pointer transition-all"
+        >
+          <span>🌐</span><span>Order Website</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setAdminTab('vouchers')}
+          className="p-3 rounded-2xl bg-white/95 dark:bg-slate-900 border border-amber-200/80 dark:border-slate-700 hover:border-amber-400 text-xs font-fun font-bold flex items-center gap-2 cursor-pointer transition-all"
+        >
+          <span>🎟️</span><span>Voucher Promo</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setAdminTab('music')}
+          className="p-3 rounded-2xl bg-white/95 dark:bg-slate-900 border border-sky-200/80 dark:border-slate-700 hover:border-sky-400 text-xs font-fun font-bold flex items-center gap-2 cursor-pointer transition-all"
+        >
+          <span>🎧</span><span>Musik Toko</span>
+        </button>
       </div>
 
       {/* Recent Orders */}
-      <div className="grid grid-cols-1 gap-5">
-        {/* Recent Orders Card */}
-        <div className="neo-card-flat p-5 space-y-4 bg-white">
-          <div className="flex items-center justify-between pb-3 border-b-2 border-[#1B365D]">
-            <div className="flex items-center gap-2">
-              <span className="text-xl">🛍️</span>
-              <h3 className="font-fun font-bold text-base text-[#1B365D]">
-                Pesanan Masuk Terbaru
-              </h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => setAdminTab('orders')}
-              className="text-xs font-black text-[#E11D48] hover:underline flex items-center gap-1 cursor-pointer"
-            >
-              <span>Kelola Semua</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+      <div className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_6px_20px_rgba(255,107,149,0.08)] space-y-3">
+        <div className="flex items-center justify-between pb-2.5 border-b border-pink-100 dark:border-slate-800">
+          <div className="flex items-center gap-2">
+            <span className="text-base">🛍️</span>
+            <h3 className="font-fun font-bold text-sm sm:text-base">
+              Pesanan Terbaru
+            </h3>
           </div>
+          <button
+            type="button"
+            onClick={() => setAdminTab('orders')}
+            className="text-xs font-bold text-[#FF6B95] hover:underline flex items-center gap-1 cursor-pointer"
+          >
+            <span>Semua</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
 
-          <div className="space-y-2.5">
-            {recentOrders.length === 0 ? (
-              <div className="p-6 text-center rounded-2xl bg-slate-50 border-2 border-dashed border-slate-200 text-xs text-slate-400 font-bold">
-                Belum ada pesanan aktif. Pesanan baru akan tampil di sini secara otomatis 🌸
-              </div>
-            ) : (
-              recentOrders.map((o) => (
-                <div
-                  key={o.id}
-                  className="p-3 rounded-2xl bg-slate-50 border-2 border-[#1B365D] flex items-center justify-between text-xs hover:bg-yellow-50 transition-all shadow-[2px_2px_0px_#1B365D]"
-                >
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-black text-[#1B365D]">{o.product}</span>
-                      <span className="text-[10px] text-slate-500 font-bold">({o.duration})</span>
-                    </div>
-                    <div className="text-[11px] text-slate-500 font-bold mt-0.5">
-                      {o.customerName} • {o.customerWa}
-                    </div>
+        <div className="space-y-2">
+          {recentOrders.length === 0 ? (
+            <div className="p-6 text-center rounded-2xl bg-pink-50/40 border border-dashed border-pink-200 text-xs text-slate-400 font-bold">
+              Belum ada pesanan masuk 🌸
+            </div>
+          ) : (
+            recentOrders.map((o) => (
+              <div
+                key={o.id}
+                className="p-3 rounded-2xl bg-pink-50/30 dark:bg-slate-800/60 border border-pink-100 dark:border-slate-700 flex items-center justify-between text-xs hover:bg-pink-50/80 transition-all"
+              >
+                <div className="min-w-0 pr-2">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="font-bold text-[#0F172A] dark:text-white truncate">{o.product}</span>
+                    <span className="text-[10px] text-slate-400 font-semibold">({o.duration})</span>
                   </div>
-
-                  <div className="text-right">
-                    <div className="font-mono font-black text-[#E11D48]">
-                      Rp {o.amount.toLocaleString('id-ID')}
-                    </div>
-                    <span
-                      className={`inline-block mt-0.5 text-[10px] font-black px-2 py-0.5 rounded-full border border-[#1B365D] ${
-                        o.status === 'new'
-                          ? 'bg-rose-100 text-[#E11D48]'
-                          : o.status === 'processing'
-                          ? 'bg-amber-100 text-amber-800'
-                          : o.status === 'done'
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-slate-100 text-slate-600'
-                      }`}
-                    >
-                      {o.status === 'new'
-                        ? 'Baru'
-                        : o.status === 'processing'
-                        ? 'Proses'
-                        : o.status === 'done'
-                        ? 'Selesai'
-                        : 'Refund'}
-                    </span>
+                  <div className="text-[11px] text-slate-500 font-medium mt-0.5 truncate">
+                    {o.customerName} • {o.customerWa}
                   </div>
                 </div>
-              ))
-            )}
-          </div>
+
+                <div className="text-right shrink-0">
+                  <div className="font-mono font-bold text-[#FF6B95]">
+                    Rp {o.amount.toLocaleString('id-ID')}
+                  </div>
+                  <span
+                    className={`inline-block mt-0.5 text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      o.status === 'new'
+                        ? 'bg-rose-100 text-[#E11D48]'
+                        : o.status === 'processing'
+                        ? 'bg-amber-100 text-amber-800'
+                        : o.status === 'done'
+                        ? 'bg-emerald-100 text-emerald-700'
+                        : 'bg-slate-100 text-slate-600'
+                    }`}
+                  >
+                    {o.status === 'new'
+                      ? 'Baru'
+                      : o.status === 'processing'
+                      ? 'Proses'
+                      : o.status === 'done'
+                      ? 'Selesai'
+                      : 'Refund'}
+                  </span>
+                </div>
+              </div>
+            ))
+          )}
         </div>
       </div>
     </div>

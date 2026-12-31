@@ -39,19 +39,19 @@ export default function ProductCard({ product }: ProductCardProps) {
     <Tilt3D maxTilt={4} className="h-full rounded-2xl">
       <div
         onClick={() => openAppDetail(product)}
-        className="p-3 rounded-2xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] flex flex-col justify-between bg-white group cursor-pointer hover:border-[#FF6B95] hover:shadow-[4px_4px_0px_#FF6B95] hover:-translate-y-0.5 transition-all h-full gap-2.5"
+        className="p-3 rounded-2xl border border-pink-200/80 dark:border-slate-700 shadow-[0_4px_16px_rgba(255,107,149,0.08)] flex flex-col justify-between bg-white/95 dark:bg-slate-900 group cursor-pointer hover:border-[#FF6B95] hover:shadow-[0_10px_24px_rgba(255,107,149,0.18)] hover:-translate-y-0.5 transition-all h-full gap-2.5"
       >
         {/* Top Tag & Badge */}
         <div className="flex items-center justify-between gap-1">
           <span
-            className={`text-[9.5px] font-black px-2 py-0.5 rounded-full border truncate inline-flex items-center gap-1 ${theme.bg}`}
+            className={`text-[9.5px] font-bold px-2 py-0.5 rounded-full border truncate inline-flex items-center gap-1 ${theme.bg}`}
           >
             {theme.icon}
             <span>{theme.tag}</span>
           </span>
 
           {cleanBadge && (
-            <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full bg-[#FEF08A] text-[#0F172A] border border-[#1E293B] inline-flex items-center gap-0.5 shrink-0">
+            <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full bg-[#FEF08A] text-[#0F172A] inline-flex items-center gap-0.5 shrink-0">
               <Flame className="w-2.5 h-2.5 text-[#FF6B95]" />
               <span className="hidden sm:inline">{cleanBadge}</span>
             </span>
@@ -62,27 +62,27 @@ export default function ProductCard({ product }: ProductCardProps) {
         <div className="flex items-center gap-2.5">
           <AppLogo
             product={product}
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-[2px_2px_0px_#1E293B] group-hover:rotate-6 group-hover:scale-105 transition-all shrink-0"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-xs group-hover:rotate-6 group-hover:scale-105 transition-all shrink-0"
             textClassName="text-base sm:text-lg"
           />
 
           <div className="min-w-0 flex-1">
-            <h3 className="font-fun font-bold text-xs sm:text-sm text-[#0F172A] truncate leading-tight group-hover:text-[#FF6B95] transition-colors">
+            <h3 className="font-fun font-bold text-xs sm:text-sm text-[#0F172A] dark:text-white truncate leading-tight group-hover:text-[#FF6B95] transition-colors">
               {product.name}
             </h3>
             <span className="text-[11px] font-black text-[#FF6B95] block mt-0.5">
-              Mulai Rp {lowestPrice.toLocaleString('id-ID')}
+              Rp {lowestPrice.toLocaleString('id-ID')}
             </span>
           </div>
         </div>
 
         {/* Direct Detail CTA */}
-        <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5">
+        <div className="pt-2 border-t border-pink-100/70 dark:border-slate-800 flex items-center justify-between gap-1.5">
           <span className="text-[10px] font-bold text-slate-400 truncate">
             {product.variants?.length ? `${product.variants.length} varian` : `${product.prices.length} paket`}
           </span>
 
-          <span className="inline-flex items-center gap-1 bg-[#FF6B95] group-hover:bg-[#E11D48] text-white font-black text-[10px] py-1 px-2.5 rounded-xl border border-[#1E293B] shadow-[1.5px_1.5px_0px_#74B483] transition-all shrink-0">
+          <span className="inline-flex items-center gap-1 bg-pink-50 group-hover:bg-[#FF6B95] text-[#FF6B95] group-hover:text-white font-bold text-[10px] py-1 px-2.5 rounded-full transition-all shrink-0">
             <span>Detail</span>
             <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" />
           </span>

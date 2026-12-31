@@ -63,27 +63,27 @@ export default function AdminSidebar() {
   ];
 
   return (
-    <div className="bg-white p-3.5 sm:p-4 rounded-3xl border-[2.5px] border-[#1E293B] shadow-[4px_4px_0px_#74B483] space-y-4">
-      {/* Sidebar Header Brand (Desktop) */}
-      <div className="hidden md:flex items-center gap-3 pb-3 border-b-2 border-slate-100">
-        <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#74B483] border-2 border-[#1E293B] text-white flex items-center justify-center text-lg shadow-[2px_2px_0px_#1E293B] shrink-0">
+    <div className="bg-white/95 dark:bg-slate-900 p-3.5 rounded-3xl border border-pink-200/90 dark:border-slate-700 shadow-[0_8px_24px_rgba(255,107,149,0.08)] space-y-3">
+      {/* Sidebar Header Brand */}
+      <div className="hidden md:flex items-center gap-2.5 pb-3 border-b border-pink-100 dark:border-slate-800">
+        <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#8FD9B6] text-white flex items-center justify-center text-base shadow-xs shrink-0">
           ⚡
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <h3 className="font-fun font-bold text-sm text-[#0F172A] truncate">
-              Aiyselle Admin
+            <h3 className="font-fun font-bold text-sm text-[#0F172A] dark:text-white truncate">
+              Panel Admin
             </h3>
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           </div>
-          <p className="text-[10px] text-slate-500 font-semibold truncate">
-            Pusat Kontrol Toko
+          <p className="text-[10px] text-slate-400 font-semibold truncate">
+            Aiyselle Store
           </p>
         </div>
       </div>
 
-      {/* Navigation Menu List: Vertical on Desktop, Horizontal Scroll on Mobile */}
-      <nav className="flex flex-row md:flex-col gap-1.5 overflow-x-auto md:overflow-visible pb-1 md:pb-0 no-scrollbar">
+      {/* Navigation Menu List */}
+      <nav className="flex flex-row md:flex-col gap-1 overflow-x-auto md:overflow-visible pb-1 md:pb-0 no-scrollbar">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = adminTab === item.id;
@@ -92,16 +92,16 @@ export default function AdminSidebar() {
               key={item.id}
               type="button"
               onClick={() => setAdminTab(item.id)}
-              className={`flex items-center justify-between gap-2.5 py-2.5 px-3.5 rounded-2xl text-xs font-fun font-bold transition-all cursor-pointer shrink-0 md:shrink md:w-full text-left ${
+              className={`flex items-center justify-between gap-2.5 py-2 px-3 rounded-2xl text-xs font-fun font-bold transition-all cursor-pointer shrink-0 md:shrink md:w-full text-left ${
                 isActive
-                  ? 'bg-[#FF6B95] text-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#74B483] md:translate-x-1'
-                  : 'bg-slate-50/80 md:bg-white hover:bg-pink-50/60 text-[#0F172A] border-2 border-transparent hover:border-[#1E293B] shadow-2xs'
+                  ? 'bg-[#FF6B95] text-white shadow-[0_4px_12px_rgba(255,107,149,0.25)]'
+                  : 'bg-transparent hover:bg-pink-50/70 dark:hover:bg-slate-800 text-[#0F172A] dark:text-slate-200'
               }`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <Icon
                   className={`w-4 h-4 shrink-0 ${
-                    isActive ? 'text-white' : item.id === 'x-leads' ? 'text-[#FF6B95]' : 'text-[#74B483]'
+                    isActive ? 'text-white' : item.id === 'x-leads' ? 'text-[#FF6B95]' : 'text-[#5CA984]'
                   }`}
                 />
                 <span className="truncate whitespace-nowrap">{item.label}</span>
@@ -109,14 +109,14 @@ export default function AdminSidebar() {
 
               {item.badge !== undefined && (
                 <span
-                  className={`text-[9.5px] px-2 py-0.5 rounded-full font-black border leading-none shrink-0 ${
+                  className={`text-[9.5px] px-2 py-0.5 rounded-full font-black leading-none shrink-0 ${
                     isActive
-                      ? 'bg-white text-[#FF6B95] border-[#1E293B]'
+                      ? 'bg-white text-[#FF6B95]'
                       : item.badgeColor === 'pink'
-                      ? 'bg-pink-100 text-[#FF6B95] border-pink-300'
+                      ? 'bg-pink-100 text-[#FF6B95]'
                       : item.badgeColor === 'amber'
-                      ? 'bg-amber-100 text-amber-800 border-amber-300'
-                      : 'bg-emerald-100 text-[#2D6A4F] border-emerald-300'
+                      ? 'bg-amber-100 text-amber-800'
+                      : 'bg-emerald-100 text-[#2D6A4F]'
                   }`}
                 >
                   {item.badge}

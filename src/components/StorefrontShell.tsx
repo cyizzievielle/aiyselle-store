@@ -196,120 +196,51 @@ export default function StorefrontShell({ initialProductSlug, initialCategory }:
       />
       <AdminPasswordModal />
 
-      {/* Footer & Official Profile */}
-      <footer className="mt-10 sm:mt-16 border-t-2 border-[#1E293B] bg-white pt-6 pb-24 sm:py-8 px-4 text-xs text-[#0F172A] space-y-6">
-        <div className="max-w-7xl mx-auto space-y-5">
-          {/* Official Profile Badge Card */}
-          <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-pink-50 via-white to-emerald-50 border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-            <div className="flex items-center gap-3">
-              <img
-                src="/images/aiyselle-logo.svg"
-                alt="Aiyselle Store Logo"
-                className="w-12 h-12 object-contain shrink-0"
-              />
-              <div>
-                <div className="flex items-center justify-center md:justify-start gap-2">
-                  <h4 className="font-fun font-bold text-base text-[#0F172A]">
-                    Aiyselle (@aiyselle)
-                  </h4>
-                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] border border-pink-300">
-                    Verified Seller
-                  </span>
-                </div>
-                <p className="text-xs text-slate-600 font-medium mt-0.5">
-                  Toko Akun Digital Premium &amp; Solusi Hiburan Murah Bergaransi 100% Anti-Macet.
-                </p>
-              </div>
-            </div>
-
-            {/* Official Social & Proof Links */}
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              <a
-                href="https://wa.me/6285175312601"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3.5 py-2 rounded-2xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-black border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center gap-1.5 transition-transform hover:-translate-y-0.5"
-              >
-                <span>💬 WA: 0851-7531-2601</span>
-              </a>
-
-              <a
-                href="https://x.com/aiyselle"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3.5 py-2 rounded-2xl bg-[#0F172A] hover:bg-black text-white text-xs font-black border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center gap-1.5 transition-transform hover:-translate-y-0.5"
-              >
-                <span>𝕏 @aiyselle</span>
-              </a>
-
-              <a
-                href="https://t.me/aiyselleproofs"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3.5 py-2 rounded-2xl bg-[#0088cc] hover:bg-[#0077b5] text-white text-xs font-black border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center gap-1.5 transition-transform hover:-translate-y-0.5"
-              >
-                <span>📢 Proof: t.me/aiyselleproofs</span>
-              </a>
-            </div>
+      {/* Minimalist Pastel Footer */}
+      <footer className="mt-10 border-t border-pink-200/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm py-5 pb-24 sm:pb-6 px-4 text-xs text-[#0F172A] dark:text-slate-200">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <img
+              src="/images/aiyselle-logo.svg"
+              alt="Aiyselle"
+              className="w-7 h-7 object-contain shrink-0"
+            />
+            <span className="font-fun font-bold text-sm">
+              Aiyselle <span className="text-[#FF6B95]">Store</span>
+            </span>
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-pink-50 text-[#FF6B95] font-bold">
+              Verified ✓
+            </span>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-            <div className="flex items-center gap-2">
-              <span className="text-xl">✨</span>
-              <span className="font-fun font-bold text-base text-[#0F172A]">
-                aiyselle store
-              </span>
-              <span className="text-[11px] text-slate-500 font-semibold">
-                • jajan akun premium digital &amp; full garansi replace
-              </span>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs font-bold">
-              <button
-                type="button"
-                onClick={() => setViewMode('storefront')}
-                className={`hover:text-[#FF6B95] transition-colors cursor-pointer ${
-                  viewMode === 'storefront' ? 'text-[#FF6B95] underline font-black' : 'text-slate-600'
-                }`}
-              >
-                Katalog Toko
-              </button>
-              <span className="text-slate-300">•</span>
-              <button
-                type="button"
-                onClick={() => setViewMode('warranty')}
-                className={`hover:text-[#FF6B95] transition-colors cursor-pointer ${
-                  viewMode === 'warranty' ? 'text-[#FF6B95] underline font-black' : 'text-slate-600'
-                }`}
-              >
-                Garansi &amp; Refund
-              </button>
-              <span className="text-slate-300">•</span>
-              <button
-                type="button"
-                onClick={() => setViewMode('history')}
-                className={`hover:text-[#FF6B95] transition-colors cursor-pointer ${
-                  viewMode === 'history' ? 'text-[#FF6B95] underline font-black' : 'text-slate-600'
-                }`}
-              >
-                Riwayat Pesanan
-              </button>
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              <p className="text-[11px] text-slate-500 font-semibold">
-                dibuat dengan <span className="text-[#FF6B95]">❤</span> untuk custie setia aiyselle
-              </p>
-              <button
-                type="button"
-                id="footer-admin-lock-btn"
-                onClick={openAdminAuthModal}
-                className="text-slate-400 hover:text-[#0F172A] hover:bg-slate-100 transition-colors p-1 rounded-md text-[11px] cursor-pointer"
-                title="Akses Admin (Password Protected)"
-              >
-                🔒
-              </button>
-            </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold text-slate-500">
+            <button type="button" onClick={() => setViewMode('storefront')} className="hover:text-[#FF6B95] cursor-pointer">
+              Katalog
+            </button>
+            <button type="button" onClick={() => setViewMode('warranty')} className="hover:text-[#FF6B95] cursor-pointer">
+              Garansi
+            </button>
+            <button type="button" onClick={() => setViewMode('history')} className="hover:text-[#FF6B95] cursor-pointer">
+              Riwayat
+            </button>
+            <a href="https://wa.me/6285175312601" target="_blank" rel="noopener noreferrer" className="hover:text-[#5CA984]">
+              WhatsApp
+            </a>
+            <a href="https://t.me/aiyselleproofs" target="_blank" rel="noopener noreferrer" className="hover:text-[#0088cc]">
+              Proofs
+            </a>
+            <a href="https://x.com/aiyselle" target="_blank" rel="noopener noreferrer" className="hover:text-[#FF6B95]">
+              𝕏
+            </a>
+            <button
+              type="button"
+              id="footer-admin-lock-btn"
+              onClick={openAdminAuthModal}
+              className="text-slate-400 hover:text-[#0F172A] p-1 rounded-md cursor-pointer"
+              title="Admin"
+            >
+              🔒
+            </button>
           </div>
         </div>
       </footer>

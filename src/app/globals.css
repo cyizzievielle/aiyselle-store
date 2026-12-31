@@ -24,13 +24,13 @@
   --matcha-green-cream: #DCFCE7;
   --matcha-forest: #5CA984;
 
-  /* Tactile Modern Neo-Pop Shadows */
-  --shadow-card: 4px 4px 0px #1E293B;
-  --shadow-card-hover: 6px 6px 0px #1E293B;
-  --shadow-btn: 3px 3px 0px #1E293B;
-  --shadow-btn-hover: 5px 5px 0px #1E293B;
-  --shadow-btn-active: 1px 1px 0px #1E293B;
-  --shadow-pill: 2px 2px 0px #1E293B;
+  /* Soft Modern Kidcore Shadows */
+  --shadow-card: 0 8px 24px rgba(255, 107, 149, 0.08);
+  --shadow-card-hover: 0 12px 30px rgba(255, 107, 149, 0.16);
+  --shadow-btn: 0 4px 12px rgba(255, 107, 149, 0.14);
+  --shadow-btn-hover: 0 6px 18px rgba(255, 107, 149, 0.22);
+  --shadow-btn-active: 0 2px 6px rgba(255, 107, 149, 0.12);
+  --shadow-pill: 0 2px 8px rgba(15, 23, 42, 0.06);
 }
 
 * {
@@ -126,44 +126,45 @@ body {
   animation-play-state: paused;
 }
 
-/* Neo-Brutalist Strawberry & Matcha Card Design */
+/* Soft Pastel Kidcore Card Design */
 .neo-card {
-  background: #FFFFFF;
-  border: 2.5px solid var(--color-border);
-  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid #FBCFE8;
+  border-radius: 24px;
   box-shadow: var(--shadow-card);
   transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .neo-card:hover {
-  transform: translate(-3px, -3px);
+  transform: translateY(-3px);
+  border-color: #FF85A9;
   box-shadow: var(--shadow-card-hover);
 }
 
 .neo-card:active {
-  transform: translate(1px, 1px) scale(0.985);
-  box-shadow: 2px 2px 0px #1E293B;
+  transform: scale(0.988);
+  box-shadow: 0 3px 10px rgba(255, 107, 149, 0.1);
 }
 
 .neo-card-flat {
-  background: #FFFFFF;
-  border: 2.5px solid var(--color-border);
-  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid #FBCFE8;
+  border-radius: 24px;
   box-shadow: var(--shadow-card);
 }
 
-/* Interactive Neo Buttons */
+/* Interactive Soft Buttons */
 .neo-btn {
   background: #FFFFFF;
   color: var(--color-navy);
-  border: 2.5px solid var(--color-border);
+  border: 1.5px solid #FBCFE8;
   border-radius: 9999px;
   padding: 8px 18px;
   font-weight: 800;
   font-size: 0.85rem;
   box-shadow: var(--shadow-btn);
   cursor: pointer;
-  transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -173,27 +174,28 @@ body {
 }
 
 .neo-btn:hover {
-  transform: translate(-2px, -2px);
+  transform: translateY(-1.5px);
+  border-color: #FF6B95;
   box-shadow: var(--shadow-btn-hover);
 }
 
 .neo-btn:active {
-  transform: translate(2px, 2px);
+  transform: scale(0.97);
   box-shadow: var(--shadow-btn-active);
 }
 
 /* Strawberry Primary Button */
 .neo-btn-primary {
-  background: #FF6B95;
+  background: linear-gradient(135deg, #FF7AA2 0%, #FF6B95 100%);
   color: #FFFFFF;
-  border: 2.5px solid var(--color-border);
+  border: 1.5px solid #FF5E8E;
   border-radius: 9999px;
   padding: 10px 22px;
   font-weight: 800;
   font-size: 0.9rem;
   box-shadow: var(--shadow-btn);
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: all 0.18s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -201,28 +203,28 @@ body {
 }
 
 .neo-btn-primary:hover {
-  background: #E11D48;
-  transform: translate(-2px, -2px);
+  background: linear-gradient(135deg, #FF6B95 0%, #E11D48 100%);
+  transform: translateY(-1.5px);
   box-shadow: var(--shadow-btn-hover);
 }
 
 .neo-btn-primary:active {
-  transform: translate(2px, 2px);
+  transform: scale(0.97);
   box-shadow: var(--shadow-btn-active);
 }
 
 /* Matcha Green Button */
 .neo-btn-matcha {
-  background: #74B483;
+  background: linear-gradient(135deg, #8FD9B6 0%, #74B483 100%);
   color: #FFFFFF;
-  border: 2.5px solid var(--color-border);
+  border: 1.5px solid #5CA984;
   border-radius: 9999px;
   padding: 10px 22px;
   font-weight: 800;
   font-size: 0.9rem;
-  box-shadow: var(--shadow-btn);
+  box-shadow: 0 4px 12px rgba(116, 180, 131, 0.22);
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: all 0.18s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -231,26 +233,26 @@ body {
 
 .neo-btn-matcha:hover {
   background: #5FA06F;
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-btn-hover);
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 18px rgba(116, 180, 131, 0.3);
 }
 
 .neo-btn-matcha:active {
-  transform: translate(2px, 2px);
+  transform: scale(0.97);
   box-shadow: var(--shadow-btn-active);
 }
 
 .neo-btn-yellow {
-  background: #FBBF24;
+  background: #FEF08A;
   color: var(--color-navy);
-  border: 2.5px solid var(--color-border);
+  border: 1.5px solid #FDE047;
   border-radius: 9999px;
   padding: 10px 20px;
   font-weight: 900;
   font-size: 0.9rem;
-  box-shadow: var(--shadow-btn);
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.2);
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: all 0.18s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -258,20 +260,18 @@ body {
 }
 
 .neo-btn-yellow:hover {
-  background: #F59E0B;
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-btn-hover);
+  background: #FDE047;
+  transform: translateY(-1.5px);
 }
 
 .neo-btn-yellow:active {
-  transform: translate(2px, 2px);
-  box-shadow: var(--shadow-btn-active);
+  transform: scale(0.97);
 }
 
 .neo-pill-tag {
   background: #FFFFFF;
   color: var(--color-navy);
-  border: 2px solid var(--color-border);
+  border: 1.5px solid #FBCFE8;
   border-radius: 9999px;
   padding: 6px 14px;
   font-size: 0.8rem;
@@ -285,13 +285,13 @@ body {
 }
 
 .neo-pill-tag:hover {
-  transform: translate(-1.5px, -1.5px);
-  box-shadow: 3px 3px 0px #1E293B;
+  transform: translateY(-1px);
+  border-color: #FF6B95;
+  box-shadow: 0 4px 12px rgba(255, 107, 149, 0.14);
 }
 
 .neo-pill-tag:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0px #1E293B;
+  transform: scale(0.97);
 }
 
 /* Neo Inputs */

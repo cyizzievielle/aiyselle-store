@@ -36,7 +36,7 @@ export default function MobileBottomNav() {
   return (
     <nav
       aria-label="Navigasi Mobile"
-      className="sm:hidden fixed bottom-2.5 left-3 right-3 z-40 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-2 border-[#1E293B] dark:border-slate-700 shadow-[0_6px_20px_rgba(15,23,42,0.18)] px-1.5 py-1.5 grid grid-cols-5 items-center gap-1"
+      className="sm:hidden fixed bottom-2.5 left-3 right-3 z-40 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-pink-200 dark:border-slate-700 shadow-[0_8px_24px_rgba(255,107,149,0.16)] px-1.5 py-1.5 grid grid-cols-5 items-center gap-1"
     >
       <motion.button
         type="button"

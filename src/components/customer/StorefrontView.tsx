@@ -11,6 +11,7 @@ import QuizModal from './QuizModal';
 import PricelistModal from './PricelistModal';
 import AppLogo from '@/components/ui/AppLogo';
 import { ScrollProgressBar, ScrollReveal, Tilt3D, CountUp, GsapHero3D } from '@/components/ui/MotionEffects';
+import { AiyselleMascot, HubAssetIcon } from '@/components/ui/InteractiveAssets';
 import {
   Search,
   Sparkles,
@@ -202,63 +203,69 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
     <div className="space-y-4 sm:space-y-8 pb-16 sm:pb-20 animate-fade-up">
       <ScrollProgressBar />
 
-      {/* SECTION 1: COMPACT KIDCORE HERO */}
+      {/* SECTION 1: SLEEK KIDCORE HERO */}
       <GsapHero3D>
-      <section className="relative overflow-hidden rounded-3xl border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#1E293B] bg-gradient-to-br from-[#FFF1F5] via-[#FFFDF7] to-[#FEF9C3]/70 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 p-4 sm:p-5">
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-          {/* Left: Clean Headline & Quick Actions */}
-          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-2.5">
-            <div className="gsap-hero-stagger inline-flex flex-wrap items-center justify-center lg:justify-start gap-1.5 text-[10px] font-black">
-              <span className="px-2.5 py-0.5 rounded-full bg-[#FEF08A] text-[#0F172A] border border-[#1E293B]">
-                ⭐ Resmi • 08.00–23.00
+      <section className="relative overflow-hidden rounded-3xl border border-pink-200/90 dark:border-slate-700 shadow-[0_10px_30px_rgba(255,107,149,0.10)] bg-gradient-to-br from-[#FFF1F5] via-white to-[#ECFDF5] dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 p-4 sm:p-6">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          {/* Left: Clean Headline & Interactive Mascot */}
+          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-3">
+            <div className="gsap-hero-stagger inline-flex flex-wrap items-center justify-center lg:justify-start gap-1.5 text-[10.5px] font-bold">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#FEF08A]/90 text-[#0F172A]">
+                ⭐ 08.00–23.00
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#BBF7D0] text-[#0F172A] border border-[#1E293B]">
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#2D6A4F]">
                 🛡️ Garansi 100%
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-[#1E293B] inline-flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-pink-200 inline-flex items-center gap-1">
                 <Zap className="w-3 h-3 text-[#FF6B95] fill-[#FF6B95]" />
-                <CountUp target={1240} suffix="+" /> Order • <CountUp target={4.9} decimals={1} suffix="/5" /> ★
+                <CountUp target={1240} suffix="+" /> • <CountUp target={4.9} decimals={1} suffix="★" />
               </span>
             </div>
 
-            <h1 className="gsap-hero-stagger font-fun font-bold text-xl sm:text-2xl lg:text-[2rem] text-[#0F172A] dark:text-white tracking-tight leading-snug">
+            <h1 className="gsap-hero-stagger font-fun font-bold text-2xl sm:text-3xl lg:text-[2.15rem] text-[#0F172A] dark:text-white tracking-tight leading-snug">
               Jajan Akun Gemes,{' '}
               <span className="text-[#FF6B95]">Full Garansi</span>{' '}
               Mulai <span className="text-[#5CA984]">1k Aja ♡</span>
             </h1>
 
-            <p className="text-[11px] sm:text-xs font-bold text-slate-600 dark:text-slate-300">
-              Streaming, Musik, Editing, AI, Discord &amp; Custom Website • Proses 5–10 mnt!
-            </p>
-
             <div className="gsap-hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-0.5">
               <button
                 type="button"
                 onClick={() => setPricelistModalOpen(true)}
-                className="px-4 py-2 rounded-xl bg-[#FEF08A] hover:bg-[#fde047] border-2 border-[#1E293B] text-[#0F172A] text-xs font-fun font-bold shadow-[2.5px_2.5px_0px_#1E293B] hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer transition-all"
+                className="px-4 py-2 rounded-full bg-[#FEF08A] hover:bg-[#fde047] text-[#0F172A] text-xs font-fun font-bold shadow-xs hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer transition-all"
               >
-                <Zap className="w-3.5 h-3.5 text-[#0F172A]" />
-                <span>Cek Pricelist</span>
+                <Zap className="w-3.5 h-3.5" />
+                <span>Pricelist</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setQuizModalOpen(true)}
-                className="px-3.5 py-2 rounded-xl bg-[#BAE6FD] hover:bg-[#7dd3fc] border-2 border-[#1E293B] text-[#0F172A] text-xs font-fun font-bold shadow-[2.5px_2.5px_0px_#1E293B] hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer transition-all"
+                className="px-4 py-2 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-fun font-bold shadow-xs hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer transition-all"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Kuis Paket</span>
               </button>
+
+              <Link
+                href="/order-website"
+                className="px-4 py-2 rounded-full bg-[#FF6B95] hover:bg-[#E11D48] text-white text-xs font-fun font-bold shadow-xs hover:-translate-y-0.5 flex items-center gap-1.5 transition-all"
+              >
+                <Globe className="w-3.5 h-3.5" />
+                <span>Order Web</span>
+              </Link>
+
+              <AiyselleMascot compact />
             </div>
           </div>
 
-          {/* Right: Compact Visual Banner (Mobile & Desktop) */}
+          {/* Right: Clean Banner */}
           <div className="lg:col-span-5">
             <Tilt3D maxTilt={4} className="rounded-2xl">
-              <div className="relative overflow-hidden rounded-2xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#FF6B95] bg-[#FFF5F8] max-h-36 sm:max-h-48">
+              <div className="relative overflow-hidden rounded-2xl border border-pink-200 shadow-[0_8px_22px_rgba(255,107,149,0.16)] bg-[#FFF5F8] max-h-40 sm:max-h-52">
                 <img
                   src="/images/aiyselle-banner.jpg"
-                  alt="Aiyselle Store — @fairyiellea"
+                  alt="Aiyselle Store"
                   className="w-full h-full object-cover block"
                 />
               </div>
@@ -268,9 +275,9 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
       </section>
       </GsapHero3D>
 
-      {/* SECTION 1B: COMPACT 1-ROW QUICK HUB STRIP */}
+      {/* SECTION 1B: INTERACTIVE QUICK HUB */}
       <section className="space-y-2">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <button
             type="button"
             onClick={() => {
@@ -278,14 +285,12 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
               setSelectedCategory('Semua');
               document.getElementById('katalog-produk')?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-gradient-to-r from-pink-50 to-emerald-50 border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] hover:-translate-y-0.5 transition-all cursor-pointer text-left"
+            className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_4px_14px_rgba(255,107,149,0.08)] hover:border-[#FF6B95] hover:-translate-y-0.5 transition-all cursor-pointer text-left"
           >
-            <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#FF85A9] to-[#9BE0BE] text-white border border-[#1E293B] flex items-center justify-center shrink-0">
-              <Sparkles className="w-4 h-4" />
-            </span>
+            <HubAssetIcon kind="apps" />
             <div className="min-w-0">
-              <div className="font-fun font-bold text-xs text-[#0F172A] truncate">App Premium</div>
-              <div className="text-[10px] font-bold text-emerald-700 truncate">35 Apps Ready</div>
+              <div className="font-fun font-bold text-xs text-[#0F172A] dark:text-white truncate">App Premium</div>
+              <div className="text-[10px] font-bold text-[#FF6B95] truncate">35+ Ready</div>
             </div>
           </button>
 
@@ -294,62 +299,48 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             onClick={() => {
               if (discordProduct) openAppDetail(discordProduct);
             }}
-            className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-gradient-to-r from-indigo-50 to-pink-50 border-2 border-[#1E293B] shadow-[2px_2px_0px_#FF6B95] hover:-translate-y-0.5 transition-all cursor-pointer text-left"
+            className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-white/95 dark:bg-slate-900 border border-indigo-200/90 dark:border-slate-700 shadow-[0_4px_14px_rgba(99,102,241,0.08)] hover:border-indigo-400 hover:-translate-y-0.5 transition-all cursor-pointer text-left"
           >
-            <span className="w-8 h-8 rounded-xl bg-[#5865F2] border border-[#1E293B] flex items-center justify-center p-1.5 shrink-0">
-              <img src="/images/apps/discord.svg" alt="Discord" className="w-full h-full object-contain" />
-            </span>
+            <HubAssetIcon kind="discord" />
             <div className="min-w-0">
-              <div className="font-fun font-bold text-xs text-[#0F172A] truncate">Discord Need</div>
-              <div className="text-[10px] font-bold text-[#FF6B95] truncate">Nitro &amp; Boost</div>
+              <div className="font-fun font-bold text-xs text-[#0F172A] dark:text-white truncate">Discord Need</div>
+              <div className="text-[10px] font-bold text-indigo-600 truncate">Nitro &amp; Boost</div>
             </div>
           </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              setComingSoonHub(null);
-              setSelectedCategory('Website');
-              document.getElementById('katalog-produk')?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-gradient-to-r from-[#FEF08A]/70 to-[#BAE6FD]/60 border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] hover:-translate-y-0.5 transition-all cursor-pointer text-left"
+          <Link
+            href="/order-website"
+            className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-white/95 dark:bg-slate-900 border border-emerald-200/90 dark:border-slate-700 shadow-[0_4px_14px_rgba(116,180,131,0.08)] hover:border-[#5CA984] hover:-translate-y-0.5 transition-all cursor-pointer text-left"
           >
-            <span className="w-8 h-8 rounded-xl bg-[#9BE0BE] text-[#0F172A] border border-[#1E293B] flex items-center justify-center shrink-0">
-              <Globe className="w-4 h-4" />
-            </span>
+            <HubAssetIcon kind="website" />
             <div className="min-w-0">
-              <div className="font-fun font-bold text-xs text-[#0F172A] truncate">Katalog Web</div>
-              <div className="text-[10px] font-bold text-slate-700 truncate">Start 90k</div>
+              <div className="font-fun font-bold text-xs text-[#0F172A] dark:text-white truncate">Custom Web</div>
+              <div className="text-[10px] font-bold text-[#5CA984] truncate">Start 90k</div>
             </div>
-          </button>
+          </Link>
 
           <button
             type="button"
             onClick={() => setComingSoonHub((prev) => (prev === 'robux' ? null : 'robux'))}
-            className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 hover:border-amber-400 transition-all cursor-pointer text-left"
+            className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-white/95 dark:bg-slate-900 border border-amber-200/90 dark:border-slate-700 shadow-[0_4px_14px_rgba(245,158,11,0.08)] hover:border-amber-400 hover:-translate-y-0.5 transition-all cursor-pointer text-left"
           >
-            <span className="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 border border-amber-300 flex items-center justify-center shrink-0">
-              <Gamepad2 className="w-4 h-4" />
-            </span>
+            <HubAssetIcon kind="game" />
             <div className="min-w-0">
-              <div className="font-fun font-bold text-xs text-slate-700 truncate">Robux Murah</div>
-              <div className="text-[10px] font-bold text-amber-700 truncate">Coming Soon</div>
+              <div className="font-fun font-bold text-xs text-[#0F172A] dark:text-white truncate">Robux Murah</div>
+              <div className="text-[10px] font-bold text-amber-600 truncate">Segera Hadir</div>
             </div>
           </button>
         </div>
 
         {comingSoonHub === 'robux' && (
-          <div className="p-3 rounded-2xl bg-amber-50/90 border border-amber-300 flex items-center justify-between gap-2 text-xs">
-            <div className="font-semibold text-amber-900 flex items-center gap-2">
-              <Gamepad2 className="w-4 h-4 text-amber-600 shrink-0" />
-              <span>Layanan Robux Rate Murah segera dibuka di Aiyselle Store!</span>
-            </div>
+          <div className="p-2.5 px-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2 text-xs">
+            <span className="font-semibold text-amber-900">🎮 Layanan Robux segera dibuka!</span>
             <button
               type="button"
               onClick={() => setComingSoonHub(null)}
               className="text-[11px] font-bold text-amber-700 hover:underline cursor-pointer shrink-0"
             >
-              Tutup ✕
+              Tutup
             </button>
           </div>
         )}
@@ -359,14 +350,14 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
       <section id="katalog-produk" className="space-y-3 scroll-mt-24">
         {/* Search Input */}
         <div className="relative w-full flex items-center">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
+          <Search className="w-4 h-4 text-[#FF6B95] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="cari app fav kamu custie... (netflix, spotify, canva, website)"
+            placeholder="Cari Netflix, Spotify, Canva, Website..."
             style={{ paddingLeft: '2.5rem', paddingRight: '2.25rem' }}
-            className="w-full py-2.5 rounded-2xl border-2 border-[#1E293B] bg-white dark:bg-slate-800 text-xs sm:text-sm font-semibold text-[#0F172A] dark:text-white shadow-[2.5px_2.5px_0px_#1E293B] outline-none focus:border-[#FF6B95]"
+            className="w-full py-2.5 rounded-2xl border border-pink-200 bg-white/95 dark:bg-slate-800 text-xs sm:text-sm font-semibold text-[#0F172A] dark:text-white shadow-[0_4px_14px_rgba(255,107,149,0.06)] outline-none focus:border-[#FF6B95]"
           />
           {searchQuery && (
             <button
@@ -381,7 +372,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Category Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
             {CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.id;
               const count =
@@ -394,9 +385,9 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-4 py-2 rounded-full text-xs font-black transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${isSelected
-                    ? 'bg-[#FF6B95] text-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B]'
-                    : 'bg-white text-[#0F172A] border-2 border-[#1E293B] hover:bg-slate-50 shadow-[2px_2px_0px_#1E293B]'
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${isSelected
+                    ? 'bg-[#FF6B95] text-white shadow-xs'
+                    : 'bg-white/95 text-[#0F172A] border border-pink-200/80 hover:border-[#FF6B95]'
                     }`}
                 >
                   <span className="inline-flex items-center gap-1.5">
@@ -411,8 +402,8 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
                   </span>
                   <span
                     className={`text-[10px] px-1.5 py-0.2 rounded-full ${isSelected
-                      ? 'bg-white/20 text-white'
-                      : 'bg-slate-100 text-slate-600'
+                      ? 'bg-white/25 text-white'
+                      : 'bg-pink-50 text-[#FF6B95]'
                       }`}
                   >
                     {count}
@@ -424,16 +415,15 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
 
           {/* Sort Selector */}
           <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
-            <span className="text-xs font-bold text-slate-500">Urutkan:</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="text-xs font-bold py-1.5 px-3 rounded-xl border-2 border-[#1E293B] bg-white shadow-[2px_2px_0px_#1E293B] outline-none"
+              className="text-xs font-bold py-1.5 px-3 rounded-full border border-pink-200 bg-white outline-none cursor-pointer"
             >
-              <option value="popular">Paling Populer</option>
-              <option value="price-asc">Harga Termurah</option>
-              <option value="price-desc">Harga Tertinggi</option>
-              <option value="name">Nama A–Z</option>
+              <option value="popular">Populer</option>
+              <option value="price-asc">Termurah</option>
+              <option value="price-desc">Termahal</option>
+              <option value="name">A–Z</option>
             </select>
           </div>
         </div>
@@ -543,128 +533,106 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         )}
       </section>
 
-      {/* SECTION 4: COMPACT CARA ORDER & PEMBAYARAN */}
-      <section className="p-4 sm:p-5 rounded-3xl bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-fun font-bold text-sm sm:text-base text-[#0F172A]">
-            ✨ Cara Order Singkat &amp; Pembayaran
+      {/* SECTION 4: COMPACT CARA ORDER */}
+      <section className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-emerald-200/90 dark:border-slate-700 shadow-[0_6px_20px_rgba(116,180,131,0.08)] space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="font-fun font-bold text-sm sm:text-base text-[#0F172A] dark:text-white">
+            ✨ Cara Order Singkat
           </h3>
           <button
             type="button"
             onClick={() => setNoticeModalOpen(true)}
-            className="px-3 py-1 rounded-full bg-[#FEF08A] hover:bg-[#fde047] border border-[#1E293B] text-[11px] font-black text-[#0F172A] cursor-pointer"
+            className="px-3 py-1 rounded-full bg-[#FEF08A] hover:bg-[#fde047] text-[11px] font-black text-[#0F172A] cursor-pointer"
           >
             S&amp;K Garansi
           </button>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-bold">
-          <div className="p-2.5 rounded-2xl bg-pink-50/70 border border-pink-200">
-            <span className="text-[#FF6B95] block">1. Pilih Produk</span>
-            <span className="text-slate-600 font-semibold">Klik paket &amp; durasi</span>
+          <div className="p-2.5 rounded-2xl bg-pink-50/70 border border-pink-100">
+            <span className="text-[#FF6B95] block">1. Pilih Paket</span>
+            <span className="text-slate-500 font-semibold">Klik app &amp; durasi</span>
           </div>
-          <div className="p-2.5 rounded-2xl bg-yellow-50/70 border border-yellow-200">
+          <div className="p-2.5 rounded-2xl bg-yellow-50/70 border border-yellow-100">
             <span className="text-amber-700 block">2. Isi Data</span>
-            <span className="text-slate-600 font-semibold">Nama &amp; No. WhatsApp</span>
+            <span className="text-slate-500 font-semibold">Nama &amp; WhatsApp</span>
           </div>
-          <div className="p-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-            <span className="text-[#4E8C5E] block">3. Bayar QRIS/DANA</span>
-            <span className="text-slate-600 font-semibold">Upload bukti / kirim WA</span>
+          <div className="p-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+            <span className="text-[#4E8C5E] block">3. Bayar QRIS</span>
+            <span className="text-slate-500 font-semibold">Upload bukti bayar</span>
           </div>
-          <div className="p-2.5 rounded-2xl bg-sky-50/70 border border-sky-200">
+          <div className="p-2.5 rounded-2xl bg-sky-50/70 border border-sky-100">
             <span className="text-sky-700 block">4. Akun Dikirim</span>
-            <span className="text-slate-600 font-semibold">Proses kilat 5–10 mnt</span>
+            <span className="text-slate-500 font-semibold">Proses 5–10 mnt</span>
           </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[10.5px] font-black text-[#0F172A]">
-          <span className="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-300">
-            💳 QRIS Aiyselle Store
-          </span>
-          <span className="px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200">
-            💙 DANA: 081368819354 (Cxxx)
-          </span>
         </div>
       </section>
 
-      {/* SECTION 5: LIVE CUSTIE REVIEWS TICKER */}
+      {/* SECTION 5: LIVE CUSTIE REVIEWS */}
       <ScrollReveal delayMs={80}>
       <section className="space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="w-7 h-7 rounded-xl bg-pink-100 border border-[#1E293B] flex items-center justify-center shadow-[1.5px_1.5px_0px_#74B483]">
-              <RibbonHeartIcon className="w-4 h-4" />
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <RibbonHeartIcon className="w-4 h-4" />
+            <span className="font-fun font-bold text-base sm:text-lg text-[#0F172A] dark:text-white">
+              Testimoni Custie
             </span>
-            <span className="font-fun font-bold text-lg text-[#0F172A]">
-              Kata Custie Aiyselle&apos;s Store
-            </span>
-            <span className="text-xs text-slate-500 font-bold">
-              • {testimonials.length} Real Testimoni
+            <span className="text-[11px] px-2 py-0.5 rounded-full bg-pink-50 text-[#FF6B95] font-bold">
+              {testimonials.length}
             </span>
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-1.5">
             <Link
               href="/testimoni"
-              className="px-3.5 py-1.5 rounded-full bg-[#74B483] hover:bg-[#5FA06F] text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs"
+              className="px-3 py-1.5 rounded-full bg-[#74B483] hover:bg-[#5FA06F] text-white text-xs font-bold flex items-center gap-1 transition-colors"
             >
-              <span>Lihat Semua (/testimoni)</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <span>Semua</span>
+              <ArrowRight className="w-3 h-3" />
             </Link>
 
             <button
               type="button"
               onClick={() => setViewMode('history')}
-              className="px-3.5 py-1.5 rounded-full bg-pink-100 hover:bg-pink-200 text-[#E11D48] border border-pink-300 text-xs font-black cursor-pointer transition-colors inline-flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-full bg-pink-50 hover:bg-pink-100 text-[#FF6B95] border border-pink-200 text-xs font-bold cursor-pointer inline-flex items-center gap-1"
             >
-              <Star className="w-3.5 h-3.5 text-[#E11D48] fill-[#FF6B95]" />
-              <span>Sudah Order? Tulis Testimoni</span>
+              <Star className="w-3 h-3 fill-[#FF6B95]" />
+              <span>Tulis Review</span>
             </button>
           </div>
         </div>
 
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2">
-          {testimonials.slice(0, 16).map((rev) => (
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-2.5 pb-2">
+          {testimonials.slice(0, 12).map((rev) => (
             <div
               key={rev.id}
-              className="min-w-[260px] max-w-[280px] shrink-0 snap-start p-3.5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] space-y-1.5 flex flex-col justify-between"
+              className="min-w-[230px] max-w-[250px] shrink-0 snap-start p-3.5 rounded-2xl bg-white/95 dark:bg-slate-900 border border-pink-200/80 dark:border-slate-700 shadow-[0_4px_14px_rgba(255,107,149,0.06)] space-y-1.5"
             >
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-black text-[#0F172A] truncate">{rev.customerName}</span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] shrink-0">
-                    {rev.product}
-                  </span>
-                </div>
-                <div className="text-[11px] text-amber-500 font-black tracking-wide">
-                  {'★'.repeat(rev.rating)}{'☆'.repeat(5 - rev.rating)}
-                </div>
-                <p className="text-xs text-slate-600 font-medium leading-relaxed">
-                  &ldquo;{rev.comment}&rdquo;
-                </p>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold text-[#0F172A] dark:text-white truncate">{rev.customerName}</span>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-50 text-[#FF6B95] shrink-0">
+                  {rev.product}
+                </span>
               </div>
+              <div className="text-[11px] text-amber-500 font-black">
+                {'★'.repeat(rev.rating)}
+              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-snug line-clamp-3">
+                &ldquo;{rev.comment}&rdquo;
+              </p>
             </div>
           ))}
         </div>
 
-        {/* Telegram Proofs Channel Banner */}
-        <div className="p-4 rounded-3xl bg-gradient-to-r from-sky-50 via-white to-pink-50 border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#0088cc] border border-[#1E293B] text-white flex items-center justify-center shadow-xs shrink-0">
-              <TelegramCustomIcon className="w-5 h-5" />
+        {/* Compact Proofs Bar */}
+        <div className="p-3.5 rounded-2xl bg-white/95 dark:bg-slate-900 border border-sky-200 dark:border-slate-700 shadow-[0_4px_14px_rgba(14,165,233,0.08)] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-[#0088cc] text-white flex items-center justify-center shrink-0">
+              <TelegramCustomIcon className="w-4 h-4" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h4 className="font-fun font-bold text-sm text-[#0F172A]">
-                  Channel Bukti &amp; Testimoni Transaksi Aiyselle
-                </h4>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
-                  Verified ✓
-                </span>
-              </div>
-              <p className="text-xs text-slate-600 font-medium">
-                Cek ratusan bukti screenshot transaksi &amp; kepuasan custie di: <span className="font-mono font-bold text-[#0088cc]">t.me/aiyselleproofs</span>
-              </p>
+            <div className="text-xs">
+              <span className="font-fun font-bold text-[#0F172A] dark:text-white">Channel Proof Resmi</span>
+              <span className="text-slate-500 ml-1.5 font-mono">t.me/aiyselleproofs</span>
             </div>
           </div>
 
@@ -672,9 +640,9 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             href="https://t.me/aiyselleproofs"
             target="_blank"
             rel="noopener noreferrer"
-            className="neo-btn bg-[#0088cc] hover:bg-[#0077b5] text-white py-2 px-4 text-xs font-black shadow-[2px_2px_0px_#1E293B] flex items-center gap-1.5 shrink-0"
+            className="px-3.5 py-1.5 rounded-full bg-[#0088cc] hover:bg-[#0077b5] text-white text-xs font-bold flex items-center gap-1 shrink-0"
           >
-            <span>Kunjungi t.me/aiyselleproofs ↗</span>
+            <span>Buka Telegram ↗</span>
           </a>
         </div>
       </section>
@@ -687,17 +655,17 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         href="https://wa.me/6285175312601"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-30 flex items-center gap-2.5 p-1.5 sm:p-2 sm:pr-4 rounded-full bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] sm:shadow-[4px_4px_0px_#74B483] hover:scale-105 transition-transform group cursor-pointer"
+        className="fixed bottom-20 sm:bottom-5 right-3 sm:right-5 z-30 flex items-center gap-2 p-1.5 sm:pr-3.5 rounded-full bg-white/95 border border-emerald-200 shadow-[0_6px_18px_rgba(116,180,131,0.2)] hover:scale-105 transition-transform group cursor-pointer"
       >
-        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#74B483] border-2 border-[#1E293B] flex items-center justify-center text-white text-base shadow-xs shrink-0 group-hover:rotate-6 transition-transform">
-          <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#74B483] flex items-center justify-center text-white shrink-0">
+          <MessageCircle className="w-4 h-4" />
         </div>
-        <div className="hidden sm:block text-left pr-1">
-          <span className="text-[11px] font-black text-slate-800 block leading-tight">
-            Ada kendala?
+        <div className="hidden sm:block text-left">
+          <span className="text-[11px] font-bold text-slate-800 block leading-tight">
+            Chat Admin
           </span>
-          <span className="text-[10px] font-extrabold text-[#FF6B95] block -mt-0.5">
-            WA: 0851-7531-2601
+          <span className="text-[10px] font-bold text-[#5CA984] block -mt-0.5">
+            0851-7531-2601
           </span>
         </div>
       </a>

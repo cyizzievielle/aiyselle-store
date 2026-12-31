@@ -139,33 +139,31 @@ export default function AdminView() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* STANDALONE ADMIN TOP BAR (Tema Pastel Pink & Mint senada, terpisah dari Navbar Buyer) */}
-      <header className="sticky top-0 z-40 bg-gradient-to-r from-[#FFF1F5] via-white to-[#F2FDF7] dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 text-[#0F172A] dark:text-white border-b-2 border-[#1E293B] shadow-[0_3px_0px_#9BE0BE]">
+      {/* STANDALONE ADMIN TOP BAR */}
+      <header className="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-[#0F172A] dark:text-white border-b border-pink-200/80 dark:border-slate-800 shadow-[0_4px_18px_rgba(255,107,149,0.08)]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#FF6B95] to-[#9BE0BE] text-white border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center justify-center text-sm font-black shrink-0">
+            <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#FF6B95] to-[#8FD9B6] text-white flex items-center justify-center text-sm font-black shadow-xs shrink-0">
               ⚡
             </span>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="font-fun font-bold text-sm sm:text-base tracking-tight truncate">
-                  Aiyselle <span className="text-[#FF6B95]">Admin</span>
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="font-fun font-bold text-sm sm:text-base tracking-tight truncate">
+                Aiyselle <span className="text-[#FF6B95]">Admin</span>
+              </span>
+              {isDbLive ? (
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-[#2D6A4F] border border-emerald-200 flex items-center gap-1 shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Live</span>
                 </span>
-                {isDbLive ? (
-                  <span className="text-[9.5px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-[#2D6A4F] border border-emerald-300 flex items-center gap-1 shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span>DB Live</span>
-                  </span>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setShowDbModal(true)}
-                    className="text-[9.5px] font-black px-2 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] border border-pink-300 cursor-pointer shrink-0"
-                  >
-                    Local DB
-                  </button>
-                )}
-              </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setShowDbModal(true)}
+                  className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-50 text-[#FF6B95] border border-pink-200 cursor-pointer shrink-0"
+                >
+                  Local
+                </button>
+              )}
             </div>
           </div>
 
@@ -173,8 +171,8 @@ export default function AdminView() {
             <button
               type="button"
               onClick={() => setShowWaBotModal(true)}
-              className="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#2D6A4F] text-xs font-bold border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center gap-1.5 cursor-pointer"
-              title="Bot WA (085175312601)"
+              className="px-2.5 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#2D6A4F] text-xs font-bold border border-emerald-200 flex items-center gap-1 cursor-pointer"
+              title="Bot WA"
             >
               <span>🤖</span>
               <span className="hidden sm:inline">Bot WA</span>
@@ -183,30 +181,29 @@ export default function AdminView() {
             <button
               type="button"
               onClick={() => setShowDbModal(true)}
-              className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-[#0F172A] text-xs font-bold border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] flex items-center gap-1.5 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-full bg-white hover:bg-slate-50 text-[#0F172A] text-xs font-bold border border-slate-200 flex items-center gap-1 cursor-pointer"
               title="Database"
             >
               <Database className="w-3.5 h-3.5 text-[#5CA984]" />
-              <span className="hidden sm:inline">Database</span>
+              <span className="hidden sm:inline">DB</span>
             </button>
 
             <button
               type="button"
               onClick={() => setViewMode('storefront')}
-              className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#FF6B95] hover:bg-[#ff5583] text-white border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] text-[11px] sm:text-xs font-black flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-1.5 rounded-full bg-[#FF6B95] hover:bg-[#E11D48] text-white text-xs font-bold flex items-center gap-1 cursor-pointer shadow-xs"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Ke Toko Buyer</span>
-              <span className="sm:hidden">Toko</span>
+              <span>Toko</span>
             </button>
 
             <button
               type="button"
               onClick={logoutAdmin}
-              className="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] text-xs font-bold flex items-center gap-1 cursor-pointer"
-              title="Kunci & Keluar Admin"
+              className="px-2.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold flex items-center gap-1 cursor-pointer"
+              title="Keluar"
             >
-              <Lock className="w-3.5 h-3.5 text-rose-600" />
+              <Lock className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Keluar</span>
             </button>
           </div>
@@ -216,8 +213,8 @@ export default function AdminView() {
       {/* MAIN ADMIN WORKSPACE */}
       <div className="max-w-7xl mx-auto w-full px-3 sm:px-6 py-4 sm:py-6 pb-24 md:pb-12 flex-1">
         <div className="flex flex-col md:flex-row items-start gap-5">
-          {/* Desktop Left Sidebar Only */}
-          <aside className="hidden md:block w-56 lg:w-64 shrink-0 sticky top-20 z-20">
+          {/* Desktop Left Sidebar */}
+          <aside className="hidden md:block w-56 lg:w-60 shrink-0 sticky top-20 z-20">
             <AdminSidebar />
           </aside>
 
@@ -228,10 +225,10 @@ export default function AdminView() {
         </div>
       </div>
 
-      {/* MOBILE ADMIN BOTTOM BAR (Tema Pastel Pink & Mint, User Friendly) */}
+      {/* MOBILE ADMIN BOTTOM BAR */}
       <nav
         aria-label="Navigasi Admin Mobile"
-        className="md:hidden fixed bottom-2.5 left-3 right-3 z-40 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-2 border-[#1E293B] shadow-[0_6px_20px_rgba(15,23,42,0.15)] px-1.5 py-1.5 grid grid-cols-4 gap-1"
+        className="md:hidden fixed bottom-2.5 left-3 right-3 z-40 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-pink-200 dark:border-slate-700 shadow-[0_8px_24px_rgba(255,107,149,0.16)] px-1.5 py-1.5 grid grid-cols-4 gap-1"
       >
         <button
           type="button"
