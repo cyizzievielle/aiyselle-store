@@ -362,12 +362,12 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
     targetUrl: '-',
     domainAddon: '-',
     testiLink: '-',
-    status: 'building',
-    progressNote: 'Sedang proses pengerjaan web Rekap Go / Track Jajanan 🛠️✨',
+    status: 'preview',
+    progressNote: 'Preview siap dicek! Web Rekap Go / Track Jajanan 👀✨',
     createdAt: '2026-12-30T23:45:00.000Z',
     rawForm: `• nama web    : Kak Azim — Rekap Go / Track Jajanan
 • jenis       : Web Rekap Go & Track Jajanan
-• status      : Sedang proses pengerjaan 🛠️`,
+• status      : Preview siap dicek! 👀`,
   },
   {
     id: 'WEB-010',
@@ -434,7 +434,7 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
   },
   {
     id: 'WEB-012',
-    webType: 'store',
+    webType: 'game',
     storeName: 'wynnie corner',
     tagline: 'top up kebutuhan games mu dengan aman dan cepat',
     onlineHours: '07.30 – 23.00 WIB',

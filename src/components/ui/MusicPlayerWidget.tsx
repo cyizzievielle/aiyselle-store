@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import {
   DEFAULT_MUSIC_TRACKS,
   fetchMusicPlaylistFromSupabase,
@@ -12,14 +13,22 @@ import { useAppStore } from '@/lib/store';
 import { ChevronUp, ExternalLink, Music, Pause, Play, SkipForward, X } from 'lucide-react';
 
 export default function MusicPlayerWidget() {
+  const pathname = usePathname();
   const { viewMode } = useAppStore();
   const [tracks, setTracks] = useState<MusicTrack[]>(DEFAULT_MUSIC_TRACKS);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playlistOpen, setPlaylistOpen] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const userPausedRef = useRef(false);
 
   const [origin, setOrigin] = useState('');
+
+  const hasMobileBottomNav =
+    !pathname?.startsWith('/order-website') &&
+    pathname !== '/cyiz' &&
+    pathname !== '/testimoni' &&
+    pathname !== '/website';
 
   const sendYtCommand = (func: 'playVideo' | 'pauseVideo') => {
     try {
@@ -35,6 +44,10 @@ export default function MusicPlayerWidget() {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       setOrigin(window.location.origin);
+      userPausedRef.current = sessionStorage.getItem('aiyselle_music_paused') === '1';
+      if (!userPausedRef.current) {
+        setIsPlaying(true);
+      }
     }
     setTracks(getLocalMusicPlaylist());
     fetchMusicPlaylistFromSupabase().then((remote) => {
@@ -49,16 +62,30 @@ export default function MusicPlayerWidget() {
       setCurrentIdx(0);
     };
     const onAutoStart = () => {
+      userPausedRef.current = false;
+      if (typeof window !== 'undefined') {
+        sessionStorage.removeItem('aiyselle_music_paused');
+      }
       setIsPlaying(true);
       sendYtCommand('playVideo');
       setTimeout(() => sendYtCommand('playVideo'), 250);
       setTimeout(() => sendYtCommand('playVideo'), 800);
     };
+    const onFirstInteraction = () => {
+      if (userPausedRef.current) return;
+      setIsPlaying(true);
+      sendYtCommand('playVideo');
+      setTimeout(() => sendYtCommand('playVideo'), 250);
+    };
     window.addEventListener('aiyselle-music-updated', onUpdate);
     window.addEventListener('aiyselle-start-music', onAutoStart);
+    window.addEventListener('pointerdown', onFirstInteraction, { once: true, passive: true });
+    window.addEventListener('touchstart', onFirstInteraction, { once: true, passive: true });
     return () => {
       window.removeEventListener('aiyselle-music-updated', onUpdate);
       window.removeEventListener('aiyselle-start-music', onAutoStart);
+      window.removeEventListener('pointerdown', onFirstInteraction);
+      window.removeEventListener('touchstart', onFirstInteraction);
     };
   }, []);
 
@@ -69,9 +96,17 @@ export default function MusicPlayerWidget() {
 
   const handleTogglePlay = () => {
     if (isPlaying) {
+      userPausedRef.current = true;
+      if (typeof window !== 'undefined') {
+        sessionStorage.setItem('aiyselle_music_paused', '1');
+      }
       sendYtCommand('pauseVideo');
       setIsPlaying(false);
     } else {
+      userPausedRef.current = false;
+      if (typeof window !== 'undefined') {
+        sessionStorage.removeItem('aiyselle_music_paused');
+      }
       setIsPlaying(true);
       sendYtCommand('playVideo');
       setTimeout(() => sendYtCommand('playVideo'), 200);
@@ -79,14 +114,19 @@ export default function MusicPlayerWidget() {
   };
 
   const handleNext = () => {
+    userPausedRef.current = false;
     setCurrentIdx((prev) => (prev + 1) % tracks.length);
     setIsPlaying(true);
     setTimeout(() => sendYtCommand('playVideo'), 350);
   };
 
   return (
-    <div className={`fixed bottom-20 left-3 sm:bottom-6 sm:left-6 z-30 flex flex-col items-start gap-2 ${viewMode === 'admin' ? 'pointer-events-none opacity-0' : ''}`}>
-      {/* Preloaded audio-only YouTube Player (200x200 + origin agar diizinkan YouTube API) */}
+    <div
+      className={`fixed left-3 sm:bottom-5 sm:left-5 z-30 flex flex-col items-start gap-2 ${
+        hasMobileBottomNav ? 'bottom-20' : 'bottom-3'
+      } ${viewMode === 'admin' ? 'pointer-events-none opacity-0' : ''}`}
+    >
+      {/* Preloaded audio-only YouTube Player */}
       {current?.videoId && (
         <div className="fixed bottom-0 left-0 w-[200px] h-[200px] opacity-[0.001] pointer-events-none -z-50 overflow-hidden">
           <iframe
@@ -94,22 +134,23 @@ export default function MusicPlayerWidget() {
             key={current.videoId}
             width="200"
             height="200"
-            src={`https://www.youtube.com/embed/${current.videoId}?autoplay=0&playsinline=1&enablejsapi=1&rel=0&loop=1&playlist=${current.videoId}${origin ? `&origin=${encodeURIComponent(origin)}` : ''}`}
+            src={`https://www.youtube.com/embed/${current.videoId}?autoplay=1&playsinline=1&enablejsapi=1&rel=0&loop=1&playlist=${current.videoId}${origin ? `&origin=${encodeURIComponent(origin)}` : ''}`}
             title={current.title}
             allow="autoplay; encrypted-media"
             onLoad={() => {
-              if (isPlaying) {
+              if (!userPausedRef.current) {
                 sendYtCommand('playVideo');
                 setTimeout(() => sendYtCommand('playVideo'), 300);
+                setTimeout(() => sendYtCommand('playVideo'), 900);
               }
             }}
           />
         </div>
       )}
 
-      {/* Mini Playlist Popover (Daftar Lagu Saja, Tanpa Video) */}
+      {/* Mini Playlist Popover */}
       {playlistOpen && (
-      <div className="w-64 sm:w-72 p-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-2 border-[#1E293B] shadow-[4px_4px_0px_#FF6B95] space-y-2 animate-in fade-in slide-in-from-bottom-2 duration-150">
+      <div className="w-64 sm:w-72 p-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-pink-200 dark:border-slate-700 shadow-[0_10px_28px_rgba(255,107,149,0.16)] space-y-2 animate-in fade-in slide-in-from-bottom-2 duration-150">
         <div className="flex items-center justify-between pb-1.5 border-b border-pink-100 dark:border-slate-700">
           <span className="font-fun font-bold text-xs text-[#0F172A] dark:text-white flex items-center gap-1.5">
             <Music className="w-3.5 h-3.5 text-[#FF6B95]" />
@@ -169,15 +210,15 @@ export default function MusicPlayerWidget() {
       )}
 
       {/* Floating Compact Pill */}
-      <div className="flex items-center gap-1.5 p-1.5 pr-2.5 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-2 border-[#1E293B] shadow-[3px_3px_0px_#FF6B95]">
+      <div className="flex items-center gap-1.5 p-1 pr-2 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-pink-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.16)]">
         <button
           type="button"
           onClick={handleTogglePlay}
           title={isPlaying ? 'Jeda Musik' : 'Putar Musik'}
-          className="w-8 h-8 rounded-full bg-[#FF6B95] hover:bg-[#ff5583] text-white border border-[#1E293B] flex items-center justify-center cursor-pointer shrink-0 transition-transform active:scale-95"
+          className="w-7 h-7 rounded-full bg-[#FF6B95] hover:bg-[#ff5583] text-white flex items-center justify-center cursor-pointer shrink-0 transition-transform active:scale-95"
           aria-label={isPlaying ? 'Pause Musik' : 'Play Musik'}
         >
-          {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+          {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 ml-0.5" />}
         </button>
 
         <button
