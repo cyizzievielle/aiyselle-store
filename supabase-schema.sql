@@ -91,6 +91,19 @@ CREATE TABLE IF NOT EXISTS public.customer_accounts (
 CREATE INDEX IF NOT EXISTS idx_customer_accounts_username ON public.customer_accounts (username);
 CREATE INDEX IF NOT EXISTS idx_customer_accounts_phone ON public.customer_accounts (phone);
 
+-- 4C. TABEL WEBSITE_ORDERS (Order Custom Website, Form Data & Invoice Privat)
+CREATE TABLE IF NOT EXISTS public.website_orders (
+    id TEXT PRIMARY KEY,
+    store_name TEXT NOT NULL,
+    web_type TEXT NOT NULL DEFAULT 'store',
+    status TEXT NOT NULL DEFAULT 'queued',
+    price NUMERIC NOT NULL DEFAULT 90000,
+    payload JSONB NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
+);
+
+CREATE INDEX IF NOT EXISTS idx_website_orders_created_at ON public.website_orders (created_at DESC);
+
 -- 5. STORAGE BUCKET: payment-proofs (Penyimpanan Foto Struk Transfer)
 INSERT INTO storage.buckets (id, name, public)
 VALUES ('payment-proofs', 'payment-proofs', true)
@@ -117,6 +130,7 @@ ALTER TABLE public.vouchers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.customers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.x_leads ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.customer_accounts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.website_orders ENABLE ROW LEVEL SECURITY;
 
 -- Policy agar web customer & admin bisa read/write
 CREATE POLICY "Allow public read-write orders" ON public.orders FOR ALL USING (true) WITH CHECK (true);
@@ -124,3 +138,4 @@ CREATE POLICY "Allow public read-write vouchers" ON public.vouchers FOR ALL USIN
 CREATE POLICY "Allow public read-write customers" ON public.customers FOR ALL USING (true) WITH CHECK (true);
 CREATE POLICY "Allow public read-write x_leads" ON public.x_leads FOR ALL USING (true) WITH CHECK (true);
 CREATE POLICY "Allow public read-write customer_accounts" ON public.customer_accounts FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Allow public read-write website_orders" ON public.website_orders FOR ALL USING (true) WITH CHECK (true);
