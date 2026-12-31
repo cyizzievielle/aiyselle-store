@@ -197,15 +197,6 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
     { rank: '4', product: products.find((p) => p.id === 'chatgpt') || products[14], medal: '⭐', tag: 'AI Paling Diburu' },
   ];
 
-  // If an app is selected for detail view, render the dedicated AppDetailView!
-  if (detailProduct) {
-    return (
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 pb-20">
-        <AppDetailView product={detailProduct} onBack={closeAppDetail} />
-      </div>
-    );
-  }
-
   return (
     <>
     <div className="space-y-4 sm:space-y-8 pb-16 sm:pb-20 animate-fade-up">
@@ -710,6 +701,21 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           </span>
         </div>
       </a>
+
+      {/* App Detail Popup Modal (Tanpa pindah halaman) */}
+      {detailProduct && (
+        <div
+          className="modal-overlay p-2.5 sm:p-5"
+          onClick={closeAppDetail}
+        >
+          <div
+            className="bg-[#FFFDF9] dark:bg-slate-900 border-2 border-[#1E293B] rounded-3xl shadow-[6px_6px_0px_#1E293B] max-w-4xl w-full max-h-[92vh] overflow-y-auto p-3.5 sm:p-6 my-auto animate-in fade-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <AppDetailView product={detailProduct} onBack={closeAppDetail} />
+          </div>
+        </div>
+      )}
 
       {/* Modals (rendered outside animate-fade-up so position:fixed anchors to viewport) */}
       <InfoNoticeModal
