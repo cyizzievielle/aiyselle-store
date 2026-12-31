@@ -636,6 +636,7 @@ export default function WebsiteOrdersTab() {
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-semibold outline-none focus:border-[#FF6B95]"
                 >
                   <option value="store">Website Store</option>
+                  <option value="game">Web Store Game Needs</option>
                   <option value="birthday">Web Birthday</option>
                   <option value="undangan">Web Undangan</option>
                   <option value="custom">Web Lainnya</option>

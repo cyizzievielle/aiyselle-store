@@ -97,14 +97,40 @@ const DOMAIN_ADDON_OPTIONS = [
   'Custom lain',
 ] as const;
 
-type WebOrderType = 'store' | 'birthday' | 'undangan' | 'custom';
+type WebOrderType = 'store' | 'game' | 'birthday' | 'undangan' | 'custom';
 
 const WEB_TYPE_TABS: { id: WebOrderType; emoji: string; label: string; desc: string }[] = [
-  { id: 'store', emoji: '🛍️', label: 'Website Store', desc: 'Toko online / app prem' },
+  { id: 'store', emoji: '🛍️', label: 'Website Store', desc: 'App prem / toko online' },
+  { id: 'game', emoji: '🎮', label: 'Web Game Needs', desc: 'Top up / Robux / MLBB' },
   { id: 'birthday', emoji: '🎂', label: 'Web Birthday', desc: 'Ucapan ultah interaktif' },
   { id: 'undangan', emoji: '💌', label: 'Web Undangan', desc: 'Nikah / event / RSVP' },
-  { id: 'custom', emoji: '✨', label: 'Web Lainnya', desc: 'Bio link / portfolio / custom' },
+  { id: 'custom', emoji: '✨', label: 'Web Lainnya', desc: 'Bio link / portfolio' },
 ];
+
+const GAME_NEEDS_SERVICES = [
+  'Robux Via Send',
+  'Robux Via Login',
+  'Diamond MLBB',
+  'Free Fire',
+  'Valorant Points',
+  'Genshin Impact',
+  'Joki / Gift Skin',
+  'Game Pass / Voucher',
+] as const;
+
+const GAME_STORE_FEATURES = [
+  '🎮 Form Input ID / Username + Server',
+  '🧮 Kalkulator Rate & Tax Robux',
+  '⚡ Estimasi Proses Kilat (1–20 mnt)',
+  '🔐 Akses Admin Panel',
+  '📊 Rekap Order & Keuangan',
+  '🛒 Keranjang Belanja (Cart)',
+  '🧾 Invoice & Upload Bukti Bayar',
+  '🔍 Track Order Website',
+  '🎧 Backsound Musik Estetik',
+  '💬 Testimoni Wall & Proof',
+  '📱 Notifikasi WhatsApp Otomatis',
+] as const;
 
 const WEB_PRICE_TIERS = [
   { price: 90000, label: '90k', desc: 'Basic' },
@@ -225,13 +251,26 @@ export default function OrderWebsitePage() {
   const { isAdminAuthenticated } = useAppStore();
   const [noticeOpen, setNoticeOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [pageTab, setPageTab] = useState<'form' | 'track'>('form');
+  const [pageTab, setPageTab] = useState<'choose' | 'form' | 'track'>('choose');
   const [websiteOrders, setWebsiteOrders] = useState<WebsiteOrder[]>(DEFAULT_WEBSITE_ORDERS);
   const [lastSavedOrderId, setLastSavedOrderId] = useState<string | null>(null);
   const [lastSavedAccessKey, setLastSavedAccessKey] = useState<string>('');
   const [myInvoiceIds, setMyInvoiceIds] = useState<string[]>([]);
   const [trackQuery, setTrackQuery] = useState('');
   const [webType, setWebType] = useState<WebOrderType>('store');
+
+  // Game Needs fields
+  const [selectedGameServices, setSelectedGameServices] = useState<string[]>([
+    'Robux Via Send',
+    'Diamond MLBB',
+  ]);
+  const [gameTargetInputNote, setGameTargetInputNote] = useState('ID + Server / Username Roblox');
+  const [selectedGameFeatures, setSelectedGameFeatures] = useState<string[]>([
+    '🎮 Form Input ID / Username + Server',
+    '🔐 Akses Admin Panel',
+    '🧾 Invoice & Upload Bukti Bayar',
+    '🔍 Track Order Website',
+  ]);
 
   useEffect(() => {
     setWebsiteOrders(getInitialWebsiteOrders());
@@ -442,7 +481,7 @@ export default function OrderWebsitePage() {
       Boolean(storeName.trim()),
       Boolean(tagline.trim()),
       Boolean(whatsapp.trim()),
-      Boolean(categories.trim()),
+      Boolean(webType === 'game' ? selectedGameServices.length > 0 : categories.trim()),
       Boolean(productRows.length > 0 || productList.trim()),
       selectedPayments.length > 0,
       Boolean(freeSubdomainName.trim() || customDomainName.trim()),
@@ -606,6 +645,56 @@ export default function OrderWebsitePage() {
         `  ⊹ instagram / x  : ${instagram.trim() || twitterX.trim() || '-'}`,
         `  ⊹ free (pilih 1) : ${freeLink}`,
         `  ⊹ domain (add-on): ${domainText}`,
+        `  ⊹ link tambahan  : ${extraLink.trim() || '-'}`,
+        '',
+        '૮₍˶ •. • ⑅₎ა created with love, aiyselle 🌷🤍✨',
+      ].join('\n');
+    }
+
+    if (webType === 'game') {
+      const allGameFeatures = [
+        ...selectedGameFeatures,
+        ...(storeExtraFeature.trim() ? [storeExtraFeature.trim()] : []),
+      ];
+
+      return [
+        '˚₊‧꒰ა (๑\'ᵕ\'๑)⸝* 𝐅𝐎𝐑𝐌 𝐃𝐀𝐓𝐀 𝐖𝐄𝐁 𝐒𝐓𝐎𝐑𝐄 𝐆𝐀𝐌𝐄 𝐍𝐄𝐄𝐃𝐒 ໒꒱‧₊˚ 🎮✨',
+        '',
+        '  ♡ 𝗶𝗱𝗲𝗻𝘁𝗶𝘁𝗮𝘀 𝘁𝗼𝗸𝗼 𝗴𝗮𝗺𝗲 🕹️',
+        `  ⊹ nama toko   : ${storeName.trim() || '-'}`,
+        `  ⊹ tagline     : ${tagline.trim() || '-'}`,
+        `  ⊹ jam online  : ${onlineHours.trim() || '-'}`,
+        `  ⊹ logo profil : ${logoNote.trim() || '(kirim gambar)'}`,
+        `  ⊹ banner toko : ${bannerNote.trim() || '(kirim gambar)'}`,
+        '',
+        '  ♡ 𝗹𝗮𝘆𝗮𝗻𝗮𝗻 & 𝗽𝗿𝗶𝗰𝗲𝗹𝗶𝘀𝘁 𝗴𝗮𝗺𝗲 🎮',
+        `  ⊹ layanan game      : ${selectedGameServices.length > 0 ? selectedGameServices.join(', ') : '-'}`,
+        `  ⊹ input data buyer  : ${gameTargetInputNote.trim() || '-'}`,
+        `  ⊹ list produk       :\n${productSectionText}`,
+        `  ⊹ kode promo        : ${promoCode.trim() || 'tidak ada'}`,
+        `  ⊹ ketentuan proses  : ${warrantyTerms.trim() || '-'}`,
+        '',
+        '  ♡ 𝘁𝗲𝗺𝗮 & 𝗱𝗲𝘀𝗮𝗶𝗻 🎨',
+        `  ⊹ warna utama     : ${primaryColor}`,
+        `  ⊹ warna aksen     : ${accentColor}`,
+        `  ⊹ warna tambahan  : ${extraColor}`,
+        `  ⊹ gaya tampilan   : ${viewStyle}`,
+        `  ⊹ request khusus  : ${specialRequest.trim() || '-'}`,
+        '',
+        '  ♡ 𝗸𝗼𝗻𝘁𝗮𝗸 & 𝗽𝗲𝗺𝗯𝗮𝘆𝗮𝗿𝗮𝗻 💌',
+        `  ⊹ whatsapp     : ${whatsapp.trim() || '-'}`,
+        `  ⊹ telegram     : ${telegram.trim() || '-'}`,
+        `  ⊹ x / twt      : ${twitterX.trim() || '-'}`,
+        `  ⊹ metode bayar : ${paymentText}`,
+        `  ⊹ sandi admin  : ${adminPassword.trim() || '-'}`,
+        '',
+        '  ♡ 𝗳𝗶𝘁𝘂𝗿 𝘄𝗲𝗯 𝗴𝗮𝗺𝗲 ✨',
+        `  ⊹ fitur dipilih : ${allGameFeatures.length > 0 ? allGameFeatures.join(', ') : '-'}`,
+        '',
+        '  ♡ 𝗹𝗶𝗻𝗸 & 𝘁𝗲𝘀𝘁𝗶 🌐',
+        `  ⊹ free (pilih 1) : ${freeLink}`,
+        `  ⊹ domain (add-on): ${domainText}`,
+        `  ⊹ link testi     : ${testiLink.trim() || '-'}`,
         `  ⊹ link tambahan  : ${extraLink.trim() || '-'}`,
         '',
         '૮₍˶ •. • ⑅₎ა created with love, aiyselle 🌷🤍✨',
@@ -831,8 +920,8 @@ export default function OrderWebsitePage() {
       existingOrder?.accessKey ||
       Math.random().toString(36).slice(2, 10);
     const resolvedName =
-      webType === 'store'
-        ? storeName.trim() || 'Custom Store'
+      webType === 'store' || webType === 'game'
+        ? storeName.trim() || (webType === 'game' ? 'Custom Game Store' : 'Custom Store')
         : webType === 'birthday'
         ? `Birthday: ${bdayRecipient.trim() || 'Special'}`
         : webType === 'undangan'
@@ -851,7 +940,7 @@ export default function OrderWebsitePage() {
       webType,
       storeName: resolvedName,
       tagline:
-        webType === 'store'
+        webType === 'store' || webType === 'game'
           ? tagline.trim() || '-'
           : webType === 'birthday'
           ? bdaySender.trim() || '-'
@@ -874,7 +963,10 @@ export default function OrderWebsitePage() {
       telegram: telegram.trim() || '-',
       twitter: twitterX.trim() || '-',
       instagram: instagram.trim() || '-',
-      categories: categories.trim() || '-',
+      categories:
+        webType === 'game'
+          ? selectedGameServices.join(', ') || 'Game Needs'
+          : categories.trim() || '-',
       productList: productList.trim() || '-',
       promoCode: promoCode.trim() || '-',
       warrantyTerms: warrantyTerms.trim() || '-',
@@ -966,64 +1058,145 @@ export default function OrderWebsitePage() {
       <Navbar onOpenNotice={() => setNoticeOpen(true)} />
 
       <main className="max-w-5xl mx-auto w-full px-3 sm:px-6 py-4 sm:py-6 space-y-4 flex-1 pb-24">
-        {/* Compact Soft Pastel Header + Integrated Tab Switcher */}
-        <section className="rounded-3xl bg-gradient-to-r from-[#FFF1F5] via-white to-[#F2FDF7] dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 border-2 border-pink-200 dark:border-slate-700 shadow-[0_8px_24px_rgba(255,107,149,0.12)] p-4 sm:p-5 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
+        {/* Compact Minimalist Kidcore Header */}
+        <section className="rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200 dark:border-slate-700 shadow-[0_6px_20px_rgba(255,107,149,0.08)] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            {pageTab === 'choose' ? (
               <Link
                 href="/website"
-                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 hover:bg-pink-50 border border-pink-200 dark:border-slate-700 text-xs font-bold flex items-center gap-1.5 transition-all"
+                className="px-3 py-1.5 rounded-full bg-pink-50/80 dark:bg-slate-800 hover:bg-pink-100 border border-pink-200 dark:border-slate-700 text-xs font-bold flex items-center gap-1.5 transition-all"
               >
                 <ArrowLeft className="w-3.5 h-3.5 text-[#FF6B95]" />
                 <span>Kembali</span>
               </Link>
-              <span className="px-2.5 py-1 rounded-full bg-[#FEF08A]/80 text-[#0F172A] border border-amber-300 text-[10.5px] font-black">
-                🎀 100% Custom · Rp 90k–250k
-              </span>
-            </div>
-
-            {/* Integrated Mode Switcher */}
-            <div className="flex items-center gap-1 p-1 rounded-full bg-pink-50/80 dark:bg-slate-800 border border-pink-200 dark:border-slate-700">
+            ) : (
               <button
                 type="button"
-                onClick={() => setPageTab('form')}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-fun font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
-                  pageTab === 'form'
-                    ? 'bg-[#FF6B95] text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-[#FF6B95]'
-                }`}
+                onClick={() => setPageTab('choose')}
+                className="px-3 py-1.5 rounded-full bg-pink-50/80 dark:bg-slate-800 hover:bg-pink-100 border border-pink-200 dark:border-slate-700 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all"
               >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Isi Form</span>
+                <ArrowLeft className="w-3.5 h-3.5 text-[#FF6B95]" />
+                <span>Pilih Menu</span>
               </button>
-
-              <button
-                type="button"
-                onClick={() => setPageTab('track')}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-fun font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
-                  pageTab === 'track'
-                    ? 'bg-[#8FD9B6] text-[#0F172A] shadow-xs'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-[#5CA984]'
-                }`}
-              >
-                <Search className="w-3.5 h-3.5" />
-                <span>Track &amp; Result</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-white/70 font-black">
-                  {websiteOrders.length}
-                </span>
-              </button>
+            )}
+            <div>
+              <h1 className="font-fun font-bold text-base sm:text-lg text-[#0F172A] dark:text-white leading-tight">
+                Custom Website ✨
+              </h1>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                Minimalis, gemes, mulai Rp 90k
+              </p>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <h1 className="font-fun font-bold text-lg sm:text-xl text-[#0F172A] dark:text-white">
-              Order Custom Website &amp; Result Showcase ✨
-            </h1>
-            <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">
-              Order &amp; bayar paket dulu → isi format → pantau progres sampai live!
-            </p>
+          {/* Mode Switcher */}
+          <div className="flex items-center gap-1 p-1 rounded-full bg-pink-50/80 dark:bg-slate-800 border border-pink-200 dark:border-slate-700">
+            <button
+              type="button"
+              onClick={() => setPageTab('form')}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-fun font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+                pageTab === 'form'
+                  ? 'bg-[#FF6B95] text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-[#FF6B95]'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Isi Form</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setPageTab('track')}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-fun font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+                pageTab === 'track'
+                  ? 'bg-[#8FD9B6] text-[#0F172A] shadow-xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-[#5CA984]'
+              }`}
+            >
+              <Search className="w-3.5 h-3.5" />
+              <span>Track Order</span>
+              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-white/80 font-black">
+                {websiteOrders.length}
+              </span>
+            </button>
           </div>
         </section>
+
+        {/* STEP 0: PILIH MAU ISI FORM ATAU LIHAT TRACK */}
+        {pageTab === 'choose' && (
+          <section className="space-y-4 pt-1">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Card 1: Isi Form Order */}
+              <motion.div
+                whileHover={{ y: -3 }}
+                className="p-6 rounded-3xl bg-white/95 dark:bg-slate-900 border-2 border-pink-200 dark:border-slate-700 shadow-[0_8px_24px_rgba(255,107,149,0.1)] flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-2.5">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-50 dark:bg-pink-950/50 border border-pink-200 text-[11px] font-bold text-[#FF6B95]">
+                    <span>📝 Order Baru</span>
+                  </div>
+                  <h2 className="font-fun font-bold text-xl text-[#0F172A] dark:text-white">
+                    Isi Form Order Website
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Pilih jenis website yang kamu mau, isi data singkat, lalu kirim ke WhatsApp Admin.
+                  </p>
+
+                  {/* Quick jump pills per jenis web */}
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {WEB_TYPE_TABS.map((t) => (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => {
+                          setWebType(t.id);
+                          setPageTab('form');
+                        }}
+                        className="px-2.5 py-1 rounded-full bg-pink-50/70 hover:bg-pink-100 dark:bg-slate-800 border border-pink-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer transition-colors"
+                      >
+                        {t.emoji} {t.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setPageTab('form')}
+                  className="w-full py-3 rounded-2xl bg-[#FF6B95] hover:bg-[#f25582] text-white font-fun font-bold text-sm cursor-pointer shadow-[0_4px_14px_rgba(255,107,149,0.3)] transition-all"
+                >
+                  Mulai Isi Form →
+                </button>
+              </motion.div>
+
+              {/* Card 2: Track Order */}
+              <motion.div
+                whileHover={{ y: -3 }}
+                className="p-6 rounded-3xl bg-white/95 dark:bg-slate-900 border-2 border-emerald-200 dark:border-slate-700 shadow-[0_8px_24px_rgba(116,180,131,0.1)] flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-2.5">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 text-[11px] font-bold text-[#2D6A4F] dark:text-emerald-300">
+                    <span>🔍 {websiteOrders.length} Project Tercatat</span>
+                  </div>
+                  <h2 className="font-fun font-bold text-xl text-[#0F172A] dark:text-white">
+                    Lihat Track Order
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Cek status pengerjaan website kamu, lihat preview, dan cek website yang sudah live.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setPageTab('track')}
+                  className="w-full py-3 rounded-2xl bg-[#8FD9B6] hover:bg-[#7bc9a4] text-[#0F172A] font-fun font-bold text-sm cursor-pointer shadow-[0_4px_14px_rgba(143,217,182,0.3)] transition-all"
+                >
+                  Lihat Track Order →
+                </button>
+              </motion.div>
+            </div>
+          </section>
+        )}
 
         {lastSavedOrderId && pageTab === 'form' && (
           <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border-2 border-[#74B483] flex flex-wrap items-center justify-between gap-3">
@@ -1045,8 +1218,8 @@ export default function OrderWebsitePage() {
 
         {pageTab === 'form' && (
         <>
-        {/* Web Type Selector (Custom Pastel SVG Icons) */}
-        <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+        {/* Web Type Selector (5 types incl. Game Needs) */}
+        <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
           {WEB_TYPE_TABS.map((tab) => {
             const active = webType === tab.id;
             return (
@@ -1056,24 +1229,32 @@ export default function OrderWebsitePage() {
                 whileHover={{ y: -2, scale: 1.01 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => setWebType(tab.id)}
-                className={`group p-3.5 rounded-3xl border-2 text-left cursor-pointer transition-all flex items-start gap-3 ${
+                className={`group p-3 rounded-2xl border text-left cursor-pointer transition-all flex items-center gap-2.5 ${
                   active
-                    ? 'bg-gradient-to-br from-[#FF7AA2] via-[#FF6B95] to-[#FB7185] text-white border-[#FF5E8E] shadow-[0_8px_20px_rgba(255,107,149,0.28)]'
-                    : 'bg-white/95 dark:bg-slate-900 text-[#0F172A] dark:text-white border-pink-200 dark:border-slate-700 hover:border-[#FF85A9] hover:bg-pink-50/40 shadow-[0_4px_14px_rgba(15,23,42,0.05)]'
+                    ? 'bg-[#FF6B95] text-white border-[#FF6B95] shadow-[0_6px_16px_rgba(255,107,149,0.25)]'
+                    : 'bg-white/95 dark:bg-slate-900 text-[#0F172A] dark:text-white border-pink-200 dark:border-slate-700 hover:border-[#FF85A9] hover:bg-pink-50/40'
                 }`}
               >
                 <div
-                  className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 border transition-transform group-hover:scale-105 ${
+                  className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border transition-transform group-hover:scale-105 ${
                     active
                       ? 'bg-white/25 border-white/40'
-                      : 'bg-gradient-to-br from-pink-50 to-emerald-50 border-pink-200'
+                      : 'bg-pink-50/80 border-pink-200'
                   }`}
                 >
                   {tab.id === 'store' && (
-                    <svg viewBox="0 0 32 32" className="w-6 h-6" fill="none">
+                    <svg viewBox="0 0 32 32" className="w-5 h-5" fill="none">
                       <path d="M7 11h18l-1.5 14a2 2 0 0 1-2 1.8h-11a2 2 0 0 1-2-1.8L7 11Z" fill={active ? '#FFFDF9' : '#FF85A9'} stroke="#1E293B" strokeWidth="1.8" />
                       <path d="M12 11V8.5a4 4 0 0 1 8 0V11" stroke={active ? '#FFFDF9' : '#1E293B'} strokeWidth="1.8" strokeLinecap="round" />
                       <path d="M13.5 18c0-1.2 1-2 2.5-.8 1.5-1.2 2.5-.4 2.5.8 0 1.6-2.5 3-2.5 3s-2.5-1.4-2.5-3Z" fill={active ? '#FF6B95' : '#FFFDF9'} />
+                    </svg>
+                  )}
+                  {tab.id === 'game' && (
+                    <svg viewBox="0 0 32 32" className="w-5 h-5" fill="none">
+                      <rect x="4" y="10" width="24" height="14" rx="7" fill={active ? '#FFFDF9' : '#A7F3D0'} stroke="#1E293B" strokeWidth="1.8" />
+                      <path d="M11 14v6M8 17h6" stroke="#1E293B" strokeWidth="1.8" strokeLinecap="round" />
+                      <circle cx="21" cy="15.5" r="1.4" fill="#FF6B95" />
+                      <circle cx="23.5" cy="18.5" r="1.4" fill="#F59E0B" />
                     </svg>
                   )}
                   {tab.id === 'birthday' && (
@@ -1579,14 +1760,16 @@ export default function OrderWebsitePage() {
               </section>
             )}
 
-            {/* 1. IDENTITAS TOKO (STORE ONLY) */}
-            {webType === 'store' && (
-            <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFFDFE] to-pink-50/40 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-3.5">
+            {/* 1. IDENTITAS TOKO (STORE & GAME) */}
+            {(webType === 'store' || webType === 'game') && (
+            <section className="p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.08)] space-y-3.5">
               <div className="flex items-center gap-2.5 pb-2.5 border-b border-pink-100 dark:border-slate-800">
-                <span className="w-8 h-8 rounded-2xl bg-pink-100 dark:bg-pink-950/60 border border-pink-300 dark:border-pink-800 flex items-center justify-center shrink-0">
+                <span className="w-8 h-8 rounded-2xl bg-pink-100 dark:bg-pink-950/60 border border-pink-200 dark:border-pink-800 flex items-center justify-center shrink-0">
                   <Store className="w-4 h-4 text-[#FF6B95]" />
                 </span>
-                <h2 className="font-fun font-bold text-base">♡ identitas toko 🧁</h2>
+                <h2 className="font-fun font-bold text-base">
+                  {webType === 'game' ? '♡ identitas toko game 🎮' : '♡ identitas toko 🧁'}
+                </h2>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1599,7 +1782,7 @@ export default function OrderWebsitePage() {
                     required
                     value={storeName}
                     onChange={(e) => setStoreName(e.target.value)}
-                    placeholder="cth: Aiyselle Store"
+                    placeholder={webType === 'game' ? 'cth: Kedai Miwaa' : 'cth: Aiyselle Store'}
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
                   />
                 </div>
@@ -1625,7 +1808,11 @@ export default function OrderWebsitePage() {
                   type="text"
                   value={tagline}
                   onChange={(e) => setTagline(e.target.value)}
-                  placeholder="cth: Jajan Akun Gemes, Full Garansi Manis Mulai 1k Aja ♡"
+                  placeholder={
+                    webType === 'game'
+                      ? 'cth: Your Sweetest Top-Up Destination ✨'
+                      : 'cth: Jajan Akun Gemes, Full Garansi Manis Mulai 1k Aja ♡'
+                  }
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
                 />
               </div>
@@ -1897,32 +2084,87 @@ export default function OrderWebsitePage() {
               </div>
             </section>
 
-            {/* 4. PRODUK & PRICELIST (STORE ONLY) */}
-            {webType === 'store' && (
+            {/* 4. PRODUK & PRICELIST (STORE & GAME) */}
+            {(webType === 'store' || webType === 'game') && (
             <>
-            <section className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-3.5">
+            {webType === 'game' && (
+              <section className="p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 shadow-[0_6px_18px_rgba(116,180,131,0.1)] space-y-3.5">
+                <div className="flex items-center gap-2 pb-2 border-b border-emerald-100 dark:border-slate-800">
+                  <span className="text-base">🎮</span>
+                  <h2 className="font-fun font-bold text-base">♡ layanan game needs 🕹️</h2>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1.5">
+                    Pilih Game / Layanan yang Dijual
+                  </label>
+                  <div className="flex flex-wrap gap-1.5">
+                    {GAME_NEEDS_SERVICES.map((srv) => {
+                      const active = selectedGameServices.includes(srv);
+                      return (
+                        <button
+                          key={srv}
+                          type="button"
+                          onClick={() =>
+                            setSelectedGameServices((prev) =>
+                              prev.includes(srv) ? prev.filter((s) => s !== srv) : [...prev, srv]
+                            )
+                          }
+                          className={`px-3 py-1.5 rounded-full text-[11px] font-bold border cursor-pointer transition-all ${
+                            active
+                              ? 'bg-[#8FD9B6] text-[#0F172A] border-[#5CA984]'
+                              : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-emerald-200 dark:border-slate-700 hover:bg-emerald-50'
+                          }`}
+                        >
+                          {active ? '✓ ' : ''}{srv}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Data Input Pembeli di Checkout Game
+                  </label>
+                  <input
+                    type="text"
+                    value={gameTargetInputNote}
+                    onChange={(e) => setGameTargetInputNote(e.target.value)}
+                    placeholder="cth: ID + Server (MLBB), Username Roblox, UID Genshin"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#74B483]"
+                  />
+                </div>
+              </section>
+            )}
+
+            <section className="p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.08)] space-y-3.5">
               <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                 <ShoppingBag className="w-4 h-4 text-[#FF6B95]" />
-                <h2 className="font-fun font-bold text-base">♡ produk &amp; pricelist 🛍️</h2>
+                <h2 className="font-fun font-bold text-base">
+                  {webType === 'game' ? '♡ pricelist item & top up 🎮' : '♡ produk & pricelist 🛍️'}
+                </h2>
               </div>
 
-              <div>
-                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                  Kategori Produk
-                </label>
-                <input
-                  type="text"
-                  value={categories}
-                  onChange={(e) => setCategories(e.target.value)}
-                  placeholder="cth: Streaming, Musik, AI, Editing, Discord"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
-                />
-              </div>
+              {webType === 'store' && (
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                    Kategori Produk
+                  </label>
+                  <input
+                    type="text"
+                    value={categories}
+                    onChange={(e) => setCategories(e.target.value)}
+                    placeholder="cth: Streaming, Musik, AI, Editing, Discord"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                  />
+                </div>
+              )}
 
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2">
                   <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300">
-                    List Produk (nama app | jenis &amp; durasi | harga jual | modal *opsional)
+                    List Produk (nama | nominal / durasi | harga | modal *opsional)
                   </label>
                   <div className="flex flex-wrap items-center gap-1.5">
                     <motion.button
@@ -1930,7 +2172,9 @@ export default function OrderWebsitePage() {
                       type="button"
                       onClick={() =>
                         setProductList(
-                          'Netflix | 1P1U 1 Bulan | 25.000 | 20.000\nCanva | Pro 1 Bulan | 3.000 | 1.500\nSpotify | Famplan 1 Bulan | 15.000 | 10.000'
+                          webType === 'game'
+                            ? 'Robux | 100 R$ Via Send | 15.000\nMLBB | 86 Diamonds | 22.000\nValorant | 475 VP | 52.000'
+                            : 'Netflix | 1P1U 1 Bulan | 25.000 | 20.000\nCanva | Pro 1 Bulan | 3.000 | 1.500\nSpotify | Famplan 1 Bulan | 15.000 | 10.000'
                         )
                       }
                       className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 border border-slate-300 dark:border-slate-700 text-[10px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
@@ -2246,17 +2490,26 @@ export default function OrderWebsitePage() {
               </div>
 
               <div className="flex flex-wrap gap-1.5">
-                {STORE_FEATURES.map((feat) => {
-                  const active = selectedStoreFeatures.includes(feat);
+                {(webType === 'game' ? GAME_STORE_FEATURES : STORE_FEATURES).map((feat) => {
+                  const active =
+                    webType === 'game'
+                      ? selectedGameFeatures.includes(feat)
+                      : selectedStoreFeatures.includes(feat);
                   return (
                     <motion.button
                       key={feat}
                       type="button"
                       whileTap={{ scale: 0.95 }}
-                      onClick={() => toggleStoreFeature(feat)}
+                      onClick={() =>
+                        webType === 'game'
+                          ? setSelectedGameFeatures((prev) =>
+                              prev.includes(feat) ? prev.filter((f) => f !== feat) : [...prev, feat]
+                            )
+                          : toggleStoreFeature(feat)
+                      }
                       className={`px-3 py-1.5 rounded-full text-[11px] font-bold border cursor-pointer transition-all ${
                         active
-                          ? 'bg-[#FF6B95] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
+                          ? 'bg-[#FF6B95] text-white border-[#FF6B95] shadow-xs'
                           : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-pink-200 dark:border-slate-700 hover:bg-pink-50'
                       }`}
                     >
