@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   DEFAULT_MUSIC_TRACKS,
   fetchMusicPlaylistFromSupabase,
@@ -9,7 +9,7 @@ import {
   saveLocalMusicPlaylist,
 } from '@/lib/music-store';
 import { useAppStore } from '@/lib/store';
-import { ChevronUp, Music, Pause, Play, SkipForward, X } from 'lucide-react';
+import { ChevronUp, ExternalLink, Music, Pause, Play, SkipForward, X } from 'lucide-react';
 
 export default function MusicPlayerWidget() {
   const { viewMode } = useAppStore();
@@ -17,6 +17,7 @@ export default function MusicPlayerWidget() {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playlistOpen, setPlaylistOpen] = useState(false);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
     setTracks(getLocalMusicPlaylist());
@@ -29,6 +30,7 @@ export default function MusicPlayerWidget() {
 
     const onUpdate = () => {
       setTracks(getLocalMusicPlaylist());
+      setCurrentIdx(0);
     };
     window.addEventListener('aiyselle-music-updated', onUpdate);
     return () => window.removeEventListener('aiyselle-music-updated', onUpdate);
@@ -39,6 +41,28 @@ export default function MusicPlayerWidget() {
   const safeIdx = currentIdx % tracks.length;
   const current = tracks[safeIdx] || tracks[0];
 
+  const sendYtCommand = (func: 'playVideo' | 'pauseVideo') => {
+    try {
+      iframeRef.current?.contentWindow?.postMessage(
+        JSON.stringify({ event: 'command', func, args: [] }),
+        '*'
+      );
+    } catch {
+      // ignore cross-origin postMessage errors
+    }
+  };
+
+  const handleTogglePlay = () => {
+    if (isPlaying) {
+      sendYtCommand('pauseVideo');
+      setIsPlaying(false);
+    } else {
+      setIsPlaying(true);
+      setPlaylistOpen(true);
+      setTimeout(() => sendYtCommand('playVideo'), 250);
+    }
+  };
+
   const handleNext = () => {
     setCurrentIdx((prev) => (prev + 1) % tracks.length);
     setIsPlaying(true);
@@ -46,28 +70,28 @@ export default function MusicPlayerWidget() {
 
   return (
     <div className="fixed bottom-20 left-3 sm:bottom-6 sm:left-6 z-30 flex flex-col items-start gap-2">
-      {/* Hidden YouTube Audio Player when Playing */}
-      {isPlaying && current?.videoId && (
-        <div className="w-1 h-1 opacity-0 pointer-events-none overflow-hidden fixed -bottom-10 -left-10">
-          <iframe
-            key={current.videoId}
-            width="120"
-            height="120"
-            src={`https://www.youtube.com/embed/${current.videoId}?autoplay=1&loop=1&playlist=${current.videoId}`}
-            title={current.title}
-            allow="autoplay; encrypted-media"
-          />
-        </div>
-      )}
-
-      {/* Mini Playlist Popover */}
-      {playlistOpen && (
-        <div className="w-64 sm:w-72 p-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-2 border-[#1E293B] shadow-[4px_4px_0px_#FF6B95] space-y-2 animate-in fade-in slide-in-from-bottom-2 duration-150">
-          <div className="flex items-center justify-between pb-1.5 border-b border-pink-100 dark:border-slate-700">
-            <span className="font-fun font-bold text-xs text-[#0F172A] dark:text-white flex items-center gap-1.5">
-              <Music className="w-3.5 h-3.5 text-[#FF6B95]" />
-              <span>Aiyselle BGM ({tracks.length})</span>
-            </span>
+      {/* Mini Playlist + YouTube Player Popover */}
+      <div
+        className={`w-72 sm:w-80 p-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-2 border-[#1E293B] shadow-[4px_4px_0px_#FF6B95] space-y-2.5 transition-all ${
+          playlistOpen ? 'block animate-in fade-in slide-in-from-bottom-2 duration-150' : 'sr-only'
+        }`}
+      >
+        <div className="flex items-center justify-between pb-1.5 border-b border-pink-100 dark:border-slate-700">
+          <span className="font-fun font-bold text-xs text-[#0F172A] dark:text-white flex items-center gap-1.5">
+            <Music className="w-3.5 h-3.5 text-[#FF6B95]" />
+            <span>Aiyselle BGM ({tracks.length})</span>
+          </span>
+          <div className="flex items-center gap-2">
+            <a
+              href={current.youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[10px] font-bold text-[#5CA984] hover:underline inline-flex items-center gap-0.5"
+              title="Buka di YouTube"
+            >
+              <span>YT</span>
+              <ExternalLink className="w-2.5 h-2.5" />
+            </a>
             <button
               type="button"
               onClick={() => setPlaylistOpen(false)}
@@ -77,43 +101,59 @@ export default function MusicPlayerWidget() {
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
-
-          <div className="max-h-48 overflow-y-auto space-y-1">
-            {tracks.map((t, idx) => {
-              const active = idx === safeIdx;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => {
-                    setCurrentIdx(idx);
-                    setIsPlaying(true);
-                  }}
-                  className={`w-full text-left px-2.5 py-2 rounded-xl text-[11px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-pink-50 dark:bg-pink-950/40 text-[#FF6B95] font-black border border-pink-300'
-                      : 'hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold'
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <div className="truncate">{t.title}</div>
-                    <div className="text-[9.5px] text-slate-400 truncate">{t.artist}</div>
-                  </div>
-                  {active && isPlaying && (
-                    <span className="text-[10px] shrink-0 animate-pulse">♪</span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
         </div>
-      )}
+
+        {/* Embedded YouTube Mini Player (playsinline=1 agar jalan di HP & iOS) */}
+        {isPlaying && current?.videoId && (
+          <div className="w-full h-36 rounded-xl overflow-hidden border border-[#1E293B] bg-black">
+            <iframe
+              ref={iframeRef}
+              key={current.videoId}
+              width="100%"
+              height="100%"
+              src={`https://www.youtube.com/embed/${current.videoId}?autoplay=1&playsinline=1&enablejsapi=1&rel=0&loop=1&playlist=${current.videoId}`}
+              title={current.title}
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        )}
+
+        <div className="max-h-40 overflow-y-auto space-y-1">
+          {tracks.map((t, idx) => {
+            const active = idx === safeIdx;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  setCurrentIdx(idx);
+                  setIsPlaying(true);
+                }}
+                className={`w-full text-left px-2.5 py-2 rounded-xl text-[11px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-pink-50 dark:bg-pink-950/40 text-[#FF6B95] font-black border border-pink-300'
+                    : 'hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold'
+                }`}
+              >
+                <div className="min-w-0">
+                  <div className="truncate">{t.title}</div>
+                  <div className="text-[9.5px] text-slate-400 truncate">{t.artist}</div>
+                </div>
+                {active && isPlaying && (
+                  <span className="text-[10px] shrink-0 animate-pulse">♪</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       {/* Floating Compact Pill */}
       <div className="flex items-center gap-1.5 p-1.5 pr-2.5 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-2 border-[#1E293B] shadow-[3px_3px_0px_#FF6B95]">
         <button
           type="button"
-          onClick={() => setIsPlaying((p) => !p)}
+          onClick={handleTogglePlay}
           title={isPlaying ? 'Jeda Musik' : 'Putar Musik'}
           className="w-8 h-8 rounded-full bg-[#FF6B95] hover:bg-[#ff5583] text-white border border-[#1E293B] flex items-center justify-center cursor-pointer shrink-0 transition-transform active:scale-95"
           aria-label={isPlaying ? 'Pause Musik' : 'Play Musik'}
@@ -130,7 +170,7 @@ export default function MusicPlayerWidget() {
           <span className="block text-[10.5px] font-black text-[#0F172A] dark:text-white truncate">
             {current.title}
           </span>
-          <span className="block text-[9px] font-bold text-[#74B483] truncate">
+          <span className="block text-[9px] font-bold text-[#5CA984] truncate">
             {isPlaying ? '♪ Playing' : 'BGM Tap Play'}
           </span>
         </button>
