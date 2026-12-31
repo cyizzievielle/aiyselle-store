@@ -393,12 +393,12 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
     targetUrl: '-',
     domainAddon: '-',
     testiLink: '-',
-    status: 'building',
-    progressNote: 'Sedang proses pengerjaan web Rekap / Order Go 🛠️✨',
+    status: 'live',
+    progressNote: 'Sudah selesai! Web Rekap & Order Go 🍒✨',
     createdAt: '2026-12-30T23:48:00.000Z',
     rawForm: `• nama web    : Moncherry — Rekap & Order Go
 • jenis       : Web Rekap / Order Go
-• status      : Sedang proses pengerjaan 🛠️`,
+• status      : Selesai! ✨`,
   },
   {
     id: 'WEB-011',

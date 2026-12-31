@@ -12,6 +12,7 @@ const LOCAL_PREVIEW_IDS = new Set([
   'web-005',
   'web-006',
   'web-008',
+  'web-010',
   'web-011',
 ]);
 
