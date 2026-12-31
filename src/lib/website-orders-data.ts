@@ -421,14 +421,15 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
     warrantyTerms: 'Full Garansi',
     paymentMethods: 'QRIS, E-Wallet',
     adminPassword: '-',
-    targetUrl: '-',
+    targetUrl: 'https://aiyselle-cake.vercel.app',
     domainAddon: '-',
     testiLink: '-',
     status: 'live',
-    progressNote: 'Result Tema Patisserie Cake 🎂✨',
+    progressNote: 'Sudah live di aiyselle-cake.vercel.app 🎂✨',
     createdAt: '2026-12-31T08:00:00.000Z',
     rawForm: `• nama toko   : Patisserie Cake Webstore
 • tema        : Kafe Patisserie + Kue 3D Interaktif 🎂
+• link        : https://aiyselle-cake.vercel.app
 • status      : Live Result ✨`,
   },
 ];
