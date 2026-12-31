@@ -2247,21 +2247,21 @@ export default function OrderWebsitePage() {
                       type="text"
                       value={draftAppName}
                       onChange={(e) => setDraftAppName(e.target.value)}
-                      placeholder="Nama App (cth: Netflix)"
+                      placeholder={webType === 'game' ? 'Nama Game (cth: Robux)' : 'Nama App (cth: Netflix)'}
                       className="px-2.5 py-1.5 rounded-xl border border-pink-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-[11px] font-semibold outline-none focus:border-[#FF6B95]"
                     />
                     <input
                       type="text"
                       value={draftTypeDuration}
                       onChange={(e) => setDraftTypeDuration(e.target.value)}
-                      placeholder="Jenis & Durasi"
+                      placeholder={webType === 'game' ? 'Nominal / Paket' : 'Jenis & Durasi'}
                       className="px-2.5 py-1.5 rounded-xl border border-pink-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-[11px] font-semibold outline-none focus:border-[#FF6B95]"
                     />
                     <input
                       type="text"
                       value={draftPrice}
                       onChange={(e) => setDraftPrice(e.target.value)}
-                      placeholder="Harga Jual (25.000)"
+                      placeholder={webType === 'game' ? 'Harga Jual (15.000)' : 'Harga Jual (25.000)'}
                       className="px-2.5 py-1.5 rounded-xl border border-pink-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-[11px] font-semibold outline-none focus:border-[#FF6B95]"
                     />
                     <div className="flex items-center gap-1">
@@ -2321,11 +2321,21 @@ export default function OrderWebsitePage() {
                   rows={4}
                   value={productList}
                   onChange={(e) => setProductList(e.target.value)}
-                  placeholder={"Netflix | 1P1U 1 Bulan | 25.000 | 20.000\nCanva | Pro 1 Bulan | 3.000\n(atau tulis: kirim terpisah / tempel link pricelist kamu di sini)"}
+                  placeholder={
+                    webType === 'game'
+                      ? "Robux | 100 R$ Via Send | 15.000\nMLBB | 86 Diamonds | 22.000\nValorant | 475 VP | 52.000\n(atau tulis: kirim terpisah / tempel link pricelist kamu di sini)"
+                      : "Netflix | 1P1U 1 Bulan | 25.000 | 20.000\nCanva | Pro 1 Bulan | 3.000\n(atau tulis: kirim terpisah / tempel link pricelist kamu di sini)"
+                  }
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono font-medium outline-none focus:border-[#FF6B95]"
                 />
                 <p className="text-[10.5px] text-slate-500 mt-1">
-                  Format: <span className="font-mono font-semibold">nama app | jenis &amp; durasi | harga jual | modal</span> — paste banyak baris sekaligus akan otomatis jadi tabel rapi di invoice!
+                  Format:{' '}
+                  <span className="font-mono font-semibold">
+                    {webType === 'game'
+                      ? 'nama game | nominal / paket | harga jual | modal'
+                      : 'nama app | jenis & durasi | harga jual | modal'}
+                  </span>{' '}
+                  — paste banyak baris sekaligus akan otomatis jadi tabel rapi di invoice!
                 </p>
 
                 {/* Live Parsed Table Preview for Bulk Pricelist */}
@@ -2338,8 +2348,8 @@ export default function OrderWebsitePage() {
                       <table className="w-full text-left text-[11px]">
                         <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 font-bold">
                           <tr>
-                            <th className="py-1.5 px-2.5">App</th>
-                            <th className="py-1.5 px-2.5">Jenis &amp; Durasi</th>
+                            <th className="py-1.5 px-2.5">{webType === 'game' ? 'Game / Item' : 'App'}</th>
+                            <th className="py-1.5 px-2.5">{webType === 'game' ? 'Nominal / Paket' : 'Jenis & Durasi'}</th>
                             <th className="py-1.5 px-2.5">Harga</th>
                             <th className="py-1.5 px-2.5">Modal</th>
                           </tr>
