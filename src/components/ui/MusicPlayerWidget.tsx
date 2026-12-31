@@ -44,7 +44,7 @@ export default function MusicPlayerWidget() {
     };
   }, []);
 
-  if (viewMode === 'admin' || tracks.length === 0) return null;
+  if (tracks.length === 0) return null;
 
   const safeIdx = currentIdx % tracks.length;
   const current = tracks[safeIdx] || tracks[0];
@@ -76,7 +76,7 @@ export default function MusicPlayerWidget() {
   };
 
   return (
-    <div className="fixed bottom-20 left-3 sm:bottom-6 sm:left-6 z-30 flex flex-col items-start gap-2">
+    <div className={`fixed bottom-20 left-3 sm:bottom-6 sm:left-6 z-30 flex flex-col items-start gap-2 ${viewMode === 'admin' ? 'pointer-events-none opacity-0' : ''}`}>
       {/* Audio-only hidden YouTube Player (tidak tampil kotak video) */}
       {isPlaying && current?.videoId && (
         <div className="w-px h-px opacity-0 pointer-events-none overflow-hidden">

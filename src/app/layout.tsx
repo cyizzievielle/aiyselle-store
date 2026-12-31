@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import MusicPlayerWidget from '@/components/ui/MusicPlayerWidget';
 
 export const metadata: Metadata = {
   title: 'Aiyselle Store — Toko Akun Digital Premium & Website Custom',
@@ -33,7 +34,10 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <MusicPlayerWidget />
+      </body>
     </html>
   );
 }
