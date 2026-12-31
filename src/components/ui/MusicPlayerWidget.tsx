@@ -19,20 +19,23 @@ export default function MusicPlayerWidget() {
   const [playlistOpen, setPlaylistOpen] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  const [userInitiatedAutoplay, setUserInitiatedAutoplay] = useState(false);
+  const [origin, setOrigin] = useState('');
 
   const sendYtCommand = (func: 'playVideo' | 'pauseVideo') => {
     try {
-      iframeRef.current?.contentWindow?.postMessage(
-        JSON.stringify({ event: 'command', func, args: [] }),
-        '*'
-      );
+      const win = iframeRef.current?.contentWindow;
+      if (!win) return;
+      win.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*');
+      win.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*');
     } catch {
       // ignore cross-origin postMessage errors
     }
   };
 
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      setOrigin(window.location.origin);
+    }
     setTracks(getLocalMusicPlaylist());
     fetchMusicPlaylistFromSupabase().then((remote) => {
       if (remote && remote.length > 0) {
@@ -46,11 +49,10 @@ export default function MusicPlayerWidget() {
       setCurrentIdx(0);
     };
     const onAutoStart = () => {
-      setUserInitiatedAutoplay(true);
       setIsPlaying(true);
       sendYtCommand('playVideo');
-      setTimeout(() => sendYtCommand('playVideo'), 150);
-      setTimeout(() => sendYtCommand('playVideo'), 600);
+      setTimeout(() => sendYtCommand('playVideo'), 250);
+      setTimeout(() => sendYtCommand('playVideo'), 800);
     };
     window.addEventListener('aiyselle-music-updated', onUpdate);
     window.addEventListener('aiyselle-start-music', onAutoStart);
@@ -70,34 +72,36 @@ export default function MusicPlayerWidget() {
       sendYtCommand('pauseVideo');
       setIsPlaying(false);
     } else {
-      setUserInitiatedAutoplay(true);
       setIsPlaying(true);
       sendYtCommand('playVideo');
-      setTimeout(() => sendYtCommand('playVideo'), 150);
+      setTimeout(() => sendYtCommand('playVideo'), 200);
     }
   };
 
   const handleNext = () => {
-    setUserInitiatedAutoplay(true);
     setCurrentIdx((prev) => (prev + 1) % tracks.length);
     setIsPlaying(true);
+    setTimeout(() => sendYtCommand('playVideo'), 350);
   };
 
   return (
     <div className={`fixed bottom-20 left-3 sm:bottom-6 sm:left-6 z-30 flex flex-col items-start gap-2 ${viewMode === 'admin' ? 'pointer-events-none opacity-0' : ''}`}>
-      {/* Preloaded audio-only YouTube Player (langsung siap play tanpa delay) */}
+      {/* Preloaded audio-only YouTube Player (200x200 + origin agar diizinkan YouTube API) */}
       {current?.videoId && (
-        <div className="w-px h-px opacity-0 pointer-events-none overflow-hidden">
+        <div className="fixed bottom-0 left-0 w-[200px] h-[200px] opacity-[0.001] pointer-events-none -z-50 overflow-hidden">
           <iframe
             ref={iframeRef}
             key={current.videoId}
-            width="10"
-            height="10"
-            src={`https://www.youtube.com/embed/${current.videoId}?autoplay=${userInitiatedAutoplay ? 1 : 0}&playsinline=1&enablejsapi=1&rel=0&loop=1&playlist=${current.videoId}`}
+            width="200"
+            height="200"
+            src={`https://www.youtube.com/embed/${current.videoId}?autoplay=0&playsinline=1&enablejsapi=1&rel=0&loop=1&playlist=${current.videoId}${origin ? `&origin=${encodeURIComponent(origin)}` : ''}`}
             title={current.title}
             allow="autoplay; encrypted-media"
             onLoad={() => {
-              if (isPlaying) sendYtCommand('playVideo');
+              if (isPlaying) {
+                sendYtCommand('playVideo');
+                setTimeout(() => sendYtCommand('playVideo'), 300);
+              }
             }}
           />
         </div>
