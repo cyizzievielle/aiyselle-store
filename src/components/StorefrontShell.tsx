@@ -150,6 +150,15 @@ export default function StorefrontShell({ initialProductSlug, initialCategory }:
     }
   };
 
+  if (viewMode === 'admin' && isAdminAuthenticated) {
+    return (
+      <div className="min-h-screen bg-[#F1F5F9] dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+        <AdminView />
+        <AdminPasswordModal />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col justify-between selection:bg-rose-300 selection:text-rose-900">
       <CursorEffects />
