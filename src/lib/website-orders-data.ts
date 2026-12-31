@@ -400,6 +400,37 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
 • jenis       : Web Rekap / Order Go
 • status      : Sedang proses pengerjaan 🛠️`,
   },
+  {
+    id: 'WEB-011',
+    webType: 'store',
+    storeName: 'Patisserie Cake Webstore',
+    tagline: 'Toko Aplikasi Premium Bergaya Kafe Patisserie (3D Cake)',
+    onlineHours: '08.00 – 23.00 WIB',
+    logoNote: 'Patisserie Cake Theme',
+    bannerNote: '3D Interactive Cake',
+    colors: '#FF85A9, #FEF08A, #FFFDF9',
+    style: 'Patisserie Cake Pastel',
+    specialRequest: 'Ornamen tenda atas + kue 3D interaktif',
+    whatsapp: '085175312601',
+    telegram: '-',
+    twitter: '@aiyselle',
+    instagram: '-',
+    categories: 'Streaming, Musik, Desain, Produktivitas',
+    productList: '-',
+    promoCode: '-',
+    warrantyTerms: 'Full Garansi',
+    paymentMethods: 'QRIS, E-Wallet',
+    adminPassword: '-',
+    targetUrl: '-',
+    domainAddon: '-',
+    testiLink: '-',
+    status: 'live',
+    progressNote: 'Result Tema Patisserie Cake 🎂✨',
+    createdAt: '2026-12-31T08:00:00.000Z',
+    rawForm: `• nama toko   : Patisserie Cake Webstore
+• tema        : Kafe Patisserie + Kue 3D Interaktif 🎂
+• status      : Live Result ✨`,
+  },
 ];
 
 const STORAGE_KEY = 'aiyselle_website_orders';

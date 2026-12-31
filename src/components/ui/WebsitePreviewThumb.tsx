@@ -12,13 +12,15 @@ const LOCAL_PREVIEW_IDS = new Set([
   'web-005',
   'web-006',
   'web-008',
+  'web-011',
 ]);
 
 export default function WebsitePreviewThumb({ order }: { order: WebsiteOrder }) {
   const [imgError, setImgError] = useState(false);
-  const hasLiveUrl = order.status === 'live' && order.targetUrl.startsWith('http');
   const lowerId = order.id.toLowerCase();
-  const thumbUrl = LOCAL_PREVIEW_IDS.has(lowerId)
+  const isLocalPreview = order.status === 'live' && LOCAL_PREVIEW_IDS.has(lowerId);
+  const hasLiveUrl = (order.status === 'live' && order.targetUrl.startsWith('http')) || isLocalPreview;
+  const thumbUrl = isLocalPreview
     ? `/images/previews/${lowerId}.png`
     : hasLiveUrl
     ? `https://s0.wp.com/mshots/v1/${encodeURIComponent(order.targetUrl)}?w=640`
