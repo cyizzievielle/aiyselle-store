@@ -261,10 +261,10 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             </div>
           </div>
 
-          {/* Right: Compact Visual Banner (Desktop/Tablet) */}
-          <div className="hidden sm:block lg:col-span-5">
+          {/* Right: Compact Visual Banner (Mobile & Desktop) */}
+          <div className="lg:col-span-5">
             <Tilt3D maxTilt={4} className="rounded-2xl">
-              <div className="relative overflow-hidden rounded-2xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#FF6B95] bg-[#FFF5F8] max-h-48">
+              <div className="relative overflow-hidden rounded-2xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#FF6B95] bg-[#FFF5F8] max-h-36 sm:max-h-48">
                 <img
                   src="/images/aiyselle-banner.jpg"
                   alt="Aiyselle Store — @fairyiellea"
