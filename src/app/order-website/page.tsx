@@ -153,6 +153,10 @@ const CUSTOM_WEB_FEATURE_OPTIONS = [
 
 const STORE_FEATURES = [
   '🔐 Akses Admin Panel',
+  '🎵 Musik BGM / YouTube Player',
+  '✨ Loading Splash & Popup S&K',
+  '🎪 Ornamen Tenda Pastel / Custom Theme',
+  '🎂 Efek 3D & Animasi Interaktif',
   '🛡️ Klaim Garansi & Refund',
   '💎 Loyalty Card / Poin Member',
   '📊 Rekap Order & Keuangan',
@@ -160,6 +164,7 @@ const STORE_FEATURES = [
   '🎟️ Voucher & Kode Promo',
   '🔔 Reminder Perpanjangan',
   '🧾 Invoice & Upload Bukti Bayar',
+  '🔒 Link Invoice Privat (Buyer & Admin)',
   '📜 Riwayat Order Pelanggan',
   '🏆 Leaderboard Top Buyers',
   '💘 Kuis Rekomendasi Paket',
@@ -167,7 +172,9 @@ const STORE_FEATURES = [
   '🔍 Track Order Website',
   '🌙 Dark / Light Mode Toggle',
   '📱 Notifikasi WhatsApp Otomatis',
-  '🤖 X / Twitter Lead Tracker',
+  '💬 Floating Chat WhatsApp CS',
+  '📦 Database Cloud (Supabase Live)',
+  '📄 Export Rekap Excel / PDF',
 ] as const;
 
 interface CustomLinkRowItem {
