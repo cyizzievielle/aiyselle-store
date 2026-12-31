@@ -17,6 +17,7 @@ import AdminPasswordModal from '@/components/admin/AdminPasswordModal';
 import { CursorEffects } from '@/components/ui/MotionEffects';
 import MobileBottomNav from '@/components/ui/MobileBottomNav';
 import MusicPlayerWidget from '@/components/ui/MusicPlayerWidget';
+import WelcomeSplashGate from '@/components/ui/WelcomeSplashGate';
 import { ArrowUp } from 'lucide-react';
 
 interface StorefrontShellProps {
@@ -189,6 +190,7 @@ export default function StorefrontShell({ initialProductSlug, initialCategory }:
       <CartModal />
       <InvoiceModal />
       <MusicPlayerWidget />
+      <WelcomeSplashGate />
       <MobileBottomNav />
       <InfoNoticeModal
         isOpen={globalNoticeOpen}

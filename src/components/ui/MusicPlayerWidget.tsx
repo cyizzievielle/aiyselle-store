@@ -32,8 +32,16 @@ export default function MusicPlayerWidget() {
       setTracks(getLocalMusicPlaylist());
       setCurrentIdx(0);
     };
+    const onAutoStart = () => {
+      setIsPlaying(true);
+      setTimeout(() => sendYtCommand('playVideo'), 300);
+    };
     window.addEventListener('aiyselle-music-updated', onUpdate);
-    return () => window.removeEventListener('aiyselle-music-updated', onUpdate);
+    window.addEventListener('aiyselle-start-music', onAutoStart);
+    return () => {
+      window.removeEventListener('aiyselle-music-updated', onUpdate);
+      window.removeEventListener('aiyselle-start-music', onAutoStart);
+    };
   }, []);
 
   if (viewMode === 'admin' || tracks.length === 0) return null;
@@ -58,7 +66,6 @@ export default function MusicPlayerWidget() {
       setIsPlaying(false);
     } else {
       setIsPlaying(true);
-      setPlaylistOpen(true);
       setTimeout(() => sendYtCommand('playVideo'), 250);
     }
   };
@@ -70,12 +77,24 @@ export default function MusicPlayerWidget() {
 
   return (
     <div className="fixed bottom-20 left-3 sm:bottom-6 sm:left-6 z-30 flex flex-col items-start gap-2">
-      {/* Mini Playlist + YouTube Player Popover */}
-      <div
-        className={`w-72 sm:w-80 p-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-2 border-[#1E293B] shadow-[4px_4px_0px_#FF6B95] space-y-2.5 transition-all ${
-          playlistOpen ? 'block animate-in fade-in slide-in-from-bottom-2 duration-150' : 'sr-only'
-        }`}
-      >
+      {/* Audio-only hidden YouTube Player (tidak tampil kotak video) */}
+      {isPlaying && current?.videoId && (
+        <div className="w-px h-px opacity-0 pointer-events-none overflow-hidden">
+          <iframe
+            ref={iframeRef}
+            key={current.videoId}
+            width="10"
+            height="10"
+            src={`https://www.youtube.com/embed/${current.videoId}?autoplay=1&playsinline=1&enablejsapi=1&rel=0&loop=1&playlist=${current.videoId}`}
+            title={current.title}
+            allow="autoplay; encrypted-media"
+          />
+        </div>
+      )}
+
+      {/* Mini Playlist Popover (Daftar Lagu Saja, Tanpa Video) */}
+      {playlistOpen && (
+      <div className="w-64 sm:w-72 p-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-2 border-[#1E293B] shadow-[4px_4px_0px_#FF6B95] space-y-2 animate-in fade-in slide-in-from-bottom-2 duration-150">
         <div className="flex items-center justify-between pb-1.5 border-b border-pink-100 dark:border-slate-700">
           <span className="font-fun font-bold text-xs text-[#0F172A] dark:text-white flex items-center gap-1.5">
             <Music className="w-3.5 h-3.5 text-[#FF6B95]" />
@@ -102,22 +121,6 @@ export default function MusicPlayerWidget() {
             </button>
           </div>
         </div>
-
-        {/* Embedded YouTube Mini Player (playsinline=1 agar jalan di HP & iOS) */}
-        {isPlaying && current?.videoId && (
-          <div className="w-full h-36 rounded-xl overflow-hidden border border-[#1E293B] bg-black">
-            <iframe
-              ref={iframeRef}
-              key={current.videoId}
-              width="100%"
-              height="100%"
-              src={`https://www.youtube.com/embed/${current.videoId}?autoplay=1&playsinline=1&enablejsapi=1&rel=0&loop=1&playlist=${current.videoId}`}
-              title={current.title}
-              allow="autoplay; encrypted-media; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-        )}
 
         <div className="max-h-40 overflow-y-auto space-y-1">
           {tracks.map((t, idx) => {
@@ -148,6 +151,7 @@ export default function MusicPlayerWidget() {
           })}
         </div>
       </div>
+      )}
 
       {/* Floating Compact Pill */}
       <div className="flex items-center gap-1.5 p-1.5 pr-2.5 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-2 border-[#1E293B] shadow-[3px_3px_0px_#FF6B95]">
