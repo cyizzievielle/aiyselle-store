@@ -958,75 +958,64 @@ export default function OrderWebsitePage() {
     >
       <Navbar onOpenNotice={() => setNoticeOpen(true)} />
 
-      <main className="max-w-5xl mx-auto w-full px-3 sm:px-6 py-5 sm:py-8 space-y-6 flex-1 pb-24">
-        {/* Top Navigation */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href="/website"
-            className="px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-900 hover:bg-[#FEF08A] border-2 border-[#1E293B] dark:border-slate-700 shadow-[3px_3px_0px_#1E293B] text-xs font-bold flex items-center gap-2 transition-all hover:-translate-y-0.5"
-          >
-            <ArrowLeft className="w-4 h-4 text-[#FF6B95]" />
-            <span>Kembali</span>
-          </Link>
-
-          <span className="px-3.5 py-1 rounded-full bg-[#FEF08A] text-[#0F172A] border-2 border-[#1E293B] shadow-[2px_2px_0px_#FF6B95] text-[11px] font-black">
-            🧸 Custom Web Order
-          </span>
-        </div>
-
-        {/* Hero Banner (Compact Kidcore) */}
-        <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#FCE7F3] via-[#FEF9C3]/65 to-[#E0F2FE] dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 border-2 border-[#1E293B] dark:border-slate-700 shadow-[5px_5px_0px_#1E293B] p-5 sm:p-6">
-          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-1.5">
-              <h1 className="font-fun font-bold text-xl sm:text-2xl text-[#0F172A] dark:text-white">
-                Order Custom Website 🎀✨
-              </h1>
-              <p className="text-xs text-slate-700 dark:text-slate-300 font-semibold">
-                Pilih jenis web, isi datanya, langsung kirim ke WA admin!
-              </p>
+      <main className="max-w-5xl mx-auto w-full px-3 sm:px-6 py-4 sm:py-6 space-y-4 flex-1 pb-24">
+        {/* Compact Soft Pastel Header + Integrated Tab Switcher */}
+        <section className="rounded-3xl bg-gradient-to-r from-[#FFF1F5] via-white to-[#F2FDF7] dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 border-2 border-pink-200 dark:border-slate-700 shadow-[0_8px_24px_rgba(255,107,149,0.12)] p-4 sm:p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <Link
+                href="/website"
+                className="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 hover:bg-pink-50 border border-pink-200 dark:border-slate-700 text-xs font-bold flex items-center gap-1.5 transition-all"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 text-[#FF6B95]" />
+                <span>Kembali</span>
+              </Link>
+              <span className="px-2.5 py-1 rounded-full bg-[#FEF08A]/80 text-[#0F172A] border border-amber-300 text-[10.5px] font-black">
+                🎀 100% Custom · Rp 90k–250k
+              </span>
             </div>
 
-            <div className="flex flex-wrap gap-1.5 shrink-0 text-[10.5px] font-black text-[#0F172A]">
-              <span className="px-2.5 py-1 rounded-full bg-[#FEF08A] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
-                🧁 100% Custom
-              </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#BAE6FD] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B]">
-                ⚡ Format Otomatis
-              </span>
+            {/* Integrated Mode Switcher */}
+            <div className="flex items-center gap-1 p-1 rounded-full bg-pink-50/80 dark:bg-slate-800 border border-pink-200 dark:border-slate-700">
+              <button
+                type="button"
+                onClick={() => setPageTab('form')}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-fun font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+                  pageTab === 'form'
+                    ? 'bg-[#FF6B95] text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-[#FF6B95]'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Isi Form</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setPageTab('track')}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-fun font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+                  pageTab === 'track'
+                    ? 'bg-[#8FD9B6] text-[#0F172A] shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-[#5CA984]'
+                }`}
+              >
+                <Search className="w-3.5 h-3.5" />
+                <span>Track &amp; Result</span>
+                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-white/70 font-black">
+                  {websiteOrders.length}
+                </span>
+              </button>
             </div>
           </div>
-        </section>
 
-        {/* Page Mode Switcher: Form / Track Order */}
-        <section className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white/90 dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[3px_3px_0px_#1E293B] w-fit">
-          <button
-            type="button"
-            onClick={() => setPageTab('form')}
-            className={`px-4 py-2 rounded-xl text-xs font-fun font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
-              pageTab === 'form'
-                ? 'bg-[#FF6B95] text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-300 hover:bg-pink-50'
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Isi Form Order</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setPageTab('track')}
-            className={`px-4 py-2 rounded-xl text-xs font-fun font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
-              pageTab === 'track'
-                ? 'bg-[#74B483] text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-300 hover:bg-emerald-50'
-            }`}
-          >
-            <Search className="w-3.5 h-3.5" />
-            <span>Track Order Website</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/15 font-black">
-              {websiteOrders.length}
-            </span>
-          </button>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <h1 className="font-fun font-bold text-lg sm:text-xl text-[#0F172A] dark:text-white">
+              Order Custom Website &amp; Result Showcase ✨
+            </h1>
+            <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">
+              Order &amp; bayar paket dulu → isi format → pantau progres sampai live!
+            </p>
+          </div>
         </section>
 
         {lastSavedOrderId && pageTab === 'form' && (
@@ -2552,26 +2541,16 @@ export default function OrderWebsitePage() {
 
         {/* TAB 2: TRACK ORDER WEBSITE */}
         {pageTab === 'track' && (
-          <section className="space-y-5">
-            <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#74B483] space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                  <h2 className="font-fun font-bold text-lg text-[#0F172A] dark:text-white">
-                    🔍 Track Progress Order Website
-                  </h2>
-                  <p className="text-xs text-slate-500 font-medium">
-                    Cari berdasarkan Nama Toko, ID Order (cth: WEB-001), No. WA, atau Link Website.
-                  </p>
-                </div>
-              </div>
+          <section className="space-y-4">
+            <div className="p-3 sm:p-4 rounded-2xl bg-white/95 dark:bg-slate-900 border-2 border-emerald-200/90 dark:border-slate-700 shadow-[0_4px_16px_rgba(143,217,182,0.18)]">
               <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#5CA984] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={trackQuery}
                   onChange={(e) => setTrackQuery(e.target.value)}
-                  placeholder="cari Cicii Store, Kedai Biyu, Anemart, Bebeeew, WEB-001..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#74B483]"
+                  placeholder="Cari nama toko, ID (WEB-001), WA, atau link website..."
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-emerald-200 dark:border-slate-700 bg-emerald-50/30 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#8FD9B6]"
                 />
               </div>
             </div>
@@ -2582,7 +2561,7 @@ export default function OrderWebsitePage() {
                 return (
                   <div
                     key={order.id}
-                    className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#1E293B] space-y-3.5"
+                    className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-pink-200/90 dark:border-slate-700 shadow-[0_6px_20px_rgba(15,23,42,0.06)] hover:border-[#FF6B95] transition-colors space-y-3"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
