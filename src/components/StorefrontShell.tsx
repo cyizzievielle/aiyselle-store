@@ -152,7 +152,7 @@ export default function StorefrontShell({ initialProductSlug, initialCategory }:
 
   if (viewMode === 'admin' && isAdminAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#F1F5F9] dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+      <div className="min-h-screen text-[#0F172A] dark:text-slate-100">
         <AdminView />
         <AdminPasswordModal />
       </div>
