@@ -1010,18 +1010,21 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                   {items.length} Paket
                 </span>
               </div>
-              <span className="text-[10.5px] font-semibold text-[#2D6A4F] flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#74B483]" />
-                Ready Stock • Auto-Verify QRIS
+              <span className="text-[10.5px] font-bold text-[#2D6A4F] bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#8FD9B6]" />
+                {product.category === 'Website' ? 'Open Order • Manual QRIS / DANA' : 'Ready Stock • Manual QRIS / DANA'}
               </span>
             </div>
 
-            {/* Compact Benefit Strip */}
+            {/* Clean Pastel Feature Pills */}
             {groupFeatures.length > 0 && (
-              <div className="rounded-xl bg-emerald-50/60 border border-emerald-200/70 px-3 py-2 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] text-slate-700 font-medium">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {groupFeatures.slice(0, 4).map((feat, fIdx) => (
-                  <span key={fIdx} className="inline-flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-[#74B483] shrink-0" />
+                  <span
+                    key={fIdx}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-pink-200/90 shadow-2xs text-[10.5px] text-slate-700 font-semibold"
+                  >
+                    <CheckCircle2 className="w-3 h-3 text-[#5CA984] shrink-0" />
                     <span>{feat}</span>
                   </span>
                 ))}
