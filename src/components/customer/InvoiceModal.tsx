@@ -182,7 +182,7 @@ export default function InvoiceModal() {
     `*ID Pesanan:* #${currentInvoiceOrder.id}\n` +
     `*Produk:* ${currentInvoiceOrder.product} (${currentInvoiceOrder.duration})\n` +
     `*Total Bayar:* Rp ${currentInvoiceOrder.amount.toLocaleString('id-ID')}\n` +
-    `*Metode Pembayaran:* QRIS Aiyselle Store / DANA 081368819354 (an. Cisa Lxx Vxx)\n` +
+    `*Metode Pembayaran:* QRIS Aiyselle Store / DANA 081368819354 (an. Cxxx)\n` +
     `*Nama Pemesan:* ${currentInvoiceOrder.customerName}\n` +
     `*Nomor WA:* ${currentInvoiceOrder.customerWa}\n` +
     `*Tipe Device:* ${currentInvoiceOrder.device || '-'}\n` +
@@ -696,7 +696,7 @@ export default function InvoiceModal() {
                       <span className="font-mono font-black text-xs sm:text-sm text-[#0F172A] tracking-wider">
                         081368819354
                       </span>
-                      <span className="text-[10.5px] text-blue-800 font-semibold block">an. Cisa Lxx Vxx</span>
+                      <span className="text-[10.5px] text-blue-800 font-semibold block">an. Cxxx</span>
                     </div>
                   </div>
                   <button

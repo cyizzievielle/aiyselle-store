@@ -591,7 +591,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             💳 QRIS Aiyselle Store
           </span>
           <span className="px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200">
-            💙 DANA: 081368819354 (Cisa Lxx Vxx)
+            💙 DANA: 081368819354 (Cxxx)
           </span>
         </div>
       </section>

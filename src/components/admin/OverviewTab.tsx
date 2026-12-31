@@ -38,7 +38,7 @@ export default function OverviewTab() {
   return (
     <div className="space-y-6 text-[#1B365D]">
       {/* Bento Grid Metrics */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
         {/* Metric 1: Total Revenue */}
         <div className="neo-card-flat p-5 bg-yellow-50">
           <div className="flex items-center justify-between mb-2">

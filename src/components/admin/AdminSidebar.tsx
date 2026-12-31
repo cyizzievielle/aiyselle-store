@@ -19,6 +19,7 @@ import {
   Check,
   X,
   Globe,
+  Music,
 } from 'lucide-react';
 
 interface TabItem {
@@ -58,6 +59,7 @@ export default function AdminSidebar() {
     { id: 'vouchers', label: 'Voucher Promo', icon: TicketPercent },
     { id: 'website-orders', label: 'Order Website', icon: Globe },
     { id: 'customers', label: 'Data Pelanggan', icon: Users },
+    { id: 'music', label: 'Musik BGM', icon: Music },
   ];
 
   return (
@@ -125,8 +127,8 @@ export default function AdminSidebar() {
         })}
       </nav>
 
-      {/* Bottom Sidebar Shortcuts */}
-      <div className="pt-3 border-t-2 border-slate-100 space-y-2">
+      {/* Bottom Sidebar Shortcuts (Desktop only — mobile uses compact top bar) */}
+      <div className="hidden md:block pt-3 border-t-2 border-slate-100 space-y-2">
         <button
           type="button"
           onClick={() => setViewMode('storefront')}

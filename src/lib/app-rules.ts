@@ -213,7 +213,7 @@ export const APP_SPECIFIC_RULES: Record<string, AppRulesConfig> = {
       'Login menggunakan EMAIL KUNING di aplikasi Viu, BUKAN login via Google!',
       'Gunakan pada jaringan Wi-Fi atau seluler stabil.',
       'Dihimbau untuk TIDAK menggunakan jaringan Telkomsel dan IndiHome karena akun berisiko backfree (terkena denda 20k).',
-      'Membeli berarti sudah tahu risiko blackmarket: Membeli = Setuju S&K = No Refund & No Drama.',
+      'Membeli berarti sudah memahami ketentuan produk: Membeli = Setuju S&K = No Refund & No Drama.',
     ],
     restrictions: [
       'DILARANG mengganti password akun.',
@@ -251,7 +251,7 @@ export const APP_SPECIFIC_RULES: Record<string, AppRulesConfig> = {
       'Silakan LANGSUNG memasukkan nomor HP & email pemulihan pribadi kamu setelah terima akun.',
       'Setelah pembelian, HARAP AKTIFKAN VERIFIKASI 2 LANGKAH (2FA) agar akun aman sepenuhnya.',
       'BOLEH ganti password akun.',
-      'Pembelian harus paham aturan: Ini produk blackmarket, jadi harus tahu risikonya!',
+      'Pembelian harus paham aturan: Membeli berarti sudah setuju dengan S&K yang berlaku!',
       'Untuk pembelian 2 atau 3 Bulan: Sistemnya adalah renewal/mixplan, bulan berikutnya klaim renewal + akun baru sesuai ketentuan YouTube.',
     ],
     restrictions: [
@@ -775,7 +775,7 @@ export const APP_SPECIFIC_RULES: Record<string, AppRulesConfig> = {
       'Untuk sistem Invite / Join Family: wajib kirim alamat email Google aktif yang BELUM pernah join grup family lain dalam 12 bulan terakhir (atau sesuai limit Google).',
       'Untuk sistem Akun dari Seller: langsung login memakai email & password yang diberikan admin (dilarang ubah data recovery/password).',
       'Untuk sistem Akun dari Customer (Vilog): pastikan 2FA / verifikasi login siap dikonfirmasi saat admin proses.',
-      'Membeli berarti sudah memahami risiko akun blackmarket (BM): Membeli = Setuju S&K = No Refund & No Drama.',
+      'Membeli berarti sudah memahami ketentuan akun: Membeli = Setuju S&K = No Refund & No Drama.',
     ],
     restrictions: [
       'DILARANG keluar dari grup Family secara sepihak sebelum masa aktif selesai.',
@@ -803,7 +803,7 @@ export const APP_SPECIFIC_RULES: Record<string, AppRulesConfig> = {
       'Untuk sistem Akun dari Seller: gunakan akun sesuai instruksi admin tanpa mengubah password atau data keamanan.',
       'Untuk sistem Akun dari Customer: wajib standby saat aktivasi agar proses invite/upgrade berjalan mulus.',
       'Penyimpanan Google Drive / Google One yang didapat bersifat sementara selama masa langganan aktif; harap backup data penting secara berkala.',
-      'Membeli = Setuju S&K akun Blackmarket (BM): No Refund jika bukan kesalahan seller.',
+      'Membeli = Setuju S&K akun: No Refund jika bukan kesalahan seller.',
     ],
     restrictions: [
       'DILARANG keluar dari grup Family atau menghapus anggota family lain.',

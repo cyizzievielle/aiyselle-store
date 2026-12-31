@@ -191,7 +191,8 @@ export type AdminTab =
   | 'vouchers'
   | 'customers'
   | 'x-leads'
-  | 'website-orders';
+  | 'website-orders'
+  | 'music';
 
 export interface AppStoreState {
   viewMode: ViewMode;

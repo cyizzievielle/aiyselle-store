@@ -534,7 +534,7 @@ export default function CheckoutModal() {
                         QRIS Aiyselle Store
                       </span>
                       <span className="px-2 py-0.5 rounded-lg bg-blue-50 border border-blue-300 text-[#0284C7]">
-                        DANA: 081368819354 (Cisa Lxx Vxx)
+                        DANA: 081368819354 (Cxxx)
                       </span>
                       <span className="text-slate-500 font-bold ml-1">Upload Bukti di Web / WA ✓</span>
                     </div>

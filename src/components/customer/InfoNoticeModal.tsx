@@ -269,7 +269,7 @@ export default function InfoNoticeModal({ isOpen, onClose }: InfoNoticeModalProp
             <div className="flex items-start gap-2.5">
               <span className="font-black text-amber-700 bg-amber-100 w-5 h-5 rounded-full flex items-center justify-center shrink-0 border border-[#1E293B]">📢</span>
               <p>
-                <strong>Info Produk (Blackmarket / BM) :</strong> Seluruh akun premium yang tersedia di Aiyselle Store merupakan produk <strong>Blackmarket (BM / Non-Resmi)</strong> dengan harga jauh lebih hemat, namun tetap mendapatkan perlindungan <strong>Garansi Replace</strong> sesuai S&amp;K aplikasi.
+                <strong>Info Produk Digital :</strong> Seluruh akun premium yang tersedia di Aiyselle Store hadir dengan harga jauh lebih hemat dan tetap mendapatkan perlindungan <strong>Garansi Replace</strong> sesuai S&amp;K aplikasi.
               </p>
             </div>
 

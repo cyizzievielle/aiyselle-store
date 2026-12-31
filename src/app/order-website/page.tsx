@@ -2467,7 +2467,7 @@ export default function OrderWebsitePage() {
                     />
                     <div className="text-center text-[11px] font-bold text-slate-700 dark:text-slate-300">
                       Scan QRIS Aiyselle Store · atau DANA:{' '}
-                      <span className="font-mono text-[#0284C7]">081368819354</span> (Cisa Lxx Vxx)
+                      <span className="font-mono text-[#0284C7]">081368819354</span> (Cxxx)
                     </div>
                   </div>
 

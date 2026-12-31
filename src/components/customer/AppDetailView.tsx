@@ -125,7 +125,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
       list.push('Akses Penuh Fitur Eksklusif Pro');
     } else {
       list.push('Akses Fitur Premium Penuh Tanpa Iklan');
-      list.push('Akun Blackmarket (BM) & Stabil');
+      list.push('Akun Premium & Stabil');
     }
 
     // Standard guarantees
@@ -616,74 +616,73 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
         </div>
       </div>
 
-      {/* 2. APP HERO IDENTITY BANNER */}
-      <div className="p-6 sm:p-8 rounded-[28px] bg-gradient-to-br from-pink-50/80 via-[#FCFAF7] to-emerald-50/60 border-[2.5px] border-[#1E293B] shadow-[6px_6px_0px_#1E293B] relative overflow-hidden">
-        {/* Soft decorative background tint */}
+      {/* 2. APP HERO IDENTITY BANNER (COMPACT & MOBILE FRIENDLY) */}
+      <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-pink-50/80 via-[#FCFAF7] to-emerald-50/60 border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] sm:shadow-[5px_5px_0px_#1E293B] relative overflow-hidden">
         <div
-          className="absolute -right-12 -top-12 w-72 h-72 rounded-full opacity-15 blur-3xl pointer-events-none"
+          className="absolute -right-12 -top-12 w-56 h-56 rounded-full opacity-15 blur-3xl pointer-events-none"
           style={{ backgroundColor: product.color || '#FF6B95' }}
         />
 
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
-          <div className="flex items-start sm:items-center gap-4 sm:gap-5">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 sm:gap-5 relative z-10">
+          <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0 w-full">
             {/* App Logo Squircle */}
             <AppLogo
               product={product}
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl shadow-[3px_3px_0px_#74B483]"
-              textClassName="text-3xl sm:text-4xl"
+              className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl shadow-[2px_2px_0px_#74B483] shrink-0"
+              textClassName="text-xl sm:text-3xl"
             />
 
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-fun font-bold text-2xl sm:text-3xl lg:text-4xl text-[#0F172A] tracking-tight">
+            <div className="space-y-1 min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <h1 className="font-fun font-bold text-lg sm:text-2xl text-[#0F172A] tracking-tight leading-tight">
                   {product.name}
                 </h1>
-                <span className="text-xs font-black px-3 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] border border-pink-300">
+                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] border border-pink-300">
                   {product.category}
                 </span>
                 {product.badge && (
-                  <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 flex items-center gap-1">
-                    <Flame className="w-3 h-3 text-amber-600 fill-amber-500" />
+                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 flex items-center gap-1">
+                    <Flame className="w-2.5 h-2.5 text-amber-600 fill-amber-500" />
                     <span>{product.badge}</span>
                   </span>
                 )}
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-2xl leading-relaxed">
+              <p className="text-[11px] sm:text-xs text-slate-600 font-medium max-w-2xl leading-snug line-clamp-2">
                 {product.description}
               </p>
 
               {/* Badges Info Bar */}
-              <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-bold text-slate-700">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-pink-50 border border-pink-200 text-[#BE123C] shadow-xs">
-                  <Sparkles className="w-3.5 h-3.5 text-[#FF6B95]" />
-                  <span>{allFlattenedOptions.length} Paket Pilihan</span>
+              <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[10px] sm:text-[11px] font-bold text-slate-700">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-pink-50 border border-pink-200 text-[#BE123C]">
+                  <Sparkles className="w-3 h-3 text-[#FF6B95]" />
+                  <span>{allFlattenedOptions.length} Paket</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-300 text-[#2D6A4F] shadow-xs">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#74B483]" />
-                  <span>Garansi Replace 100%</span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-300 text-[#2D6A4F]">
+                  <ShieldCheck className="w-3 h-3 text-[#74B483]" />
+                  <span>{product.category === 'Website' ? 'Include Revisi' : 'Garansi Replace'}</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 shadow-xs">
-                  <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
-                  <span>Kirim 5–10 Menit Otomatis</span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-800">
+                  <Zap className="w-3 h-3 text-amber-500 fill-amber-400" />
+                  <span>{product.category === 'Website' ? 'Setup Cepat' : '5–10 Menit'}</span>
                 </span>
               </div>
             </div>
           </div>
 
           {/* Quick Starting Price Badge */}
-          <div className="shrink-0 p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] self-stretch lg:self-auto flex lg:flex-col justify-between items-center lg:items-end gap-2">
+          <div className="shrink-0 px-3 py-2 sm:p-4 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#74B483] self-stretch lg:self-auto flex lg:flex-col justify-between items-center lg:items-end gap-2">
             <div>
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">
+              <span className="text-[9.5px] font-black text-slate-400 uppercase tracking-wider block">
                 Mulai Dari
               </span>
-              <span className="font-fun font-bold text-2xl sm:text-3xl text-[#FF6B95] block leading-tight">
+              <span className="font-fun font-bold text-lg sm:text-2xl text-[#FF6B95] block leading-tight">
                 Rp {(product.startingPrice || 1000).toLocaleString('id-ID')}
               </span>
             </div>
-            <div className="flex items-center gap-1 text-[11px] font-black text-[#2D6A4F] bg-emerald-100/70 px-2.5 py-1 rounded-xl border border-emerald-300">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#74B483]" />
-              <span>Blackmarket (BM) • Bergaransi</span>
+            <div className="flex items-center gap-1 text-[10px] sm:text-[11px] font-black text-[#2D6A4F] bg-emerald-100/70 px-2 py-1 rounded-xl border border-emerald-300">
+              <CheckCircle2 className="w-3 h-3 text-[#74B483]" />
+              <span>{product.category === 'Website' ? 'Custom & Bergaransi' : 'Terpercaya • Bergaransi'}</span>
             </div>
           </div>
         </div>
@@ -1092,7 +1091,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
             QRIS Aiyselle Store
           </span>
           <span className="px-2.5 py-1 rounded-xl bg-blue-50 text-[#0284C7] border border-blue-300">
-            DANA: 081368819354 (an. Cisa Lxx Vxx)
+            DANA: 081368819354 (an. Cxxx)
           </span>
         </div>
         <p className="text-xs text-slate-600 font-medium max-w-xl mx-auto leading-relaxed">

@@ -89,7 +89,7 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
             <span className="inline-flex items-center gap-1.5"><SparkleIcon className="w-3.5 h-3.5 shrink-0" /> Aiyselle (@aiyselle) • Toko Akun Digital Premium &amp; Terpercaya</span>
             <span className="inline-flex items-center gap-1.5"><MessageCircle className="w-3.5 h-3.5 shrink-0" /> WhatsApp Admin: 085175312601</span>
             <span className="inline-flex items-center gap-1.5"><Megaphone className="w-3.5 h-3.5 shrink-0" /> Channel Testi &amp; Proof: t.me/aiyselleproofs</span>
-            <span className="inline-flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 shrink-0" /> Pembayaran: QRIS Aiyselle Store &amp; DANA (081368819354 an. Cisa Lxx Vxx)</span>
+            <span className="inline-flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 shrink-0" /> Pembayaran: QRIS Aiyselle Store &amp; DANA (081368819354 an. Cxxx)</span>
             <span className="inline-flex items-center gap-1.5"><Zap className="w-3.5 h-3.5 shrink-0" /> Garansi Full Replace 100% Anti-Macet</span>
             <span className="inline-flex items-center gap-1.5"><RibbonHeartIcon className="w-3.5 h-3.5 shrink-0" /> Proses 5–10 Menit, Akun Dikirim Melalui WhatsApp</span>
           </div>
