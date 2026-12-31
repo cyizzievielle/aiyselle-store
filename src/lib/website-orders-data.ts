@@ -432,6 +432,44 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
 • link        : https://aiyselle-cake.vercel.app
 • status      : Live Result ✨`,
   },
+  {
+    id: 'WEB-012',
+    webType: 'store',
+    storeName: 'wynnie corner',
+    tagline: 'top up kebutuhan games mu dengan aman dan cepat',
+    onlineHours: '07.30 – 23.00 WIB',
+    logoNote: 'Kirim gambar via chat WA',
+    bannerNote: 'Kirim gambar via chat WA',
+    colors: '#EC4899, #F472B6, #FFF5F8',
+    style: 'Minimalis',
+    specialRequest: 'Fitur: Admin Panel, Rekap Order & Keuangan, Cart, Invoice & Bukti Bayar, Voucher, Riwayat Order, Testimoni Wall, Track Order, Notif WA',
+    whatsapp: '62887437099923',
+    telegram: 'stillwynnie',
+    twitter: 'stillwynnie',
+    instagram: '-',
+    categories: 'game needs',
+    productList: '-',
+    promoCode: 'HEMAT10',
+    warrantyTerms: '-',
+    paymentMethods: 'QRIS',
+    adminPassword: '••••••••',
+    targetUrl: '-',
+    domainAddon: 'wynniecorner.my.id (.my.id)',
+    testiLink: 'padlet.com/stillwynnie/testiewynnie',
+    status: 'queued',
+    progressNote: 'Dalam antrean pengerjaan — Form lengkap diterima ⏳✨',
+    createdAt: '2026-12-31T10:24:00.000Z',
+    rawForm: `• nama toko   : wynnie corner
+• tagline     : top up kebutuhan games mu dengan aman dan cepat
+• jam online  : 07.30 – 23.00 WIB
+• warna       : #EC4899, #F472B6, #FFF5F8 (Minimalis)
+• whatsapp    : 62887437099923 | tele: stillwynnie | x: stillwynnie
+• kategori    : game needs | promo: HEMAT10
+• metode bayar: QRIS | sandi admin: punyawynnie
+• fitur       : Admin Panel, Rekap Order & Keuangan, Cart, Invoice & Upload Bukti, Voucher, Riwayat Order, Testimoni Wall, Track Order, Notif WA
+• domain      : .pages.dev / wynniecorner.my.id (.my.id)
+• link testi  : padlet.com/stillwynnie/testiewynnie | proof: t.me/punyawynnie`,
+  },
 ];
 
 const STORAGE_KEY = 'aiyselle_website_orders';
