@@ -81,9 +81,10 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
   };
 
   return (
-    <div className="w-full sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-[2.5px] border-[#1E293B] shadow-[0_4px_0px_#1E293B]">
-      {/* Top Announcement Marquee Ticker in Pink & Green Gradient */}
-      <div className="bg-gradient-to-r from-[#FF5E8E] via-[#FB7185] to-[#74B483] text-white text-[11px] sm:text-xs font-bold py-1.5 px-4 overflow-hidden border-b-2 border-[#1E293B] flex items-center justify-between">
+    <div className="w-full sticky top-0 z-40">
+      <div className="w-full bg-white/95 backdrop-blur-md border-b-[2.5px] border-[#1E293B] shadow-[0_3px_0px_#1E293B]">
+        {/* Top Announcement Marquee Ticker in Pastel Pink & Mint */}
+        <div className="bg-gradient-to-r from-[#FF7AA2] via-[#FF9EBB] to-[#9BE0BE] text-white text-[11px] sm:text-xs font-bold py-1.5 px-4 overflow-hidden border-b-2 border-[#1E293B] flex items-center justify-between">
         <div className="marquee-container flex-1 overflow-hidden">
           <div className="marquee-content flex items-center gap-6">
             <span className="inline-flex items-center gap-1.5"><SparkleIcon className="w-3.5 h-3.5 shrink-0" /> Aiyselle (@aiyselle) • Toko Akun Digital Premium &amp; Terpercaya</span>
@@ -327,6 +328,9 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
           )}
         </div>
       </header>
+      </div>
+      {/* Ornamen Tenda Pastel di Bawah Header */}
+      <div className="pastel-awning-canopy" aria-hidden="true" />
     </div>
   );
 }

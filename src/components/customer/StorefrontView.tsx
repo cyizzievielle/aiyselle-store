@@ -233,7 +233,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             <h1 className="gsap-hero-stagger font-fun font-bold text-xl sm:text-2xl lg:text-[2rem] text-[#0F172A] dark:text-white tracking-tight leading-snug">
               Jajan Akun Gemes,{' '}
               <span className="text-[#FF6B95]">Full Garansi</span>{' '}
-              Mulai <span className="text-[#74B483]">1k Aja ♡</span>
+              Mulai <span className="text-[#5CA984]">1k Aja ♡</span>
             </h1>
 
             <p className="text-[11px] sm:text-xs font-bold text-slate-600 dark:text-slate-300">
@@ -289,7 +289,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             }}
             className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-gradient-to-r from-pink-50 to-emerald-50 border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] hover:-translate-y-0.5 transition-all cursor-pointer text-left"
           >
-            <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#FF6B95] to-[#74B483] text-white border border-[#1E293B] flex items-center justify-center shrink-0">
+            <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#FF85A9] to-[#9BE0BE] text-white border border-[#1E293B] flex items-center justify-center shrink-0">
               <Sparkles className="w-4 h-4" />
             </span>
             <div className="min-w-0">
@@ -323,7 +323,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             }}
             className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-gradient-to-r from-[#FEF08A]/70 to-[#BAE6FD]/60 border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] hover:-translate-y-0.5 transition-all cursor-pointer text-left"
           >
-            <span className="w-8 h-8 rounded-xl bg-[#74B483] text-white border border-[#1E293B] flex items-center justify-center shrink-0">
+            <span className="w-8 h-8 rounded-xl bg-[#9BE0BE] text-[#0F172A] border border-[#1E293B] flex items-center justify-center shrink-0">
               <Globe className="w-4 h-4" />
             </span>
             <div className="min-w-0">

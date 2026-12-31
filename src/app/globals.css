@@ -17,12 +17,12 @@
   --strawberry-rose: #FB7185;
   --strawberry-deep: #E11D48;
 
-  /* Matcha Pastel Tones */
-  --matcha-green: #74B483;
-  --matcha-green-light: #86EFAC;
-  --matcha-green-soft: #F0FDF4;
+  /* Matcha Pastel Tones (Soft Mint Pastel) */
+  --matcha-green: #8FD9B6;
+  --matcha-green-light: #B8F0D4;
+  --matcha-green-soft: #F2FDF7;
   --matcha-green-cream: #DCFCE7;
-  --matcha-forest: #4E8C5E;
+  --matcha-forest: #5CA984;
 
   /* Tactile Modern Neo-Pop Shadows */
   --shadow-card: 4px 4px 0px #1E293B;
@@ -58,6 +58,19 @@ body {
 
 .font-fun {
   font-family: var(--font-fun);
+}
+
+/* Ornamen Tenda Toko Pastel (Scalloped Awning Canopy) */
+.pastel-awning-canopy {
+  height: 11px;
+  width: 100%;
+  background-image:
+    radial-gradient(circle at 12px 0, #FFC2D9 11px, transparent 12px),
+    radial-gradient(circle at 36px 0, #B8F0D4 11px, transparent 12px),
+    radial-gradient(circle at 60px 0, #FEF08A 11px, transparent 12px);
+  background-size: 72px 12px;
+  background-repeat: repeat-x;
+  pointer-events: none;
 }
 
 /* Custom Interactive Animations */
