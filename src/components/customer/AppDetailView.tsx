@@ -1082,22 +1082,6 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
           );
         })}
       </div>
-
-      {/* 7. BOTTOM PAYMENT NOTICE BANNER */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-pink-50/70 via-[#FCFAF7] to-emerald-50/70 border-2 border-[#1E293B] shadow-[4px_4px_0px_#74B483] text-center space-y-2">
-        <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-black text-[#0F172A]">
-          <span>💳 Metode Pembayaran Resmi:</span>
-          <span className="px-2.5 py-1 rounded-xl bg-pink-50 text-[#BE123C] border border-pink-300">
-            QRIS Aiyselle Store
-          </span>
-          <span className="px-2.5 py-1 rounded-xl bg-blue-50 text-[#0284C7] border border-blue-300">
-            DANA: 081368819354 (an. Cxxx)
-          </span>
-        </div>
-        <p className="text-xs text-slate-600 font-medium max-w-xl mx-auto leading-relaxed">
-          Transfer manual via QRIS Aiyselle Store atau DANA, lalu kirim screenshot bukti transfer ke WhatsApp Admin. Data akun akan langsung dikirimkan oleh admin via WhatsApp dalam 5–10 menit ♡
-        </p>
-      </div>
     </div>
   );
 }
