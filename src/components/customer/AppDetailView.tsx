@@ -50,7 +50,8 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
 
   const [houseRulesOpen, setHouseRulesOpen] = useState(false);
   const [packageGuideOpen, setPackageGuideOpen] = useState(false);
-  const [selectedFilter, setSelectedFilter] = useState<string>('all');
+  const [selectedVariantTab, setSelectedVariantTab] = useState<string>('');
+  const [selectedDurationIdx, setSelectedDurationIdx] = useState<number>(0);
   const [linkCopied, setLinkCopied] = useState(false);
 
   const productPath = getProductPath(product);
@@ -181,25 +182,22 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
     });
   }
 
-  // Filter options based on active tab
-  const filteredOptions = allFlattenedOptions.filter((item) => {
-    if (selectedFilter === 'all') return true;
-    if (selectedFilter === 'daily') return item.isDaily;
-    if (selectedFilter === 'monthly') return item.isMonthly;
-    return item.variantName === selectedFilter;
-  });
-
-  // Group filtered options by Variant
-  const dailyOptions = allFlattenedOptions.filter((item) => item.isDaily);
-  const monthlyOptions = allFlattenedOptions.filter((item) => item.isMonthly);
-
-  const groupedByVariant: Record<string, typeof filteredOptions> = {};
-  filteredOptions.forEach((item) => {
+  const groupedByVariant: Record<string, typeof allFlattenedOptions> = {};
+  allFlattenedOptions.forEach((item) => {
     if (!groupedByVariant[item.variantName]) {
       groupedByVariant[item.variantName] = [];
     }
     groupedByVariant[item.variantName].push(item);
   });
+
+  const variantNames = Object.keys(groupedByVariant);
+  const activeVariantName =
+    selectedVariantTab && groupedByVariant[selectedVariantTab]
+      ? selectedVariantTab
+      : variantNames[0] || '';
+  const activeOptions = groupedByVariant[activeVariantName] || [];
+  const safeDurationIdx = Math.min(selectedDurationIdx, Math.max(0, activeOptions.length - 1));
+  const selectedOption = activeOptions[safeDurationIdx] || activeOptions[0];
 
   const [discordTab, setDiscordTab] = useState<'all' | 'nitro' | 'boost' | 'deco'>('all');
 
@@ -877,198 +875,159 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
         </div>
       )}
 
-      {/* 5. INTERACTIVE PACKAGE FILTER TABS */}
-      <div className="space-y-3.5 pt-2">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg bg-pink-100 border border-pink-300 flex items-center justify-center text-[#FF6B95]">
-              <Filter className="w-4 h-4" />
-            </div>
-            <div>
-              <h2 className="font-fun font-bold text-lg sm:text-xl text-[#0F172A] leading-tight">
-                Pilih Paket &amp; Durasi {product.name}
-              </h2>
-              <span className="text-[11px] text-slate-500 font-semibold">
-                Tersedia {filteredOptions.length} pilihan paket aktif siap order
+      {/* 5. CREATIVE 2-STEP INTERACTIVE PACKAGE PICKER */}
+      <section className="p-3.5 sm:p-5 rounded-3xl bg-white border border-pink-200/90 shadow-[0_8px_24px_rgba(255,107,149,0.08)] space-y-4">
+        {/* Step 1: Pilih Tipe / Varian */}
+        {variantNames.length > 1 && (
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold text-slate-500">1. Pilih Tipe Paket</span>
+              <span className="text-[10px] font-bold text-[#5CA984]">
+                ● {product.category === 'Website' ? 'Open Order' : 'Ready Stock'}
               </span>
             </div>
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+              {variantNames.map((vName) => {
+                const active = activeVariantName === vName;
+                return (
+                  <button
+                    key={vName}
+                    type="button"
+                    onClick={() => {
+                      setSelectedVariantTab(vName);
+                      setSelectedDurationIdx(0);
+                    }}
+                    className={`px-3.5 py-2 rounded-2xl text-xs font-fun font-bold whitespace-nowrap cursor-pointer transition-all shrink-0 ${
+                      active
+                        ? 'bg-[#FF6B95] text-white shadow-[0_4px_12px_rgba(255,107,149,0.28)]'
+                        : 'bg-pink-50/70 hover:bg-pink-100 text-[#0F172A] border border-pink-200/70'
+                    }`}
+                  >
+                    {vName}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Step 2: Pilih Durasi & Harga */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-bold text-slate-500">
+              {variantNames.length > 1 ? '2. Pilih Durasi' : 'Pilih Paket & Durasi'}
+            </span>
+            <span className="text-[10.5px] font-bold text-[#FF6B95]">
+              {activeOptions.length} pilihan
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+            {activeOptions.map((item, idx) => {
+              const isSelected = safeDurationIdx === idx;
+              return (
+                <button
+                  key={`${item.variantName}-${item.duration}-${idx}`}
+                  type="button"
+                  onClick={() => setSelectedDurationIdx(idx)}
+                  className={`relative p-3 rounded-2xl text-left cursor-pointer transition-all flex flex-col justify-between gap-1 ${
+                    isSelected
+                      ? 'bg-gradient-to-br from-pink-50 to-rose-50/80 border-2 border-[#FF6B95] shadow-[0_4px_14px_rgba(255,107,149,0.18)]'
+                      : 'bg-slate-50/70 hover:bg-pink-50/50 border border-slate-200'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-[11px] font-bold text-slate-700 truncate">
+                      {item.duration}
+                    </span>
+                    {isSelected && (
+                      <span className="w-4 h-4 rounded-full bg-[#FF6B95] text-white flex items-center justify-center shrink-0">
+                        <Check className="w-2.5 h-2.5 stroke-[3]" />
+                      </span>
+                    )}
+                  </div>
+                  <div className="font-fun font-bold text-sm sm:text-base text-[#FF6B95]">
+                    Rp {item.price.toLocaleString('id-ID')}
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setSelectedFilter('all')}
-            className={`neo-pill-tag text-xs py-2 px-4 transition-all cursor-pointer ${
-              selectedFilter === 'all'
-                ? 'bg-[#FF6B95] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#74B483]'
-                : 'bg-white hover:bg-pink-50 text-slate-700'
-            }`}
-          >
-            <span>Semua Paket ({allFlattenedOptions.length})</span>
-          </button>
+        {/* 1-Line Compact Perk Summary */}
+        {selectedOption && (
+          <div className="px-3 py-2 rounded-xl bg-emerald-50/60 border border-emerald-200/80 text-[10.5px] font-semibold text-[#2D6A4F] flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#5CA984] shrink-0" />
+            <span className="truncate">
+              {getPackageFeatures(selectedOption.variantName, selectedOption.duration)
+                .slice(0, 3)
+                .join(' • ')}
+            </span>
+          </div>
+        )}
 
-          {dailyOptions.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setSelectedFilter('daily')}
-              className={`neo-pill-tag text-xs py-2 px-4 transition-all cursor-pointer ${
-                selectedFilter === 'daily'
-                  ? 'bg-[#74B483] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#FF6B95]'
-                  : 'bg-white hover:bg-emerald-50 text-slate-700'
-              }`}
+        {/* Website Custom Order Shortcut */}
+        {product.category === 'Website' && (
+          <div className="p-3 rounded-2xl bg-pink-50/70 border border-pink-200 flex items-center justify-between gap-2 text-xs">
+            <span className="font-bold text-[#0F172A]">🎀 Sudah order? Isi format web di sini</span>
+            <a
+              href="/order-website"
+              className="px-3 py-1.5 rounded-full bg-[#FF6B95] text-white font-bold text-[11px] shrink-0"
             >
-              <span>⚡ Paket Harian (Pilihan Cepat)</span>
-            </button>
-          )}
+              Isi Form →
+            </a>
+          </div>
+        )}
 
-          {monthlyOptions.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setSelectedFilter('monthly')}
-              className={`neo-pill-tag text-xs py-2 px-4 transition-all cursor-pointer ${
-                selectedFilter === 'monthly'
-                  ? 'bg-[#74B483] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#FF6B95]'
-                  : 'bg-white hover:bg-emerald-50 text-slate-700'
-              }`}
-            >
-              <span>Paket Bulanan &amp; Tahunan</span>
-            </button>
-          )}
+        {/* Sticky Interactive Checkout Bar */}
+        {selectedOption && (
+          <div className="sticky bottom-0 pt-3 border-t border-pink-100 bg-white/95 backdrop-blur-sm flex items-center justify-between gap-2.5">
+            <div className="min-w-0">
+              <div className="text-[10.5px] font-bold text-slate-500 truncate">
+                {selectedOption.variantName} · {selectedOption.duration}
+              </div>
+              <div className="font-fun font-bold text-lg sm:text-xl text-[#FF6B95] leading-tight">
+                Rp {selectedOption.price.toLocaleString('id-ID')}
+              </div>
+            </div>
 
-          {/* Individual variant filter pills */}
-          {variants.length > 1 &&
-            variants.map((v) => (
+            <div className="flex items-center gap-2 shrink-0">
               <button
-                key={v.name}
                 type="button"
-                onClick={() => setSelectedFilter(v.name)}
-                className={`neo-pill-tag text-xs py-2 px-4 transition-all cursor-pointer ${
-                  selectedFilter === v.name
-                    ? 'bg-[#FF6B95] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#74B483]'
-                    : 'bg-white hover:bg-pink-50 text-slate-700'
+                onClick={() => handleAddToCart(selectedOption.variantName, selectedOption.duration)}
+                title="Tambah ke Keranjang"
+                className={`h-10 px-3 rounded-2xl border flex items-center justify-center gap-1.5 text-xs font-bold cursor-pointer transition-all ${
+                  addedKey === `${selectedOption.variantName}::${selectedOption.duration}`
+                    ? 'bg-[#74B483] border-[#74B483] text-white'
+                    : 'bg-pink-50 hover:bg-pink-100 border-pink-200 text-[#FF6B95]'
                 }`}
               >
-                <span>{v.name}</span>
+                {addedKey === `${selectedOption.variantName}::${selectedOption.duration}` ? (
+                  <>
+                    <Check className="w-4 h-4" />
+                    <span className="hidden sm:inline">Masuk</span>
+                  </>
+                ) : (
+                  <>
+                    <ShoppingCart className="w-4 h-4" />
+                    <span className="hidden sm:inline">+ Keranjang</span>
+                  </>
+                )}
               </button>
-            ))}
-        </div>
-      </div>
 
-      {product.category === 'Website' && (
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-pink-50 via-white to-emerald-50 border-2 border-[#1E293B] shadow-[3px_3px_0px_#FF6B95] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="space-y-0.5">
-            <p className="font-fun font-bold text-sm text-[#0F172A]">
-              🎀 Form Data Custom Website Store
-            </p>
-            <p className="text-xs text-slate-600 font-medium">
-              Sudah siap order? Isi detail nama toko, tema warna, list produk &amp; domain di form khusus!
-            </p>
-          </div>
-          <a
-            href="/order-website"
-            className="px-4 py-2 rounded-xl bg-[#FF6B95] hover:bg-[#ff5583] text-white text-xs font-fun font-bold border-2 border-[#1E293B] shadow-[2px_2px_0px_#74B483] inline-flex items-center justify-center gap-1.5 shrink-0"
-          >
-            <span>Buka Form Order Website</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </a>
-        </div>
-      )}
-
-      {/* 6. PACKAGE CARDS LIST (COMPACT & EASY TO SCAN) */}
-      <div className="space-y-6">
-        {Object.entries(groupedByVariant).map(([variantName, items]) => {
-          const groupFeatures =
-            items.length > 0 ? getPackageFeatures(variantName, items[0].duration) : [];
-          return (
-          <div key={variantName} className="space-y-2.5">
-            {/* Group Header */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-slate-200">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#FF6B95]" />
-                <span className="font-fun font-bold text-sm sm:text-base text-[#0F172A]">
-                  {variantName}
-                </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-50 text-[#FF6B95]">
-                  {items.length} Paket
-                </span>
-              </div>
-              <span className="text-[10.5px] font-bold text-[#2D6A4F] bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#8FD9B6]" />
-                {product.category === 'Website' ? 'Open Order • Manual QRIS / DANA' : 'Ready Stock • Manual QRIS / DANA'}
-              </span>
-            </div>
-
-            {/* Clean Pastel Feature Pills */}
-            {groupFeatures.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                {groupFeatures.slice(0, 4).map((feat, fIdx) => (
-                  <span
-                    key={fIdx}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-pink-200/90 shadow-2xs text-[10.5px] text-slate-700 font-semibold"
-                  >
-                    <CheckCircle2 className="w-3 h-3 text-[#5CA984] shrink-0" />
-                    <span>{feat}</span>
-                  </span>
-                ))}
-              </div>
-            )}
-
-            {/* Compact Price Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
-              {items.map((item, idx) => (
-                <div
-                  key={`${item.variantName}-${item.duration}-${idx}`}
-                  className="p-3 rounded-2xl bg-white border-2 border-slate-200 hover:border-[#FF6B95] hover:shadow-[2.5px_2.5px_0px_#FF6B95] transition-all flex flex-col justify-between gap-2.5"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="text-xs font-extrabold text-[#0F172A] flex items-center gap-1">
-                        <Clock className="w-3 h-3 text-[#FF6B95] shrink-0" />
-                        <span>{item.duration}</span>
-                      </span>
-                    </div>
-                    <div className="font-fun font-bold text-base sm:text-lg text-[#FF6B95] mt-1">
-                      Rp {item.price.toLocaleString('id-ID')}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => handleAddToCart(item.variantName, item.duration)}
-                      title="Tambah ke Keranjang"
-                      aria-label="Tambah ke Keranjang"
-                      className={`w-8 h-8 rounded-xl border border-slate-300 flex items-center justify-center cursor-pointer transition-all shrink-0 ${
-                        addedKey === `${item.variantName}::${item.duration}`
-                          ? 'bg-[#74B483] border-[#74B483] text-white'
-                          : 'bg-pink-50 hover:bg-pink-100 text-[#FF6B95] border-pink-200'
-                      }`}
-                    >
-                      {addedKey === `${item.variantName}::${item.duration}` ? (
-                        <Check className="w-3.5 h-3.5" />
-                      ) : (
-                        <ShoppingCart className="w-3.5 h-3.5" />
-                      )}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => openCheckout(product, item.variantName, item.duration)}
-                      className="flex-1 h-8 px-2.5 rounded-xl bg-[#FF6B95] hover:bg-[#ff5583] text-white text-xs font-fun font-bold cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap transition-colors shadow-xs"
-                    >
-                      <span>Beli</span>
-                      <ArrowRight className="w-3 h-3 shrink-0" />
-                    </button>
-                  </div>
-                </div>
-              ))}
+              <button
+                type="button"
+                onClick={() => openCheckout(product, selectedOption.variantName, selectedOption.duration)}
+                className="h-10 px-5 rounded-2xl bg-gradient-to-r from-[#FF7AA2] to-[#FF6B95] hover:from-[#FF6B95] hover:to-[#E11D48] text-white text-xs sm:text-sm font-fun font-bold cursor-pointer flex items-center gap-1.5 shadow-[0_6px_18px_rgba(255,107,149,0.3)] active:scale-95 transition-all"
+              >
+                <span>Beli Sekarang</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
-          );
-        })}
-      </div>
+        )}
+      </section>
     </div>
   );
 }
