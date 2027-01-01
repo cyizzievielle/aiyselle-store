@@ -17,6 +17,7 @@ import AdminPasswordModal from '@/components/admin/AdminPasswordModal';
 import { CursorEffects } from '@/components/ui/MotionEffects';
 import MobileBottomNav from '@/components/ui/MobileBottomNav';
 import WelcomeSplashGate from '@/components/ui/WelcomeSplashGate';
+import { LockCuteIcon } from '@/components/ui/CustomIcons';
 import { ArrowUp } from 'lucide-react';
 
 interface StorefrontShellProps {
@@ -201,9 +202,9 @@ export default function StorefrontShell({ initialProductSlug, initialCategory }:
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <img
-              src="/images/aiyselle-logo.svg"
+              src="/images/aiyselle-profile.jpg"
               alt="Aiyselle"
-              className="w-7 h-7 object-contain shrink-0"
+              className="w-8 h-8 rounded-full object-cover border border-pink-200 shrink-0"
             />
             <span className="font-fun font-bold text-sm">
               Aiyselle <span className="text-[#FF6B95]">Store</span>
@@ -236,10 +237,10 @@ export default function StorefrontShell({ initialProductSlug, initialCategory }:
               type="button"
               id="footer-admin-lock-btn"
               onClick={openAdminAuthModal}
-              className="text-slate-400 hover:text-[#0F172A] p-1 rounded-md cursor-pointer"
+              className="text-slate-400 hover:text-[#FF6B95] p-1 rounded-md cursor-pointer inline-flex items-center"
               title="Admin"
             >
-              🔒
+              <LockCuteIcon className="w-4 h-4" />
             </button>
           </div>
         </div>

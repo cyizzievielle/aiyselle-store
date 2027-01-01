@@ -41,14 +41,14 @@
 body {
   font-family: var(--font-main);
   color: var(--color-navy);
-  background-color: #FFFDF7;
-  /* Kidcore Pastel Sticker & Polka Backdrop */
-  background-image: 
-    radial-gradient(rgba(255, 107, 149, 0.22) 1.5px, transparent 1.5px),
-    radial-gradient(circle at 8% 15%, rgba(253, 224, 71, 0.28) 0%, transparent 32%),
-    radial-gradient(circle at 92% 20%, rgba(125, 211, 252, 0.28) 0%, transparent 35%),
-    radial-gradient(circle at 15% 82%, rgba(255, 107, 149, 0.20) 0%, transparent 38%),
-    radial-gradient(circle at 85% 85%, rgba(134, 239, 172, 0.28) 0%, transparent 38%);
+  background-color: #FFF8FA;
+  /* Pastel Wonyoung Kidcore Backdrop (Pink, Cream, Mint, Butter Yellow) */
+  background-image:
+    radial-gradient(rgba(255, 133, 169, 0.22) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 8% 12%, rgba(254, 240, 138, 0.32) 0%, transparent 32%),
+    radial-gradient(circle at 92% 18%, rgba(155, 224, 190, 0.28) 0%, transparent 35%),
+    radial-gradient(circle at 15% 85%, rgba(255, 182, 210, 0.28) 0%, transparent 38%),
+    radial-gradient(circle at 85% 88%, rgba(184, 240, 212, 0.3) 0%, transparent 38%);
   background-size: 22px 22px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
   background-attachment: fixed;
   min-height: 100vh;

@@ -66,9 +66,11 @@ export default function AdminSidebar() {
     <div className="bg-white/95 dark:bg-slate-900 p-3.5 rounded-3xl border border-pink-200/90 dark:border-slate-700 shadow-[0_8px_24px_rgba(255,107,149,0.08)] space-y-3">
       {/* Sidebar Header Brand */}
       <div className="hidden md:flex items-center gap-2.5 pb-3 border-b border-pink-100 dark:border-slate-800">
-        <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-[#FF6B95] to-[#8FD9B6] text-white flex items-center justify-center text-base shadow-xs shrink-0">
-          ⚡
-        </div>
+        <img
+          src="/images/aiyselle-profile.jpg"
+          alt="Aiyselle Admin"
+          className="w-9 h-9 rounded-full object-cover border-2 border-pink-200 shrink-0"
+        />
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
             <h3 className="font-fun font-bold text-sm text-[#0F172A] dark:text-white truncate">

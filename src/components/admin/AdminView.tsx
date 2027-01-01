@@ -14,6 +14,7 @@ import WebsiteOrdersTab from './WebsiteOrdersTab';
 import MusicTab from './MusicTab';
 import QuickReplyModal from './QuickReplyModal';
 import WaBotModal from './WaBotModal';
+import { BotCuteIcon, SparkleIcon } from '@/components/ui/CustomIcons';
 import {
   ShoppingBag,
   Database,
@@ -143,9 +144,11 @@ export default function AdminView() {
       <header className="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-[#0F172A] dark:text-white border-b border-pink-200/80 dark:border-slate-800 shadow-[0_4px_18px_rgba(255,107,149,0.08)]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#FF6B95] to-[#8FD9B6] text-white flex items-center justify-center text-sm font-black shadow-xs shrink-0">
-              ⚡
-            </span>
+            <img
+              src="/images/aiyselle-profile.jpg"
+              alt="Aiyselle Admin"
+              className="w-8 h-8 rounded-full object-cover border-2 border-pink-200 shrink-0"
+            />
             <div className="flex items-center gap-2 min-w-0">
               <span className="font-fun font-bold text-sm sm:text-base tracking-tight truncate">
                 Aiyselle <span className="text-[#FF6B95]">Admin</span>
@@ -171,10 +174,10 @@ export default function AdminView() {
             <button
               type="button"
               onClick={() => setShowWaBotModal(true)}
-              className="px-2.5 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#2D6A4F] text-xs font-bold border border-emerald-200 flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#2D6A4F] text-xs font-bold border border-emerald-200 flex items-center gap-1.5 cursor-pointer"
               title="Bot WA"
             >
-              <span>🤖</span>
+              <BotCuteIcon className="w-4 h-4" />
               <span className="hidden sm:inline">Bot WA</span>
             </button>
 

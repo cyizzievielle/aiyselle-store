@@ -10,7 +10,8 @@ import {
   saveLocalMusicPlaylist,
 } from '@/lib/music-store';
 import { useAppStore } from '@/lib/store';
-import { ChevronUp, ExternalLink, Music, Pause, Play, SkipForward, X } from 'lucide-react';
+import { ChevronUp, ExternalLink, Pause, Play, SkipBack, SkipForward, X } from 'lucide-react';
+import { MusicCuteIcon } from '@/components/ui/CustomIcons';
 
 export default function MusicPlayerWidget() {
   const pathname = usePathname();
@@ -113,6 +114,13 @@ export default function MusicPlayerWidget() {
     }
   };
 
+  const handlePrev = () => {
+    userPausedRef.current = false;
+    setCurrentIdx((prev) => (prev - 1 + tracks.length) % tracks.length);
+    setIsPlaying(true);
+    setTimeout(() => sendYtCommand('playVideo'), 350);
+  };
+
   const handleNext = () => {
     userPausedRef.current = false;
     setCurrentIdx((prev) => (prev + 1) % tracks.length);
@@ -150,11 +158,11 @@ export default function MusicPlayerWidget() {
 
       {/* Mini Playlist Popover */}
       {playlistOpen && (
-      <div className="w-64 sm:w-72 p-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-pink-200 dark:border-slate-700 shadow-[0_10px_28px_rgba(255,107,149,0.16)] space-y-2 animate-in fade-in slide-in-from-bottom-2 duration-150">
+      <div className="w-64 sm:w-72 p-3 rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-pink-200 dark:border-slate-700 shadow-[0_12px_32px_rgba(255,107,149,0.2)] space-y-2 animate-in fade-in slide-in-from-bottom-2 duration-150">
         <div className="flex items-center justify-between pb-1.5 border-b border-pink-100 dark:border-slate-700">
           <span className="font-fun font-bold text-xs text-[#0F172A] dark:text-white flex items-center gap-1.5">
-            <Music className="w-3.5 h-3.5 text-[#FF6B95]" />
-            <span>Aiyselle Radio ♡ ({tracks.length})</span>
+            <MusicCuteIcon className="w-4 h-4" />
+            <span>Aiyselle Radio ({tracks.length})</span>
           </span>
           <div className="flex items-center gap-2">
             <a
@@ -186,21 +194,33 @@ export default function MusicPlayerWidget() {
                 key={t.id}
                 type="button"
                 onClick={() => {
+                  userPausedRef.current = false;
                   setCurrentIdx(idx);
                   setIsPlaying(true);
                 }}
-                className={`w-full text-left px-2.5 py-2 rounded-xl text-[11px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                className={`w-full text-left px-2.5 py-2 rounded-2xl text-[11px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                   active
-                    ? 'bg-pink-50 dark:bg-pink-950/40 text-[#FF6B95] font-black border border-pink-300'
-                    : 'hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold'
+                    ? 'bg-pink-50 dark:bg-pink-950/40 text-[#FF6B95] font-bold border border-pink-200'
+                    : 'hover:bg-pink-50/50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold'
                 }`}
               >
-                <div className="min-w-0">
-                  <div className="truncate">{t.title}</div>
-                  <div className="text-[9.5px] text-slate-400 truncate">{t.artist}</div>
+                <div className="flex items-center gap-2 min-w-0">
+                  <img
+                    src={`https://img.youtube.com/vi/${t.videoId}/default.jpg`}
+                    alt={t.title}
+                    className="w-7 h-7 rounded-full object-cover border border-pink-200 shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <div className="truncate">{t.title}</div>
+                    <div className="text-[9.5px] text-slate-400 truncate">{t.artist}</div>
+                  </div>
                 </div>
                 {active && isPlaying && (
-                  <span className="text-[10px] shrink-0 animate-pulse">♪</span>
+                  <span className="flex items-end gap-0.5 h-3 shrink-0">
+                    <span className="w-0.5 h-2 bg-[#FF6B95] rounded-full animate-bounce" />
+                    <span className="w-0.5 h-3 bg-[#8FD9B6] rounded-full animate-bounce" style={{ animationDelay: '0.15s' }} />
+                    <span className="w-0.5 h-1.5 bg-[#FF6B95] rounded-full animate-bounce" style={{ animationDelay: '0.3s' }} />
+                  </span>
                 )}
               </button>
             );
@@ -209,49 +229,69 @@ export default function MusicPlayerWidget() {
       </div>
       )}
 
-      {/* Floating Compact Pill */}
-      <div className="flex items-center gap-1.5 p-1 pr-2 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-pink-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.16)]">
+      {/* Designer Vinyl Pill */}
+      <div className="flex items-center gap-1.5 p-1 pr-2 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-pink-200/90 dark:border-slate-700 shadow-[0_8px_22px_rgba(255,107,149,0.18)]">
+        {/* Spinning Vinyl Album Disc + Play/Pause Overlay */}
         <button
           type="button"
           onClick={handleTogglePlay}
           title={isPlaying ? 'Jeda Musik' : 'Putar Musik'}
-          className="w-7 h-7 rounded-full bg-[#FF6B95] hover:bg-[#ff5583] text-white flex items-center justify-center cursor-pointer shrink-0 transition-transform active:scale-95"
+          className="relative w-8 h-8 rounded-full overflow-hidden border-2 border-[#FF6B95] flex items-center justify-center cursor-pointer shrink-0 group"
           aria-label={isPlaying ? 'Pause Musik' : 'Play Musik'}
         >
-          {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 ml-0.5" />}
+          <img
+            src={`https://img.youtube.com/vi/${current.videoId}/default.jpg`}
+            alt={current.title}
+            className={`w-full h-full object-cover ${isPlaying ? 'animate-spin' : ''}`}
+            style={isPlaying ? { animationDuration: '6s' } : undefined}
+          />
+          <span className="absolute inset-0 bg-[#FF6B95]/65 group-hover:bg-[#FF6B95]/85 flex items-center justify-center text-white transition-colors">
+            {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 ml-0.5" />}
+          </span>
         </button>
 
         <button
           type="button"
           onClick={() => setPlaylistOpen((o) => !o)}
-          className="max-w-[96px] sm:max-w-[130px] text-left cursor-pointer px-1"
+          className="max-w-[92px] sm:max-w-[125px] text-left cursor-pointer px-0.5"
           title="Pilih Lagu"
         >
           <span className="block text-[10.5px] font-black text-[#0F172A] dark:text-white truncate">
             {current.title}
           </span>
           <span className="block text-[9px] font-bold text-[#5CA984] truncate">
-            {isPlaying ? '♪ Playing' : 'Tap untuk putar ♡'}
+            {isPlaying ? current.artist || 'Playing' : 'Tap putar'}
           </span>
         </button>
 
         {tracks.length > 1 && (
-          <button
-            type="button"
-            onClick={handleNext}
-            title="Lagu Berikutnya"
-            className="w-6 h-6 rounded-full bg-pink-50 hover:bg-pink-100 text-[#FF6B95] flex items-center justify-center cursor-pointer shrink-0"
-            aria-label="Lagu Berikutnya"
-          >
-            <SkipForward className="w-3 h-3" />
-          </button>
+          <div className="flex items-center gap-0.5 shrink-0">
+            <button
+              type="button"
+              onClick={handlePrev}
+              title="Sebelumnya"
+              className="w-6 h-6 rounded-full bg-pink-50 hover:bg-pink-100 text-[#FF6B95] flex items-center justify-center cursor-pointer"
+              aria-label="Lagu Sebelumnya"
+            >
+              <SkipBack className="w-3 h-3" />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              title="Berikutnya"
+              className="w-6 h-6 rounded-full bg-pink-50 hover:bg-pink-100 text-[#FF6B95] flex items-center justify-center cursor-pointer"
+              aria-label="Lagu Berikutnya"
+            >
+              <SkipForward className="w-3 h-3" />
+            </button>
+          </div>
         )}
 
         <button
           type="button"
           onClick={() => setPlaylistOpen((o) => !o)}
-          title="Daftar Lagu"
-          className="w-6 h-6 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer shrink-0"
+          title="Playlist"
+          className="w-6 h-6 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#5CA984] flex items-center justify-center cursor-pointer shrink-0"
           aria-label="Daftar Lagu"
         >
           <ChevronUp className={`w-3 h-3 transition-transform ${playlistOpen ? 'rotate-180' : ''}`} />

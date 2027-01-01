@@ -119,3 +119,93 @@ export function TelegramCustomIcon({ className = 'w-5 h-5' }: IconProps) {
     </svg>
   );
 }
+
+export function CoinCuteIcon({ className = 'w-4 h-4' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="9" fill="#FEF08A" stroke="#F59E0B" strokeWidth="1.6" />
+      <circle cx="12" cy="12" r="6" fill="#FDE047" />
+      <path d="M12 8v8M10 10.2c0-.9.9-1.4 2-1.4s2 .5 2 1.4-.9 1.3-2 1.5-2 .6-2 1.5.9 1.4 2 1.4 2-.5 2-1.4" stroke="#B45309" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function BoxCuteIcon({ className = 'w-4 h-4' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path d="M4 8.5L12 4l8 4.5v7L12 20l-8-4.5v-7Z" fill="#FFC2D9" stroke="#FF6B95" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M4 8.5L12 13l8-4.5M12 13v7" stroke="#FF6B95" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function ShieldCuteIcon({ className = 'w-4 h-4' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path d="M12 3.5L5 6.5v5.2c0 4.5 3 8.2 7 9.3 4-1.1 7-4.8 7-9.3V6.5l-7-3Z" fill="#B8F0D4" stroke="#5CA984" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M9.5 12l1.8 1.8 3.5-3.8" stroke="#2D6A4F" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function BotCuteIcon({ className = 'w-4 h-4' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path d="M12 3v3" stroke="#5CA984" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="12" cy="3" r="1.3" fill="#FF6B95" />
+      <rect x="4.5" y="6.5" width="15" height="12.5" rx="4.5" fill="#DCFCE7" stroke="#5CA984" strokeWidth="1.6" />
+      <circle cx="9.2" cy="12.5" r="1.4" fill="#2D6A4F" />
+      <circle cx="14.8" cy="12.5" r="1.4" fill="#2D6A4F" />
+      <path d="M9.8 15.8c.7.7 3.7.7 4.4 0" stroke="#FF6B95" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function TicketCuteIcon({ className = 'w-4 h-4' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path d="M4 7.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.3a2.2 2.2 0 0 0 0 4.4v2.3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.3a2.2 2.2 0 0 0 0-4.4V7.5Z" fill="#FEF08A" stroke="#F59E0B" strokeWidth="1.5" />
+      <path d="M10 9.5l4 5M10 14.5l4-5" stroke="#FF6B95" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function MusicCuteIcon({ className = 'w-4 h-4' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="9" fill="#FFF1F5" stroke="#FF6B95" strokeWidth="1.5" />
+      <path d="M10 15.5V9l6-1.5v6.5" stroke="#FF6B95" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="8.5" cy="15.5" r="1.8" fill="#FF6B95" />
+      <circle cx="14.5" cy="14" r="1.8" fill="#8FD9B6" />
+    </svg>
+  );
+}
+
+export function BagCuteIcon({ className = 'w-4 h-4' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path d="M6 8.5h12l-1 11a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19.5l-1-11Z" fill="#FFC2D9" stroke="#FF6B95" strokeWidth="1.6" />
+      <path d="M9.5 8.5V6.8a2.5 2.5 0 0 1 5 0v1.7" stroke="#FF6B95" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function GlobeCuteIcon({ className = 'w-4 h-4' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="8.5" fill="#E0F2FE" stroke="#38BDF8" strokeWidth="1.6" />
+      <ellipse cx="12" cy="12" rx="4" ry="8.5" stroke="#0284C7" strokeWidth="1.3" />
+      <path d="M3.8 12h16.4" stroke="#0284C7" strokeWidth="1.3" />
+    </svg>
+  );
+}
+
+export function LockCuteIcon({ className = 'w-4 h-4' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <rect x="5.5" y="10.5" width="13" height="9.5" rx="3" fill="#FFE4E6" stroke="#FF6B95" strokeWidth="1.6" />
+      <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="#FF6B95" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="12" cy="15" r="1.4" fill="#FF6B95" />
+    </svg>
+  );
+}
