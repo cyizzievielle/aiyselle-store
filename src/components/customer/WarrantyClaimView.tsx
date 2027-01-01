@@ -200,48 +200,48 @@ export default function WarrantyClaimView() {
 
   return (
     <div className="space-y-4 sm:space-y-6 pb-24 sm:pb-20 max-w-5xl mx-auto">
-      {/* 1. COMPACT GARANSI SUMMARY (WEB & MOBILE RINGKAS) */}
-      <section className="rounded-2xl sm:rounded-3xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] bg-gradient-to-br from-pink-50 via-[#FCFAF7] to-emerald-50 p-4 sm:p-5 space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-[#1E293B] text-[10px] font-black text-[#0F172A] mb-1">
-              <ShieldCheck className="w-3 h-3 text-[#5CA984]" />
-              <span>Garansi Replace &amp; Refund</span>
-            </span>
-            <h1 className="font-fun font-bold text-lg sm:text-2xl text-[#0F172A] leading-snug">
-              Pusat Klaim Garansi{' '}
-              <span className="text-[#FF6B95]">1–3 Hari</span>{' '}
-              <span className="text-xs sm:text-sm font-bold text-[#5CA984]">(Maks. 7 Hari jika massal)</span>
+      {/* 1. COMPACT GARANSI SUMMARY (RINGKAS & COLLAPSIBLE) */}
+      <details className="rounded-2xl sm:rounded-3xl border border-pink-200/90 shadow-[0_6px_18px_rgba(255,107,149,0.08)] bg-white/95 overflow-hidden">
+        <summary className="p-4 flex items-center justify-between gap-2 cursor-pointer select-none">
+          <div className="min-w-0">
+            <h1 className="font-fun font-bold text-base sm:text-xl text-[#0F172A] leading-snug">
+              Klaim Garansi <span className="text-[#FF6B95]">1–3 Hari</span>
             </h1>
+            <p className="text-[11px] text-slate-500 font-medium">Tap untuk lihat ringkasan aturan</p>
           </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                setViewMode('history');
+              }}
+              className="px-3 py-1.5 rounded-full bg-pink-50 hover:bg-pink-100 text-[11px] font-bold text-[#FF6B95] cursor-pointer"
+            >
+              📜 Riwayat
+            </button>
+            <span className="text-[11px] font-bold text-slate-400">▾</span>
+          </div>
+        </summary>
 
-          <button
-            type="button"
-            onClick={() => setViewMode('history')}
-            className="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white hover:bg-pink-50 text-xs font-bold text-[#0F172A] border-2 border-[#1E293B] shadow-[2px_2px_0px_#1E293B] cursor-pointer shrink-0"
-          >
-            📜 Riwayat Pesanan
-          </button>
-        </div>
-
-        {/* 3 Aturan Singkat dalam 1 Baris */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
-          <div className="px-3 py-2 rounded-xl bg-white border border-slate-200 font-semibold text-slate-700">
-            <strong className="text-[#0F172A]">⚡ Proses 1–3d (7d massal):</strong> Akun pengganti dikirim via WA/Web.
+        {/* 3 Aturan Singkat */}
+        <div className="px-4 pb-4 pt-1 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] border-t border-pink-100">
+          <div className="px-3 py-2 rounded-xl bg-slate-50 font-semibold text-slate-700">
+            <strong className="text-[#0F172A]">⚡ 1–3d (7d massal):</strong> Akun pengganti via WA/Web.
           </div>
-          <div className="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 font-semibold text-rose-900">
-            <strong>📸 Wajib SS Login 1×24j:</strong> Tanpa SS login awal, garansi hangus.
+          <div className="px-3 py-2 rounded-xl bg-rose-50 font-semibold text-rose-900">
+            <strong>📸 Wajib SS Login 1×24j:</strong> Tanpa SS awal, garansi hangus.
           </div>
-          <div className="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 font-semibold text-emerald-900">
-            <strong>💸 Refund:</strong> Khusus kesalahan seller (stok habis / gagal fixing).
+          <div className="px-3 py-2 rounded-xl bg-emerald-50 font-semibold text-emerald-900">
+            <strong>💸 Refund:</strong> Khusus kesalahan seller.
           </div>
         </div>
-      </section>
+      </details>
 
       {/* 3. INTERACTIVE CLAIM FORM */}
       <section
         id="form-klaim"
-        className="p-6 sm:p-8 rounded-3xl bg-white border-[2.5px] border-[#1E293B] shadow-[6px_6px_0px_#1E293B] space-y-6"
+        className="p-5 sm:p-7 rounded-3xl bg-white/95 border border-pink-200/90 shadow-[0_8px_24px_rgba(255,107,149,0.08)] space-y-5"
       >
         <div className="border-b-2 border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>

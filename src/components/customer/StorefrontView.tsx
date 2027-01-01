@@ -533,22 +533,31 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         )}
       </section>
 
-      {/* SECTION 4: COMPACT CARA ORDER */}
-      <section className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-emerald-200/90 dark:border-slate-700 shadow-[0_6px_20px_rgba(116,180,131,0.08)] space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="font-fun font-bold text-sm sm:text-base text-[#0F172A] dark:text-white">
-            ✨ Cara Order Singkat
-          </h3>
-          <button
-            type="button"
-            onClick={() => setNoticeModalOpen(true)}
-            className="px-3 py-1 rounded-full bg-[#FEF08A] hover:bg-[#fde047] text-[11px] font-black text-[#0F172A] cursor-pointer"
-          >
-            S&amp;K Garansi
-          </button>
-        </div>
+      {/* SECTION 4: COMPACT CARA ORDER (COLLAPSIBLE) */}
+      <details className="rounded-2xl bg-white/95 dark:bg-slate-900 border border-emerald-200/90 dark:border-slate-700 shadow-[0_4px_14px_rgba(116,180,131,0.06)] overflow-hidden group">
+        <summary className="px-4 py-3 flex items-center justify-between cursor-pointer select-none">
+          <span className="font-fun font-bold text-xs sm:text-sm text-[#0F172A] dark:text-white flex items-center gap-2">
+            <span>✨ Cara Order Singkat</span>
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-[#2D6A4F]">
+              4 Langkah
+            </span>
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                setNoticeModalOpen(true);
+              }}
+              className="px-2.5 py-0.5 rounded-full bg-[#FEF08A] text-[10.5px] font-black text-[#0F172A] cursor-pointer"
+            >
+              S&amp;K
+            </button>
+            <span className="text-[11px] font-bold text-[#5CA984]">Buka ▾</span>
+          </div>
+        </summary>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-bold">
+        <div className="px-4 pb-4 pt-1 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-bold border-t border-emerald-100/80">
           <div className="p-2.5 rounded-2xl bg-pink-50/70 border border-pink-100">
             <span className="text-[#FF6B95] block">1. Pilih Paket</span>
             <span className="text-slate-500 font-semibold">Klik app &amp; durasi</span>
@@ -566,7 +575,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             <span className="text-slate-500 font-semibold">Proses 5–10 mnt</span>
           </div>
         </div>
-      </section>
+      </details>
 
       {/* SECTION 5: LIVE CUSTIE REVIEWS */}
       <ScrollReveal delayMs={80}>
@@ -677,7 +686,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           onClick={closeAppDetail}
         >
           <div
-            className="bg-[#FFFDF9] dark:bg-slate-900 border-2 border-[#1E293B] rounded-3xl shadow-[6px_6px_0px_#1E293B] max-w-4xl w-full max-h-[92vh] overflow-y-auto p-3.5 sm:p-6 my-auto animate-in fade-in zoom-in-95 duration-200"
+            className="bg-[#FFFDF9] dark:bg-slate-900 border border-pink-200 rounded-3xl shadow-[0_20px_50px_rgba(255,107,149,0.2)] max-w-4xl w-full max-h-[92vh] overflow-y-auto p-3.5 sm:p-6 my-auto animate-in fade-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <AppDetailView product={detailProduct} onBack={closeAppDetail} />

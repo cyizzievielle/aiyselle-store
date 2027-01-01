@@ -48,7 +48,8 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
     setTimeout(() => setAddedKey((prev) => (prev === key ? null : prev)), 1400);
   };
 
-  const [houseRulesOpen, setHouseRulesOpen] = useState(true);
+  const [houseRulesOpen, setHouseRulesOpen] = useState(false);
+  const [packageGuideOpen, setPackageGuideOpen] = useState(false);
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
   const [linkCopied, setLinkCopied] = useState(false);
 
@@ -617,110 +618,82 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
       </div>
 
       {/* 2. APP HERO IDENTITY BANNER (COMPACT & MOBILE FRIENDLY) */}
-      <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-pink-50/80 via-[#FCFAF7] to-emerald-50/60 border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] sm:shadow-[5px_5px_0px_#1E293B] relative overflow-hidden">
+      <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-pink-50/70 via-white to-emerald-50/50 border border-pink-200/90 shadow-[0_6px_18px_rgba(255,107,149,0.08)] relative overflow-hidden">
         <div
-          className="absolute -right-12 -top-12 w-56 h-56 rounded-full opacity-15 blur-3xl pointer-events-none"
+          className="absolute -right-12 -top-12 w-48 h-48 rounded-full opacity-15 blur-3xl pointer-events-none"
           style={{ backgroundColor: product.color || '#FF6B95' }}
         />
 
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 sm:gap-5 relative z-10">
-          <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0 w-full">
-            {/* App Logo Squircle */}
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 relative z-10">
+          <div className="flex items-center gap-3 min-w-0 w-full">
             <AppLogo
               product={product}
-              className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl shadow-[2px_2px_0px_#74B483] shrink-0"
-              textClassName="text-xl sm:text-3xl"
+              className="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl shadow-xs shrink-0"
+              textClassName="text-xl sm:text-2xl"
             />
 
             <div className="space-y-1 min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <h1 className="font-fun font-bold text-lg sm:text-2xl text-[#0F172A] tracking-tight leading-tight">
+                <h1 className="font-fun font-bold text-base sm:text-2xl text-[#0F172A] tracking-tight leading-tight">
                   {product.name}
                 </h1>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] border border-pink-300">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-100 text-[#FF6B95]">
                   {product.category}
                 </span>
                 {product.badge && (
-                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 flex items-center gap-1">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 flex items-center gap-1">
                     <Flame className="w-2.5 h-2.5 text-amber-600 fill-amber-500" />
                     <span>{product.badge}</span>
                   </span>
                 )}
               </div>
 
-              <p className="text-[11px] sm:text-xs text-slate-600 font-medium max-w-2xl leading-snug line-clamp-2">
-                {product.description}
-              </p>
-
-              {/* Badges Info Bar */}
-              <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[10px] sm:text-[11px] font-bold text-slate-700">
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-pink-50 border border-pink-200 text-[#BE123C]">
-                  <Sparkles className="w-3 h-3 text-[#FF6B95]" />
-                  <span>{allFlattenedOptions.length} Paket</span>
+              <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold text-slate-600">
+                <span className="px-2 py-0.5 rounded-full bg-pink-50 text-[#BE123C]">
+                  {allFlattenedOptions.length} Paket
                 </span>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-300 text-[#2D6A4F]">
-                  <ShieldCheck className="w-3 h-3 text-[#74B483]" />
-                  <span>{product.category === 'Website' ? 'Include Revisi' : 'Garansi Replace'}</span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-[#2D6A4F]">
+                  {product.category === 'Website' ? '✓ Revisi' : '✓ Garansi Replace'}
                 </span>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-800">
-                  <Zap className="w-3 h-3 text-amber-500 fill-amber-400" />
-                  <span>{product.category === 'Website' ? 'Setup Cepat' : '5–10 Menit'}</span>
+                <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">
+                  ⚡ {product.category === 'Website' ? 'Cepat' : '5–10 Mnt'}
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Quick Starting Price Badge */}
-          <div className="shrink-0 px-3 py-2 sm:p-4 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#74B483] self-stretch lg:self-auto flex lg:flex-col justify-between items-center lg:items-end gap-2">
-            <div>
-              <span className="text-[9.5px] font-black text-slate-400 uppercase tracking-wider block">
-                Mulai Dari
-              </span>
-              <span className="font-fun font-bold text-lg sm:text-2xl text-[#FF6B95] block leading-tight">
-                Rp {(product.startingPrice || 1000).toLocaleString('id-ID')}
-              </span>
-            </div>
-            <div className="flex items-center gap-1 text-[10px] sm:text-[11px] font-black text-[#2D6A4F] bg-emerald-100/70 px-2 py-1 rounded-xl border border-emerald-300">
-              <CheckCircle2 className="w-3 h-3 text-[#74B483]" />
-              <span>{product.category === 'Website' ? 'Custom & Bergaransi' : 'Terpercaya • Bergaransi'}</span>
-            </div>
+          {/* Compact Starting Price */}
+          <div className="shrink-0 px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl bg-white border border-pink-200 self-stretch lg:self-auto flex lg:flex-col justify-between items-center lg:items-end gap-1">
+            <span className="text-[10px] font-bold text-slate-400">Mulai Dari</span>
+            <span className="font-fun font-bold text-base sm:text-xl text-[#FF6B95] leading-tight">
+              Rp {(product.startingPrice || 1000).toLocaleString('id-ID')}
+            </span>
           </div>
         </div>
       </div>
 
-      {/* 3. HOUSE RULES & GARANSI ACCORDION (Hanya untuk App Premium, bukan Website) */}
+      {/* 3. HOUSE RULES & GARANSI ACCORDION (Tertutup by default agar langsung lihat harga) */}
       {product.category !== 'Website' && (
-      <div className="rounded-2xl border-2 border-[#1E293B] bg-gradient-to-r from-pink-50/90 via-[#FCFAF7] to-rose-50/70 shadow-[3px_3px_0px_#74B483] overflow-hidden transition-all">
+      <div className="rounded-2xl border border-pink-200/90 bg-white overflow-hidden transition-all">
         <button
           type="button"
           onClick={() => setHouseRulesOpen(!houseRulesOpen)}
-          className="w-full p-4 sm:p-4.5 flex items-center justify-between text-left hover:bg-pink-100/60 cursor-pointer transition-colors"
+          className="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-pink-50/50 cursor-pointer transition-colors"
         >
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-pink-200/80 border border-pink-300 flex items-center justify-center text-[#E11D48] shrink-0 font-bold text-sm">
-              <ShieldCheck className="w-4 h-4 text-[#FF6B95]" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs sm:text-sm font-black text-[#0F172A]">
-                  House Rules &amp; Ketentuan Akun {product.name}
-                </span>
-                <span className="text-[9px] font-black px-2 py-0.2 rounded-full bg-pink-100 text-[#E11D48] border border-pink-300 uppercase">
-                  Wajib Baca
-                </span>
-              </div>
-              <span className="text-[11px] text-[#74B483] font-semibold block mt-0.5">
-                Klik untuk {houseRulesOpen ? 'menutup' : 'melihat'} syarat garansi &amp; tata cara pemakaian akun digital
-              </span>
-            </div>
+          <div className="flex items-center gap-2 min-w-0">
+            <ShieldCheck className="w-4 h-4 text-[#FF6B95] shrink-0" />
+            <span className="text-xs font-bold text-[#0F172A] truncate">
+              Aturan &amp; Garansi {product.name}
+            </span>
+            <span className="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-pink-50 text-[#FF6B95] shrink-0">
+              {houseRulesOpen ? 'Tutup' : 'Baca'}
+            </span>
           </div>
-          <div className="w-7 h-7 rounded-full bg-white border border-[#1E293B] flex items-center justify-center text-slate-700 shrink-0 shadow-xs">
-            {houseRulesOpen ? (
-              <ChevronUp className="w-4 h-4" />
-            ) : (
-              <ChevronDown className="w-4 h-4" />
-            )}
-          </div>
+          {houseRulesOpen ? (
+            <ChevronUp className="w-4 h-4 text-slate-500 shrink-0" />
+          ) : (
+            <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" />
+          )}
         </button>
 
         {houseRulesOpen && (
@@ -793,24 +766,33 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
       </div>
       )}
 
-      {/* 4. SMART GUIDE: SHARING VS PRIVATE (KHUSUS NETFLIX SAJA) */}
+      {/* 4. SMART GUIDE: SHARING VS PRIVATE (COLLAPSIBLE, TERTUTUP BY DEFAULT) */}
       {isNetflix && (
-        <div className="p-5 sm:p-6 rounded-2xl border-2 border-[#1E293B] bg-gradient-to-br from-pink-50/80 via-[#FCFAF7] to-emerald-50/80 shadow-[4px_4px_0px_#1E293B] space-y-4">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#FF6B95] to-[#74B483] text-white flex items-center justify-center font-bold text-sm shadow-xs">
-              💡
-            </div>
-            <div>
-              <h3 className="font-fun font-bold text-sm sm:text-base text-[#0F172A] leading-tight">
-                Panduan Memilih Paket: Sharing vs Private
-              </h3>
-              <span className="text-[11px] font-semibold text-slate-600">
-                Biar nggak salah beli, baca perbedaan singkat tipe akun di bawah ini:
+        <div className="rounded-2xl border border-emerald-200/90 bg-white overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setPackageGuideOpen(!packageGuideOpen)}
+            className="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-emerald-50/50 cursor-pointer transition-colors"
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="text-sm shrink-0">💡</span>
+              <span className="text-xs font-bold text-[#0F172A] truncate">
+                Bedanya Sharing vs Private
+              </span>
+              <span className="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-[#2D6A4F] shrink-0">
+                {packageGuideOpen ? 'Tutup' : 'Panduan'}
               </span>
             </div>
-          </div>
+            {packageGuideOpen ? (
+              <ChevronUp className="w-4 h-4 text-slate-500 shrink-0" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" />
+            )}
+          </button>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+          {packageGuideOpen && (
+          <div className="p-3.5 sm:p-4 border-t border-emerald-100 space-y-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
             {/* Card 1: Sharing */}
             <div className="p-4 rounded-2xl bg-white border-2 border-pink-300/80 shadow-xs space-y-2.5 flex flex-col justify-between">
               <div className="space-y-2">
@@ -887,9 +869,11 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
               className="neo-btn text-xs py-2 px-4 bg-[#74B483] hover:bg-[#3D6E4A] text-white border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B] flex items-center gap-2 shrink-0 cursor-pointer transition-transform hover:scale-102"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Tanya Admin di WhatsApp ➔</span>
+              <span>Tanya Admin WA ➔</span>
             </a>
           </div>
+          </div>
+          )}
         </div>
       )}
 
