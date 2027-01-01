@@ -473,7 +473,7 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
   {
     id: 'WEB-013',
     accessKey: 'i0te5cko',
-    webType: 'store',
+    webType: 'game',
     storeName: 'Moy Store',
     tagline: '୨୧ your daily dose of robux !',
     onlineHours: '11.00 AM - 12.00 AM',
@@ -493,11 +493,11 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
     paymentMethods: 'QRIS (NURUL SHAZLIN BT ABDUL RAHIM)',
     adminPassword: '••••••••',
     price: 90000,
-    targetUrl: '-',
+    targetUrl: 'https://moystore.netlify.app',
     domainAddon: 'moystore.netlify.app',
     testiLink: '-',
-    status: 'queued',
-    progressNote: 'Dalam antrean pengerjaan — Form lengkap diterima ⏳✨',
+    status: 'live',
+    progressNote: 'Sudah selesai & live di moystore.netlify.app! 🚀✨',
     createdAt: '2026-12-31T11:30:00.000Z',
     rawForm: `• nama toko   : Moy Store
 • tagline     : ୨୧ your daily dose of robux !
