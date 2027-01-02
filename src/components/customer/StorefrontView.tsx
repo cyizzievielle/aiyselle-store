@@ -220,30 +220,42 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
     <div className="space-y-4 sm:space-y-8 pb-16 sm:pb-20 animate-fade-up">
       <ScrollProgressBar />
 
-      {/* SECTION 1: SLEEK KIDCORE HERO */}
+      {/* SECTION 1: AESTHETIC AIYSELLE HERO */}
       <GsapHero3D>
-      <section className="relative overflow-hidden rounded-3xl border border-pink-200/90 dark:border-slate-700 shadow-[0_10px_30px_rgba(255,107,149,0.10)] bg-gradient-to-br from-[#FFF1F5] via-white to-[#ECFDF5] dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 p-4 sm:p-6">
+      <section className="relative overflow-hidden rounded-3xl border border-pink-200/90 dark:border-slate-700 shadow-[0_12px_32px_rgba(255,107,149,0.12)] bg-gradient-to-br from-[#FFF1F5] via-white to-[#ECFDF5] dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 p-4 sm:p-7">
+        {/* Soft Ambient Orbs */}
+        <div className="absolute -top-12 -left-10 w-44 h-44 rounded-full bg-pink-200/35 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-14 -right-10 w-48 h-48 rounded-full bg-emerald-200/35 blur-3xl pointer-events-none" />
+
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          {/* Left: Clean Headline & Interactive Mascot */}
+          {/* Left: Clean Branded Headline & Actions */}
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-3">
             <div className="gsap-hero-stagger inline-flex flex-wrap items-center justify-center lg:justify-start gap-1.5 text-[10.5px] font-bold">
-              <span className="px-2.5 py-0.5 rounded-full bg-[#FEF08A]/90 text-[#0F172A]">
-                ⭐ 08.00–23.00
+              <span className="px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-800 text-[#0F172A] dark:text-slate-200 border border-pink-200/80 dark:border-slate-700 inline-flex items-center gap-1 shadow-2xs">
+                <Clock className="w-3 h-3 text-amber-500" />
+                <span>08.00–23.00 WIB</span>
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#2D6A4F]">
-                🛡️ Garansi 100%
+              <span className="px-2.5 py-1 rounded-full bg-emerald-50/90 dark:bg-emerald-950/50 text-[#2D6A4F] dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 inline-flex items-center gap-1 shadow-2xs">
+                <ShieldCheck className="w-3 h-3 text-[#5CA984]" />
+                <span>Garansi 100%</span>
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-pink-200 inline-flex items-center gap-1">
+              <span className="px-2.5 py-1 rounded-full bg-pink-50/90 dark:bg-pink-950/40 text-[#0F172A] dark:text-white border border-pink-200/80 dark:border-pink-800 inline-flex items-center gap-1 shadow-2xs">
                 <Zap className="w-3 h-3 text-[#FF6B95] fill-[#FF6B95]" />
                 <CountUp target={1.5} decimals={1} suffix="k++ Proofs" /> • <CountUp target={4.9} decimals={1} suffix="★" />
               </span>
             </div>
 
-            <h1 className="gsap-hero-stagger font-fun font-bold text-2xl sm:text-3xl lg:text-[2.15rem] text-[#0F172A] dark:text-white tracking-tight leading-snug">
-              Jajan Akun Gemes,{' '}
-              <span className="text-[#FF6B95]">Full Garansi</span>{' '}
-              Mulai <span className="text-[#5CA984]">1k Aja ♡</span>
-            </h1>
+            <div className="gsap-hero-stagger space-y-1.5">
+              <h1 className="font-fun font-bold text-2xl sm:text-3xl lg:text-[2.25rem] text-[#0F172A] dark:text-white tracking-tight leading-[1.18]">
+                Upgrade Digitalmu di{' '}
+                <span className="bg-gradient-to-r from-[#FF6B95] via-[#FB7185] to-[#5CA984] bg-clip-text text-transparent">
+                  Aiyselle Store
+                </span>
+              </h1>
+              <p className="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 font-medium max-w-lg mx-auto lg:mx-0">
+                App Premium, Discord Needs &amp; Custom Website — proses cepat 5–10 menit, bergaransi resmi mulai Rp 1.000.
+              </p>
+            </div>
 
             <div className="gsap-hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-0.5">
               <button
@@ -252,21 +264,21 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
                 className="px-4 py-2 rounded-full bg-[#FEF08A] hover:bg-[#fde047] text-[#0F172A] text-xs font-fun font-bold shadow-xs hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer transition-all"
               >
                 <Zap className="w-3.5 h-3.5" />
-                <span>Pricelist</span>
+                <span>Cek Pricelist</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setQuizModalOpen(true)}
-                className="px-4 py-2 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-fun font-bold shadow-xs hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer transition-all"
+                className="px-4 py-2 rounded-full bg-white/95 dark:bg-slate-800 hover:bg-sky-50 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-slate-700 text-xs font-fun font-bold shadow-xs hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer transition-all"
               >
-                <Sparkles className="w-3.5 h-3.5" />
+                <Sparkles className="w-3.5 h-3.5 text-sky-500" />
                 <span>Kuis Paket</span>
               </button>
 
               <Link
                 href="/order-website"
-                className="px-4 py-2 rounded-full bg-[#FF6B95] hover:bg-[#E11D48] text-white text-xs font-fun font-bold shadow-xs hover:-translate-y-0.5 flex items-center gap-1.5 transition-all"
+                className="px-4 py-2 rounded-full bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs font-fun font-bold shadow-xs hover:-translate-y-0.5 flex items-center gap-1.5 transition-all"
               >
                 <Globe className="w-3.5 h-3.5" />
                 <span>Order Web</span>
@@ -277,7 +289,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           {/* Right: Clean Banner */}
           <div className="lg:col-span-5">
             <Tilt3D maxTilt={4} className="rounded-2xl">
-              <div className="relative overflow-hidden rounded-2xl border border-pink-200 shadow-[0_8px_22px_rgba(255,107,149,0.16)] bg-[#FFF5F8] max-h-40 sm:max-h-52">
+              <div className="relative overflow-hidden rounded-2xl border border-pink-200/90 dark:border-slate-700 shadow-[0_10px_26px_rgba(255,107,149,0.16)] bg-[#FFF5F8] max-h-44 sm:max-h-52">
                 <img
                   src="/images/aiyselle-banner.jpg"
                   alt="Aiyselle Store"
