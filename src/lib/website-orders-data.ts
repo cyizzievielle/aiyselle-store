@@ -579,6 +579,16 @@ export function saveWebsiteOrders(orders: WebsiteOrder[]): void {
   }
 }
 
+export function getDeletedWebsiteOrderIds(): Set<string> {
+  if (typeof window === 'undefined') return new Set();
+  try {
+    const raw = localStorage.getItem(DELETED_STORAGE_KEY);
+    return new Set<string>(raw ? JSON.parse(raw) : []);
+  } catch {
+    return new Set();
+  }
+}
+
 export function markWebsiteOrderDeleted(id: string): void {
   if (typeof window === 'undefined') return;
   try {

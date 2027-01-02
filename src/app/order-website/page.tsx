@@ -12,6 +12,7 @@ import InfoNoticeModal from '@/components/customer/InfoNoticeModal';
 import { useAppStore } from '@/lib/store';
 import {
   DEFAULT_WEBSITE_ORDERS,
+  getDeletedWebsiteOrderIds,
   getInitialWebsiteOrders,
   saveWebsiteOrders,
   sortWebsiteOrders,
@@ -22,6 +23,7 @@ import {
 } from '@/lib/website-orders-data';
 import {
   fetchSupabaseWebsiteOrders,
+  subscribeToWebsiteOrders,
   uploadWebsiteAssetToSupabase,
   upsertSupabaseWebsiteOrder,
 } from '@/lib/supabase';
@@ -309,21 +311,47 @@ export default function OrderWebsitePage() {
     }
 
     let active = true;
+    const syncRemote = () => {
+      fetchSupabaseWebsiteOrders().then((remote) => {
+        if (!active || !remote || remote.length === 0) return;
+        const deletedIds = getDeletedWebsiteOrderIds();
+        setWebsiteOrders((prev) => {
+          const byId = new Map<string, WebsiteOrder>();
+          prev.forEach((o) => byId.set(o.id, o));
+          remote.forEach((o) => {
+            if (!deletedIds.has(o.id)) byId.set(o.id, o);
+          });
+          const merged = sortWebsiteOrders(Array.from(byId.values()));
+          saveWebsiteOrders(merged);
+          return merged;
+        });
+      });
+    };
+    syncRemote();
+    const unsub = subscribeToWebsiteOrders(syncRemote);
+    return () => {
+      active = false;
+      unsub();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (pageTab !== 'track') return;
     fetchSupabaseWebsiteOrders().then((remote) => {
-      if (!active || !remote || remote.length === 0) return;
+      if (!remote || remote.length === 0) return;
+      const deletedIds = getDeletedWebsiteOrderIds();
       setWebsiteOrders((prev) => {
         const byId = new Map<string, WebsiteOrder>();
         prev.forEach((o) => byId.set(o.id, o));
-        remote.forEach((o) => byId.set(o.id, o));
+        remote.forEach((o) => {
+          if (!deletedIds.has(o.id)) byId.set(o.id, o);
+        });
         const merged = sortWebsiteOrders(Array.from(byId.values()));
         saveWebsiteOrders(merged);
         return merged;
       });
     });
-    return () => {
-      active = false;
-    };
-  }, []);
+  }, [pageTab]);
 
   // Birthday fields
   const [bdayRecipient, setBdayRecipient] = useState('');

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  getDeletedWebsiteOrderIds,
   getInitialWebsiteOrders,
   saveWebsiteOrders,
   markWebsiteOrderDeleted,
@@ -11,7 +12,9 @@ import {
   DEFAULT_WEBSITE_ORDERS,
 } from '@/lib/website-orders-data';
 import {
+  deleteSupabaseWebsiteOrder,
   fetchSupabaseWebsiteOrders,
+  subscribeToWebsiteOrders,
   upsertSupabaseWebsiteOrder,
 } from '@/lib/supabase';
 import {
@@ -88,19 +91,27 @@ export default function WebsiteOrdersTab() {
   useEffect(() => {
     setWebsiteOrders(getInitialWebsiteOrders());
     let active = true;
-    fetchSupabaseWebsiteOrders().then((remote) => {
-      if (!active || remote.length === 0) return;
-      setWebsiteOrders((prev) => {
-        const byId = new Map<string, WebsiteOrder>();
-        prev.forEach((o) => byId.set(o.id, o));
-        remote.forEach((o) => byId.set(o.id, o));
-        const merged = sortWebsiteOrders(Array.from(byId.values()));
-        saveWebsiteOrders(merged);
-        return merged;
+    const syncRemote = () => {
+      fetchSupabaseWebsiteOrders().then((remote) => {
+        if (!active || remote.length === 0) return;
+        const deletedIds = getDeletedWebsiteOrderIds();
+        setWebsiteOrders((prev) => {
+          const byId = new Map<string, WebsiteOrder>();
+          prev.forEach((o) => byId.set(o.id, o));
+          remote.forEach((o) => {
+            if (!deletedIds.has(o.id)) byId.set(o.id, o);
+          });
+          const merged = sortWebsiteOrders(Array.from(byId.values()));
+          saveWebsiteOrders(merged);
+          return merged;
+        });
       });
-    });
+    };
+    syncRemote();
+    const unsub = subscribeToWebsiteOrders(syncRemote);
     return () => {
       active = false;
+      unsub();
     };
   }, []);
 
@@ -258,6 +269,7 @@ export default function WebsiteOrdersTab() {
     setWebsiteOrders(updated);
     saveWebsiteOrders(updated);
     markWebsiteOrderDeleted(order.id);
+    deleteSupabaseWebsiteOrder(order.id);
   };
 
   const filtered = useMemo(() => {

@@ -429,3 +429,41 @@ export async function fetchSupabaseWebsiteOrders(): Promise<WebsiteOrder[]> {
 
   return [];
 }
+
+/**
+ * Hapus WebsiteOrder dari Supabase
+ */
+export async function deleteSupabaseWebsiteOrder(id: string): Promise<boolean> {
+  if (!supabase) return false;
+  const cleanId = id.trim().toUpperCase();
+  try {
+    await supabase.from('website_orders').delete().eq('id', cleanId);
+  } catch {
+    // ignore
+  }
+  try {
+    await supabase.from('orders').delete().eq('id', cleanId).eq('product', 'WEBSITE_ORDER');
+  } catch {
+    // ignore
+  }
+  return true;
+}
+
+/**
+ * Realtime Subscription untuk website_orders
+ */
+export function subscribeToWebsiteOrders(onUpdate: () => void) {
+  if (!supabase) return () => {};
+  const channel = supabase
+    .channel('website-orders-realtime')
+    .on(
+      'postgres_changes',
+      { event: '*', schema: 'public', table: 'website_orders' },
+      () => onUpdate()
+    )
+    .subscribe();
+
+  return () => {
+    supabase.removeChannel(channel);
+  };
+}
