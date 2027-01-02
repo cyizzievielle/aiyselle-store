@@ -81,7 +81,6 @@ const PAYMENT_OPTIONS = [
 ] as const;
 const FREE_HOST_OPTIONS = [
   '.vercel.app',
-  '.netlify.app',
   '.pages.dev',
   '.github.io',
 ] as const;
