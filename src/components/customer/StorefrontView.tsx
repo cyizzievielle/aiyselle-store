@@ -451,22 +451,30 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         </div>
 
         {selectedCategory === 'Website' && (
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-pink-50 via-white to-emerald-50 border-2 border-[#1E293B] shadow-[3px_3px_0px_#FF6B95] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-0.5">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-pink-50/80 via-white to-emerald-50/80 border border-pink-200 shadow-[0_4px_14px_rgba(255,107,149,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div>
               <p className="font-fun font-bold text-sm text-[#0F172A]">
-                🎀 Alur Order Website: Order &amp; Bayar Dulu, Baru Isi Format!
+                🎀 Jasa Custom Website (Rp 90k – 250k)
               </p>
-              <p className="text-xs text-slate-600 font-medium">
-                1. Pilih paket website (Rp 90k – 250k) di bawah &amp; checkout dulu · 2. Sudah bayar? Langsung isi format data website!
+              <p className="text-[11px] text-slate-500 font-medium">
+                Pilih paket, isi format data, bayar QRIS, lalu pantau progres sampai live!
               </p>
             </div>
-            <Link
-              href="/order-website"
-              className="px-4 py-2 rounded-xl bg-[#FF6B95] hover:bg-[#ff5583] text-white text-xs font-fun font-bold border-2 border-[#1E293B] shadow-[2px_2px_0px_#74B483] inline-flex items-center justify-center gap-1.5 shrink-0"
-            >
-              <span>Sudah Order? Isi Format</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            <div className="flex items-center gap-2 shrink-0">
+              <Link
+                href="/order-website?tab=track"
+                className="px-3.5 py-2 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#2D6A4F] border border-emerald-200 text-xs font-bold"
+              >
+                🔍 Track Order
+              </Link>
+              <Link
+                href="/order-website"
+                className="px-4 py-2 rounded-full bg-[#FF6B95] hover:bg-[#E11D48] text-white text-xs font-fun font-bold inline-flex items-center gap-1.5 shadow-xs"
+              >
+                <span>Order Website</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
         )}
       </section>

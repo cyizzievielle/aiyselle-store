@@ -1302,6 +1302,51 @@ export default function OrderWebsitePage() {
 
         {pageTab === 'form' && (
         <>
+        {/* 3-Step Clear Flow Indicator */}
+        <div className="grid grid-cols-3 gap-2 text-[10.5px] sm:text-xs font-bold">
+          <div className="px-3 py-2 rounded-2xl bg-pink-50/90 border border-pink-200 text-[#FF6B95] flex items-center gap-1.5">
+            <span className="w-5 h-5 rounded-full bg-[#FF6B95] text-white text-[10px] font-black flex items-center justify-center shrink-0">1</span>
+            <span className="truncate">Pilih Jenis &amp; Paket</span>
+          </div>
+          <div className="px-3 py-2 rounded-2xl bg-white border border-pink-200/80 text-slate-700 flex items-center gap-1.5">
+            <span className="w-5 h-5 rounded-full bg-pink-100 text-[#FF6B95] text-[10px] font-black flex items-center justify-center shrink-0">2</span>
+            <span className="truncate">Isi Data Web</span>
+          </div>
+          <div className="px-3 py-2 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-[#2D6A4F] flex items-center gap-1.5">
+            <span className="w-5 h-5 rounded-full bg-[#8FD9B6] text-[#0F172A] text-[10px] font-black flex items-center justify-center shrink-0">3</span>
+            <span className="truncate">QRIS &amp; Kirim WA</span>
+          </div>
+        </div>
+
+        {/* Compact Package Price Selector right under Step 1 */}
+        <section className="p-3.5 sm:p-4 rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.07)] space-y-2">
+          <div className="flex items-center justify-between text-xs font-bold">
+            <span className="text-[#0F172A] dark:text-white">🏷️ Pilih Paket Harga</span>
+            <span className="font-fun font-bold text-sm text-[#FF6B95]">
+              Rp {selectedWebPrice.toLocaleString('id-ID')}
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            {WEB_PRICE_TIERS.map((tier) => {
+              const active = selectedWebPrice === tier.price;
+              return (
+                <button
+                  key={tier.price}
+                  type="button"
+                  onClick={() => setSelectedWebPrice(tier.price)}
+                  className={`px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+                    active
+                      ? 'bg-[#FF6B95] text-white shadow-xs'
+                      : 'bg-pink-50/70 hover:bg-pink-100 text-[#0F172A] border border-pink-200/80'
+                  }`}
+                >
+                  {tier.label} · {tier.desc}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
         {/* Web Type Selector (5 types incl. Game Needs) */}
         <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
           {WEB_TYPE_TABS.map((tab) => {
@@ -2731,19 +2776,17 @@ export default function OrderWebsitePage() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
-              className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFFDFE] to-pink-50/50 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[5px_5px_0px_#74B483] space-y-3.5"
+              className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:from-slate-900 dark:to-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_8px_24px_rgba(255,107,149,0.1)] space-y-3.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <h3 className="font-fun font-bold text-sm text-[#0F172A] dark:text-white">
-                    ✨ Preview Format Form
+                    ✨ Ringkasan &amp; Pembayaran
                   </h3>
                   <p className="text-[10.5px] text-slate-500 font-semibold">
                     {completionPercent >= 85
-                      ? '🎀✨ lengkap! siap kirim ke Min-Aiy!'
-                      : completionPercent >= 45
-                      ? '૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა hampir beres, lanjutin yaa~'
-                      : '૮₍ ˶• ᴗ •˶ ₎ა yuk isi pelan-pelan~'}
+                      ? '🎀 Lengkap! Siap simpan & bayar'
+                      : `${completionPercent}% terisi`}
                   </p>
                 </div>
                 <motion.button
@@ -2751,60 +2794,40 @@ export default function OrderWebsitePage() {
                   whileTap={{ scale: 0.94 }}
                   type="button"
                   onClick={handleCopyForm}
-                  className="px-3 py-1.5 rounded-xl bg-pink-50 dark:bg-slate-800 hover:bg-pink-100 border border-pink-300 dark:border-slate-600 text-[11px] font-black text-[#FF6B95] flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1.5 rounded-full bg-pink-50 dark:bg-slate-800 hover:bg-pink-100 border border-pink-200 text-[11px] font-bold text-[#FF6B95] flex items-center gap-1 cursor-pointer"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copied ? 'Tersalin ✓' : 'Salin Teks'}</span>
+                  <span>{copied ? 'Tersalin ✓' : 'Salin'}</span>
                 </motion.button>
               </div>
 
               {/* Animated Progress Bar */}
-              <div className="space-y-1">
-                <div className="flex items-center justify-between text-[10px] font-black text-slate-500">
-                  <span>Kelengkapan Data</span>
-                  <span className="text-[#FF6B95]">{completionPercent}%</span>
-                </div>
-                <div className="h-2 w-full rounded-full bg-pink-100 dark:bg-slate-800 overflow-hidden border border-pink-200 dark:border-slate-700">
-                  <motion.div
-                    className="h-full rounded-full bg-gradient-to-r from-[#FF6B95] to-[#74B483]"
-                    initial={{ width: 0 }}
-                    animate={{ width: `${completionPercent}%` }}
-                    transition={{ type: 'spring', stiffness: 120, damping: 18 }}
-                  />
-                </div>
+              <div className="h-2 w-full rounded-full bg-pink-100 dark:bg-slate-800 overflow-hidden">
+                <motion.div
+                  className="h-full rounded-full bg-gradient-to-r from-[#FF6B95] to-[#8FD9B6]"
+                  initial={{ width: 0 }}
+                  animate={{ width: `${completionPercent}%` }}
+                  transition={{ type: 'spring', stiffness: 120, damping: 18 }}
+                />
               </div>
 
-              <pre className="p-3.5 rounded-2xl bg-[#FFFDF9] dark:bg-slate-950 border-2 border-pink-100 dark:border-slate-800 text-[11px] font-sans whitespace-pre-wrap leading-relaxed text-slate-700 dark:text-slate-200 max-h-[380px] overflow-y-auto shadow-inner">
-                {formattedForm}
-              </pre>
+              {/* Collapsible Preview Teks Format (closed by default on mobile) */}
+              <details className="rounded-2xl bg-pink-50/40 dark:bg-slate-950 border border-pink-100 dark:border-slate-800 overflow-hidden">
+                <summary className="px-3.5 py-2 flex items-center justify-between cursor-pointer text-[11px] font-bold text-slate-700 dark:text-slate-200 select-none">
+                  <span>📄 Lihat Preview Teks Format</span>
+                  <span className="text-[#FF6B95]">Buka ▾</span>
+                </summary>
+                <pre className="p-3.5 pt-2 text-[11px] font-sans whitespace-pre-wrap leading-relaxed text-slate-700 dark:text-slate-200 max-h-[300px] overflow-y-auto border-t border-pink-100">
+                  {formattedForm}
+                </pre>
+              </details>
 
-              {/* Paket Harga Website (90k - 150k) */}
-              <div className="p-3.5 rounded-2xl bg-pink-50/60 dark:bg-slate-800/70 border-2 border-pink-200 dark:border-slate-700 space-y-2">
-                <div className="flex items-center justify-between text-xs font-black text-[#0F172A] dark:text-white">
-                  <span>🏷️ Pilih Paket Harga (90k – 250k)</span>
-                  <span className="text-[#FF6B95] font-mono">
-                    Rp {selectedWebPrice.toLocaleString('id-ID')}
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {WEB_PRICE_TIERS.map((tier) => {
-                    const active = selectedWebPrice === tier.price;
-                    return (
-                      <button
-                        key={tier.price}
-                        type="button"
-                        onClick={() => setSelectedWebPrice(tier.price)}
-                        className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold border-2 transition-all cursor-pointer ${
-                          active
-                            ? 'bg-[#FF6B95] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
-                            : 'bg-white dark:bg-slate-900 text-[#0F172A] dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:border-[#FF6B95]'
-                        }`}
-                      >
-                        {tier.label} · {tier.desc}
-                      </button>
-                    );
-                  })}
-                </div>
+              {/* Selected Price Summary */}
+              <div className="p-3 rounded-2xl bg-pink-50/70 dark:bg-slate-800/70 border border-pink-200 flex items-center justify-between text-xs font-bold">
+                <span className="text-slate-600 dark:text-slate-300">Paket Terpilih</span>
+                <span className="text-[#FF6B95] font-fun font-bold text-base">
+                  Rp {selectedWebPrice.toLocaleString('id-ID')}
+                </span>
               </div>
 
               <button
@@ -2813,10 +2836,10 @@ export default function OrderWebsitePage() {
                   saveCurrentOrderToWeb();
                   setShowInvoiceQris(true);
                 }}
-                className="w-full py-3 px-4 rounded-2xl bg-[#FF6B95] hover:bg-[#ff5583] text-white font-fun font-bold text-xs sm:text-sm border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] flex items-center justify-center gap-2 cursor-pointer transition-all hover:-translate-y-0.5"
+                className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#FF7AA2] to-[#FF6B95] hover:from-[#FF6B95] hover:to-[#E11D48] text-white font-fun font-bold text-xs sm:text-sm shadow-[0_6px_18px_rgba(255,107,149,0.28)] flex items-center justify-center gap-2 cursor-pointer transition-all hover:-translate-y-0.5"
               >
                 <CreditCard className="w-4 h-4" />
-                <span>Simpan &amp; Tampilkan Invoice QRIS</span>
+                <span>Simpan &amp; Tampilkan QRIS</span>
               </button>
 
               {/* Invoice & QRIS Pembayaran Langsung di Bawah Format */}
