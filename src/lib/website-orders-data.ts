@@ -513,6 +513,8 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
 ];
 
 const STORAGE_KEY = 'aiyselle_website_orders';
+const VERSION_KEY = 'aiyselle_website_orders_ver';
+const DATA_VERSION = '2027-01-02-v2';
 const DELETED_STORAGE_KEY = 'aiyselle_website_orders_deleted';
 
 const STATUS_SORT_ORDER: Record<WebsiteOrderStatus, number> = {
@@ -533,6 +535,11 @@ export function getInitialWebsiteOrders(): WebsiteOrder[] {
   try {
     const deletedRaw = localStorage.getItem(DELETED_STORAGE_KEY);
     const deletedIds = new Set<string>(deletedRaw ? JSON.parse(deletedRaw) : []);
+    const storedVer = localStorage.getItem(VERSION_KEY);
+    const isFreshVersion = storedVer === DATA_VERSION;
+    if (!isFreshVersion) {
+      localStorage.setItem(VERSION_KEY, DATA_VERSION);
+    }
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as WebsiteOrder[];
@@ -541,13 +548,19 @@ export function getInitialWebsiteOrders(): WebsiteOrder[] {
         const mergedDefaults = DEFAULT_WEBSITE_ORDERS.filter((def) => !deletedIds.has(def.id)).map(
           (def) => {
             const saved = parsed.find((p) => p.id === def.id);
-            return saved ? { ...def, ...saved } : def;
+            if (!saved) return def;
+            // Saat kode default diperbarui, data default baru menang atas cache lama
+            return isFreshVersion ? { ...def, ...saved } : { ...saved, ...def };
           }
         );
         const customSubmitted = parsed.filter(
           (p) => !defaultMap.has(p.id) && !deletedIds.has(p.id)
         );
-        return sortWebsiteOrders([...customSubmitted, ...mergedDefaults]);
+        const result = sortWebsiteOrders([...customSubmitted, ...mergedDefaults]);
+        if (!isFreshVersion) {
+          saveWebsiteOrders(result);
+        }
+        return result;
       }
     }
     return sortWebsiteOrders(DEFAULT_WEBSITE_ORDERS.filter((d) => !deletedIds.has(d.id)));
