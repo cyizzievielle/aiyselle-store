@@ -220,83 +220,86 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
     <div className="space-y-4 sm:space-y-8 pb-16 sm:pb-20 animate-fade-up">
       <ScrollProgressBar />
 
-      {/* SECTION 1: AESTHETIC AIYSELLE HERO */}
+      {/* SECTION 1: COMPACT AESTHETIC AIYSELLE HERO */}
       <GsapHero3D>
-      <section className="relative overflow-hidden rounded-3xl border border-pink-200/90 dark:border-slate-700 shadow-[0_12px_32px_rgba(255,107,149,0.12)] bg-gradient-to-br from-[#FFF1F5] via-white to-[#ECFDF5] dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 p-4 sm:p-7">
+      <section className="relative overflow-hidden rounded-3xl border border-pink-200/90 dark:border-slate-700 shadow-[0_10px_26px_rgba(255,107,149,0.10)] bg-gradient-to-br from-[#FFF1F5] via-white to-[#ECFDF5] dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 p-3 sm:p-5">
         {/* Soft Ambient Orbs */}
-        <div className="absolute -top-12 -left-10 w-44 h-44 rounded-full bg-pink-200/35 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-14 -right-10 w-48 h-48 rounded-full bg-emerald-200/35 blur-3xl pointer-events-none" />
+        <div className="absolute -top-12 -left-10 w-36 h-36 rounded-full bg-pink-200/35 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-14 -right-10 w-40 h-40 rounded-full bg-emerald-200/35 blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          {/* Left: Clean Branded Headline & Actions */}
-          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-3">
-            <div className="gsap-hero-stagger inline-flex flex-wrap items-center justify-center lg:justify-start gap-1.5 text-[10.5px] font-bold">
-              <span className="px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-800 text-[#0F172A] dark:text-slate-200 border border-pink-200/80 dark:border-slate-700 inline-flex items-center gap-1 shadow-2xs">
-                <Clock className="w-3 h-3 text-amber-500" />
-                <span>08.00–23.00 WIB</span>
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-4 items-center">
+          {/* Left: Compact Branded Header & Actions */}
+          <div className="lg:col-span-7 flex flex-col items-stretch sm:items-start gap-2 sm:gap-2.5">
+            {/* Single-line Trust Badges */}
+            <div className="gsap-hero-stagger flex items-center justify-center sm:justify-start gap-1 overflow-x-auto no-scrollbar text-[9.5px] sm:text-[10.5px] font-bold">
+              <span className="px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-800 text-[#0F172A] dark:text-slate-200 border border-pink-200/80 dark:border-slate-700 inline-flex items-center gap-1 shrink-0">
+                <Clock className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-500" />
+                <span>08.00–23.00</span>
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-emerald-50/90 dark:bg-emerald-950/50 text-[#2D6A4F] dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 inline-flex items-center gap-1 shadow-2xs">
-                <ShieldCheck className="w-3 h-3 text-[#5CA984]" />
+              <span className="px-2 py-0.5 rounded-full bg-emerald-50/90 dark:bg-emerald-950/50 text-[#2D6A4F] dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 inline-flex items-center gap-1 shrink-0">
+                <ShieldCheck className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#5CA984]" />
                 <span>Garansi 100%</span>
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-pink-50/90 dark:bg-pink-950/40 text-[#0F172A] dark:text-white border border-pink-200/80 dark:border-pink-800 inline-flex items-center gap-1 shadow-2xs">
-                <Zap className="w-3 h-3 text-[#FF6B95] fill-[#FF6B95]" />
+              <span className="px-2 py-0.5 rounded-full bg-pink-50/90 dark:bg-pink-950/40 text-[#0F172A] dark:text-white border border-pink-200/80 dark:border-pink-800 inline-flex items-center gap-1 shrink-0">
+                <Zap className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#FF6B95] fill-[#FF6B95]" />
                 <CountUp target={1.5} decimals={1} suffix="k++ Proofs" /> • <CountUp target={4.9} decimals={1} suffix="★" />
               </span>
             </div>
 
-            <div className="gsap-hero-stagger flex flex-col sm:flex-row items-center lg:items-start gap-3">
+            {/* Profile Avatar + Headline Side-by-Side */}
+            <div className="gsap-hero-stagger flex items-center gap-2.5 sm:gap-3.5 text-left">
               <img
                 src="/images/aiyselle-profile.png"
                 alt="Aiyselle Profile"
-                className="w-16 h-16 sm:w-18 sm:h-18 rounded-full object-contain bg-white/90 border-2 border-pink-200 shadow-[0_4px_14px_rgba(255,107,149,0.18)] shrink-0"
+                className="w-12 h-12 sm:w-16 sm:h-16 rounded-full object-contain bg-white/90 border-2 border-pink-200 shadow-[0_4px_12px_rgba(255,107,149,0.16)] shrink-0"
               />
-              <div className="space-y-1">
-                <h1 className="font-fun font-bold text-2xl sm:text-3xl lg:text-[2.2rem] text-[#0F172A] dark:text-white tracking-tight leading-[1.18]">
+              <div className="space-y-0.5 min-w-0">
+                <h1 className="font-fun font-bold text-lg sm:text-2xl lg:text-[2rem] text-[#0F172A] dark:text-white tracking-tight leading-tight">
                   Upgrade Digitalmu di{' '}
                   <span className="bg-gradient-to-r from-[#FF6B95] via-[#FB7185] to-[#5CA984] bg-clip-text text-transparent">
                     Aiyselle Store
                   </span>
                 </h1>
-                <p className="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 font-medium max-w-lg mx-auto lg:mx-0">
-                  App Premium, Discord Needs &amp; Custom Website — proses cepat 5–10 menit, bergaransi resmi mulai Rp 1.000.
+                <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 font-medium leading-snug">
+                  App Premium, Discord Needs &amp; Custom Website — proses 5–10 menit, full garansi mulai 1k.
                 </p>
               </div>
             </div>
 
-            <div className="gsap-hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-0.5">
+            {/* Single-row 3 Action Buttons */}
+            <div className="gsap-hero-stagger grid grid-cols-3 sm:inline-flex items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={() => setPricelistModalOpen(true)}
-                className="px-4 py-2 rounded-full bg-[#FEF08A] hover:bg-[#fde047] text-[#0F172A] text-xs font-fun font-bold shadow-xs hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer transition-all"
+                className="px-2 sm:px-3.5 py-1.5 rounded-full bg-[#FEF08A] hover:bg-[#fde047] text-[#0F172A] text-[11px] sm:text-xs font-fun font-bold shadow-xs hover:-translate-y-0.5 flex items-center justify-center gap-1 cursor-pointer transition-all whitespace-nowrap"
               >
-                <Zap className="w-3.5 h-3.5" />
-                <span>Cek Pricelist</span>
+                <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                <span>Pricelist</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setQuizModalOpen(true)}
-                className="px-4 py-2 rounded-full bg-white/95 dark:bg-slate-800 hover:bg-sky-50 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-slate-700 text-xs font-fun font-bold shadow-xs hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer transition-all"
+                className="px-2 sm:px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-slate-800 hover:bg-sky-50 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-slate-700 text-[11px] sm:text-xs font-fun font-bold shadow-xs hover:-translate-y-0.5 flex items-center justify-center gap-1 cursor-pointer transition-all whitespace-nowrap"
               >
-                <Sparkles className="w-3.5 h-3.5 text-sky-500" />
+                <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-sky-500 shrink-0" />
                 <span>Kuis Paket</span>
               </button>
 
               <Link
                 href="/order-website"
-                className="px-4 py-2 rounded-full bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs font-fun font-bold shadow-xs hover:-translate-y-0.5 flex items-center gap-1.5 transition-all"
+                className="px-2 sm:px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-[11px] sm:text-xs font-fun font-bold shadow-xs hover:-translate-y-0.5 flex items-center justify-center gap-1 transition-all whitespace-nowrap"
               >
-                <Globe className="w-3.5 h-3.5" />
+                <Globe className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                 <span>Order Web</span>
               </Link>
             </div>
           </div>
 
-          {/* Right: Clean Banner */}
+          {/* Right: Compact Banner */}
           <div className="lg:col-span-5">
             <Tilt3D maxTilt={4} className="rounded-2xl">
-              <div className="relative overflow-hidden rounded-2xl border border-pink-200/90 dark:border-slate-700 shadow-[0_10px_26px_rgba(255,107,149,0.16)] bg-[#FFF5F8] max-h-44 sm:max-h-52">
+              <div className="relative overflow-hidden rounded-2xl border border-pink-200/90 dark:border-slate-700 shadow-[0_8px_20px_rgba(255,107,149,0.14)] bg-[#FFF5F8] h-24 sm:h-40 lg:h-44">
                 <img
                   src="/images/aiyselle-banner.jpg"
                   alt="Aiyselle Store"
