@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useAppStore } from '@/lib/store';
 import ProductCard from './ProductCard';
 import AppDetailView from './AppDetailView';
@@ -42,6 +42,11 @@ import {
   Clock,
   Target,
   Globe,
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+  Quote,
 } from 'lucide-react';
 import {
   StrawberryIcon,
@@ -134,6 +139,18 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
   const [pricelistModalOpen, setPricelistModalOpen] = useState(false);
   const [comingSoonHub, setComingSoonHub] = useState<'robux' | null>(null);
   const [scrollY, setScrollY] = useState(0);
+  const [activeReviewIdx, setActiveReviewIdx] = useState(0);
+  const [isReviewPaused, setIsReviewPaused] = useState(false);
+
+  const featuredReviews = useMemo(() => testimonials.slice(0, 12), [testimonials]);
+
+  useEffect(() => {
+    if (isReviewPaused || featuredReviews.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveReviewIdx((prev) => (prev + 1) % featuredReviews.length);
+    }, 4200);
+    return () => clearInterval(timer);
+  }, [isReviewPaused, featuredReviews.length]);
 
   useEffect(() => {
     let rafId = 0;
@@ -643,27 +660,147 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
           </div>
         </div>
 
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-2.5 pb-2">
-          {testimonials.slice(0, 12).map((rev) => (
+        {/* Creative Auto-Rotating Spotlight + Continuous Marquee */}
+        {featuredReviews.length > 0 && (() => {
+          const safeIdx = activeReviewIdx % featuredReviews.length;
+          const activeRev = featuredReviews[safeIdx];
+          return (
             <div
-              key={rev.id}
-              className="min-w-[230px] max-w-[250px] shrink-0 snap-start p-3.5 rounded-2xl bg-white/95 dark:bg-slate-900 border border-pink-200/80 dark:border-slate-700 shadow-[0_4px_14px_rgba(255,107,149,0.06)] space-y-1.5"
+              className="space-y-3"
+              onMouseEnter={() => setIsReviewPaused(true)}
+              onMouseLeave={() => setIsReviewPaused(false)}
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-[#0F172A] dark:text-white truncate">{rev.customerName}</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-50 text-[#FF6B95] shrink-0">
-                  {rev.product}
-                </span>
+              {/* Spotlight Card */}
+              <div className="relative overflow-hidden p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-[#FFF1F5] via-white to-[#ECFDF5] dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 border border-pink-200/90 dark:border-slate-700 shadow-[0_8px_22px_rgba(255,107,149,0.09)]">
+                <Quote className="w-12 h-12 text-pink-200/70 dark:text-slate-700 absolute right-4 top-3 pointer-events-none" />
+
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeRev.id}
+                    initial={{ opacity: 0, y: 8, scale: 0.99 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -8, scale: 0.99 }}
+                    transition={{ duration: 0.28 }}
+                    className="relative z-10 space-y-2.5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 pr-8">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#FF6B95] to-[#74B483] text-white font-fun font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
+                          {(activeRev.customerName || 'C').charAt(0).toUpperCase()}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-xs sm:text-sm font-bold text-[#0F172A] dark:text-white truncate">
+                              {activeRev.customerName}
+                            </span>
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#74B483] shrink-0" />
+                          </div>
+                          <div className="text-[11px] text-amber-500 font-black leading-none mt-0.5">
+                            {'★'.repeat(activeRev.rating)}
+                          </div>
+                        </div>
+                      </div>
+
+                      <span className="text-[10.5px] font-bold px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 text-[#FF6B95] border border-pink-200 dark:border-slate-700 shadow-2xs">
+                        {activeRev.product}
+                      </span>
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
+                      &ldquo;{activeRev.comment}&rdquo;
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Controls & Progress Dots */}
+                <div className="relative z-10 flex items-center justify-between gap-2 pt-3 mt-3 border-t border-pink-100/80 dark:border-slate-800">
+                  <div className="flex items-center gap-1 overflow-hidden">
+                    {featuredReviews.map((r, i) => (
+                      <button
+                        key={r.id}
+                        type="button"
+                        onClick={() => setActiveReviewIdx(i)}
+                        aria-label={`Lihat testimoni ${i + 1}`}
+                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                          i === safeIdx
+                            ? 'w-5 bg-[#FF6B95]'
+                            : 'w-1.5 bg-pink-200 dark:bg-slate-700 hover:bg-pink-300'
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setIsReviewPaused((p) => !p)}
+                      aria-label={isReviewPaused ? 'Putar otomatis' : 'Jeda otomatis'}
+                      className="w-7 h-7 rounded-full bg-white dark:bg-slate-800 border border-pink-200 dark:border-slate-700 text-[#FF6B95] flex items-center justify-center cursor-pointer hover:bg-pink-50"
+                    >
+                      {isReviewPaused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveReviewIdx((prev) => (prev - 1 + featuredReviews.length) % featuredReviews.length)
+                      }
+                      aria-label="Testimoni sebelumnya"
+                      className="w-7 h-7 rounded-full bg-white dark:bg-slate-800 border border-pink-200 dark:border-slate-700 text-[#0F172A] dark:text-white flex items-center justify-center cursor-pointer hover:bg-pink-50"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveReviewIdx((prev) => (prev + 1) % featuredReviews.length)}
+                      aria-label="Testimoni berikutnya"
+                      className="w-7 h-7 rounded-full bg-white dark:bg-slate-800 border border-pink-200 dark:border-slate-700 text-[#0F172A] dark:text-white flex items-center justify-center cursor-pointer hover:bg-pink-50"
+                    >
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
               </div>
-              <div className="text-[11px] text-amber-500 font-black">
-                {'★'.repeat(rev.rating)}
+
+              {/* Continuous Auto-Scrolling Marquee Strip */}
+              <div className="relative overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+                <motion.div
+                  className="flex gap-2.5 w-max"
+                  animate={isReviewPaused ? undefined : { x: ['0%', '-50%'] }}
+                  transition={{ duration: 36, ease: 'linear', repeat: Infinity }}
+                >
+                  {[...featuredReviews, ...featuredReviews].map((rev, idx) => {
+                    const realIdx = idx % featuredReviews.length;
+                    const isCurrent = realIdx === safeIdx;
+                    return (
+                      <button
+                        key={`${rev.id}-${idx}`}
+                        type="button"
+                        onClick={() => setActiveReviewIdx(realIdx)}
+                        className={`text-left min-w-[200px] max-w-[220px] shrink-0 p-2.5 rounded-2xl border transition-all cursor-pointer ${
+                          isCurrent
+                            ? 'bg-pink-50/90 dark:bg-slate-800 border-[#FF6B95] shadow-xs'
+                            : 'bg-white/90 dark:bg-slate-900 border-pink-200/70 dark:border-slate-700 hover:border-[#FF6B95]'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-1.5 mb-1">
+                          <span className="text-[11px] font-bold text-[#0F172A] dark:text-white truncate">
+                            {rev.customerName}
+                          </span>
+                          <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-pink-50 text-[#FF6B95] shrink-0">
+                            {rev.product}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-snug">
+                          &ldquo;{rev.comment}&rdquo;
+                        </p>
+                      </button>
+                    );
+                  })}
+                </motion.div>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-snug line-clamp-3">
-                &ldquo;{rev.comment}&rdquo;
-              </p>
             </div>
-          ))}
-        </div>
+          );
+        })()}
 
         {/* Compact Proofs Bar */}
         <div className="p-3.5 rounded-2xl bg-white/95 dark:bg-slate-900 border border-sky-200 dark:border-slate-700 shadow-[0_4px_14px_rgba(14,165,233,0.08)] flex flex-wrap items-center justify-between gap-3">
