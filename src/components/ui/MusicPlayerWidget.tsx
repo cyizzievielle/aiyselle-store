@@ -42,6 +42,67 @@ export default function MusicPlayerWidget() {
     }
   };
 
+  const subscribeYtEvents = () => {
+    try {
+      const win = iframeRef.current?.contentWindow;
+      if (!win) return;
+      win.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*');
+      win.postMessage(
+        JSON.stringify({ event: 'command', func: 'addEventListener', args: ['onStateChange'] }),
+        '*'
+      );
+      win.postMessage(
+        JSON.stringify({ event: 'command', func: 'addEventListener', args: ['onError'] }),
+        '*'
+      );
+    } catch {
+      // ignore
+    }
+  };
+
+  // Listen to YouTube postMessage events for auto-next on ended & auto-skip on error
+  useEffect(() => {
+    const onYtMessage = (event: MessageEvent) => {
+      if (
+        typeof event.origin !== 'string' ||
+        (!event.origin.includes('youtube.com') && !event.origin.includes('youtube-nocookie.com'))
+      ) {
+        return;
+      }
+      try {
+        const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+        if (!data) return;
+
+        // Track ended -> automatically play next song
+        const state =
+          data.event === 'onStateChange'
+            ? data.info
+            : data.event === 'infoDelivery' && data.info && typeof data.info.playerState === 'number'
+              ? data.info.playerState
+              : null;
+
+        if (state === 0 && tracks.length > 0) {
+          userPausedRef.current = false;
+          setCurrentIdx((prev) => (prev + 1) % tracks.length);
+          setIsPlaying(true);
+        } else if (state === 1) {
+          setIsPlaying(true);
+        }
+
+        // Video embed error -> automatically skip to next song
+        if (data.event === 'onError' && tracks.length > 1) {
+          setCurrentIdx((prev) => (prev + 1) % tracks.length);
+          setIsPlaying(true);
+        }
+      } catch {
+        // ignore non-JSON messages
+      }
+    };
+
+    window.addEventListener('message', onYtMessage);
+    return () => window.removeEventListener('message', onYtMessage);
+  }, [tracks.length]);
+
   useEffect(() => {
     if (typeof window !== 'undefined') {
       setOrigin(window.location.origin);
@@ -90,10 +151,52 @@ export default function MusicPlayerWidget() {
     };
   }, []);
 
-  if (tracks.length === 0) return null;
-
-  const safeIdx = currentIdx % tracks.length;
+  const safeIdx = tracks.length > 0 ? currentIdx % tracks.length : 0;
   const current = tracks[safeIdx] || tracks[0];
+
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator) || !current) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: current.title,
+        artist: current.artist || 'Aiyselle Radio',
+        album: 'Aiyselle Store',
+        artwork: current.videoId
+          ? [
+              {
+                src: `https://i.ytimg.com/vi/${current.videoId}/hqdefault.jpg`,
+                sizes: '480x360',
+                type: 'image/jpeg',
+              },
+            ]
+          : [],
+      });
+      navigator.mediaSession.setActionHandler('play', () => {
+        userPausedRef.current = false;
+        setIsPlaying(true);
+        sendYtCommand('playVideo');
+      });
+      navigator.mediaSession.setActionHandler('pause', () => {
+        userPausedRef.current = true;
+        setIsPlaying(false);
+        sendYtCommand('pauseVideo');
+      });
+      navigator.mediaSession.setActionHandler('previoustrack', () => {
+        userPausedRef.current = false;
+        setCurrentIdx((prev) => (prev - 1 + tracks.length) % tracks.length);
+        setIsPlaying(true);
+      });
+      navigator.mediaSession.setActionHandler('nexttrack', () => {
+        userPausedRef.current = false;
+        setCurrentIdx((prev) => (prev + 1) % tracks.length);
+        setIsPlaying(true);
+      });
+    } catch {
+      // ignore mediaSession errors on unsupported browsers
+    }
+  }, [current?.videoId, current?.title, current?.artist, tracks.length]);
+
+  if (tracks.length === 0) return null;
 
   const handleTogglePlay = () => {
     if (isPlaying) {
@@ -142,10 +245,12 @@ export default function MusicPlayerWidget() {
             key={current.videoId}
             width="200"
             height="200"
-            src={`https://www.youtube.com/embed/${current.videoId}?autoplay=1&playsinline=1&enablejsapi=1&rel=0&loop=1&playlist=${current.videoId}${origin ? `&origin=${encodeURIComponent(origin)}` : ''}`}
+            src={`https://www.youtube.com/embed/${current.videoId}?autoplay=1&playsinline=1&enablejsapi=1&rel=0${tracks.length === 1 ? `&loop=1&playlist=${current.videoId}` : ''}${origin ? `&origin=${encodeURIComponent(origin)}` : ''}`}
             title={current.title}
             allow="autoplay; encrypted-media"
             onLoad={() => {
+              subscribeYtEvents();
+              setTimeout(subscribeYtEvents, 300);
               if (!userPausedRef.current) {
                 sendYtCommand('playVideo');
                 setTimeout(() => sendYtCommand('playVideo'), 300);
