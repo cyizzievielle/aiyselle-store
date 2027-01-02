@@ -1450,7 +1450,7 @@ export default function OrderWebsitePage() {
                   <span className="w-8 h-8 rounded-2xl bg-pink-100 border border-pink-300 flex items-center justify-center text-base shrink-0">
                     🎂
                   </span>
-                  <h2 className="font-fun font-bold text-base">♡ data yang ultah 🍰</h2>
+                  <h2 className="font-fun font-bold text-base">Data Penerima Ucapan</h2>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1577,7 +1577,7 @@ export default function OrderWebsitePage() {
                   <span className="w-8 h-8 rounded-2xl bg-pink-100 border border-pink-300 flex items-center justify-center text-base shrink-0">
                     💌
                   </span>
-                  <h2 className="font-fun font-bold text-base">♡ detail acara &amp; undangan 💐</h2>
+                  <h2 className="font-fun font-bold text-base">Detail Acara &amp; Undangan</h2>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1685,9 +1685,9 @@ export default function OrderWebsitePage() {
                     ✨
                   </span>
                   <div>
-                    <h2 className="font-fun font-bold text-base">♡ identitas &amp; konsep web 🌐</h2>
+                    <h2 className="font-fun font-bold text-base">Identitas &amp; Konsep Website</h2>
                     <p className="text-[10.5px] text-slate-500 font-semibold">
-                      cocok untuk bio link, portfolio, company profile, fanbase, atau custom bebas!
+                      Cocok untuk bio link, portofolio, company profile, fanbase, atau kebutuhan custom lainnya.
                     </p>
                   </div>
                 </div>
@@ -1917,7 +1917,7 @@ export default function OrderWebsitePage() {
                   <Store className="w-4 h-4 text-[#FF6B95]" />
                 </span>
                 <h2 className="font-fun font-bold text-base">
-                  {webType === 'game' ? '♡ identitas toko game 🎮' : '♡ identitas toko 🧁'}
+                  {webType === 'game' ? 'Identitas Toko Game' : 'Identitas Toko'}
                 </h2>
               </div>
 
@@ -1959,8 +1959,8 @@ export default function OrderWebsitePage() {
                   onChange={(e) => setTagline(e.target.value)}
                   placeholder={
                     webType === 'game'
-                      ? 'cth: Your Sweetest Top-Up Destination ✨'
-                      : 'cth: Jajan Akun Gemes, Full Garansi Manis Mulai 1k Aja ♡'
+                      ? 'cth: Top Up Game Cepat, Aman, & Terpercaya'
+                      : 'cth: Toko Akun Premium Terpercaya & Bergaransi'
                   }
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
                 />
@@ -2045,7 +2045,7 @@ export default function OrderWebsitePage() {
                   <span className="w-8 h-8 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 flex items-center justify-center shrink-0">
                     <Palette className="w-4 h-4 text-[#74B483]" />
                   </span>
-                  <h2 className="font-fun font-bold text-base">♡ tema &amp; desain 🎨</h2>
+                  <h2 className="font-fun font-bold text-base">Tema &amp; Desain</h2>
                 </div>
                 <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xs" title="Preview Palet Warna">
                   <span className="w-3.5 h-3.5 rounded-full border border-slate-300" style={{ backgroundColor: primaryColor }} />
@@ -2248,7 +2248,7 @@ export default function OrderWebsitePage() {
               <section className="p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 shadow-[0_6px_18px_rgba(116,180,131,0.1)] space-y-3.5">
                 <div className="flex items-center gap-2 pb-2 border-b border-emerald-100 dark:border-slate-800">
                   <span className="text-base">🎮</span>
-                  <h2 className="font-fun font-bold text-base">♡ layanan game needs 🕹️</h2>
+                  <h2 className="font-fun font-bold text-base">Layanan Game Needs</h2>
                 </div>
 
                 <div>
@@ -2299,7 +2299,7 @@ export default function OrderWebsitePage() {
               <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                 <ShoppingBag className="w-4 h-4 text-[#FF6B95]" />
                 <h2 className="font-fun font-bold text-base">
-                  {webType === 'game' ? '♡ pricelist item & top up 🎮' : '♡ produk & pricelist 🛍️'}
+                  {webType === 'game' ? 'Pricelist Item & Top Up' : 'Produk & Pricelist'}
                 </h2>
               </div>
 
@@ -2578,7 +2578,7 @@ export default function OrderWebsitePage() {
             <section className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-emerald-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(116,180,131,0.08)] space-y-3.5">
               <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                 <CreditCard className="w-4 h-4 text-[#74B483]" />
-                <h2 className="font-fun font-bold text-base">♡ pembayaran &amp; admin 💳</h2>
+                <h2 className="font-fun font-bold text-base">Pembayaran &amp; Admin</h2>
               </div>
 
               <div>
@@ -2642,9 +2642,11 @@ export default function OrderWebsitePage() {
                     <Sparkles className="w-4 h-4 text-[#FF6B95]" />
                   </span>
                   <div>
-                    <h2 className="font-fun font-bold text-base">♡ fitur website store ✨</h2>
+                    <h2 className="font-fun font-bold text-base">
+                      {webType === 'game' ? 'Fitur Website Game Store' : 'Fitur Website Store'}
+                    </h2>
                     <p className="text-[10.5px] text-slate-500 font-semibold">
-                      pilih fitur apa saja yang mau dipasang di website toko kamu!
+                      Pilih fitur yang ingin dipasang pada website toko Anda.
                     </p>
                   </div>
                 </div>
