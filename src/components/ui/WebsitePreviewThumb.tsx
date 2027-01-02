@@ -12,6 +12,7 @@ const LOCAL_PREVIEW_IDS = new Set([
   'web-005',
   'web-006',
   'web-008',
+  'web-009',
   'web-010',
   'web-011',
 ]);
@@ -19,8 +20,9 @@ const LOCAL_PREVIEW_IDS = new Set([
 export default function WebsitePreviewThumb({ order }: { order: WebsiteOrder }) {
   const [imgError, setImgError] = useState(false);
   const lowerId = order.id.toLowerCase();
-  const isLocalPreview = order.status === 'live' && LOCAL_PREVIEW_IDS.has(lowerId);
-  const hasLiveUrl = (order.status === 'live' && order.targetUrl.startsWith('http')) || isLocalPreview;
+  const isReadyStatus = order.status === 'live' || order.status === 'preview';
+  const isLocalPreview = isReadyStatus && LOCAL_PREVIEW_IDS.has(lowerId);
+  const hasLiveUrl = (isReadyStatus && order.targetUrl.startsWith('http')) || isLocalPreview;
   const thumbUrl = isLocalPreview
     ? `/images/previews/${lowerId}.png`
     : hasLiveUrl
