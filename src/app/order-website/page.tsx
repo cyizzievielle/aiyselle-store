@@ -285,6 +285,7 @@ export default function OrderWebsitePage() {
   const [lastSavedAccessKey, setLastSavedAccessKey] = useState<string>('');
   const [myInvoiceIds, setMyInvoiceIds] = useState<string[]>([]);
   const [trackQuery, setTrackQuery] = useState('');
+  const [trackStatusFilter, setTrackStatusFilter] = useState<'all' | WebsiteOrderStatus>('all');
   const [webType, setWebType] = useState<WebOrderType>('store');
 
   // Game Needs fields
@@ -1105,18 +1106,19 @@ export default function OrderWebsitePage() {
 
   const filteredTrackOrders = useMemo(() => {
     const q = trackQuery.trim().toLowerCase();
-    const list = !q
-      ? websiteOrders
-      : websiteOrders.filter(
-          (o) =>
-            o.id.toLowerCase().includes(q) ||
-            o.storeName.toLowerCase().includes(q) ||
-            o.whatsapp.toLowerCase().includes(q) ||
-            o.targetUrl.toLowerCase().includes(q) ||
-            o.domainAddon.toLowerCase().includes(q)
-        );
+    const list = websiteOrders.filter((o) => {
+      const matchStatus = trackStatusFilter === 'all' || o.status === trackStatusFilter;
+      const matchQuery =
+        !q ||
+        o.id.toLowerCase().includes(q) ||
+        o.storeName.toLowerCase().includes(q) ||
+        o.whatsapp.toLowerCase().includes(q) ||
+        o.targetUrl.toLowerCase().includes(q) ||
+        o.domainAddon.toLowerCase().includes(q);
+      return matchStatus && matchQuery;
+    });
     return sortWebsiteOrders(list);
-  }, [websiteOrders, trackQuery]);
+  }, [websiteOrders, trackQuery, trackStatusFilter]);
 
   return (
     <div
@@ -2929,93 +2931,157 @@ export default function OrderWebsitePage() {
         </>
         )}
 
-        {/* TAB 2: TRACK ORDER WEBSITE */}
+        {/* TAB 2: TRACK ORDER WEBSITE (DESIGNER SHOWCASE) */}
         {pageTab === 'track' && (
           <section className="space-y-4">
-            <div className="p-3 sm:p-4 rounded-2xl bg-white/95 dark:bg-slate-900 border-2 border-emerald-200/90 dark:border-slate-700 shadow-[0_4px_16px_rgba(143,217,182,0.18)]">
+            {/* Search + Status Filter Pills */}
+            <div className="p-3.5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_6px_20px_rgba(255,107,149,0.08)] space-y-2.5">
               <div className="relative">
-                <Search className="w-4 h-4 text-[#5CA984] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#FF6B95] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={trackQuery}
                   onChange={(e) => setTrackQuery(e.target.value)}
-                  placeholder="Cari nama toko, ID (WEB-001), WA, atau link website..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-emerald-200 dark:border-slate-700 bg-emerald-50/30 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#8FD9B6]"
+                  placeholder="Cari nama toko, ID (WEB-012), atau link..."
+                  className="w-full pl-10 pr-8 py-2 rounded-2xl border border-pink-200 dark:border-slate-700 bg-pink-50/30 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
                 />
+                {trackQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setTrackQuery('')}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400 hover:text-[#FF6B95] cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                {[
+                  { id: 'all', label: 'Semua', count: websiteOrders.length },
+                  { id: 'live', label: 'Live', count: websiteOrders.filter((o) => o.status === 'live').length },
+                  { id: 'preview', label: 'Preview', count: websiteOrders.filter((o) => o.status === 'preview').length },
+                  { id: 'building', label: 'Dikerjakan', count: websiteOrders.filter((o) => o.status === 'building').length },
+                  { id: 'queued', label: 'Antrean', count: websiteOrders.filter((o) => o.status === 'queued').length },
+                ].map((f) => {
+                  const active = trackStatusFilter === f.id;
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setTrackStatusFilter(f.id as 'all' | WebsiteOrderStatus)}
+                      className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer shrink-0 flex items-center gap-1.5 ${
+                        active
+                          ? 'bg-[#FF6B95] text-white shadow-xs'
+                          : 'bg-pink-50/70 hover:bg-pink-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                      }`}
+                    >
+                      <span>{f.label}</span>
+                      <span
+                        className={`text-[9.5px] px-1.5 rounded-full font-black ${
+                          active ? 'bg-white/25 text-white' : 'bg-white text-[#FF6B95]'
+                        }`}
+                      >
+                        {f.count}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {filteredTrackOrders.map((order) => {
                 const meta = STATUS_META[order.status];
+                const canVisit =
+                  (order.status === 'live' || order.status === 'preview') &&
+                  order.targetUrl.startsWith('http');
                 return (
-                  <div
+                  <motion.div
                     key={order.id}
-                    className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-pink-200/90 dark:border-slate-700 shadow-[0_6px_20px_rgba(15,23,42,0.06)] hover:border-[#FF6B95] transition-colors space-y-3"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="p-4 rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_8px_24px_rgba(255,107,149,0.08)] hover:border-[#FF6B95] hover:shadow-[0_12px_28px_rgba(255,107,149,0.14)] transition-all space-y-3 flex flex-col justify-between"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <span className="text-[10px] font-mono font-black text-slate-400">
-                          {order.id}
-                        </span>
-                        <h3 className="font-fun font-bold text-base text-[#0F172A] dark:text-white">
-                          {order.storeName}
-                        </h3>
-                        <p className="text-[11px] text-slate-500 font-medium line-clamp-1">
-                          {order.tagline}
-                        </p>
-                      </div>
-                      <span
-                        className={`text-[10.5px] font-black px-2.5 py-1 rounded-full border shrink-0 ${meta.badgeClass}`}
-                      >
-                        {meta.emoji} {meta.label}
-                      </span>
-                    </div>
-
-                    <WebsitePreviewThumb order={order} />
-
-                    {/* 4-Step Progress Bar */}
-                    <div className="grid grid-cols-4 gap-1.5 pt-1">
-                      {(['queued', 'building', 'preview', 'live'] as WebsiteOrderStatus[]).map((st, i) => {
-                        const active = meta.step >= i + 1;
-                        return (
-                          <div key={st} className="space-y-1">
-                            <div
-                              className={`h-2 rounded-full transition-all ${
-                                active ? 'bg-gradient-to-r from-[#FF6B95] to-[#74B483]' : 'bg-slate-200 dark:bg-slate-800'
-                              }`}
-                            />
-                            <span
-                              className={`block text-[9.5px] font-bold text-center ${
-                                active ? 'text-[#0F172A] dark:text-white' : 'text-slate-400'
-                              }`}
-                            >
-                              {STATUS_META[st].label}
+                    <div className="space-y-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-pink-50 text-[#FF6B95]">
+                              {order.id}
+                            </span>
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 uppercase">
+                              {order.webType}
                             </span>
                           </div>
-                        );
-                      })}
-                    </div>
+                          <h3 className="font-fun font-bold text-base text-[#0F172A] dark:text-white mt-1 truncate">
+                            {order.storeName}
+                          </h3>
+                          <p className="text-[11px] text-slate-500 font-medium line-clamp-1">
+                            {order.tagline}
+                          </p>
+                        </div>
 
-                    <div className="p-3.5 rounded-2xl bg-gradient-to-r from-pink-50/90 via-white to-emerald-50/80 dark:from-slate-800/80 dark:to-slate-900 border-2 border-pink-200/80 dark:border-slate-700 text-xs space-y-2.5">
-                      <div className="flex items-start gap-2.5">
-                        <span className="w-7 h-7 rounded-xl bg-white dark:bg-slate-800 border border-pink-200 dark:border-slate-600 shadow-2xs flex items-center justify-center text-xs shrink-0">
-                          {order.status === 'live' ? '🚀' : order.status === 'preview' ? '👀' : order.status === 'building' ? '🛠️' : '⏳'}
+                        <span
+                          className={`text-[10px] font-bold px-2.5 py-1 rounded-full border shrink-0 ${meta.badgeClass}`}
+                        >
+                          {meta.emoji} {meta.label}
                         </span>
-                        <p className="font-bold text-slate-700 dark:text-slate-200 leading-snug pt-0.5">
-                          {order.progressNote}
-                        </p>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-dashed border-pink-200/80 dark:border-slate-700 text-[11px]">
+                      <WebsitePreviewThumb order={order} />
+
+                      {/* Connected Milestone Node Stepper */}
+                      <div className="relative pt-1 px-2">
+                        <div className="absolute left-6 right-6 top-3 h-0.5 bg-slate-200 dark:bg-slate-700" />
+                        <div
+                          className="absolute left-6 top-3 h-0.5 bg-gradient-to-r from-[#FF6B95] to-[#8FD9B6] transition-all duration-300"
+                          style={{ width: `${((meta.step - 1) / 3) * 82}%` }}
+                        />
+                        <div className="relative grid grid-cols-4 gap-1">
+                          {(['queued', 'building', 'preview', 'live'] as WebsiteOrderStatus[]).map((st, i) => {
+                            const active = meta.step >= i + 1;
+                            const current = meta.step === i + 1;
+                            return (
+                              <div key={st} className="flex flex-col items-center gap-1">
+                                <span
+                                  className={`w-4 h-4 rounded-full border-2 flex items-center justify-center transition-all ${
+                                    active
+                                      ? 'bg-[#FF6B95] border-white shadow-xs'
+                                      : 'bg-white border-slate-300'
+                                  } ${current ? 'ring-2 ring-pink-200 scale-110' : ''}`}
+                                >
+                                  {active && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
+                                </span>
+                                <span
+                                  className={`text-[9.5px] font-bold text-center ${
+                                    active ? 'text-[#0F172A] dark:text-white' : 'text-slate-400'
+                                  }`}
+                                >
+                                  {STATUS_META[st].label.replace(' 🚀', '')}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Clean Action Footer */}
+                    <div className="p-3 rounded-2xl bg-gradient-to-r from-pink-50/70 via-white to-emerald-50/70 dark:from-slate-800/80 dark:to-slate-900 border border-pink-100 dark:border-slate-700 space-y-2">
+                      <p className="text-[11px] font-semibold text-slate-700 dark:text-slate-200 leading-snug">
+                        {order.progressNote}
+                      </p>
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-pink-100/80 text-[11px]">
                         {order.targetUrl !== '-' ? (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 font-mono font-bold text-[#2D6A4F] dark:text-emerald-300 truncate max-w-full">
-                            <Globe className="w-3 h-3 shrink-0 text-[#74B483]" />
-                            <span className="truncate">{order.targetUrl}</span>
+                          <span className="inline-flex items-center gap-1 font-mono font-bold text-[#2D6A4F] dark:text-emerald-300 truncate max-w-[180px]">
+                            <Globe className="w-3 h-3 shrink-0 text-[#5CA984]" />
+                            <span className="truncate">{order.targetUrl.replace('https://', '')}</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 font-bold text-amber-800 dark:text-amber-300 text-[10.5px]">
-                            <span>⏳ Domain sedang disiapkan</span>
+                          <span className="text-[10.5px] font-bold text-amber-700">
+                            Domain disiapkan
                           </span>
                         )}
 
@@ -3023,19 +3089,19 @@ export default function OrderWebsitePage() {
                           {(isAdminAuthenticated || myInvoiceIds.includes(order.id)) && (
                             <Link
                               href={`/order-website/${order.id}${order.accessKey ? `?key=${order.accessKey}` : ''}`}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-pink-50 hover:bg-pink-100 text-[#FF6B95] font-black text-[10.5px] border border-pink-300"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white hover:bg-pink-50 text-[#FF6B95] font-bold text-[10.5px] border border-pink-200"
                             >
                               <span>Invoice</span>
                               <ExternalLink className="w-3 h-3" />
                             </Link>
                           )}
 
-                          {order.status === 'live' && order.targetUrl.startsWith('http') && (
+                          {canVisit && (
                             <a
                               href={order.targetUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#74B483] hover:bg-[#62a371] text-white font-black text-[10.5px] border border-[#1E293B] shadow-[1.5px_1.5px_0px_#1E293B] transition-transform hover:-translate-y-0.5"
+                              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#74B483] hover:bg-[#5CA984] text-white font-bold text-[10.5px] shadow-xs transition-transform hover:-translate-y-0.5"
                             >
                               <span>Buka Web</span>
                               <ExternalLink className="w-3 h-3" />
@@ -3044,7 +3110,7 @@ export default function OrderWebsitePage() {
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
