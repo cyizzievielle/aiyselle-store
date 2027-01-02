@@ -2173,14 +2173,18 @@ export default function OrderWebsitePage() {
               </div>
             </section>
 
-            {/* 3. KONTAK & SOSMED */}
+            {/* 3. KONTAK & MEDIA SOSIAL */}
             <section className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.08)] space-y-3.5">
               <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                 <MessageCircle className="w-4 h-4 text-[#FF6B95]" />
-                <h2 className="font-fun font-bold text-base">♡ kontak &amp; sosmed 💌</h2>
+                <h2 className="font-fun font-bold text-base">
+                  {webType === 'birthday' || webType === 'undangan'
+                    ? 'Kontak Pemesan'
+                    : 'Kontak & Media Sosial'}
+                </h2>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className={`grid grid-cols-1 ${webType === 'birthday' || webType === 'undangan' ? '' : 'sm:grid-cols-2'} gap-3`}>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
                     WhatsApp *
@@ -2194,42 +2198,46 @@ export default function OrderWebsitePage() {
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
                   />
                 </div>
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                    Telegram
-                  </label>
-                  <input
-                    type="text"
-                    value={telegram}
-                    onChange={(e) => setTelegram(e.target.value)}
-                    placeholder="@..."
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                    X / Twitter
-                  </label>
-                  <input
-                    type="text"
-                    value={twitterX}
-                    onChange={(e) => setTwitterX(e.target.value)}
-                    placeholder="@..."
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                    Instagram
-                  </label>
-                  <input
-                    type="text"
-                    value={instagram}
-                    onChange={(e) => setInstagram(e.target.value)}
-                    placeholder="@..."
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
-                  />
-                </div>
+                {webType !== 'birthday' && webType !== 'undangan' && (
+                  <>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                        Telegram
+                      </label>
+                      <input
+                        type="text"
+                        value={telegram}
+                        onChange={(e) => setTelegram(e.target.value)}
+                        placeholder="@..."
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                        X / Twitter
+                      </label>
+                      <input
+                        type="text"
+                        value={twitterX}
+                        onChange={(e) => setTwitterX(e.target.value)}
+                        placeholder="@..."
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                        Instagram
+                      </label>
+                      <input
+                        type="text"
+                        value={instagram}
+                        onChange={(e) => setInstagram(e.target.value)}
+                        placeholder="@..."
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                      />
+                    </div>
+                  </>
+                )}
               </div>
             </section>
 
@@ -2333,10 +2341,16 @@ export default function OrderWebsitePage() {
                     <motion.button
                       whileTap={{ scale: 0.95 }}
                       type="button"
-                      onClick={() => setProductList('Pakai katalog default (sesuaikan harga jual nanti)')}
+                      onClick={() =>
+                        setProductList(
+                          webType === 'game'
+                            ? 'Robux | 100 R$ Via Send | 15.000\nRobux | 500 R$ Via Send | 70.000\nMLBB | 86 Diamonds | 22.000\nMLBB | Weekly Diamond Pass | 28.000'
+                            : 'Pakai katalog default (sesuaikan harga jual nanti)'
+                        )
+                      }
                       className="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-slate-800 hover:bg-amber-100 border border-amber-200 dark:border-slate-700 text-[10px] font-bold text-amber-800 dark:text-amber-300 cursor-pointer"
                     >
-                      Pakai Katalog Default
+                      {webType === 'game' ? 'Pakai Pricelist Game' : 'Pakai Katalog Default'}
                     </motion.button>
                     <motion.button
                       whileTap={{ scale: 0.95 }}
@@ -2543,13 +2557,17 @@ export default function OrderWebsitePage() {
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                    Ketentuan Garansi
+                    {webType === 'game' ? 'Ketentuan Proses & Refund Game' : 'Ketentuan Garansi'}
                   </label>
                   <input
                     type="text"
                     value={warrantyTerms}
                     onChange={(e) => setWarrantyTerms(e.target.value)}
-                    placeholder="cth: Full Garansi Replace 100%"
+                    placeholder={
+                      webType === 'game'
+                        ? 'cth: Proses 1–20 menit, no refund jika salah ID/Server'
+                        : 'cth: Full Garansi Replace 100%'
+                    }
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
                   />
                 </div>
@@ -2694,23 +2712,33 @@ export default function OrderWebsitePage() {
             </>
             )}
 
-            {/* 6. LINK & TESTI */}
+            {/* 6. DOMAIN & TAUTAN */}
             <section className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.08)] space-y-3.5">
               <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                 <Globe className="w-4 h-4 text-[#FF6B95]" />
-                <h2 className="font-fun font-bold text-base">♡ link &amp; testi 🌐</h2>
+                <h2 className="font-fun font-bold text-base">
+                  {webType === 'store' || webType === 'game' ? 'Domain & Tautan Toko' : 'Domain & Link Website'}
+                </h2>
               </div>
 
               <div>
                 <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                  Link Free (pilih 1 + nama subdomain)
+                  Subdomain Gratis (pilih 1 + nama link)
                 </label>
                 <div className="flex flex-col sm:flex-row gap-2">
                   <input
                     type="text"
                     value={freeSubdomainName}
                     onChange={(e) => setFreeSubdomainName(e.target.value)}
-                    placeholder="nama-toko"
+                    placeholder={
+                      webType === 'birthday'
+                        ? 'hbd-nama'
+                        : webType === 'undangan'
+                        ? 'undangan-acara'
+                        : webType === 'custom'
+                        ? 'nama-web'
+                        : 'nama-toko'
+                    }
                     className="flex-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
                   />
                   <select
@@ -2761,32 +2789,36 @@ export default function OrderWebsitePage() {
                 )}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                    Link Testi (opsional)
-                  </label>
-                  <input
-                    type="text"
-                    value={testiLink}
-                    onChange={(e) => setTestiLink(e.target.value)}
-                    placeholder="t.me/... / link khusus testi"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
-                  />
+              {(webType === 'store' || webType === 'game' || webType === 'custom') && (
+                <div className={`grid grid-cols-1 ${webType === 'custom' ? '' : 'sm:grid-cols-2'} gap-3`}>
+                  {(webType === 'store' || webType === 'game') && (
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                        Link Testimoni (opsional)
+                      </label>
+                      <input
+                        type="text"
+                        value={testiLink}
+                        onChange={(e) => setTestiLink(e.target.value)}
+                        placeholder="t.me/... / padlet.com/..."
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                      />
+                    </div>
+                  )}
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      {webType === 'custom' ? 'Link Referensi Desain (opsional)' : 'Link Tambahan (opsional)'}
+                    </label>
+                    <input
+                      type="text"
+                      value={extraLink}
+                      onChange={(e) => setExtraLink(e.target.value)}
+                      placeholder={webType === 'custom' ? 'cth: contoh web / carrd / inspirasi' : 'bio / katalog / grup info'}
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
+                    />
+                  </div>
                 </div>
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                    Link Tambahan (opsional)
-                  </label>
-                  <input
-                    type="text"
-                    value={extraLink}
-                    onChange={(e) => setExtraLink(e.target.value)}
-                    placeholder="bio / katalog / grup info"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold outline-none focus:border-[#FF6B95]"
-                  />
-                </div>
-              </div>
+              )}
             </section>
           </div>
 
