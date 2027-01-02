@@ -11,7 +11,7 @@ import QuizModal from './QuizModal';
 import PricelistModal from './PricelistModal';
 import AppLogo from '@/components/ui/AppLogo';
 import { ScrollProgressBar, ScrollReveal, Tilt3D, CountUp, GsapHero3D } from '@/components/ui/MotionEffects';
-import { AiyselleMascot, HubAssetIcon } from '@/components/ui/InteractiveAssets';
+import { HubAssetIcon } from '@/components/ui/InteractiveAssets';
 import {
   Search,
   Sparkles,
@@ -254,8 +254,6 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
                 <Globe className="w-3.5 h-3.5" />
                 <span>Order Web</span>
               </Link>
-
-              <AiyselleMascot compact />
             </div>
           </div>
 
