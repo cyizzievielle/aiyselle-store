@@ -362,12 +362,12 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
     targetUrl: 'https://beaarbeads.pages.dev',
     domainAddon: '-',
     testiLink: '-',
-    status: 'preview',
-    progressNote: 'Preview siap dicek! Web Rekap Go / Track Jajanan 👀✨',
+    status: 'live',
+    progressNote: 'Sudah selesai & live di beaarbeads.pages.dev! 🚀✨',
     createdAt: '2026-12-30T23:45:00.000Z',
     rawForm: `• nama web    : Kak Azim — Rekap Go / Track Jajanan
 • jenis       : Web Rekap Go & Track Jajanan
-• status      : Preview siap dicek! 👀`,
+• status      : Sudah live di beaarbeads.pages.dev! 🚀`,
   },
   {
     id: 'WEB-010',
@@ -453,11 +453,11 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
     warrantyTerms: '-',
     paymentMethods: 'QRIS',
     adminPassword: '••••••••',
-    targetUrl: '-',
+    targetUrl: 'https://wynniecorner.my.id',
     domainAddon: 'wynniecorner.my.id (.my.id)',
     testiLink: 'padlet.com/stillwynnie/testiewynnie',
-    status: 'queued',
-    progressNote: 'Dalam antrean pengerjaan — Form lengkap diterima ⏳✨',
+    status: 'live',
+    progressNote: 'Sudah selesai & live di wynniecorner.my.id! 🚀✨',
     createdAt: '2026-12-31T10:24:00.000Z',
     rawForm: `• nama toko   : wynnie corner
 • tagline     : top up kebutuhan games mu dengan aman dan cepat
@@ -514,7 +514,7 @@ export const DEFAULT_WEBSITE_ORDERS: WebsiteOrder[] = [
 
 const STORAGE_KEY = 'aiyselle_website_orders';
 const VERSION_KEY = 'aiyselle_website_orders_ver';
-const DATA_VERSION = '2027-01-02-v2';
+const DATA_VERSION = '2027-01-02-v3';
 const DELETED_STORAGE_KEY = 'aiyselle_website_orders_deleted';
 
 const STATUS_SORT_ORDER: Record<WebsiteOrderStatus, number> = {

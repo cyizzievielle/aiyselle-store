@@ -15,6 +15,7 @@ const LOCAL_PREVIEW_IDS = new Set([
   'web-009',
   'web-010',
   'web-011',
+  'web-012',
 ]);
 
 export default function WebsitePreviewThumb({ order }: { order: WebsiteOrder }) {
