@@ -344,33 +344,56 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         )}
       </section>
 
-      {/* SECTION 2: SEARCH, CATEGORY TABS, INLINE BUDGET & SORT */}
+      {/* SECTION 2: SEARCH, CATEGORY, BUDGET & SORT TOOLBAR */}
       <section id="katalog-produk" className="space-y-3 scroll-mt-24">
-        {/* Search Input */}
-        <div className="relative w-full flex items-center">
-          <Search className="w-4 h-4 text-[#FF6B95] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari Netflix, Spotify, Canva, Website..."
-            style={{ paddingLeft: '2.5rem', paddingRight: '2.25rem' }}
-            className="w-full py-2.5 rounded-2xl border border-pink-200 bg-white/95 dark:bg-slate-800 text-xs sm:text-sm font-semibold text-[#0F172A] dark:text-white shadow-[0_4px_14px_rgba(255,107,149,0.06)] outline-none focus:border-[#FF6B95]"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 text-[10px] font-bold text-slate-700 dark:text-slate-200 flex items-center justify-center cursor-pointer z-10"
-            >
-              ✕
-            </button>
-          )}
-        </div>
+        <div className="p-3 sm:p-4 rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.08)] space-y-3">
+          {/* Top Row: Search + Sort */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div className="relative flex-1 flex items-center">
+              <Search className="w-4 h-4 text-[#FF6B95] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Cari Netflix, Spotify, Canva, Website..."
+                style={{ paddingLeft: '2.5rem', paddingRight: '2.25rem' }}
+                className="w-full py-2 rounded-2xl border border-pink-200 dark:border-slate-700 bg-pink-50/40 dark:bg-slate-800 text-xs sm:text-sm font-semibold text-[#0F172A] dark:text-white outline-none focus:border-[#FF6B95] focus:bg-white transition-colors"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Hapus pencarian"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 text-[10px] font-bold text-slate-700 dark:text-slate-200 flex items-center justify-center cursor-pointer z-10"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          {/* Category Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+            <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+              <span className="text-[11px] font-bold text-slate-500 sm:hidden">
+                {filteredProducts.length} produk
+              </span>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl border border-pink-200 dark:border-slate-700 bg-pink-50/40 dark:bg-slate-800">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#FF6B95]" />
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as any)}
+                  aria-label="Urutkan produk"
+                  className="text-xs font-bold bg-transparent text-[#0F172A] dark:text-white outline-none cursor-pointer"
+                >
+                  <option value="popular">Urut: Populer</option>
+                  <option value="price-asc">Harga: Termurah</option>
+                  <option value="price-desc">Harga: Termahal</option>
+                  <option value="name">Nama: A–Z</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          {/* Middle Row: Wrapped Category Pills (no clipping!) */}
+          <div className="flex flex-wrap items-center gap-1.5">
             {CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.id;
               const count =
@@ -383,26 +406,24 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${isSelected
-                    ? 'bg-[#FF6B95] text-white shadow-xs'
-                    : 'bg-white/95 text-[#0F172A] border border-pink-200/80 hover:border-[#FF6B95]'
-                    }`}
+                  className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                    isSelected
+                      ? 'bg-[#FF6B95] text-white shadow-xs'
+                      : 'bg-pink-50/60 dark:bg-slate-800 text-[#0F172A] dark:text-slate-200 border border-pink-200/70 dark:border-slate-700 hover:border-[#FF6B95] hover:bg-pink-50'
+                  }`}
                 >
-                  <span className="inline-flex items-center gap-1.5">
-                    {cat.icon === 'strawberry' && <StrawberryIcon className="w-3.5 h-3.5" />}
-                    {cat.icon === 'film' && <Film className="w-3.5 h-3.5" />}
-                    {cat.icon === 'music' && <Music className="w-3.5 h-3.5" />}
-                    {cat.icon === 'bot' && <Bot className="w-3.5 h-3.5" />}
-                    {cat.icon === 'wand' && <Wand2 className="w-3.5 h-3.5" />}
-                    {cat.icon === 'globe' && <Globe className="w-3.5 h-3.5" />}
-                    {cat.icon === 'phone' && <Smartphone className="w-3.5 h-3.5" />}
-                    <span>{cat.label}</span>
-                  </span>
+                  {cat.icon === 'strawberry' && <StrawberryIcon className="w-3.5 h-3.5 shrink-0" />}
+                  {cat.icon === 'film' && <Film className="w-3.5 h-3.5 shrink-0" />}
+                  {cat.icon === 'music' && <Music className="w-3.5 h-3.5 shrink-0" />}
+                  {cat.icon === 'bot' && <Bot className="w-3.5 h-3.5 shrink-0" />}
+                  {cat.icon === 'wand' && <Wand2 className="w-3.5 h-3.5 shrink-0" />}
+                  {cat.icon === 'globe' && <Globe className="w-3.5 h-3.5 shrink-0" />}
+                  {cat.icon === 'phone' && <Smartphone className="w-3.5 h-3.5 shrink-0" />}
+                  <span>{cat.label}</span>
                   <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-full ${isSelected
-                      ? 'bg-white/25 text-white'
-                      : 'bg-pink-50 text-[#FF6B95]'
-                      }`}
+                    className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                      isSelected ? 'bg-white/25 text-white' : 'bg-white text-[#FF6B95] border border-pink-100'
+                    }`}
                   >
                     {count}
                   </span>
@@ -411,41 +432,46 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             })}
           </div>
 
-          {/* Sort Selector */}
-          <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as any)}
-              className="text-xs font-bold py-1.5 px-3 rounded-full border border-pink-200 bg-white outline-none cursor-pointer"
-            >
-              <option value="popular">Populer</option>
-              <option value="price-asc">Termurah</option>
-              <option value="price-desc">Termahal</option>
-              <option value="name">A–Z</option>
-            </select>
-          </div>
-        </div>
+          {/* Bottom Row: Budget Filter + Count / Reset */}
+          <div className="pt-2 border-t border-pink-100/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-black text-slate-500 mr-0.5">Budget:</span>
+              {BUDGET_RANGES.map((b) => {
+                const isSelected = selectedBudget === b.id;
+                return (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => setSelectedBudget(b.id)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#1E293B] text-white'
+                        : 'bg-slate-100/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-pink-50 hover:text-[#FF6B95]'
+                    }`}
+                  >
+                    {b.label}
+                  </button>
+                );
+              })}
+            </div>
 
-        {/* Compact Inline Budget Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <span className="text-[11px] font-black text-slate-500 shrink-0 mr-1">Budget:</span>
-          {BUDGET_RANGES.map((b) => {
-            const isSelected = selectedBudget === b.id;
-            return (
-              <button
-                key={b.id}
-                type="button"
-                onClick={() => setSelectedBudget(b.id)}
-                className={`px-3 py-1 rounded-full text-[11px] font-black transition-all cursor-pointer shrink-0 ${
-                  isSelected
-                    ? 'bg-[#1E293B] text-white border border-[#1E293B]'
-                    : 'bg-white text-slate-600 border border-slate-300 hover:border-[#FF6B95]'
-                }`}
-              >
-                {b.label}
-              </button>
-            );
-          })}
+            <div className="hidden sm:flex items-center gap-2 text-[11px] font-bold text-slate-500">
+              <span>{filteredProducts.length} produk</span>
+              {(selectedCategory !== 'Semua' || selectedBudget !== 'all' || searchQuery.trim() !== '') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory('Semua');
+                    setSelectedBudget('all');
+                    setSearchQuery('');
+                  }}
+                  className="px-2 py-0.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 cursor-pointer"
+                >
+                  Reset
+                </button>
+              )}
+            </div>
+          </div>
         </div>
 
         {selectedCategory === 'Website' && (
