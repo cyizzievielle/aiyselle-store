@@ -612,76 +612,84 @@ export default function OrderWebsitePage() {
 
     if (webType === 'birthday') {
       return [
-        '˚₊‧꒰ა (๑\'ᵕ\'๑)⸝* 𝐅𝐎𝐑𝐌 𝐃𝐀𝐓𝐀 𝐂𝐔𝐒𝐓𝐎𝐌 𝐖𝐄𝐁 𝐁𝐈𝐑𝐓𝐇𝐃𝐀𝐘 ໒꒱‧₊˚ 🎂🎀',
+        '══════════════════════════════',
+        'FORM DATA CUSTOM WEB BIRTHDAY',
+        'Aiyselle Digital Studio',
+        '══════════════════════════════',
         '',
-        '  ♡ 𝗱𝗮𝘁𝗮 𝘆𝗮𝗻𝗴 𝘂𝗹𝘁𝗮𝗵 🍰',
-        `  ⊹ nama penerima : ${bdayRecipient.trim() || '-'}`,
-        `  ⊹ ultah ke-     : ${bdayAge.trim() || '-'}`,
-        `  ⊹ tanggal ultah : ${bdayDate.trim() || '-'}`,
-        `  ⊹ dari siapa    : ${bdaySender.trim() || '-'}`,
-        `  ⊹ pesan / surat : ${bdayMessage.trim() || '-'}`,
+        '[1] DATA PENERIMA & UCAPAN',
+        `• Nama Penerima   : ${bdayRecipient.trim() || '-'}`,
+        `• Ulang Tahun Ke- : ${bdayAge.trim() || '-'}`,
+        `• Tanggal         : ${bdayDate.trim() || '-'}`,
+        `• Pengirim        : ${bdaySender.trim() || '-'}`,
+        `• Pesan / Ucapan  : ${bdayMessage.trim() || '-'}`,
         '',
-        '  ♡ 𝗳𝗶𝘁𝘂𝗿, 𝗺𝘂𝘀𝗶𝗸 & 𝗳𝗼𝘁𝗼 🎶',
-        `  ⊹ fitur dipilih : ${bdayFeatures.length > 0 ? bdayFeatures.join(', ') : '-'}`,
-        `  ⊹ lagu / musik  : ${bdayMusic.trim() || '-'}`,
-        `  ⊹ foto / galeri : ${bdayPhotos.trim() || '(kirim via chat WA)'}`,
+        '[2] FITUR, MUSIK & GALERI',
+        `• Fitur Dipilih   : ${bdayFeatures.length > 0 ? bdayFeatures.join(', ') : '-'}`,
+        `• Musik Latar     : ${bdayMusic.trim() || '-'}`,
+        `• Galeri Foto     : ${bdayPhotos.trim() || '(kirim via WhatsApp)'}`,
         '',
-        '  ♡ 𝘁𝗲𝗺𝗮 & 𝗱𝗲𝘀𝗮𝗶𝗻 🎨',
-        `  ⊹ warna utama     : ${primaryColor}`,
-        `  ⊹ warna aksen     : ${accentColor}`,
-        `  ⊹ warna tambahan  : ${extraColor}`,
-        `  ⊹ gaya tampilan   : ${viewStyle}`,
-        `  ⊹ request khusus  : ${specialRequest.trim() || '-'}`,
+        '[3] TEMA & DESAIN',
+        `• Warna Utama     : ${primaryColor}`,
+        `• Warna Aksen     : ${accentColor}`,
+        `• Warna Tambahan  : ${extraColor}`,
+        `• Gaya Tampilan   : ${viewStyle}`,
+        `• Catatan Khusus  : ${specialRequest.trim() || '-'}`,
         '',
-        '  ♡ 𝗸𝗼𝗻𝘁𝗮𝗸 & 𝗹𝗶𝗻𝗸 🌐',
-        `  ⊹ whatsapp       : ${whatsapp.trim() || '-'}`,
-        `  ⊹ free (pilih 1) : ${freeLink}`,
-        `  ⊹ domain (add-on): ${domainText}`,
+        '[4] KONTAK & DOMAIN',
+        `• WhatsApp        : ${whatsapp.trim() || '-'}`,
+        `• Subdomain Gratis: ${freeLink}`,
+        `• Domain Add-On   : ${domainText}`,
         '',
-        '૮₍˶ •. • ⑅₎ა created with love, aiyselle 🌷🤍✨',
+        '──────────────────────────────',
+        'Aiyselle Digital Studio • aiyselle.my.id',
       ].join('\n');
     }
 
     if (webType === 'undangan') {
       return [
-        '˚₊‧꒰ა (๑\'ᵕ\'๑)⸝* 𝐅𝐎𝐑𝐌 𝐃𝐀𝐓𝐀 𝐖𝐄𝐁 𝐔𝐍𝐃𝐀𝐍𝐆𝐀𝐍 / 𝐄𝐕𝐄𝐍𝐓 ໒꒱‧₊˚ 💌🕊️',
+        '══════════════════════════════',
+        'FORM DATA WEB UNDANGAN / EVENT',
+        'Aiyselle Digital Studio',
+        '══════════════════════════════',
         '',
-        '  ♡ 𝗱𝗲𝘁𝗮𝗶𝗹 𝗮𝗰𝗮𝗿𝗮 💐',
-        `  ⊹ judul / mempelai : ${eventTitle.trim() || '-'}`,
-        `  ⊹ tanggal & waktu  : ${eventDateTime.trim() || '-'}`,
-        `  ⊹ lokasi / gmaps   : ${eventLocation.trim() || '-'}`,
-        `  ⊹ galeri foto      : ${eventGalleryNote.trim() || '(kirim via chat WA)'}`,
-        `  ⊹ musik latar      : ${eventMusic.trim() || '-'}`,
-        `  ⊹ rsvp whatsapp    : ${eventRsvpWa.trim() || whatsapp.trim() || '-'}`,
-        `  ⊹ amplop digital   : ${eventGiftAccount.trim() || '-'}`,
+        '[1] DETAIL ACARA',
+        `• Judul / Mempelai: ${eventTitle.trim() || '-'}`,
+        `• Tanggal & Waktu : ${eventDateTime.trim() || '-'}`,
+        `• Lokasi / Maps   : ${eventLocation.trim() || '-'}`,
+        `• Galeri Foto     : ${eventGalleryNote.trim() || '(kirim via WhatsApp)'}`,
+        `• Musik Latar     : ${eventMusic.trim() || '-'}`,
+        `• RSVP WhatsApp   : ${eventRsvpWa.trim() || whatsapp.trim() || '-'}`,
+        `• Amplop Digital  : ${eventGiftAccount.trim() || '-'}`,
         '',
-        '  ♡ 𝘁𝗲𝗺𝗮 & 𝗱𝗲𝘀𝗮𝗶𝗻 🎨',
-        `  ⊹ warna utama     : ${primaryColor}`,
-        `  ⊹ warna aksen     : ${accentColor}`,
-        `  ⊹ warna tambahan  : ${extraColor}`,
-        `  ⊹ gaya tampilan   : ${viewStyle}`,
-        `  ⊹ request khusus  : ${specialRequest.trim() || '-'}`,
+        '[2] TEMA & DESAIN',
+        `• Warna Utama     : ${primaryColor}`,
+        `• Warna Aksen     : ${accentColor}`,
+        `• Warna Tambahan  : ${extraColor}`,
+        `• Gaya Tampilan   : ${viewStyle}`,
+        `• Catatan Khusus  : ${specialRequest.trim() || '-'}`,
         '',
-        '  ♡ 𝗸𝗼𝗻𝘁𝗮𝗸 & 𝗹𝗶𝗻𝗸 🌐',
-        `  ⊹ whatsapp       : ${whatsapp.trim() || '-'}`,
-        `  ⊹ free (pilih 1) : ${freeLink}`,
-        `  ⊹ domain (add-on): ${domainText}`,
+        '[3] KONTAK & DOMAIN',
+        `• WhatsApp        : ${whatsapp.trim() || '-'}`,
+        `• Subdomain Gratis: ${freeLink}`,
+        `• Domain Add-On   : ${domainText}`,
         '',
-        '૮₍˶ •. • ⑅₎ა created with love, aiyselle 🌷🤍✨',
+        '──────────────────────────────',
+        'Aiyselle Digital Studio • aiyselle.my.id',
       ].join('\n');
     }
 
     if (webType === 'custom') {
-      const customLinkLines = customLinkRows.map((r) => `    • ${r.label} : ${r.value}`);
+      const customLinkLines = customLinkRows.map((r) => `  • ${r.label} : ${r.value}`);
       const customTextLines = customWebContent.trim()
         ? customWebContent
             .trim()
             .split('\n')
-            .map((l) => `    • ${l}`)
+            .map((l) => `  • ${l}`)
         : [];
       const combinedCustomContent = [...customLinkLines, ...customTextLines];
       const customContentText =
-        combinedCustomContent.length > 0 ? combinedCustomContent.join('\n') : '    -';
+        combinedCustomContent.length > 0 ? combinedCustomContent.join('\n') : '  -';
 
       const allFeatures = [
         ...customWebFeaturesList,
@@ -689,36 +697,40 @@ export default function OrderWebsitePage() {
       ];
 
       return [
-        '˚₊‧꒰ა (๑\'ᵕ\'๑)⸝* 𝐅𝐎𝐑𝐌 𝐃𝐀𝐓𝐀 𝐂𝐔𝐒𝐓𝐎𝐌 𝐖𝐄𝐁𝐒𝐈𝐓𝐄 𝐋𝐀𝐈𝐍𝐍𝐘𝐀 ໒꒱‧₊˚ ✨🌷',
+        '══════════════════════════════',
+        'FORM DATA CUSTOM WEBSITE',
+        'Aiyselle Digital Studio',
+        '══════════════════════════════',
         '',
-        '  ♡ 𝗶𝗱𝗲𝗻𝘁𝗶𝘁𝗮𝘀 & 𝘁𝘂𝗷𝘂𝗮𝗻 𝘄𝗲𝗯 🌐',
-        `  ⊹ nama web / brand : ${customWebName.trim() || '-'}`,
-        `  ⊹ jenis / tujuan   : ${customWebPurpose.trim() || '-'}`,
-        `  ⊹ tagline / bio    : ${customWebTagline.trim() || '-'}`,
-        `  ⊹ foto / logo      : ${customPhotoNote.trim() || '(kirim via chat WA)'}`,
-        `  ⊹ musik latar      : ${customMusicNote.trim() || '-'}`,
+        '[1] IDENTITAS WEBSITE',
+        `• Nama Web/Brand  : ${customWebName.trim() || '-'}`,
+        `• Jenis / Tujuan  : ${customWebPurpose.trim() || '-'}`,
+        `• Tagline / Bio   : ${customWebTagline.trim() || '-'}`,
+        `• Foto / Logo     : ${customPhotoNote.trim() || '(kirim via WhatsApp)'}`,
+        `• Musik Latar     : ${customMusicNote.trim() || '-'}`,
         '',
-        '  ♡ 𝗱𝗮𝗳𝘁𝗮𝗿 𝗹𝗶𝗻𝗸 & 𝘀𝗲𝗰𝘁𝗶𝗼𝗻 📌',
+        '[2] DAFTAR TAUTAN & KONTEN',
         `${customContentText}`,
         '',
-        '  ♡ 𝗳𝗶𝘁𝘂𝗿 𝗶𝗻𝘁𝗲𝗿𝗮𝗸𝘁𝗶𝗳 ✨',
-        `  ⊹ fitur dipilih    : ${allFeatures.length > 0 ? allFeatures.join(', ') : '-'}`,
+        '[3] FITUR INTERAKTIF',
+        `• Fitur Dipilih   : ${allFeatures.length > 0 ? allFeatures.join(', ') : '-'}`,
         '',
-        '  ♡ 𝘁𝗲𝗺𝗮 & 𝗱𝗲𝘀𝗮𝗶𝗻 🎨',
-        `  ⊹ warna utama     : ${primaryColor}`,
-        `  ⊹ warna aksen     : ${accentColor}`,
-        `  ⊹ warna tambahan  : ${extraColor}`,
-        `  ⊹ gaya tampilan   : ${viewStyle}`,
-        `  ⊹ request khusus  : ${specialRequest.trim() || '-'}`,
+        '[4] TEMA & DESAIN',
+        `• Warna Utama     : ${primaryColor}`,
+        `• Warna Aksen     : ${accentColor}`,
+        `• Warna Tambahan  : ${extraColor}`,
+        `• Gaya Tampilan   : ${viewStyle}`,
+        `• Catatan Khusus  : ${specialRequest.trim() || '-'}`,
         '',
-        '  ♡ 𝗸𝗼𝗻𝘁𝗮𝗸 & 𝗹𝗶𝗻𝗸 💌',
-        `  ⊹ whatsapp       : ${whatsapp.trim() || '-'}`,
-        `  ⊹ instagram / x  : ${instagram.trim() || twitterX.trim() || '-'}`,
-        `  ⊹ free (pilih 1) : ${freeLink}`,
-        `  ⊹ domain (add-on): ${domainText}`,
-        `  ⊹ link tambahan  : ${extraLink.trim() || '-'}`,
+        '[5] KONTAK & DOMAIN',
+        `• WhatsApp        : ${whatsapp.trim() || '-'}`,
+        `• Instagram / X   : ${instagram.trim() || twitterX.trim() || '-'}`,
+        `• Subdomain Gratis: ${freeLink}`,
+        `• Domain Add-On   : ${domainText}`,
+        `• Link Tambahan   : ${extraLink.trim() || '-'}`,
         '',
-        '૮₍˶ •. • ⑅₎ა created with love, aiyselle 🌷🤍✨',
+        '──────────────────────────────',
+        'Aiyselle Digital Studio • aiyselle.my.id',
       ].join('\n');
     }
 
@@ -729,46 +741,50 @@ export default function OrderWebsitePage() {
       ];
 
       return [
-        '˚₊‧꒰ა (๑\'ᵕ\'๑)⸝* 𝐅𝐎𝐑𝐌 𝐃𝐀𝐓𝐀 𝐖𝐄𝐁 𝐒𝐓𝐎𝐑𝐄 𝐆𝐀𝐌𝐄 𝐍𝐄𝐄𝐃𝐒 ໒꒱‧₊˚ 🎮✨',
+        '══════════════════════════════',
+        'FORM DATA WEB STORE GAME NEEDS',
+        'Aiyselle Digital Studio',
+        '══════════════════════════════',
         '',
-        '  ♡ 𝗶𝗱𝗲𝗻𝘁𝗶𝘁𝗮𝘀 𝘁𝗼𝗸𝗼 𝗴𝗮𝗺𝗲 🕹️',
-        `  ⊹ nama toko   : ${storeName.trim() || '-'}`,
-        `  ⊹ tagline     : ${tagline.trim() || '-'}`,
-        `  ⊹ jam online  : ${onlineHours.trim() || '-'}`,
-        `  ⊹ logo profil : ${logoNote.trim() || '(kirim gambar)'}`,
-        `  ⊹ banner toko : ${bannerNote.trim() || '(kirim gambar)'}`,
+        '[1] IDENTITAS TOKO',
+        `• Nama Toko       : ${storeName.trim() || '-'}`,
+        `• Tagline         : ${tagline.trim() || '-'}`,
+        `• Jam Operasional : ${onlineHours.trim() || '-'}`,
+        `• Logo Profil     : ${logoNote.trim() || '(kirim gambar)'}`,
+        `• Banner Toko     : ${bannerNote.trim() || '(kirim gambar)'}`,
         '',
-        '  ♡ 𝗹𝗮𝘆𝗮𝗻𝗮𝗻 & 𝗽𝗿𝗶𝗰𝗲𝗹𝗶𝘀𝘁 𝗴𝗮𝗺𝗲 🎮',
-        `  ⊹ layanan game      : ${selectedGameServices.length > 0 ? selectedGameServices.join(', ') : '-'}`,
-        `  ⊹ input data buyer  : ${gameTargetInputNote.trim() || '-'}`,
-        `  ⊹ list produk       :\n${productSectionText}`,
-        `  ⊹ kode promo        : ${promoCode.trim() || 'tidak ada'}`,
-        `  ⊹ ketentuan proses  : ${warrantyTerms.trim() || '-'}`,
+        '[2] LAYANAN & PRICELIST GAME',
+        `• Layanan Game    : ${selectedGameServices.length > 0 ? selectedGameServices.join(', ') : '-'}`,
+        `• Input Data Buyer: ${gameTargetInputNote.trim() || '-'}`,
+        `• Daftar Produk   :\n${productSectionText}`,
+        `• Kode Promo      : ${promoCode.trim() || 'Tidak ada'}`,
+        `• Ketentuan Proses: ${warrantyTerms.trim() || '-'}`,
         '',
-        '  ♡ 𝘁𝗲𝗺𝗮 & 𝗱𝗲𝘀𝗮𝗶𝗻 🎨',
-        `  ⊹ warna utama     : ${primaryColor}`,
-        `  ⊹ warna aksen     : ${accentColor}`,
-        `  ⊹ warna tambahan  : ${extraColor}`,
-        `  ⊹ gaya tampilan   : ${viewStyle}`,
-        `  ⊹ request khusus  : ${specialRequest.trim() || '-'}`,
+        '[3] TEMA & DESAIN',
+        `• Warna Utama     : ${primaryColor}`,
+        `• Warna Aksen     : ${accentColor}`,
+        `• Warna Tambahan  : ${extraColor}`,
+        `• Gaya Tampilan   : ${viewStyle}`,
+        `• Catatan Khusus  : ${specialRequest.trim() || '-'}`,
         '',
-        '  ♡ 𝗸𝗼𝗻𝘁𝗮𝗸 & 𝗽𝗲𝗺𝗯𝗮𝘆𝗮𝗿𝗮𝗻 💌',
-        `  ⊹ whatsapp     : ${whatsapp.trim() || '-'}`,
-        `  ⊹ telegram     : ${telegram.trim() || '-'}`,
-        `  ⊹ x / twt      : ${twitterX.trim() || '-'}`,
-        `  ⊹ metode bayar : ${paymentText}`,
-        `  ⊹ sandi admin  : ${adminPassword.trim() || '-'}`,
+        '[4] KONTAK, PEMBAYARAN & ADMIN',
+        `• WhatsApp        : ${whatsapp.trim() || '-'}`,
+        `• Telegram        : ${telegram.trim() || '-'}`,
+        `• X / Twitter     : ${twitterX.trim() || '-'}`,
+        `• Metode Bayar    : ${paymentText}`,
+        `• Sandi Admin     : ${adminPassword.trim() || '-'}`,
         '',
-        '  ♡ 𝗳𝗶𝘁𝘂𝗿 𝘄𝗲𝗯 𝗴𝗮𝗺𝗲 ✨',
-        `  ⊹ fitur dipilih : ${allGameFeatures.length > 0 ? allGameFeatures.join(', ') : '-'}`,
+        '[5] FITUR WEBSITE',
+        `• Fitur Dipilih   : ${allGameFeatures.length > 0 ? allGameFeatures.join(', ') : '-'}`,
         '',
-        '  ♡ 𝗹𝗶𝗻𝗸 & 𝘁𝗲𝘀𝘁𝗶 🌐',
-        `  ⊹ free (pilih 1) : ${freeLink}`,
-        `  ⊹ domain (add-on): ${domainText}`,
-        `  ⊹ link testi     : ${testiLink.trim() || '-'}`,
-        `  ⊹ link tambahan  : ${extraLink.trim() || '-'}`,
+        '[6] DOMAIN & TAUTAN',
+        `• Subdomain Gratis: ${freeLink}`,
+        `• Domain Add-On   : ${domainText}`,
+        `• Link Testimoni  : ${testiLink.trim() || '-'}`,
+        `• Link Tambahan   : ${extraLink.trim() || '-'}`,
         '',
-        '૮₍˶ •. • ⑅₎ა created with love, aiyselle 🌷🤍✨',
+        '──────────────────────────────',
+        'Aiyselle Digital Studio • aiyselle.my.id',
       ].join('\n');
     }
 
@@ -778,48 +794,52 @@ export default function OrderWebsitePage() {
     ];
 
     return [
-      '˚₊‧꒰ა (๑\'ᵕ\'๑)⸝* 𝐅𝐎𝐑𝐌 𝐃𝐀𝐓𝐀 𝐂𝐔𝐒𝐓𝐎𝐌 𝐖𝐄𝐁𝐒𝐈𝐓𝐄 𝐒𝐓𝐎𝐑𝐄 ໒꒱‧₊˚ 🎀🕊️',
+      '══════════════════════════════',
+      'FORM DATA CUSTOM WEBSITE STORE',
+      'Aiyselle Digital Studio',
+      '══════════════════════════════',
       '',
-      '  ♡ 𝗶𝗱𝗲𝗻𝘁𝗶𝘁𝗮𝘀 𝘁𝗼𝗸𝗼 🧁',
-      `  ⊹ nama toko   : ${storeName.trim() || '-'}`,
-      `  ⊹ tagline     : ${tagline.trim() || '-'}`,
-      `  ⊹ jam online  : ${onlineHours.trim() || '-'}`,
-      `  ⊹ logo profil : ${logoNote.trim() || '(kirim gambar)'}`,
-      `  ⊹ banner toko : ${bannerNote.trim() || '(kirim gambar)'}`,
+      '[1] IDENTITAS TOKO',
+      `• Nama Toko       : ${storeName.trim() || '-'}`,
+      `• Tagline         : ${tagline.trim() || '-'}`,
+      `• Jam Operasional : ${onlineHours.trim() || '-'}`,
+      `• Logo Profil     : ${logoNote.trim() || '(kirim gambar)'}`,
+      `• Banner Toko     : ${bannerNote.trim() || '(kirim gambar)'}`,
       '',
-      '  ♡ 𝘁𝗲𝗺𝗮 & 𝗱𝗲𝘀𝗮𝗶𝗻 🎨',
-      `  ⊹ warna utama     : ${primaryColor}`,
-      `  ⊹ warna aksen     : ${accentColor}`,
-      `  ⊹ warna tambahan  : ${extraColor}`,
-      `  ⊹ gaya tampilan   : ${viewStyle}`,
-      `  ⊹ request khusus  : ${specialRequest.trim() || '-'}`,
+      '[2] TEMA & DESAIN',
+      `• Warna Utama     : ${primaryColor}`,
+      `• Warna Aksen     : ${accentColor}`,
+      `• Warna Tambahan  : ${extraColor}`,
+      `• Gaya Tampilan   : ${viewStyle}`,
+      `• Catatan Khusus  : ${specialRequest.trim() || '-'}`,
       '',
-      '  ♡ 𝗸𝗼𝗻𝘁𝗮𝗸 & 𝘀𝗼𝘀𝗺𝗲𝗱 💌',
-      `  ⊹ whatsapp  : ${whatsapp.trim() || '-'}`,
-      `  ⊹ telegram  : ${telegram.trim() || '-'}`,
-      `  ⊹ x / twt   : ${twitterX.trim() || '-'}`,
-      `  ⊹ instagram : ${instagram.trim() || '-'}`,
+      '[3] KONTAK & MEDIA SOSIAL',
+      `• WhatsApp        : ${whatsapp.trim() || '-'}`,
+      `• Telegram        : ${telegram.trim() || '-'}`,
+      `• X / Twitter     : ${twitterX.trim() || '-'}`,
+      `• Instagram       : ${instagram.trim() || '-'}`,
       '',
-      '  ♡ 𝗽𝗿𝗼𝗱𝘂𝗸 & 𝗽𝗿𝗶𝗰𝗲𝗹𝗶𝘀𝘁 🛍️',
-      `  ⊹ kategori          : ${categories.trim() || '-'}`,
-      `  ⊹ list produk       :\n${productSectionText}`,
-      `  ⊹ kode promo        : ${promoCode.trim() || 'tidak ada'}`,
-      `  ⊹ ketentuan garansi : ${warrantyTerms.trim() || '-'}`,
+      '[4] PRODUK & PRICELIST',
+      `• Kategori        : ${categories.trim() || '-'}`,
+      `• Daftar Produk   :\n${productSectionText}`,
+      `• Kode Promo      : ${promoCode.trim() || 'Tidak ada'}`,
+      `• Ketentuan       : ${warrantyTerms.trim() || '-'}`,
       '',
-      '  ♡ 𝗽𝗲𝗺𝗯𝗮𝘆𝗮𝗿𝗮𝗻 & 𝗮𝗱𝗺𝗶𝗻 💳',
-      `  ⊹ metode bayar : ${paymentText}`,
-      `  ⊹ sandi admin  : ${adminPassword.trim() || '-'}`,
+      '[5] PEMBAYARAN & ADMIN',
+      `• Metode Bayar    : ${paymentText}`,
+      `• Sandi Admin     : ${adminPassword.trim() || '-'}`,
       '',
-      '  ♡ 𝗳𝗶𝘁𝘂𝗿 𝘄𝗲𝗯𝘀𝗶𝘁𝗲 ✨',
-      `  ⊹ fitur dipilih : ${allStoreFeatures.length > 0 ? allStoreFeatures.join(', ') : '-'}`,
+      '[6] FITUR WEBSITE',
+      `• Fitur Dipilih   : ${allStoreFeatures.length > 0 ? allStoreFeatures.join(', ') : '-'}`,
       '',
-      '  ♡ 𝗹𝗶𝗻𝗸 & 𝘁𝗲𝘀𝘁𝗶 🌐',
-      `  ⊹ free (pilih 1) : ${freeLink}`,
-      `  ⊹ domain (add-on): ${domainText}`,
-      `  ⊹ link testi     : ${testiLink.trim() || '-'}`,
-      `  ⊹ link tambahan  : ${extraLink.trim() || '-'}`,
+      '[7] DOMAIN & TAUTAN',
+      `• Subdomain Gratis: ${freeLink}`,
+      `• Domain Add-On   : ${domainText}`,
+      `• Link Testimoni  : ${testiLink.trim() || '-'}`,
+      `• Link Tambahan   : ${extraLink.trim() || '-'}`,
       '',
-      '૮₍˶ •. • ⑅₎ა created with love, aiyselle 🌷🤍✨',
+      '──────────────────────────────',
+      'Aiyselle Digital Studio • aiyselle.my.id',
     ].join('\n');
   }, [
     storeName,
@@ -1425,7 +1445,7 @@ export default function OrderWebsitePage() {
           <div className="lg:col-span-7 space-y-5">
             {/* 1A. BIRTHDAY FORM */}
             {webType === 'birthday' && (
-              <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFFDFE] to-pink-50/40 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-3.5">
+              <section className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.08)] space-y-3.5">
                 <div className="flex items-center gap-2.5 pb-2.5 border-b border-pink-100 dark:border-slate-800">
                   <span className="w-8 h-8 rounded-2xl bg-pink-100 border border-pink-300 flex items-center justify-center text-base shrink-0">
                     🎂
@@ -1552,7 +1572,7 @@ export default function OrderWebsitePage() {
 
             {/* 1B. UNDANGAN / EVENT FORM */}
             {webType === 'undangan' && (
-              <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFFDFE] to-pink-50/40 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-3.5">
+              <section className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.08)] space-y-3.5">
                 <div className="flex items-center gap-2.5 pb-2.5 border-b border-pink-100 dark:border-slate-800">
                   <span className="w-8 h-8 rounded-2xl bg-pink-100 border border-pink-300 flex items-center justify-center text-base shrink-0">
                     💌
@@ -1659,7 +1679,7 @@ export default function OrderWebsitePage() {
 
             {/* 1C. CUSTOM / WEB LAINNYA FORM */}
             {webType === 'custom' && (
-              <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFF9FE] to-pink-50/50 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-4">
+              <section className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.08)] space-y-4">
                 <div className="flex items-center gap-2.5 pb-2.5 border-b border-pink-100 dark:border-slate-800">
                   <span className="w-8 h-8 rounded-2xl bg-pink-100 border border-pink-300 flex items-center justify-center text-base shrink-0">
                     ✨
@@ -2019,7 +2039,7 @@ export default function OrderWebsitePage() {
             )}
 
             {/* 2. TEMA & DESAIN */}
-            <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FCFFFD] to-emerald-50/40 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#74B483] space-y-3.5">
+            <section className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-emerald-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(116,180,131,0.08)] space-y-3.5">
               <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-emerald-100 dark:border-slate-800">
                 <div className="flex items-center gap-2.5">
                   <span className="w-8 h-8 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 flex items-center justify-center shrink-0">
@@ -2154,7 +2174,7 @@ export default function OrderWebsitePage() {
             </section>
 
             {/* 3. KONTAK & SOSMED */}
-            <section className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#1E293B] space-y-3.5">
+            <section className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.08)] space-y-3.5">
               <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                 <MessageCircle className="w-4 h-4 text-[#FF6B95]" />
                 <h2 className="font-fun font-bold text-base">♡ kontak &amp; sosmed 💌</h2>
@@ -2537,7 +2557,7 @@ export default function OrderWebsitePage() {
             </section>
 
             {/* 5. PEMBAYARAN & ADMIN (STORE ONLY) */}
-            <section className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#74B483] space-y-3.5">
+            <section className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-emerald-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(116,180,131,0.08)] space-y-3.5">
               <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                 <CreditCard className="w-4 h-4 text-[#74B483]" />
                 <h2 className="font-fun font-bold text-base">♡ pembayaran &amp; admin 💳</h2>
@@ -2597,7 +2617,7 @@ export default function OrderWebsitePage() {
             </section>
 
             {/* 5B. FITUR WEBSITE STORE */}
-            <section className="p-5 rounded-[28px] bg-gradient-to-br from-white via-[#FFF9FE] to-pink-50/40 dark:from-slate-900 dark:to-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#FF6B95] space-y-3.5">
+            <section className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.08)] space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-pink-100 dark:border-slate-800">
                 <div className="flex items-center gap-2.5">
                   <span className="w-8 h-8 rounded-2xl bg-pink-100 dark:bg-pink-950/60 border border-pink-300 dark:border-pink-800 flex items-center justify-center shrink-0">
@@ -2675,7 +2695,7 @@ export default function OrderWebsitePage() {
             )}
 
             {/* 6. LINK & TESTI */}
-            <section className="p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#1E293B] dark:border-slate-700 shadow-[4px_4px_0px_#1E293B] space-y-3.5">
+            <section className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.08)] space-y-3.5">
               <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                 <Globe className="w-4 h-4 text-[#FF6B95]" />
                 <h2 className="font-fun font-bold text-base">♡ link &amp; testi 🌐</h2>
@@ -2811,6 +2831,41 @@ export default function OrderWebsitePage() {
                 />
               </div>
 
+              {/* Live Interactive Mini Website Theme Card */}
+              <div
+                className="rounded-2xl border border-pink-200/80 overflow-hidden shadow-xs"
+                style={{ backgroundColor: extraColor || '#FFFDF9' }}
+              >
+                <div
+                  className="px-3 py-1.5 flex items-center justify-between text-[10px] font-bold text-white"
+                  style={{ background: `linear-gradient(90deg, ${primaryColor}, ${accentColor})` }}
+                >
+                  <span className="truncate">
+                    {webType === 'birthday'
+                      ? bdayRecipient || 'Happy Birthday'
+                      : webType === 'undangan'
+                      ? eventTitle || 'Undangan Spesial'
+                      : webType === 'custom'
+                      ? customWebName || 'Custom Web'
+                      : storeName || 'Nama Toko Kamu'}
+                  </span>
+                  <span className="px-1.5 py-0.2 rounded-full bg-white/25 text-[9px] shrink-0">
+                    {viewStyle}
+                  </span>
+                </div>
+                <div className="p-2.5 flex items-center justify-between gap-2 text-[10.5px]">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-3.5 h-3.5 rounded-full border border-white shadow-2xs" style={{ backgroundColor: primaryColor }} />
+                    <span className="w-3.5 h-3.5 rounded-full border border-white shadow-2xs" style={{ backgroundColor: accentColor }} />
+                    <span className="w-3.5 h-3.5 rounded-full border border-slate-200 shadow-2xs" style={{ backgroundColor: extraColor }} />
+                    <span className="font-semibold text-slate-600 ml-1">Live Theme</span>
+                  </div>
+                  <span className="font-mono font-bold text-[10px]" style={{ color: primaryColor }}>
+                    {freeSubdomainName ? `${freeSubdomainName}${freeHostSuffix}` : freeHostSuffix}
+                  </span>
+                </div>
+              </div>
+
               {/* Collapsible Preview Teks Format (closed by default on mobile) */}
               <details className="rounded-2xl bg-pink-50/40 dark:bg-slate-950 border border-pink-100 dark:border-slate-800 overflow-hidden">
                 <summary className="px-3.5 py-2 flex items-center justify-between cursor-pointer text-[11px] font-bold text-slate-700 dark:text-slate-200 select-none">
@@ -2844,7 +2899,7 @@ export default function OrderWebsitePage() {
 
               {/* Invoice & QRIS Pembayaran Langsung di Bawah Format */}
               {(showInvoiceQris || lastSavedOrderId) && (
-                <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-50 via-white to-pink-50 dark:from-slate-800 dark:to-slate-900 border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483] space-y-3 animate-in fade-in duration-200">
+                <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-50/80 via-white to-pink-50/80 dark:from-slate-800 dark:to-slate-900 border border-emerald-200 dark:border-slate-700 shadow-xs space-y-3 animate-in fade-in duration-200">
                   <div className="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700 pb-2">
                     <div>
                       <span className="text-[10px] font-black text-emerald-700 dark:text-emerald-300 uppercase">
