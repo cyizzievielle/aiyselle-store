@@ -178,30 +178,31 @@ export default function WebsiteOrdersTab() {
       `• nama toko   : ${fStoreName.trim()}\n• tagline     : ${fTagline.trim() || '-'}\n• warna/gaya  : ${fColors.trim() || '-'} (${fStyle.trim() || '-'})\n• kontak      : WA ${fWhatsapp.trim() || '-'} | Tele ${fTelegram.trim() || '-'} | X ${fTwitter.trim() || '-'}\n• promo/bayar : ${fPromoCode.trim() || '-'} | ${fPaymentMethods.trim() || '-'}\n• link        : ${normalizedUrl}`;
 
     let updated: WebsiteOrder[];
+    let targetOrderToSync: WebsiteOrder | undefined;
     if (editingId) {
-      updated = websiteOrders.map((o) =>
-        o.id === editingId
-          ? {
-              ...o,
-              storeName: fStoreName.trim(),
-              webType: fWebType,
-              tagline: fTagline.trim() || '-',
-              targetUrl: normalizedUrl,
-              domainAddon: fDomainAddon.trim() || '-',
-              colors: fColors.trim() || '-',
-              style: fStyle.trim() || '-',
-              whatsapp: fWhatsapp.trim() || '-',
-              telegram: fTelegram.trim() || '-',
-              twitter: fTwitter.trim() || '-',
-              promoCode: fPromoCode.trim() || '-',
-              paymentMethods: fPaymentMethods.trim() || '-',
-              specialRequest: fSpecialRequest.trim() || '-',
-              status: fStatus,
-              progressNote: fProgressNote.trim() || STATUS_META[fStatus].label,
-              rawForm: generatedRaw,
-            }
-          : o
-      );
+      updated = websiteOrders.map((o) => {
+        if (o.id !== editingId) return o;
+        targetOrderToSync = {
+          ...o,
+          storeName: fStoreName.trim(),
+          webType: fWebType,
+          tagline: fTagline.trim() || '-',
+          targetUrl: normalizedUrl,
+          domainAddon: fDomainAddon.trim() || '-',
+          colors: fColors.trim() || '-',
+          style: fStyle.trim() || '-',
+          whatsapp: fWhatsapp.trim() || '-',
+          telegram: fTelegram.trim() || '-',
+          twitter: fTwitter.trim() || '-',
+          promoCode: fPromoCode.trim() || '-',
+          paymentMethods: fPaymentMethods.trim() || '-',
+          specialRequest: fSpecialRequest.trim() || '-',
+          status: fStatus,
+          progressNote: fProgressNote.trim() || STATUS_META[fStatus].label,
+          rawForm: generatedRaw,
+        };
+        return targetOrderToSync;
+      });
     } else {
       const nextNum =
         websiteOrders.reduce((max, o) => {
@@ -237,9 +238,13 @@ export default function WebsiteOrdersTab() {
         createdAt: new Date().toISOString(),
         rawForm: generatedRaw,
       };
+      targetOrderToSync = newOrder;
       updated = [newOrder, ...websiteOrders];
     }
 
+    if (targetOrderToSync) {
+      upsertSupabaseWebsiteOrder(targetOrderToSync);
+    }
     setWebsiteOrders(updated);
     saveWebsiteOrders(updated);
     setFormOpen(false);

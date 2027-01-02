@@ -299,13 +299,30 @@ export default function OrderWebsitePage() {
   ]);
 
   useEffect(() => {
-    setWebsiteOrders(getInitialWebsiteOrders());
+    const initial = getInitialWebsiteOrders();
+    setWebsiteOrders(initial);
     if (typeof window !== 'undefined') {
       const tab = new URLSearchParams(window.location.search).get('tab');
       if (tab === 'track' || tab === 'form') {
         setPageTab(tab);
       }
     }
+
+    let active = true;
+    fetchSupabaseWebsiteOrders().then((remote) => {
+      if (!active || !remote || remote.length === 0) return;
+      setWebsiteOrders((prev) => {
+        const byId = new Map<string, WebsiteOrder>();
+        prev.forEach((o) => byId.set(o.id, o));
+        remote.forEach((o) => byId.set(o.id, o));
+        const merged = sortWebsiteOrders(Array.from(byId.values()));
+        saveWebsiteOrders(merged);
+        return merged;
+      });
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Birthday fields
