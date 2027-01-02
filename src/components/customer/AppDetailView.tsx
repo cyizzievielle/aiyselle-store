@@ -200,9 +200,11 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
   const selectedOption = activeOptions[safeDurationIdx] || activeOptions[0];
 
   const [discordTab, setDiscordTab] = useState<'all' | 'nitro' | 'boost' | 'deco'>('all');
+  const [boostPeriod, setBoostPeriod] = useState<'1m' | '3m'>('1m');
+  const [discordGuideOpen, setDiscordGuideOpen] = useState(false);
 
   const waConsultUrl = `https://wa.me/6285175312601?text=${encodeURIComponent(
-    `Halo Min-Aiy! Mau tanya-tanya rekomendasi paket untuk *${product.name}* dong`
+    `Halo Admin Aiyselle! Saya ingin konsultasi paket *${product.name}*.`
   )}`;
 
   // ==========================================
@@ -215,129 +217,166 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
 
     const boost1M = (boostVariant?.options || []).filter((o) => o.duration.includes('1 Bulan'));
     const boost3M = (boostVariant?.options || []).filter((o) => o.duration.includes('3 Bulan'));
+    const activeBoostItems = boostPeriod === '1m' ? boost1M : boost3M;
     const originalDecoPrices = [33000, 36000, 39000, 52000, 65000, 71000, 78000, 91000, 100000];
 
     return (
-      <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-200">
+      <div className="space-y-4 sm:space-y-6 pb-16 animate-in fade-in slide-in-from-bottom-2 duration-200">
         {/* Top Bar */}
-        <div className="flex items-center justify-between gap-2 pb-1">
+        <div className="flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={onBack}
-            className="px-4 py-2 rounded-2xl bg-white hover:bg-pink-50 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#74B483] text-xs sm:text-sm font-bold text-[#0F172A] flex items-center gap-2 cursor-pointer transition-all"
+            className="px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-900 hover:bg-pink-50 border border-pink-200 dark:border-slate-700 shadow-xs text-xs font-bold text-[#0F172A] dark:text-white flex items-center gap-1.5 cursor-pointer transition-all"
           >
-            <ArrowLeft className="w-4 h-4 text-[#FF6B95]" />
-            <span>Kembali ke Beranda</span>
+            <ArrowLeft className="w-3.5 h-3.5 text-[#FF6B95]" />
+            <span>Kembali</span>
           </button>
 
-          <button
-            type="button"
-            onClick={handleCopyProductLink}
-            className="px-3.5 py-2 rounded-full bg-white hover:bg-pink-50 border border-slate-300 text-[11px] font-bold text-slate-700 flex items-center gap-1.5 cursor-pointer shadow-xs"
-          >
-            {linkCopied ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-[#74B483]" />
-                <span className="text-[#74B483]">Link Tersalin!</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-3.5 h-3.5 text-[#FF6B95]" />
-                <span>Salin Link</span>
-              </>
-            )}
-          </button>
-        </div>
-
-        {/* Discord Need Hero Header (Strawberry Pink & Matcha Green Theme) */}
-        <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-pink-100/90 via-[#FCFAF7] to-emerald-100/85 border-2 border-[#1E293B] shadow-[5px_5px_0px_#1E293B] p-6 sm:p-8 text-[#0F172A]">
-          <div className="absolute -right-10 -top-10 w-64 h-64 rounded-full bg-pink-300/30 blur-3xl pointer-events-none" />
-          <div className="absolute -left-10 -bottom-10 w-56 h-56 rounded-full bg-emerald-300/25 blur-3xl pointer-events-none" />
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div className="flex items-start sm:items-center gap-4">
-              <AppLogo
-                product={product}
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-[#1E293B] shadow-[3px_3px_0px_#74B483]"
-                textClassName="text-3xl"
-              />
-              <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] border border-pink-300 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1">
-                    <Sparkles className="w-3 h-3" />
-                    <span>Discord Need Center</span>
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#74B483] border border-emerald-300 text-[10px] font-bold inline-flex items-center gap-1">
-                    <ShieldCheck className="w-3 h-3" />
-                    <span>Aman • Anti Revoke</span>
-                  </span>
-                </div>
-                <h1 className="font-fun font-bold text-2xl sm:text-3xl leading-tight text-[#0F172A]">
-                  Discord Nitro, Server Boost &amp; Shop Deco
-                </h1>
-                <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-xl">
-                  buat custie yang mau upgrade akun &amp; server Discord tanpa cc luar negeri. proses gercep via Vilog / Invite Link Server!
-                </p>
-              </div>
-            </div>
-
+          <div className="flex items-center gap-2">
             <a
               href={waConsultUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2.5 rounded-2xl bg-[#74B483] hover:bg-[#5FA06F] text-white text-xs font-extrabold flex items-center justify-center gap-2 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#1E293B] shrink-0 transition-transform active:scale-95"
+              className="px-3.5 py-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-[#2D6A4F] border border-emerald-200 text-xs font-bold flex items-center gap-1.5 transition-colors"
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>chat Min-Aiy dulu</span>
+              <MessageCircle className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Tanya Admin</span>
+              <span className="sm:hidden">Chat</span>
             </a>
+
+            <button
+              type="button"
+              onClick={handleCopyProductLink}
+              className="px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-900 hover:bg-pink-50 border border-pink-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 cursor-pointer shadow-xs"
+            >
+              {linkCopied ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-[#74B483]" />
+                  <span className="text-[#74B483]">Tersalin</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5 text-[#FF6B95]" />
+                  <span>Salin Link</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Sleek Discord Need Hero */}
+        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#FFF1F5] via-white to-[#ECFDF5] dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 border border-pink-200/90 dark:border-slate-700 shadow-[0_8px_24px_rgba(255,107,149,0.08)] p-4 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              <AppLogo
+                product={product}
+                className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border border-pink-200 shadow-xs shrink-0"
+                textClassName="text-2xl"
+              />
+              <div className="space-y-1 min-w-0">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="px-2.5 py-0.5 rounded-full bg-pink-100 text-[#FF6B95] text-[10px] font-black uppercase tracking-wider">
+                    Discord Needs
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#2D6A4F] text-[10px] font-bold inline-flex items-center gap-1">
+                    <ShieldCheck className="w-3 h-3" />
+                    <span>Aman &amp; Anti Revoke</span>
+                  </span>
+                </div>
+                <h1 className="font-fun font-bold text-xl sm:text-2xl text-[#0F172A] dark:text-white leading-snug">
+                  Discord Nitro, Server Boost &amp; Shop Deco
+                </h1>
+                <p className="text-xs text-slate-600 dark:text-slate-300 font-medium max-w-xl">
+                  Upgrade akun &amp; server Discord resmi tanpa kartu kredit luar negeri. Proses cepat via Vilog atau Link Invite Server.
+                </p>
+              </div>
+            </div>
           </div>
 
-          {/* Section Switcher Pills */}
-          <div className="relative z-10 flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-200/80">
-            {[
-              { id: 'all', label: 'Semua Layanan', icon: <Sparkles className="w-3.5 h-3.5" /> },
-              { id: 'nitro', label: 'Nitro Boost Vilog', icon: <Zap className="w-3.5 h-3.5" /> },
-              { id: 'boost', label: 'Server Boost (1–3 Bln)', icon: <Rocket className="w-3.5 h-3.5" /> },
-              { id: 'deco', label: 'Profile / Avatar / Frame', icon: <Palette className="w-3.5 h-3.5" /> },
-            ].map((tab) => (
+          {/* Collapsible Short Guide (Mobile Friendly) */}
+          <div className="mt-4 pt-3 border-t border-pink-100/80 dark:border-slate-800">
+            <button
+              type="button"
+              onClick={() => setDiscordGuideOpen((o) => !o)}
+              className="w-full flex items-center justify-between text-left text-xs font-bold text-[#0F172A] dark:text-slate-200 cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <Info className="w-3.5 h-3.5 text-[#FF6B95]" />
+                <span>Cara Proses &amp; Perbedaan Metode Order</span>
+              </span>
+              {discordGuideOpen ? (
+                <ChevronUp className="w-4 h-4 text-slate-400" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-slate-400" />
+              )}
+            </button>
+            {discordGuideOpen && (
+              <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+                <div className="p-2.5 rounded-xl bg-white/80 dark:bg-slate-800 border border-pink-100 dark:border-slate-700">
+                  <p className="font-bold text-[#FF6B95] mb-0.5">Via Login (Nitro &amp; Shop Deco)</p>
+                  <p>Admin login sebentar untuk aktivasi legal (5–15 menit). Bisa untuk akun lama maupun baru.</p>
+                </div>
+                <div className="p-2.5 rounded-xl bg-white/80 dark:bg-slate-800 border border-emerald-100 dark:border-slate-700">
+                  <p className="font-bold text-[#2D6A4F] mb-0.5">Via Link Invite (Server Boost)</p>
+                  <p>Tidak perlu login akun. Cukup kirim link invite server Discord Anda &amp; garansi penuh selama durasi.</p>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Clean Category Switcher Bar */}
+        <div className="p-1.5 rounded-2xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-xs flex flex-wrap gap-1.5">
+          {[
+            { id: 'all', label: 'Semua Layanan', icon: <Sparkles className="w-3.5 h-3.5" /> },
+            { id: 'nitro', label: 'Nitro Boost', icon: <Zap className="w-3.5 h-3.5" /> },
+            { id: 'boost', label: 'Server Boost', icon: <Rocket className="w-3.5 h-3.5" /> },
+            { id: 'deco', label: 'Shop Deco', icon: <Palette className="w-3.5 h-3.5" /> },
+          ].map((tab) => {
+            const active = discordTab === tab.id;
+            return (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setDiscordTab(tab.id as any)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border inline-flex items-center gap-1.5 ${
-                  discordTab === tab.id
-                    ? 'bg-[#FF6B95] text-white border-[#1E293B] shadow-[2px_2px_0px_#1E293B]'
-                    : 'bg-white/90 text-[#0F172A] border-slate-200 hover:border-pink-300 hover:bg-pink-50'
+                className={`flex-1 min-w-[110px] px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+                  active
+                    ? 'bg-[#FF6B95] text-white shadow-xs'
+                    : 'bg-pink-50/50 dark:bg-slate-800 text-[#0F172A] dark:text-slate-200 hover:bg-pink-50'
                 }`}
               >
                 {tab.icon}
                 <span>{tab.label}</span>
               </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
 
         {/* SECTION 1: NITRO BOOST ALL USER */}
         {(discordTab === 'all' || discordTab === 'nitro') && nitroVariant && (
           <section className="space-y-3">
-            <div>
-              <h2 className="font-fun font-bold text-lg text-[#0F172A] flex items-center gap-2">
-                <span className="w-7 h-7 rounded-xl bg-pink-100 text-[#FF6B95] border border-pink-300 inline-flex items-center justify-center">
-                  <Zap className="w-4 h-4 fill-[#FF6B95]" />
-                </span>
-                <span>Nitro Boost All User (Vilog)</span>
-              </h2>
-              <p className="text-xs text-slate-500">
-                Bisa untuk akun lama maupun baru, langsung aktif di akun Discord pribadi kamu.
-              </p>
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h2 className="font-fun font-bold text-base sm:text-lg text-[#0F172A] dark:text-white flex items-center gap-2">
+                  <span className="w-7 h-7 rounded-xl bg-pink-100 text-[#FF6B95] inline-flex items-center justify-center">
+                    <Zap className="w-4 h-4 fill-[#FF6B95]" />
+                  </span>
+                  <span>Nitro Boost All User (Vilog)</span>
+                </h2>
+                <p className="text-[11px] sm:text-xs text-slate-500">
+                  Berlaku untuk akun lama maupun baru, langsung aktif di akun Discord pribadi Anda.
+                </p>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {nitroVariant.options.map((opt) => (
                 <div
                   key={opt.duration}
-                  className="p-5 rounded-3xl bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#FF6B95] hover:shadow-[5px_5px_0px_#74B483] transition-all flex flex-col justify-between gap-4"
+                  className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.08)] hover:border-[#FF6B95] transition-all flex flex-col justify-between gap-4"
                 >
-                  <div className="space-y-3">
+                  <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
                       <span className="px-3 py-1 rounded-full bg-pink-50 text-[#FF6B95] border border-pink-200 text-xs font-extrabold">
                         {opt.duration}
@@ -346,21 +385,21 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                         ● All User Eligible
                       </span>
                     </div>
-                    <div className="text-3xl font-fun font-bold text-[#0F172A]">
+                    <div className="text-2xl sm:text-3xl font-fun font-bold text-[#0F172A] dark:text-white">
                       Rp {opt.price.toLocaleString('id-ID')}
                     </div>
-                    <ul className="space-y-1.5 text-xs text-slate-600 font-medium">
+                    <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 font-medium">
                       <li className="flex items-center gap-2">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#74B483] shrink-0" />
                         <span>Bonus 2x Free Server Boost selama aktif</span>
                       </li>
                       <li className="flex items-center gap-2">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#74B483] shrink-0" />
-                        <span>Streaming 4K 60fps + Upload file s/d 500MB</span>
+                        <span>Streaming 4K 60fps &amp; Upload file s/d 500MB</span>
                       </li>
                       <li className="flex items-center gap-2">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#74B483] shrink-0" />
-                        <span>Custom Emoji, Sticker &amp; Animated Profile Banner</span>
+                        <span>Custom Emoji, Sticker &amp; Animated Banner</span>
                       </li>
                     </ul>
                   </div>
@@ -369,10 +408,10 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                     <button
                       type="button"
                       onClick={() => handleAddToCart(nitroVariant.name, opt.duration)}
-                      className={`px-3 py-2.5 rounded-2xl border-2 border-[#1E293B] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all shrink-0 ${
+                      className={`px-3 py-2.5 rounded-2xl border text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all shrink-0 ${
                         addedKey === `${nitroVariant.name}::${opt.duration}`
-                          ? 'bg-[#74B483] text-white'
-                          : 'bg-pink-50 hover:bg-pink-100 text-[#FF6B95]'
+                          ? 'bg-[#74B483] text-white border-[#74B483]'
+                          : 'bg-pink-50 hover:bg-pink-100 text-[#FF6B95] border-pink-200'
                       }`}
                     >
                       {addedKey === `${nitroVariant.name}::${opt.duration}` ? (
@@ -391,10 +430,10 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                     <button
                       type="button"
                       onClick={() => openCheckout(product, nitroVariant.name, opt.duration)}
-                      className="flex-1 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs sm:text-sm font-fun font-bold cursor-pointer flex items-center justify-center gap-2 border-2 border-[#1E293B] shadow-[2.5px_2.5px_0px_#74B483] active:scale-[0.98] transition-all"
+                      className="flex-1 py-2.5 px-4 rounded-2xl bg-[#FF6B95] hover:bg-[#E11D48] text-white text-xs sm:text-sm font-fun font-bold cursor-pointer flex items-center justify-center gap-1.5 shadow-xs active:scale-[0.98] transition-all"
                     >
                       <Zap className="w-4 h-4 fill-white" />
-                      <span>gass order Nitro</span>
+                      <span>Order Nitro</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -404,92 +443,104 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
           </section>
         )}
 
-        {/* SECTION 2: SERVER BOOST (1 BULAN & 3 BULAN) */}
+        {/* SECTION 2: SERVER BOOST (1 BULAN & 3 BULAN WITH CLEAN TOGGLE) */}
         {(discordTab === 'all' || discordTab === 'boost') && boostVariant && (
-          <section className="space-y-3">
-            <div>
-              <h2 className="font-fun font-bold text-lg text-[#0F172A] flex items-center gap-2">
-                <span className="w-7 h-7 rounded-xl bg-emerald-100 text-[#74B483] border border-emerald-300 inline-flex items-center justify-center">
-                  <Rocket className="w-4 h-4" />
-                </span>
-                <span>Server Boost Discord (1 &amp; 3 Bulan)</span>
-              </h2>
-              <p className="text-xs text-slate-500">
-                Cukup kirim link invite server Discord kamu (tidak perlu login akun). Naikkan Level Server &amp; unlock Vanity URL!
-              </p>
+          <section className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-slate-900 border border-emerald-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(116,180,131,0.08)] space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-emerald-100 dark:border-slate-800">
+              <div>
+                <h2 className="font-fun font-bold text-base sm:text-lg text-[#0F172A] dark:text-white flex items-center gap-2">
+                  <span className="w-7 h-7 rounded-xl bg-emerald-100 text-[#74B483] inline-flex items-center justify-center">
+                    <Rocket className="w-4 h-4" />
+                  </span>
+                  <span>Server Boost Discord</span>
+                </h2>
+                <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+                  Cukup kirim link invite server Discord (tanpa login). Garansi penuh selama durasi.
+                </p>
+              </div>
+
+              {/* 1 Bulan vs 3 Bulan Segmented Switch */}
+              <div className="inline-flex p-1 rounded-2xl bg-emerald-50 dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 self-start sm:self-auto shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setBoostPeriod('1m')}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-all ${
+                    boostPeriod === '1m'
+                      ? 'bg-[#74B483] text-white shadow-xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-[#2D6A4F]'
+                  }`}
+                >
+                  1 Bulan
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBoostPeriod('3m')}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-all inline-flex items-center gap-1 ${
+                    boostPeriod === '3m'
+                      ? 'bg-[#FF6B95] text-white shadow-xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-[#FF6B95]'
+                  }`}
+                >
+                  <span>3 Bulan</span>
+                  <span className={`text-[9px] px-1.5 py-0.2 rounded-full ${boostPeriod === '3m' ? 'bg-white/25 text-white' : 'bg-pink-100 text-[#FF6B95]'}`}>
+                    Hemat
+                  </span>
+                </button>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {[
-                { title: 'Paket 1 Bulan', icon: <Clock className="w-4 h-4 text-[#74B483]" />, badge: 'Fleksibel', items: boost1M },
-                { title: 'Paket 3 Bulan', icon: <Flame className="w-4 h-4 text-[#FF6B95]" />, badge: 'Lebih Hemat', items: boost3M },
-              ].map((group) => (
-                <div
-                  key={group.title}
-                  className="p-4 sm:p-5 rounded-3xl bg-white border-2 border-[#1E293B] shadow-[4px_4px_0px_#1E293B] space-y-3"
-                >
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <h3 className="font-fun font-bold text-sm sm:text-base text-[#0F172A] flex items-center gap-2">
-                      {group.icon}
-                      <span>{group.title}</span>
-                    </h3>
-                    <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#74B483] border border-emerald-200">
-                      {group.badge}
-                    </span>
-                  </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {activeBoostItems.map((opt) => {
+                const boostCount = parseInt(opt.duration.replace(/\D/g, ''), 10) || 2;
+                const levelBadge =
+                  boostCount >= 14 ? 'Level 3 MAX' : boostCount >= 7 ? 'Level 2' : 'Level 1';
+                return (
+                  <div
+                    key={opt.duration}
+                    className="p-3.5 rounded-2xl bg-emerald-50/40 dark:bg-slate-800/70 hover:bg-emerald-50/80 border border-emerald-200/80 dark:border-slate-700 transition-colors flex flex-col justify-between gap-3"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="text-xs sm:text-sm font-bold text-[#0F172A] dark:text-white">
+                          {opt.duration}
+                        </p>
+                        <span className="inline-block mt-0.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-[#2D6A4F] border border-emerald-200">
+                          {levelBadge}
+                        </span>
+                      </div>
+                      <span className="font-fun font-bold text-base text-[#FF6B95] shrink-0">
+                        Rp {opt.price.toLocaleString('id-ID')}
+                      </span>
+                    </div>
 
-                  <div className="space-y-2">
-                    {group.items.map((opt) => {
-                      const boostCount = parseInt(opt.duration.replace(/\D/g, ''), 10) || 2;
-                      const levelBadge =
-                        boostCount >= 14 ? 'Level 3 MAX' : boostCount >= 7 ? 'Level 2' : 'Level 1';
-                      return (
-                        <div
-                          key={opt.duration}
-                          className="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-pink-50/40 hover:bg-pink-50 border border-slate-200 hover:border-pink-300 transition-colors"
-                        >
-                          <div className="min-w-0">
-                            <p className="text-xs sm:text-sm font-bold text-[#0F172A] truncate">
-                              {opt.duration}
-                            </p>
-                            <span className="text-[10px] font-semibold text-[#74B483]">
-                              {levelBadge} • Garansi Full Durasi
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-2.5 shrink-0">
-                            <span className="font-fun font-bold text-sm sm:text-base text-[#FF6B95]">
-                              Rp {opt.price.toLocaleString('id-ID')}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => handleAddToCart(boostVariant.name, opt.duration)}
-                              title="Tambah ke Keranjang"
-                              className={`p-1.5 rounded-xl border border-slate-300 cursor-pointer transition-colors ${
-                                addedKey === `${boostVariant.name}::${opt.duration}`
-                                  ? 'bg-[#74B483] text-white border-[#74B483]'
-                                  : 'bg-white hover:bg-pink-50 text-[#FF6B95]'
-                              }`}
-                            >
-                              {addedKey === `${boostVariant.name}::${opt.duration}` ? (
-                                <Check className="w-3.5 h-3.5" />
-                              ) : (
-                                <ShoppingCart className="w-3.5 h-3.5" />
-                              )}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => openCheckout(product, boostVariant.name, opt.duration)}
-                              className="px-3 py-1.5 rounded-xl bg-[#74B483] hover:bg-[#5FA06F] text-white text-[11px] font-bold cursor-pointer active:scale-95 transition-all"
-                            >
-                              Beli
-                            </button>
-                          </div>
-                        </div>
-                      );
-                    })}
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleAddToCart(boostVariant.name, opt.duration)}
+                        title="Tambah ke Keranjang"
+                        className={`px-2.5 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition-colors ${
+                          addedKey === `${boostVariant.name}::${opt.duration}`
+                            ? 'bg-[#74B483] text-white border-[#74B483]'
+                            : 'bg-white dark:bg-slate-900 hover:bg-pink-50 text-[#FF6B95] border-pink-200'
+                        }`}
+                      >
+                        {addedKey === `${boostVariant.name}::${opt.duration}` ? (
+                          <Check className="w-3.5 h-3.5" />
+                        ) : (
+                          <ShoppingCart className="w-3.5 h-3.5" />
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openCheckout(product, boostVariant.name, opt.duration)}
+                        className="flex-1 py-1.5 px-3 rounded-xl bg-[#74B483] hover:bg-[#5FA06F] text-white text-xs font-bold cursor-pointer active:scale-95 transition-all"
+                      >
+                        Order Sekarang
+                      </button>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </section>
         )}
@@ -498,14 +549,14 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
         {(discordTab === 'all' || discordTab === 'deco') && decoVariant && (
           <section className="space-y-3">
             <div>
-              <h2 className="font-fun font-bold text-lg text-[#0F172A] flex items-center gap-2">
-                <span className="w-7 h-7 rounded-xl bg-pink-100 text-[#FF6B95] border border-pink-300 inline-flex items-center justify-center">
+              <h2 className="font-fun font-bold text-base sm:text-lg text-[#0F172A] dark:text-white flex items-center gap-2">
+                <span className="w-7 h-7 rounded-xl bg-pink-100 text-[#FF6B95] inline-flex items-center justify-center">
                   <Palette className="w-4 h-4" />
                 </span>
                 <span>Shop Deco: Profile / Avatar / Nameplates / Frame</span>
               </h2>
-              <p className="text-xs text-slate-500">
-                Beli dekorasi Discord Shop lebih murah dari harga IDR resmi! Pilih nominal yang sesuai item incaranmu:
+              <p className="text-[11px] sm:text-xs text-slate-500">
+                Harga lebih hemat dibandingkan harga IDR resmi Discord Shop. Pilih nominal sesuai item incaran Anda.
               </p>
             </div>
 
@@ -516,21 +567,21 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                 return (
                   <div
                     key={opt.duration}
-                    className="p-4 rounded-2xl bg-white border-2 border-[#1E293B] shadow-[3px_3px_0px_#1E293B] hover:border-[#FF6B95] transition-all flex items-center justify-between gap-3"
+                    className="p-3.5 sm:p-4 rounded-2xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_4px_14px_rgba(255,107,149,0.06)] hover:border-[#FF6B95] transition-all flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0 space-y-1">
-                      <p className="text-xs font-extrabold text-[#0F172A] truncate">
+                      <p className="text-xs font-extrabold text-[#0F172A] dark:text-white truncate">
                         {opt.duration}
                       </p>
-                      <div className="flex items-center gap-2">
-                        <span className="text-[11px] line-through text-slate-400 font-semibold">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-[10.5px] line-through text-slate-400 font-semibold">
                           Rp {origPrice.toLocaleString('id-ID')}
                         </span>
-                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-50 text-[#74B483] border border-emerald-200">
+                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-50 text-[#2D6A4F] border border-emerald-200">
                           Hemat Rp {saved.toLocaleString('id-ID')}
                         </span>
                       </div>
-                      <p className="font-fun font-bold text-lg text-[#FF6B95]">
+                      <p className="font-fun font-bold text-base sm:text-lg text-[#FF6B95]">
                         Rp {opt.price.toLocaleString('id-ID')}
                       </p>
                     </div>
@@ -539,10 +590,10 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                         type="button"
                         onClick={() => handleAddToCart(decoVariant.name, opt.duration)}
                         title="Tambah ke Keranjang"
-                        className={`p-2 rounded-xl border border-slate-300 cursor-pointer transition-colors ${
+                        className={`p-2 rounded-xl border cursor-pointer transition-colors ${
                           addedKey === `${decoVariant.name}::${opt.duration}`
                             ? 'bg-[#74B483] text-white border-[#74B483]'
-                            : 'bg-pink-50 hover:bg-pink-100 text-[#FF6B95]'
+                            : 'bg-pink-50 hover:bg-pink-100 text-[#FF6B95] border-pink-200'
                         }`}
                       >
                         {addedKey === `${decoVariant.name}::${opt.duration}` ? (
@@ -554,7 +605,7 @@ export default function AppDetailView({ product, onBack }: AppDetailViewProps) {
                       <button
                         type="button"
                         onClick={() => openCheckout(product, decoVariant.name, opt.duration)}
-                        className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#FF6B95] to-[#FB7185] hover:brightness-105 text-white text-xs font-bold cursor-pointer shrink-0 active:scale-95 transition-all shadow-xs"
+                        className="px-3.5 py-2 rounded-xl bg-[#FF6B95] hover:bg-[#E11D48] text-white text-xs font-bold cursor-pointer shrink-0 active:scale-95 transition-all shadow-xs"
                       >
                         Order
                       </button>
