@@ -202,9 +202,9 @@ export default function StorefrontShell({ initialProductSlug, initialCategory }:
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <img
-              src="/images/aiyselle-profile.jpg"
+              src="/images/aiyselle-profile.png"
               alt="Aiyselle"
-              className="w-8 h-8 rounded-full object-cover border border-pink-200 shrink-0"
+              className="w-8 h-8 rounded-full object-contain bg-pink-50 border border-pink-200 shrink-0"
             />
             <span className="font-fun font-bold text-sm">
               Aiyselle <span className="text-[#FF6B95]">Store</span>

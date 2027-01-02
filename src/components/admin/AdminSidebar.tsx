@@ -67,9 +67,9 @@ export default function AdminSidebar() {
       {/* Sidebar Header Brand */}
       <div className="hidden md:flex items-center gap-2.5 pb-3 border-b border-pink-100 dark:border-slate-800">
         <img
-          src="/images/aiyselle-profile.jpg"
+          src="/images/aiyselle-profile.png"
           alt="Aiyselle Admin"
-          className="w-9 h-9 rounded-full object-cover border-2 border-pink-200 shrink-0"
+          className="w-9 h-9 rounded-full object-contain bg-pink-50 border-2 border-pink-200 shrink-0"
         />
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">

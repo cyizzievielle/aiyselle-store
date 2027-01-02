@@ -245,16 +245,23 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
               </span>
             </div>
 
-            <div className="gsap-hero-stagger space-y-1.5">
-              <h1 className="font-fun font-bold text-2xl sm:text-3xl lg:text-[2.25rem] text-[#0F172A] dark:text-white tracking-tight leading-[1.18]">
-                Upgrade Digitalmu di{' '}
-                <span className="bg-gradient-to-r from-[#FF6B95] via-[#FB7185] to-[#5CA984] bg-clip-text text-transparent">
-                  Aiyselle Store
-                </span>
-              </h1>
-              <p className="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 font-medium max-w-lg mx-auto lg:mx-0">
-                App Premium, Discord Needs &amp; Custom Website — proses cepat 5–10 menit, bergaransi resmi mulai Rp 1.000.
-              </p>
+            <div className="gsap-hero-stagger flex flex-col sm:flex-row items-center lg:items-start gap-3">
+              <img
+                src="/images/aiyselle-profile.png"
+                alt="Aiyselle Profile"
+                className="w-16 h-16 sm:w-18 sm:h-18 rounded-full object-contain bg-white/90 border-2 border-pink-200 shadow-[0_4px_14px_rgba(255,107,149,0.18)] shrink-0"
+              />
+              <div className="space-y-1">
+                <h1 className="font-fun font-bold text-2xl sm:text-3xl lg:text-[2.2rem] text-[#0F172A] dark:text-white tracking-tight leading-[1.18]">
+                  Upgrade Digitalmu di{' '}
+                  <span className="bg-gradient-to-r from-[#FF6B95] via-[#FB7185] to-[#5CA984] bg-clip-text text-transparent">
+                    Aiyselle Store
+                  </span>
+                </h1>
+                <p className="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 font-medium max-w-lg mx-auto lg:mx-0">
+                  App Premium, Discord Needs &amp; Custom Website — proses cepat 5–10 menit, bergaransi resmi mulai Rp 1.000.
+                </p>
+              </div>
             </div>
 
             <div className="gsap-hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-0.5">
@@ -373,56 +380,51 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
         )}
       </section>
 
-      {/* SECTION 2: SEARCH, CATEGORY, BUDGET & SORT TOOLBAR */}
-      <section id="katalog-produk" className="space-y-3 scroll-mt-24">
-        <div className="p-3 sm:p-4 rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.08)] space-y-3">
-          {/* Top Row: Search + Sort */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-            <div className="relative flex-1 flex items-center">
-              <Search className="w-4 h-4 text-[#FF6B95] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
+      {/* SECTION 2: COMPACT SEARCH, CATEGORY, BUDGET & SORT TOOLBAR */}
+      <section id="katalog-produk" className="space-y-2.5 scroll-mt-24">
+        <div className="p-2.5 sm:p-3.5 rounded-2xl sm:rounded-3xl bg-white/95 dark:bg-slate-900 border border-pink-200/90 dark:border-slate-700 shadow-[0_6px_18px_rgba(255,107,149,0.07)] space-y-2">
+          {/* Row 1: Search + Compact Sort */}
+          <div className="flex items-center gap-2">
+            <div className="relative flex-1 flex items-center min-w-0">
+              <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FF6B95] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Cari Netflix, Spotify, Canva, Website..."
-                style={{ paddingLeft: '2.5rem', paddingRight: '2.25rem' }}
-                className="w-full py-2 rounded-2xl border border-pink-200 dark:border-slate-700 bg-pink-50/40 dark:bg-slate-800 text-xs sm:text-sm font-semibold text-[#0F172A] dark:text-white outline-none focus:border-[#FF6B95] focus:bg-white transition-colors"
+                placeholder="Cari Netflix, Canva, Website..."
+                style={{ paddingLeft: '2.15rem', paddingRight: '2rem' }}
+                className="w-full py-1.5 sm:py-2 rounded-xl sm:rounded-2xl border border-pink-200 dark:border-slate-700 bg-pink-50/40 dark:bg-slate-800 text-xs sm:text-sm font-semibold text-[#0F172A] dark:text-white outline-none focus:border-[#FF6B95] focus:bg-white transition-colors"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Hapus pencarian"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 text-[10px] font-bold text-slate-700 dark:text-slate-200 flex items-center justify-center cursor-pointer z-10"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-700 text-[9px] font-bold text-slate-700 dark:text-slate-200 flex items-center justify-center cursor-pointer z-10"
                 >
                   ✕
                 </button>
               )}
             </div>
 
-            <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
-              <span className="text-[11px] font-bold text-slate-500 sm:hidden">
-                {filteredProducts.length} produk
-              </span>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl border border-pink-200 dark:border-slate-700 bg-pink-50/40 dark:bg-slate-800">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#FF6B95]" />
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as any)}
-                  aria-label="Urutkan produk"
-                  className="text-xs font-bold bg-transparent text-[#0F172A] dark:text-white outline-none cursor-pointer"
-                >
-                  <option value="popular">Urut: Populer</option>
-                  <option value="price-asc">Harga: Termurah</option>
-                  <option value="price-desc">Harga: Termahal</option>
-                  <option value="name">Nama: A–Z</option>
-                </select>
-              </div>
+            <div className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl border border-pink-200 dark:border-slate-700 bg-pink-50/40 dark:bg-slate-800 shrink-0">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#FF6B95]" />
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as any)}
+                aria-label="Urutkan produk"
+                className="text-[11px] sm:text-xs font-bold bg-transparent text-[#0F172A] dark:text-white outline-none cursor-pointer"
+              >
+                <option value="popular">Populer</option>
+                <option value="price-asc">Termurah</option>
+                <option value="price-desc">Termahal</option>
+                <option value="name">A–Z</option>
+              </select>
             </div>
           </div>
 
-          {/* Middle Row: Wrapped Category Pills (no clipping!) */}
-          <div className="flex flex-wrap items-center gap-1.5">
+          {/* Row 2: Single-Line Horizontal Scrollable Category Pills */}
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
             {CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.id;
               const count =
@@ -435,23 +437,23 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-2.5 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1 shrink-0 ${
                     isSelected
                       ? 'bg-[#FF6B95] text-white shadow-xs'
-                      : 'bg-pink-50/60 dark:bg-slate-800 text-[#0F172A] dark:text-slate-200 border border-pink-200/70 dark:border-slate-700 hover:border-[#FF6B95] hover:bg-pink-50'
+                      : 'bg-pink-50/60 dark:bg-slate-800 text-[#0F172A] dark:text-slate-200 border border-pink-200/70 dark:border-slate-700 hover:border-[#FF6B95]'
                   }`}
                 >
-                  {cat.icon === 'strawberry' && <StrawberryIcon className="w-3.5 h-3.5 shrink-0" />}
-                  {cat.icon === 'film' && <Film className="w-3.5 h-3.5 shrink-0" />}
-                  {cat.icon === 'music' && <Music className="w-3.5 h-3.5 shrink-0" />}
-                  {cat.icon === 'bot' && <Bot className="w-3.5 h-3.5 shrink-0" />}
-                  {cat.icon === 'wand' && <Wand2 className="w-3.5 h-3.5 shrink-0" />}
-                  {cat.icon === 'globe' && <Globe className="w-3.5 h-3.5 shrink-0" />}
-                  {cat.icon === 'phone' && <Smartphone className="w-3.5 h-3.5 shrink-0" />}
+                  {cat.icon === 'strawberry' && <StrawberryIcon className="w-3 h-3 shrink-0" />}
+                  {cat.icon === 'film' && <Film className="w-3 h-3 shrink-0" />}
+                  {cat.icon === 'music' && <Music className="w-3 h-3 shrink-0" />}
+                  {cat.icon === 'bot' && <Bot className="w-3 h-3 shrink-0" />}
+                  {cat.icon === 'wand' && <Wand2 className="w-3 h-3 shrink-0" />}
+                  {cat.icon === 'globe' && <Globe className="w-3 h-3 shrink-0" />}
+                  {cat.icon === 'phone' && <Smartphone className="w-3 h-3 shrink-0" />}
                   <span>{cat.label}</span>
                   <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                      isSelected ? 'bg-white/25 text-white' : 'bg-white text-[#FF6B95] border border-pink-100'
+                    className={`text-[9.5px] px-1 rounded-full ${
+                      isSelected ? 'bg-white/25 text-white' : 'bg-white text-[#FF6B95]'
                     }`}
                   >
                     {count}
@@ -461,10 +463,10 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
             })}
           </div>
 
-          {/* Bottom Row: Budget Filter + Count / Reset */}
-          <div className="pt-2 border-t border-pink-100/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-black text-slate-500 mr-0.5">Budget:</span>
+          {/* Row 3: Single-Line Compact Budget Filter + Reset */}
+          <div className="pt-1.5 border-t border-pink-100/80 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+              <span className="text-[10.5px] font-black text-slate-500 shrink-0 mr-0.5">Budget:</span>
               {BUDGET_RANGES.map((b) => {
                 const isSelected = selectedBudget === b.id;
                 return (
@@ -472,7 +474,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
                     key={b.id}
                     type="button"
                     onClick={() => setSelectedBudget(b.id)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                    className={`px-2 py-0.5 rounded-lg text-[10.5px] font-bold transition-all cursor-pointer shrink-0 ${
                       isSelected
                         ? 'bg-[#1E293B] text-white'
                         : 'bg-slate-100/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-pink-50 hover:text-[#FF6B95]'
@@ -484,22 +486,19 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
               })}
             </div>
 
-            <div className="hidden sm:flex items-center gap-2 text-[11px] font-bold text-slate-500">
-              <span>{filteredProducts.length} produk</span>
-              {(selectedCategory !== 'Semua' || selectedBudget !== 'all' || searchQuery.trim() !== '') && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedCategory('Semua');
-                    setSelectedBudget('all');
-                    setSearchQuery('');
-                  }}
-                  className="px-2 py-0.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 cursor-pointer"
-                >
-                  Reset
-                </button>
-              )}
-            </div>
+            {(selectedCategory !== 'Semua' || selectedBudget !== 'all' || searchQuery.trim() !== '') && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory('Semua');
+                  setSelectedBudget('all');
+                  setSearchQuery('');
+                }}
+                className="px-2 py-0.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-[10.5px] font-bold cursor-pointer shrink-0"
+              >
+                Reset
+              </button>
+            )}
           </div>
         </div>
 

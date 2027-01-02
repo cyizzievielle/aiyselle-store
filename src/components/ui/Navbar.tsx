@@ -135,9 +135,9 @@ export default function Navbar({ onOpenNotice }: NavbarProps) {
         >
           <div className="relative shrink-0">
             <img
-              src="/images/aiyselle-profile.jpg"
+              src="/images/aiyselle-profile.png"
               alt="Aiyselle Store"
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border-2 border-pink-200 shadow-xs group-hover:scale-105 transition-transform"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-contain bg-pink-50 border-2 border-pink-200 shadow-xs group-hover:scale-105 transition-transform"
             />
             <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-[7px] font-black text-white">
               ✓
