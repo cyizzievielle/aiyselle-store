@@ -24,7 +24,7 @@ export default function AppLogo({
 
   return (
     <div
-      className={`border-2 border-[#1E293B] flex items-center justify-center font-fun font-bold text-white overflow-hidden shrink-0 ${className}`}
+      className={`border border-pink-200/80 flex items-center justify-center font-fun font-bold text-white overflow-hidden shrink-0 ${className}`}
       style={{ backgroundColor: product.color || '#FF6B95' }}
     >
       {!imgError ? (
