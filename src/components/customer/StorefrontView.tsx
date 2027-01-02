@@ -218,7 +218,7 @@ export default function StorefrontView({ initialCategory }: { initialCategory?: 
               </span>
               <span className="px-2.5 py-0.5 rounded-full bg-white text-[#0F172A] border border-pink-200 inline-flex items-center gap-1">
                 <Zap className="w-3 h-3 text-[#FF6B95] fill-[#FF6B95]" />
-                <CountUp target={1240} suffix="+" /> • <CountUp target={4.9} decimals={1} suffix="★" />
+                <CountUp target={1.5} decimals={1} suffix="k++ Proofs" /> • <CountUp target={4.9} decimals={1} suffix="★" />
               </span>
             </div>
 
